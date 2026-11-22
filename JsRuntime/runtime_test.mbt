@@ -6,7 +6,7 @@ async test "promise resolve wait" {
 
 ///|
 async test "sleep" {
-  @JsRuntime.sleep(1)
+  @JsRuntime.sleep_ms(1)
 }
 
 ///|
@@ -47,7 +47,7 @@ async test "promise reject becomes JsError" {
     )
     false
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
+    @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       true
     }

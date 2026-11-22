@@ -40,7 +40,7 @@ test "URL constructor rejects garbage" {
     ignore(@Url.URL::URL("not a url"))
     false
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
+    @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       true
     }

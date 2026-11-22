@@ -81,8 +81,10 @@ async test "fetch aborted signal raises JsError" {
     ignore(@Fetch.fetch("data:text/plain,hello", signal=controller.signal()))
     false
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
-      ignore(message)
+    e => {
+      assert_true(e.is_cancelled())
+      assert_eq(e.domain(), "AbortError")
+      assert_eq(e.code(), 20)
       true
     }
   }

@@ -25,7 +25,7 @@ test "invalid JSON throws" {
     ignore(@Json.parse("{"))
     "missing"
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => message
+    @JsRuntime.JsError::Thrown(message~, ..) => message
   }
   inspect(msg.contains("JSON") || msg.contains("Syntax"), content="true")
 }

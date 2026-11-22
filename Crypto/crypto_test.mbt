@@ -8,7 +8,7 @@ test "random_uuid length 36 contains hyphen" {
   let uuid = try {
     Some(global_crypto().random_uuid())
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
+    @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       None
     }

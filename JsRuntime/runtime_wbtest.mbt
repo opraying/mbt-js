@@ -101,7 +101,7 @@ test "try_sync catches throw" {
     }))
     "missing"
   } catch {
-    JsError::Thrown(message~) => message
+    JsError::Thrown(message~, ..) => message
   }
   inspect(msg.contains("boom"), content="true")
 }

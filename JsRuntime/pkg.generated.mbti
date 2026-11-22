@@ -6,7 +6,11 @@ import {
 }
 
 // Values
+pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
+
 pub fn[T] any(T) -> Any
+
+pub async fn[X] any_async(ArrayView[async () -> X], max_concurrent? : Int32, allow_failure? : Bool) -> X
 
 pub fn[T] as_any(T) -> Any
 
@@ -18,7 +22,7 @@ pub fn clear_interval(Int32) -> Unit
 
 pub fn clear_timeout(Int32) -> Unit
 
-pub fn[E : Show + Error] export_sync(() -> Any raise E) -> Any
+pub fn export_sync(() -> Any raise) -> Any
 
 pub fn[T] from_any(Any) -> T
 
@@ -88,11 +92,13 @@ pub fn object_keys(Any) -> Array[String]
 
 pub fn object_values(Any) -> Array[Any]
 
+pub fn on_timeout(Int32, () -> Unit, once? : Bool) -> Subscription
+
 pub fn queue_microtask(Any) -> Unit
 
 pub fn report_error(Any) -> Unit
 
-pub fn run_async(async () -> Unit noraise) -> Unit
+pub fn run_async(async () -> Unit) -> Unit
 
 pub async fn[T] run_js_promise((Any) -> Promise[T]) -> T raise JsError
 
@@ -100,7 +106,7 @@ pub fn set_interval(() -> Unit, Int32) -> Int32
 
 pub fn set_timeout(() -> Unit, Int32) -> Int32
 
-pub async fn sleep(Int32) -> Unit noraise
+pub async fn sleep_ms(Int32) -> Unit noraise
 
 pub fn structured_clone(Any) -> Any
 
@@ -114,17 +120,33 @@ pub fn undefined() -> Any
 
 pub fn user_agent() -> String
 
+pub async fn[X] with_timeout(Int32, async () -> X) -> X raise JsError
+
+pub async fn[X] with_timeout_ms(Int32, async () -> X) -> X?
+
+pub async fn yield_now() -> Unit noraise
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror JsError {
-  Thrown(message~ : String)
+  Thrown(name~ : String, message~ : String, value~ : Any)
 }
+pub fn JsError::code(Self) -> Int32
+pub fn JsError::domain(Self) -> String
 pub fn JsError::equal(Self, Self) -> Bool
+pub fn JsError::from_error(Error) -> Self
+pub fn JsError::from_js(Any) -> Self
+pub fn JsError::is_cancelled(Self) -> Bool
+pub fn JsError::is_timeout(Self) -> Bool
+pub fn JsError::is_unavailable(Self) -> Bool
 pub fn JsError::message(Self) -> String
+pub fn JsError::name(Self) -> String
+pub fn JsError::new(String, String) -> Self
 pub fn JsError::not_equal(Self, Self) -> Bool
 pub fn JsError::output(Self, &Logger) -> Unit
 pub fn JsError::to_repr(Self) -> @debug.Repr
 pub fn JsError::to_string(Self) -> String
+pub fn JsError::value(Self) -> Any
 pub impl Show for JsError
 
 // Types and methods
@@ -168,6 +190,13 @@ pub fn[A] Promise::resolve(A) -> Self[A]
 pub fn[T] Promise::to_any(Self[T]) -> Any
 pub async fn[T] Promise::wait(Self[T], abort_controller? : Any) -> T raise JsError
 pub fn Promise::with_resolvers() -> Any
+
+pub struct Subscription {
+  // private fields
+}
+pub fn Subscription::cancel(Self) -> Unit
+pub fn Subscription::is_active(Self) -> Bool
+pub fn Subscription::new(() -> Unit, is_active? : () -> Bool) -> Self
 
 #external
 pub type TypeOf[T]

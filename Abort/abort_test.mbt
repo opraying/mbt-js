@@ -38,7 +38,7 @@ test "throw_if_aborted on aborted signal" {
     aborted.throw_if_aborted()
     false
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
+    @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       true
     }

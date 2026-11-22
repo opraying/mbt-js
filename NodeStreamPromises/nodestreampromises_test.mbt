@@ -4,7 +4,7 @@ async test "finished rejects a non-stream" {
     @NodeStreamPromises.finished(@JsRuntime.any(1))
     false
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
+    @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       true
     }
@@ -18,7 +18,7 @@ async test "pipeline rejects a non-stream" {
     @NodeStreamPromises.pipeline(@JsRuntime.any(1), @JsRuntime.any(2))
     false
   } catch {
-    @JsRuntime.JsError::Thrown(message~) => {
+    @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       true
     }

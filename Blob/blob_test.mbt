@@ -59,5 +59,5 @@ test "file name is a.txt" {
     last_modified=12345,
   )
   assert_eq(f.as_blob().type_(), "text/plain")
-  assert_eq(f.last_modified(), 12345)
+  assert_eq(f.last_modified(), 12345.0)
 }

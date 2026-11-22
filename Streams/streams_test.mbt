@@ -142,3 +142,12 @@ async test "ReadableStream::next drains chunks then None" {
   assert_eq(got, [1, 2, 3])
   assert_true(stream.locked())
 }
+
+///|
+async test "ReadableStream from_bytes, next_bytes, collect_bytes" {
+  let s1 = @Streams.ReadableStream::from_bytes(b"hello")
+  assert_eq(s1.next_bytes(), Some(b"hello"))
+  assert_eq(s1.next_bytes(), None)
+  let s2 = @Streams.ReadableStream::from_bytes(b"stream-bytes")
+  assert_eq(s2.collect_bytes(), b"stream-bytes")
+}

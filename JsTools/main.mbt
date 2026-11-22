@@ -178,6 +178,23 @@ fn generate_one(
   mkdir_p(gen_dir)
   mkdir_p(res.name)
   let imports = collect_cross_imports(res)
+  let typed_path = "\{res.name}/typed.mbt"
+  if file_exists(typed_path) {
+    match read_utf8_file(typed_path) {
+      Ok(tsrc) => {
+        let extra : Map[String, Bool] = Map([])
+        collect_at_packages(tsrc, extra)
+        let known = known_package_set()
+        for k, _ in extra {
+          if k != res.name && k != "JsRuntime" && known.get(k) is Some(_) && !has_pkg(imports, k) {
+            imports.push(k)
+          }
+        }
+        imports.sort()
+      }
+      Err(_) => ()
+    }
+  }
   let mbt_src = emit_package_sources(res)
   ignore(write_if_changed(mbt_path, mbt_src))
   match symlink(mbt_link, "../\{mbt_path}") {

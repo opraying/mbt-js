@@ -15,6 +15,11 @@
               "name": "name",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "version",
+              "ty": "unsigned long",
+              "optional": true
             }
           ],
           "ret": "IDBOpenDBRequest",
@@ -73,12 +78,35 @@
         },
         {
           "kind": "operation",
+          "name": "transaction",
+          "args": [
+            {
+              "name": "storeNames",
+              "ty": "string[]",
+              "optional": false
+            },
+            {
+              "name": "mode",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "IDBTransaction",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
           "name": "createObjectStore",
           "args": [
             {
               "name": "name",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "IDBObjectStoreParameters",
+              "optional": true
             }
           ],
           "ret": "IDBObjectStore",
@@ -145,6 +173,11 @@
               "name": "value",
               "ty": "any",
               "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": true
             }
           ],
           "ret": "any",
@@ -158,6 +191,11 @@
               "name": "value",
               "ty": "any",
               "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": true
             }
           ],
           "ret": "any",
@@ -215,6 +253,11 @@
               "name": "keyPath",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "IDBIndexParameters",
+              "optional": true
             }
           ],
           "ret": "IDBIndex",
@@ -486,6 +529,16 @@
               "name": "upper",
               "ty": "any",
               "optional": false
+            },
+            {
+              "name": "lowerOpen",
+              "ty": "boolean",
+              "optional": true
+            },
+            {
+              "name": "upperOpen",
+              "ty": "boolean",
+              "optional": true
             }
           ],
           "ret": "IDBKeyRange",
@@ -500,6 +553,11 @@
               "name": "lower",
               "ty": "any",
               "optional": false
+            },
+            {
+              "name": "open",
+              "ty": "boolean",
+              "optional": true
             }
           ],
           "ret": "IDBKeyRange",
@@ -514,6 +572,11 @@
               "name": "upper",
               "ty": "any",
               "optional": false
+            },
+            {
+              "name": "open",
+              "ty": "boolean",
+              "optional": true
             }
           ],
           "ret": "IDBKeyRange",

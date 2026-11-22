@@ -4,5 +4,10 @@ test "navigator skipped when missing" {
     ()
   } else {
     assert_true(@Navigator.user_agent().length() > 0)
+    ignore(@Navigator.language())
+    ignore(@Navigator.languages())
+    ignore(@Navigator.hardware_concurrency())
+    ignore(@Navigator.on_line())
+    ignore(@Navigator.max_touch_points())
   }
 }

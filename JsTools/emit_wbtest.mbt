@@ -325,7 +325,7 @@ test "phase 3 host surfaces emit" {
     fail("expected Temporal.Now")
   }
   let wt = emit_package_sources(resolve_package(w, "NodeWorkerThreads"))
-  if !wt.contains("require(\"node:worker_threads\").Worker") {
+  if !wt.contains("require(\"node:worker_threads\")") || !wt.contains("__m.Worker") {
     fail("expected node:worker_threads Worker")
   }
   if !wt.contains("isMainThread") {
@@ -926,4 +926,31 @@ test "WEB-03: skip comments, parsed dictionaries/enums, and union widening" {
   let ev = emit_package_sources(resolve_package(w, "Event"))
   assert_true(ev.contains("lineno? : Int, colno? : Int"))
   assert_true(ev.contains("last_event_id? : String"))
+}
+
+///|
+test "WEB-03: node module cache emits single require and new surfaces" {
+  let w = build_ir_world()
+  let fs = emit_package_sources(resolve_package(w, "NodeFs"))
+  assert_eq(fs.split("require(\"node:fs\")").to_array().length(), 2)
+  assert_true(fs.contains("pub type Stats"))
+  assert_true(fs.contains("pub type Dirent"))
+  assert_true(fs.contains("recursive? : Bool"))
+  assert_true(fs.contains("force? : Bool"))
+  let ws = emit_package_sources(resolve_package(w, "WebSocket"))
+  assert_true(ws.contains("pub fn WebSocket::as_event_target("))
+  assert_true(ws.contains("protocols? : Array[String]"))
+  let idb = emit_package_sources(resolve_package(w, "IndexedDB"))
+  assert_true(idb.contains("pub fn IDBDatabase::transaction_many("))
+  assert_true(idb.contains("version? : Int"))
+  let sm = emit_package_sources(resolve_package(w, "StorageManager"))
+  assert_true(sm.contains("-> @Blob.File"))
+  assert_true(sm.contains("create? : Bool"))
+  assert_true(sm.contains("at? : Double"))
+  let f = emit_package_sources(resolve_package(w, "Fetch"))
+  assert_true(f.contains("pub async fn fetch_request("))
+  assert_true(f.contains("integrity? : String"))
+  let err = emit_package_sources(resolve_package(w, "Error"))
+  assert_true(err.contains("cause? : @JsRuntime.Any"))
+  assert_true(err.contains("pub fn ErrorObject::stack("))
 }

@@ -29,3 +29,20 @@ pub fn EventEmitter::on_event(
     is_active=fn() { active.val && !fired.val },
   )
 }
+
+///|
+/// Emit `event` with `args` (`emitter.emit(event, ...args)`).
+/// Docs: https://nodejs.org/api/events.html
+pub fn EventEmitter::emit_args(
+  self : EventEmitter,
+  event : String,
+  args : Array[@JsRuntime.Any],
+) -> Bool raise @JsRuntime.JsError {
+  let call_args : Array[@JsRuntime.Any] = [@JsRuntime.any(event)]
+  for a in args {
+    call_args.push(a)
+  }
+  @JsRuntime.try_sync(fn() {
+    self.as_any().call("emit", FixedArray::from_array(call_args[:]))
+  }).cast()
+}

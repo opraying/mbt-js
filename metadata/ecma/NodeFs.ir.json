@@ -66,12 +66,35 @@
         },
         {
           "kind": "operation",
+          "name": "writeFileSyncBytes",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
           "name": "mkdirSync",
           "args": [
             {
               "name": "path",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "NodeMkdirOptions",
+              "optional": true
             }
           ],
           "ret": "undefined",
@@ -88,6 +111,19 @@
             }
           ],
           "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "readdirEntriesSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Dirent[]",
           "nullable": false
         },
         {
@@ -111,6 +147,11 @@
               "name": "path",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "NodeRmOptions",
+              "optional": true
             }
           ],
           "ret": "undefined",
@@ -290,6 +331,24 @@
           "nullable": false
         },
         {
+          "kind": "operation",
+          "name": "appendFileSyncBytes",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
           "kind": "attribute",
           "name": "constants",
           "ret": "any",
@@ -364,6 +423,83 @@
           ],
           "ret": "any",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "symlinkSync",
+          "args": [
+            {
+              "name": "target",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "type",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "readlinkSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "truncateSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "len",
+              "ty": "double",
+              "optional": true
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "utimesSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "atime",
+              "ty": "double",
+              "optional": false
+            },
+            {
+              "name": "mtime",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
         }
       ]
     },
@@ -377,6 +513,104 @@
           "name": "close",
           "args": [],
           "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Stats",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "size",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "mode",
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "mtimeMs",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "atimeMs",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "birthtimeMs",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "ctimeMs",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isFile",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isDirectory",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isSymbolicLink",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Dirent",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isFile",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isDirectory",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isSymbolicLink",
+          "args": [],
+          "ret": "boolean",
           "nullable": false
         }
       ]

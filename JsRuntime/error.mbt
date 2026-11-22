@@ -110,6 +110,29 @@ pub fn JsError::value(self : JsError) -> Any {
 }
 
 ///|
+extern "js" fn ffi_error_stack(e : Any) -> Any =
+  #| (e) => (e != null && typeof e === "object" && typeof e.stack === "string") ? e.stack : undefined
+
+///|
+/// The `Error.stack` string if present on the thrown value.
+pub fn JsError::stack(self : JsError) -> String? {
+  let Thrown(value~, ..) = self
+  identity_option(ffi_error_stack(value))
+}
+
+///|
+extern "js" fn ffi_error_cause(e : Any) -> Any =
+  #| (e) => (e != null && typeof e === "object" && "cause" in e) ? e.cause : undefined
+
+///|
+/// The `Error.cause` value if present on the thrown value (`None` when missing
+/// or `null`/`undefined`).
+pub fn JsError::cause(self : JsError) -> Any? {
+  let Thrown(value~, ..) = self
+  identity_option(ffi_error_cause(value))
+}
+
+///|
 /// `TimeoutError` (`AbortSignal.timeout`, `with_timeout`).
 pub fn JsError::is_timeout(self : JsError) -> Bool {
   self.name() == "TimeoutError"

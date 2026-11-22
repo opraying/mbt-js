@@ -94,7 +94,20 @@ fn stamp_input_paths(target_pkg : String) -> Array[String] {
   if file_exists(cfg) {
     paths.push(cfg)
   }
+  let typed = "\{target_pkg}/typed.mbt"
+  if file_exists(typed) {
+    paths.push(typed)
+  }
   paths
+}
+
+///|
+pub fn known_package_set() -> Map[String, Bool] {
+  let out : Map[String, Bool] = Map([])
+  for api in all_host_apis() {
+    out.set(pkg(api), true)
+  }
+  out
 }
 
 ///|

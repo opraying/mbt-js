@@ -138,6 +138,37 @@
           "name": "versions",
           "ret": "any",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "chdir",
+          "args": [
+            {
+              "name": "directory",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "kill",
+          "args": [
+            {
+              "name": "pid",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "signal",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
         }
       ]
     }

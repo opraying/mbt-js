@@ -123,6 +123,294 @@
           "nullable": false
         }
       ]
+    },
+    {
+      "name": "Duplex",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "options", "ty": "any", "optional": true }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "readable",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pipe",
+          "args": [
+            { "name": "destination", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            { "name": "event", "ty": "string", "optional": false },
+            { "name": "listener", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pause",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resume",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "read",
+          "args": [{ "name": "size", "ty": "long", "optional": true }],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [
+            { "name": "chunk", "ty": "any", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "end",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "destroy",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cork",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "uncork",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Transform",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "options", "ty": "any", "optional": true }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "readable",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pipe",
+          "args": [
+            { "name": "destination", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            { "name": "event", "ty": "string", "optional": false },
+            { "name": "listener", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pause",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resume",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "read",
+          "args": [{ "name": "size", "ty": "long", "optional": true }],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [
+            { "name": "chunk", "ty": "any", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "end",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "destroy",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cork",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "uncork",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PassThrough",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "options", "ty": "any", "optional": true }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "readable",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pipe",
+          "args": [
+            { "name": "destination", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            { "name": "event", "ty": "string", "optional": false },
+            { "name": "listener", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pause",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resume",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "read",
+          "args": [{ "name": "size", "ty": "long", "optional": true }],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [
+            { "name": "chunk", "ty": "any", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "end",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "destroy",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cork",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "uncork",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
     }
   ]
 }

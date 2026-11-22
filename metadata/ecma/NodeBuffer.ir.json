@@ -86,6 +86,25 @@
           "ret": "boolean",
           "nullable": false,
           "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "fromBytes",
+          "args": [{ "name": "data", "ty": "bytes", "optional": false }],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "fromString",
+          "args": [
+            { "name": "data", "ty": "string", "optional": false },
+            { "name": "encoding", "ty": "string", "optional": true }
+          ],
+          "ret": "any",
+          "nullable": false,
+          "static": true
         }
       ]
     }

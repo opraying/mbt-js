@@ -106,9 +106,22 @@
         },
         {
           "kind": "operation",
+          "name": "setMaxListeners",
+          "args": [
+            {
+              "name": "n",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
           "name": "eventNames",
           "args": [],
-          "ret": "any",
+          "ret": "any[]",
           "nullable": false
         }
       ]

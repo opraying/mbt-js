@@ -136,3 +136,30 @@ test "FormData iter2 and append_blob" {
   }
   assert_eq(keys, ["k", "f"])
 }
+
+///|
+test "Headers::from_pairs and to_pairs" {
+  let h = @Fetch.Headers::from_pairs([("x-a", "1"), ("x-b", "2")])
+  assert_eq(h.get("x-a"), Some("1"))
+  assert_eq(h.to_pairs(), [("x-a", "1"), ("x-b", "2")])
+}
+
+///|
+async test "fetch_text, fetch_bytes, fetch_request, and extended options" {
+  assert_eq(@Fetch.fetch_text("data:text/plain,hello-fetch"), "hello-fetch")
+  assert_eq(@Fetch.fetch_bytes("data:application/octet-stream,abc"), b"abc")
+  let req = @Fetch.Request::new("data:text/plain,req-ok")
+  let resp = @Fetch.fetch_request(req)
+  assert_eq(resp.text(), "req-ok")
+  let resp2 = @Fetch.fetch(
+    "data:text/plain,opts",
+    mode="cors",
+    credentials="same-origin",
+    cache="no-store",
+    redirect="follow",
+    referrer="about:client",
+    referrer_policy="no-referrer",
+    keepalive=false,
+  )
+  assert_eq(resp2.text(), "opts")
+}

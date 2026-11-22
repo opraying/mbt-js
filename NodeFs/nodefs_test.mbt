@@ -100,3 +100,55 @@ test "read_file_sync returns real String and read_file_sync_bytes returns Bytes"
   assert_eq(bs, b"hello moonbit")
   @NodeFs.unlink_sync(path)
 }
+
+///|
+test "NodeFs Stats, Dirent, recursive mkdir/rm, bytes write/append, symlink, truncate, utimes, watcher" {
+  let root = "._mbt_js_web03_fs"
+  try {
+    @NodeFs.rm_sync(root, recursive=true, force=true)
+  } catch {
+    _ => ()
+  }
+  let nested = "\{root}/a/b"
+  @NodeFs.mkdir_sync(nested, recursive=true)
+  let f = "\{nested}/data.bin"
+  @NodeFs.write_file_sync_bytes(f, b"ab")
+  @NodeFs.append_file_sync_bytes(f, b"cd")
+  assert_eq(@NodeFs.read_file_sync_bytes(f), b"abcd")
+  @NodeFs.truncate_sync(f, len=3.0)
+  assert_eq(@NodeFs.read_file_sync_bytes(f), b"abc")
+  @NodeFs.utimes_sync(f, 1000.0, 2000.0)
+  let st = @NodeFs.stat_sync_typed(f)
+  assert_eq(st.size(), 3.0)
+  assert_true(st.is_file())
+  assert_false(st.is_directory())
+  assert_false(st.is_symbolic_link())
+  assert_true(st.mtime_ms() > 0.0)
+  assert_true(st.atime_ms() > 0.0)
+  assert_true(st.birthtime_ms() >= 0.0)
+  assert_true(st.mode() > 0)
+  let link = "\{nested}/link.bin"
+  @NodeFs.symlink_sync("data.bin", link)
+  assert_eq(@NodeFs.readlink_sync(link), "data.bin")
+  let lst = @NodeFs.lstat_sync_typed(link)
+  assert_true(lst.is_symbolic_link())
+  let entries = @NodeFs.readdir_entries_sync(nested)
+  assert_eq(entries.length(), 2)
+  let mut saw_file = false
+  for ent in entries {
+    if ent.name() == "data.bin" {
+      assert_true(ent.is_file())
+      assert_false(ent.is_directory())
+      saw_file = true
+    }
+  }
+  assert_true(saw_file)
+  let watcher = @NodeFs.watch(f)
+  let sub = watcher.on_change(fn(_ev, _name) { () })
+  assert_true(sub.is_active())
+  sub.cancel()
+  assert_false(sub.is_active())
+  watcher.close()
+  @NodeFs.rm_sync(root, recursive=true, force=true)
+  assert_false(@NodeFs.exists_sync(root))
+}

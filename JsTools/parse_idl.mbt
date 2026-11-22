@@ -310,7 +310,12 @@ fn dict_fields(idl_name : String) -> Array[IrParam] {
       ir_dict_param("credentials", ir_ok("String", false)),
       ir_dict_param("cache", ir_ok("String", false)),
       ir_dict_param("redirect", ir_ok("String", false)),
+      ir_dict_param("referrer", ir_ok("String", false)),
       ir_dict_param("referrerPolicy", ir_ok("String", false)),
+      ir_dict_param("integrity", ir_ok("String", false)),
+      ir_dict_param("keepalive", ir_ok("Bool", false)),
+      ir_dict_param("duplex", ir_ok("String", false)),
+      ir_dict_param("priority", ir_ok("String", false)),
     ]
     "ReadableWritablePair" => [
       ir_dict_param("readable", ir_ok("ReadableStream", false)),
@@ -324,7 +329,7 @@ fn dict_fields(idl_name : String) -> Array[IrParam] {
       ir_dict_param("name", ir_ok("String", false)),
     ]
     "StructuredSerializeOptions" => [
-      ir_dict_param("transfer", ir_ok("@JsRuntime.Any", false)),
+      ir_dict_param("transfer", ir_ok("FixedArray[@JsRuntime.Any]", false)),
     ]
     "LockOptions" => [
       ir_dict_param("mode", ir_ok("String", false)),
@@ -392,6 +397,21 @@ fn dict_fields(idl_name : String) -> Array[IrParam] {
     ]
     "PermissionDescriptor" => [ir_req_dict_param("name", ir_ok("String", false))]
     "URLPatternOptions" => [ir_dict_param("ignoreCase", ir_ok("Bool", false))]
+    "ErrorOptions" => [ir_dict_param("cause", ir_ok("@JsRuntime.Any", false))]
+    "IDBObjectStoreParameters" => [
+      ir_dict_param("keyPath", ir_ok("String", false)),
+      ir_dict_param("autoIncrement", ir_ok("Bool", false)),
+    ]
+    "IDBIndexParameters" => [
+      ir_dict_param("unique", ir_ok("Bool", false)),
+      ir_dict_param("multiEntry", ir_ok("Bool", false)),
+    ]
+    "FileSystemReadWriteOptions" => [ir_dict_param("at", ir_ok("Double", false))]
+    "NodeMkdirOptions" => [ir_dict_param("recursive", ir_ok("Bool", false))]
+    "NodeRmOptions" => [
+      ir_dict_param("recursive", ir_ok("Bool", false)),
+      ir_dict_param("force", ir_ok("Bool", false)),
+    ]
     _ => []
   }
 }
@@ -849,9 +869,13 @@ fn parse_member(
         "attribute" => {
           let aname = opt_string(obj, "name")
           let ro = opt_bool(obj, "readonly")
-          let ty = match obj.get("idlType") {
-            Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
-            None => ir_skip("attribute without type")
+          let ty = if iface_name == "File" && aname == "lastModified" {
+            ir_ok("Double", false)
+          } else {
+            match obj.get("idlType") {
+              Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
+              None => ir_skip("attribute without type")
+            }
           }
           [{
             kind: Getter,

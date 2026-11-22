@@ -129,3 +129,43 @@ async test "http loopback listen request close" {
   assert_true(seen_req.val)
   server.close()
 }
+
+///|
+async test "http loopback POST read_body_bytes and write_bytes/end_bytes" {
+  let bag = @JsRuntime.Promise::with_resolvers()
+  let server = @NodeHttp.create_server(
+    listener=@JsRuntime.from_fn2(
+      fn(req : @NodeHttp.IncomingMessage, res : @NodeHttp.ServerResponse) {
+        @JsRuntime.run_async(async fn() {
+          let body = req.read_body_bytes()
+          ignore(res.set_header("x-echo", "yes"))
+          ignore(res.get_header("x-echo"))
+          ignore(res.write_head(200))
+          ignore(res.write_bytes(b"pre:"))
+          ignore(res.end_bytes(body))
+        })
+      },
+    ),
+  )
+  ignore(
+    server.on(
+      "listening",
+      @JsRuntime.from_fn0(fn() {
+        ignore(bag.get("resolve").invoke([@JsRuntime.any(0)]))
+      }),
+    ),
+  )
+  ignore(server.listen(0, host="127.0.0.1"))
+  let p : @JsRuntime.Promise[Int] = bag.get("promise").cast()
+  ignore(p.wait())
+  let addr = server.address().unwrap()
+  let port : Int = addr.get("port").cast()
+  let resp = @Fetch.fetch(
+    "http://127.0.0.1:\{port}/echo",
+    method_="POST",
+    body=@JsRuntime.bytes_to_uint8_array(b"payload"),
+  )
+  assert_eq(resp.headers().get("x-echo"), Some("yes"))
+  assert_eq(resp.bytes(), b"pre:payload")
+  server.close()
+}

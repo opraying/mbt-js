@@ -171,6 +171,12 @@
         },
         {
           "kind": "attribute",
+          "name": "stdin",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
           "name": "stdout",
           "ret": "any",
           "nullable": true

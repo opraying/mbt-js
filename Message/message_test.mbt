@@ -35,3 +35,22 @@ test "MessagePort start post_message_2 and close" {
   port1.close()
   port2.close()
 }
+
+///|
+async test "MessagePort on_message and transfer" {
+  let channel = new_channel()
+  let port1 = channel.port1()
+  let port2 = channel.port2()
+  let bag = @JsRuntime.Promise::with_resolvers()
+  let sub_msg = port1.on_message(fn(ev) {
+    ignore(bag["resolve"].invoke([ev["data"]]))
+  })
+  let sub_err = port1.on_error(fn(_ev) { () })
+  port2.post_message_with_options(@JsRuntime.any("ping"), transfer=[])
+  let p : @JsRuntime.Promise[String] = bag["promise"].cast()
+  assert_eq(p.wait(), "ping")
+  sub_msg.cancel()
+  sub_err.cancel()
+  port1.close()
+  port2.close()
+}

@@ -5,6 +5,7 @@
     {
       "name": "WebSocket",
       "kind": "interface",
+      "inheritance": "EventTarget",
       "docs": "",
       "members": [
         {
@@ -14,6 +15,11 @@
               "name": "url",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "protocols",
+              "ty": "string[]",
+              "optional": true
             }
           ]
         },
@@ -53,6 +59,29 @@
           "name": "protocol",
           "ret": "string",
           "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "extensions",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "binaryType",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "setter",
+          "name": "binaryType",
+          "args": [
+            {
+              "name": "value",
+              "ty": "string",
+              "optional": false
+            }
+          ]
         },
         {
           "kind": "const",

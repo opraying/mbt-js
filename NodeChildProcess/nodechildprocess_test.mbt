@@ -52,3 +52,13 @@ async test "exec true" {
   ignore(@NodeChildProcess.exec("true"))
   ignore(@NodeChildProcess.exec_file("true"))
 }
+
+///|
+async test "spawn_args and wait_exit" {
+  let child = @NodeChildProcess.spawn_args(
+    "node",
+    ["-e", "process.exit(0)"],
+  )
+  ignore(child.stdin())
+  assert_eq(child.wait_exit(), 0)
+}

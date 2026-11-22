@@ -49,3 +49,19 @@ test "EventEmitter::on_event receives the emitted arguments" {
   assert_false(sub.is_active())
   assert_eq(ee.listener_count("data"), 0)
 }
+
+///|
+test "EventEmitter emit_args, set_max_listeners, event_names" {
+  let ee = @NodeEvents.EventEmitter::new()
+  ignore(ee.set_max_listeners(20))
+  let got : Array[Int] = []
+  let sub = ee.on_event("sum", fn(args) {
+    let a : Int = args[0].cast()
+    let b : Int = args[1].cast()
+    got.push(a + b)
+  })
+  assert_eq(ee.event_names().length(), 1)
+  assert_true(ee.emit_args("sum", [@JsRuntime.any(10), @JsRuntime.any(32)]))
+  assert_eq(got, [42])
+  sub.cancel()
+}

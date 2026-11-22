@@ -20,6 +20,20 @@
           "args": [],
           "ret": "Promise<any>",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "persisted",
+          "args": [],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "persist",
+          "args": [],
+          "ret": "Promise<boolean>",
+          "nullable": false
         }
       ]
     },
@@ -42,6 +56,11 @@
               "name": "name",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "FileSystemGetFileOptions",
+              "optional": true
             }
           ],
           "ret": "Promise<FileSystemFileHandle>",
@@ -55,6 +74,11 @@
               "name": "name",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "FileSystemGetDirectoryOptions",
+              "optional": true
             }
           ],
           "ret": "Promise<FileSystemDirectoryHandle>",
@@ -77,6 +101,19 @@
           ],
           "ret": "Promise<undefined>",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolve",
+          "args": [
+            {
+              "name": "possibleDescendant",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<string[]?>",
+          "nullable": false
         }
       ]
     },
@@ -95,7 +132,7 @@
           "kind": "operation",
           "name": "getFile",
           "args": [],
-          "ret": "Promise<any>",
+          "ret": "Promise<@Blob.File>",
           "nullable": false
         },
         {
@@ -150,14 +187,20 @@
         {
           "kind": "operation",
           "name": "read",
-          "args": [{ "name": "buffer", "ty": "mut_bytes", "optional": false }],
+          "args": [
+            { "name": "buffer", "ty": "mut_bytes", "optional": false },
+            { "name": "options", "ty": "FileSystemReadWriteOptions", "optional": true }
+          ],
           "ret": "double",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "write",
-          "args": [{ "name": "buffer", "ty": "bytes", "optional": false }],
+          "args": [
+            { "name": "buffer", "ty": "bytes", "optional": false },
+            { "name": "options", "ty": "FileSystemReadWriteOptions", "optional": true }
+          ],
           "ret": "double",
           "nullable": false
         }
@@ -176,6 +219,45 @@
               "name": "data",
               "ty": "any",
               "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "seek",
+          "args": [
+            {
+              "name": "position",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "truncate",
+          "args": [
+            {
+              "name": "size",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "abort",
+          "args": [
+            {
+              "name": "reason",
+              "ty": "any",
+              "optional": true
             }
           ],
           "ret": "Promise<undefined>",

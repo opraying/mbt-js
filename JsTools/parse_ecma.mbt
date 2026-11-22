@@ -12,12 +12,6 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     let inner_s = ty[:ty.length() - 1].to_owned()
     return ir_type_from_ecma(inner_s, true)
   }
-  if ty.has_prefix("@") {
-    if nullable {
-      return ir_ok("\{ty}?", true)
-    }
-    return ir_ok(ty, false)
-  }
   if ty.has_prefix("Promise<") && ty.has_suffix(">") {
     let inner_s = ty["Promise<".length():ty.length() - 1].to_owned()
     let inner = ir_type_from_ecma(inner_s, nullable)
@@ -37,6 +31,12 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
       return ir_ok("\{arr}?", true)
     }
     return ir_ok(arr, false)
+  }
+  if ty.has_prefix("@") {
+    if nullable {
+      return ir_ok("\{ty}?", true)
+    }
+    return ir_ok(ty, false)
   }
   let base = match ty {
     "string" => "String"
@@ -287,7 +287,8 @@ fn iface_from_ecma(json : Json, pkg : String) -> Result[IrIface, String] {
       } else {
         Interface
       }
-      Ok({ name: iname, kind, pkg, inheritance: "", members, docs_url: docs })
+      let inheritance = opt_string(obj, "inheritance")
+      Ok({ name: iname, kind, pkg, inheritance, members, docs_url: docs })
     }
   }
 }

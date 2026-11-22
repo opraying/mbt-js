@@ -242,6 +242,9 @@ pub fn node_apis() -> Array[HostApi] {
     api("node", "path", "NodePath", 2),
     api("node", "process", "NodeProcess", 2),
     api("node", "Readable", "NodeStream", 2),
+    api("node", "PassThrough", "NodeStream", 2),
+    api("node", "Transform", "NodeStream", 2),
+    api("node", "Duplex", "NodeStream", 2),
     api("node", "child_process", "NodeChildProcess", 2),
     api("node", "http", "NodeHttp", 2),
     api("node", "https", "NodeHttps", 2),
@@ -256,6 +259,8 @@ pub fn node_apis() -> Array[HostApi] {
     api("node", "ServerResponse", "NodeHttp", 2),
     api("node", "Socket", "NodeNet", 2),
     api("node", "Hash", "NodeCrypto", 2),
+    api("node", "Cipheriv", "NodeCrypto", 2),
+    api("node", "Decipheriv", "NodeCrypto", 2),
     api("node", "nodeCrypto", "NodeCrypto", 2),
     api("node", "zlib", "NodeZlib", 2),
     api("node", "dns", "NodeDns", 2),
@@ -286,6 +291,8 @@ pub fn node_apis() -> Array[HostApi] {
     api("node", "ChildProcess", "NodeChildProcess", 2),
     api("node", "NetServer", "NodeNet", 2),
     api("node", "FSWatcher", "NodeFs", 2),
+    api("node", "Stats", "NodeFs", 2),
+    api("node", "Dirent", "NodeFs", 2),
     api("node", "ReadlineInterface", "NodeReadline", 2),
   ]
 }

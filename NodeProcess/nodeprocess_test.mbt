@@ -23,3 +23,20 @@ test "argv env and next_tick" {
   ignore(@NodeProcess.exit_code())
   ignore(@NodeProcess.versions())
 }
+
+///|
+test "get_env, set_env, chdir, hrtime_bigint, kill" {
+  let key = "MBT_JS_WEB03_TEST_ENV"
+  @NodeProcess.set_env(key, "ok")
+  assert_eq(@NodeProcess.get_env(key), Some("ok"))
+  assert_eq(@NodeProcess.get_env("MBT_JS_MISSING_ENV_XYZ_123"), None)
+  let before = @NodeProcess.cwd()
+  @NodeProcess.chdir(before)
+  assert_eq(@NodeProcess.cwd(), before)
+  assert_true(@NodeProcess.hrtime_bigint() > 0N)
+  try {
+    ignore(@NodeProcess.kill(-999999, signal="SIGTERM"))
+  } catch {
+    _ => ()
+  }
+}

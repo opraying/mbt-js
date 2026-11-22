@@ -185,12 +185,22 @@ fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
   let ctor = cast_ctor_expr(iface)
   if ctor != "" && !has_member_named(iface, "cast") {
     let sym = ffi_sym(iface.pkg, iface.name, "cast")
-    buf.write_string(
-      "///|\nextern \"js\" fn \{sym}(v : @JsRuntime.Any) -> Bool =\n  #| (v) => { try { const C = \{ctor}; return typeof C === \"function\" && v instanceof C; } catch (_) { return false; } }\n\n",
-    )
-    buf.write_string(
-      "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn \{tn}::cast(value : @JsRuntime.Any) -> \{tn}? {\n  if \{sym}(value) {\n    Some(@JsRuntime.from_any(value))\n  } else {\n    None\n  }\n}\n\n",
-    )
+    let js_mod = read_config(iface.pkg).js_module
+    if js_mod != "" {
+      buf.write_string(
+        "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =\n  #| (__m, v) => { try { const C = __m.\{js_host_name(iface)}; return typeof C === \"function\" && v instanceof C; } catch (_) { return false; } }\n\n",
+      )
+      buf.write_string(
+        "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn \{tn}::cast(value : @JsRuntime.Any) -> \{tn}? {\n  if !is_available() {\n    return None\n  }\n  if \{sym}(node_module(), value) {\n    Some(@JsRuntime.from_any(value))\n  } else {\n    None\n  }\n}\n\n",
+      )
+    } else {
+      buf.write_string(
+        "///|\nextern \"js\" fn \{sym}(v : @JsRuntime.Any) -> Bool =\n  #| (v) => { try { const C = \{ctor}; return typeof C === \"function\" && v instanceof C; } catch (_) { return false; } }\n\n",
+      )
+      buf.write_string(
+        "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn \{tn}::cast(value : @JsRuntime.Any) -> \{tn}? {\n  if \{sym}(value) {\n    Some(@JsRuntime.from_any(value))\n  } else {\n    None\n  }\n}\n\n",
+      )
+    }
   }
 }
 

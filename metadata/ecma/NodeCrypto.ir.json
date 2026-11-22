@@ -171,6 +171,139 @@
           ],
           "ret": "mut_bytes",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createHmacBytes",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "Hash",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createCipheriv",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "bytes",
+              "optional": false
+            },
+            {
+              "name": "iv",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "Cipheriv",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createDecipheriv",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "bytes",
+              "optional": false
+            },
+            {
+              "name": "iv",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "Decipheriv",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "generateKeyPairSync",
+          "args": [
+            {
+              "name": "type",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "signOneShot",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": true
+            },
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "verifyOneShot",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": true
+            },
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "signature",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
         }
       ]
     },
@@ -197,6 +330,66 @@
           "name": "digest",
           "args": [],
           "ret": "bytes",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Cipheriv",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "setAAD",
+          "args": [
+            {
+              "name": "buffer",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "Cipheriv",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getAuthTag",
+          "args": [],
+          "ret": "bytes",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Decipheriv",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "setAAD",
+          "args": [
+            {
+              "name": "buffer",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "Decipheriv",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "setAuthTag",
+          "args": [
+            {
+              "name": "buffer",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "Decipheriv",
           "nullable": false
         }
       ]

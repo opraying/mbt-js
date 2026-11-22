@@ -68,3 +68,19 @@ pub fn bytes_from_fixed_array(arr : FixedArray[Byte]) -> Bytes {
 pub fn bytes_to_fixed_array(bytes : Bytes) -> FixedArray[Byte] {
   FixedArray::makei(bytes.length(), fn(i) { bytes[i] })
 }
+
+///|
+/// Concatenate an array of `Bytes` chunks into a single `Bytes`.
+pub fn concat_bytes(chunks : Array[Bytes]) -> Bytes {
+  let mut total = 0
+  for c in chunks {
+    total += c.length()
+  }
+  let out : Array[Byte] = Array(capacity=total)
+  for c in chunks {
+    for i in 0..<c.length() {
+      out.push(c[i])
+    }
+  }
+  Bytes::from_array(out[:])
+}

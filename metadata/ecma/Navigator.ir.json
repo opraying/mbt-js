@@ -21,7 +21,25 @@
         },
         {
           "kind": "attribute",
+          "name": "languages",
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
           "name": "hardwareConcurrency",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "onLine",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "maxTouchPoints",
           "ret": "unsigned long",
           "nullable": false
         }

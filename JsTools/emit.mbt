@@ -358,7 +358,7 @@ fn js_ctor_head(js_name : String) -> String {
   match js_name {
     "Symbol" | "BigInt" => js_name
     _ =>
-      if js_name.has_prefix("require(") {
+      if js_name.has_prefix("require(") || js_name.has_prefix("__m.") {
         "new (\{js_name})"
       } else {
         "new \{js_name}"
@@ -646,33 +646,42 @@ fn emit_namespace_fn(
   let dict = dict_params(ps)
   let js_ns = js_host_name(iface)
   let js_mod = read_config(iface.pkg).js_module
+  let use_mod = js_mod != ""
+  let is_cp_promisify = iface.pkg == "NodeChildProcess" &&
+    (mem.name == "exec" || mem.name == "execFile")
   let sym = ffi_sym(iface.pkg, iface.name, fname)
-  let decl = ffi_decl_args(ps, "")
+  let decl_prefix = if is_cp_promisify {
+    "__m : @JsRuntime.Any, __u : @JsRuntime.Any"
+  } else if use_mod {
+    "__m : @JsRuntime.Any"
+  } else {
+    ""
+  }
+  let decl = ffi_decl_args(ps, decl_prefix)
   buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{ffi_ret_ty(ret)} =\n")
-  let js_params = if ps.is_empty() { "()" } else { "(\{js_args_list(ps)})" }
-  if dict.length() > 0 {
-    let recv = if js_mod != "" {
-      if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
-        "require(\"\{js_mod}\").\{js_ns}"
-      } else {
-        "require(\"\{js_mod}\")"
-      }
+  let js_params = if is_cp_promisify {
+    if ps.is_empty() { "(__m, __u)" } else { "(__m, __u, \{js_args_list(ps)})" }
+  } else if use_mod {
+    if ps.is_empty() { "(__m)" } else { "(__m, \{js_args_list(ps)})" }
+  } else if ps.is_empty() {
+    "()"
+  } else {
+    "(\{js_args_list(ps)})"
+  }
+  let js_ns_recv = if use_mod {
+    if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
+      "__m.\{js_ns}"
     } else {
-      js_ns
+      "__m"
     }
-    let js_call = "\{recv}.\{mem.name}(...__a)"
+  } else {
+    js_ns
+  }
+  if dict.length() > 0 {
+    let js_call = "\{js_ns_recv}.\{mem.name}(...__a)"
     buf.write_string("  #| \{js_params} =>")
     emit_js_dict_return(buf, ps, js_coerce(js_call, mem.ret.mbt))
   } else {
-    let js_ns_recv = if js_mod != "" {
-      if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
-        "require(\"\{js_mod}\").\{js_ns}"
-      } else {
-        "require(\"\{js_mod}\")"
-      }
-    } else {
-      js_ns
-    }
     if iface.name == "Array" && mem.name == "of" && ps.length() == 1 {
       buf.write_string(
         "  #| \{js_params} => \{js_coerce("Array.from(\{ps[0].name})", mem.ret.mbt)}\n\n",
@@ -690,6 +699,18 @@ fn emit_namespace_fn(
       buf.write_string(
         "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFileSync(\{ps[0].name})", mem.ret.mbt)}\n\n",
       )
+    } else if iface.pkg == "NodeFs" && mem.name == "writeFileSyncBytes" && ps.length() == 2 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.writeFileSync(\{ps[0].name}, \{ps[1].name})\n\n",
+      )
+    } else if iface.pkg == "NodeFs" && mem.name == "appendFileSyncBytes" && ps.length() == 2 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.appendFileSync(\{ps[0].name}, \{ps[1].name})\n\n",
+      )
+    } else if iface.pkg == "NodeFs" && mem.name == "readdirEntriesSync" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.readdirSync(\{ps[0].name}, { withFileTypes: true })\n\n",
+      )
     } else if iface.pkg == "NodeFsPromises" && mem.name == "readFile" && ret == "@JsRuntime.Promise[String]" && ps.length() == 1 {
       buf.write_string(
         "  #| \{js_params} => \{js_ns_recv}.readFile(\{ps[0].name}, \"utf8\")\n\n",
@@ -697,6 +718,38 @@ fn emit_namespace_fn(
     } else if iface.pkg == "NodeFsPromises" && mem.name == "readFileBytes" && ps.length() == 1 {
       buf.write_string(
         "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFile(\{ps[0].name})", mem.ret.mbt)}\n\n",
+      )
+    } else if iface.pkg == "NodeFsPromises" && mem.name == "writeFileBytes" && ps.length() == 2 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.writeFile(\{ps[0].name}, \{ps[1].name})\n\n",
+      )
+    } else if iface.pkg == "NodeFsPromises" && mem.name == "appendFileBytes" && ps.length() == 2 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.appendFile(\{ps[0].name}, \{ps[1].name})\n\n",
+      )
+    } else if iface.pkg == "NodeFsPromises" && mem.name == "readdirEntries" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.readdir(\{ps[0].name}, { withFileTypes: true })\n\n",
+      )
+    } else if iface.pkg == "NodeBuffer" && mem.name == "fromBytes" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.from(\{ps[0].name})\n\n",
+      )
+    } else if iface.pkg == "NodeBuffer" && mem.name == "fromString" {
+      buf.write_string("  #| \{js_params} => {\n")
+      emit_js_omit_tail(buf, js_args_list(ps), "\{js_ns_recv}.from(...__a)")
+      buf.write_string("  #| }\n\n")
+    } else if iface.pkg == "NodeCrypto" && mem.name == "createHmacBytes" && ps.length() == 2 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.createHmac(\{ps[0].name}, \{ps[1].name})\n\n",
+      )
+    } else if iface.pkg == "NodeCrypto" && mem.name == "signOneShot" && ps.length() == 3 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.sign(\{ps[0].name} == null ? undefined : \{ps[0].name}, \{ps[1].name}, \{ps[2].name})", mem.ret.mbt)}\n\n",
+      )
+    } else if iface.pkg == "NodeCrypto" && mem.name == "verifyOneShot" && ps.length() == 4 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.verify(\{ps[0].name} == null ? undefined : \{ps[0].name}, \{ps[1].name}, \{ps[2].name}, \{ps[3].name})\n\n",
       )
     } else if iface.pkg == "NodeChildProcess" && mem.name == "execSync" && ret == "String" && ps.length() == 1 {
       buf.write_string(
@@ -718,14 +771,13 @@ fn emit_namespace_fn(
         js_coerce("\{js_ns_recv}.execFileSync(...__a)", mem.ret.mbt),
       )
       buf.write_string("  #| }\n\n")
-    } else if iface.pkg == "NodeChildProcess" &&
-      (mem.name == "exec" || mem.name == "execFile") {
+    } else if is_cp_promisify {
       buf.write_string("  #| \{js_params} => {\n")
       emit_js_omit_tail(
         buf,
         js_args_list(ps),
         js_coerce(
-          "require(\"node:util\").promisify(require(\"node:child_process\").\{mem.name})(...__a)",
+          "__u.promisify(__m.\{mem.name})(...__a)",
           mem.ret.mbt,
         ),
       )
@@ -757,7 +809,22 @@ fn emit_namespace_fn(
   buf.write_string(
     "\{method_doc(iface, mem)}pub \{async_s}fn \{fname}(\{moon_args_list(ps, "")}) -> \{pub_ret}\{raise_s}",
   )
-  let call = "\{sym}(\{dict_call_args(ps)})"
+  let call_args = dict_call_args(ps)
+  let call = if is_cp_promisify {
+    if call_args == "" {
+      "\{sym}(node_module(), node_util_module())"
+    } else {
+      "\{sym}(node_module(), node_util_module(), \{call_args})"
+    }
+  } else if use_mod {
+    if call_args == "" {
+      "\{sym}(node_module())"
+    } else {
+      "\{sym}(node_module(), \{call_args})"
+    }
+  } else {
+    "\{sym}(\{call_args})"
+  }
   let waited = match inner {
     Some(_) => call + ".wait()"
     None => call
@@ -781,21 +848,28 @@ fn emit_namespace_getter(
   let fname = name_prefix + renamed_snake(iface.pkg, mem.name)
   let ret = mbt_return_type(mem.ret)
   let js_mod = read_config(iface.pkg).js_module
+  let use_mod = js_mod != ""
   let js_ns = js_host_name(iface)
   let sym = ffi_sym(iface.pkg, iface.name, "get_" + fname)
-  let host = if js_mod != "" {
+  let host = if use_mod {
     let recv = if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
-      "require(\"\{js_mod}\").\{js_ns}"
+      "__m.\{js_ns}"
     } else {
-      "require(\"\{js_mod}\")"
+      "__m"
     }
     "\{recv}.\{mem.name}"
   } else {
     "\{js_ns}.\{mem.name}"
   }
-  buf.write_string(
-    "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js_coerce(host, mem.ret.mbt)}\n\n",
-  )
+  if use_mod {
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{ffi_ret_ty(ret)} =\n  #| (__m) => \{js_coerce(host, mem.ret.mbt)}\n\n",
+    )
+  } else {
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js_coerce(host, mem.ret.mbt)}\n\n",
+    )
+  }
   let inner = promise_inner(mem.ret.mbt)
   let ffi_core = match inner {
     Some(inn) => inn
@@ -803,9 +877,10 @@ fn emit_namespace_getter(
   }
   let async_s = if inner is Some(_) { "async " } else { "" }
   let raise_s = raise_jserror_s(inner is Some(_), false)
+  let raw_call = if use_mod { "\{sym}(node_module())" } else { "\{sym}()" }
   let call = match inner {
-    Some(_) => "\{sym}().wait()"
-    None => "\{sym}()"
+    Some(_) => raw_call + ".wait()"
+    None => raw_call
   }
   buf.write_string(
     "\{getter_doc(iface, mem)}pub \{async_s}fn \{fname}() -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
@@ -853,10 +928,16 @@ fn emit_global_fn(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit 
 fn emit_fetch_global(buf : StringBuilder, mem : IrMember) -> Unit {
   ignore(mem)
   buf.write_string(
-    "///|\nextern \"js\" fn fetch_fetch_fetch(input : String, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (input, method_, headers, body, signal) => {\n  #|   const _i = { signal: signal };\n  #|   if (method_ != null) _i.method = method_;\n  #|   if (headers != null) _i.headers = headers;\n  #|   if (body != null) _i.body = body;\n  #|   return fetch(input, _i);\n  #| }\n\n",
+    "///|\nextern \"js\" fn fetch_fetch_fetch(input : String, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, mode : @JsRuntime.Any, credentials : @JsRuntime.Any, cache : @JsRuntime.Any, redirect : @JsRuntime.Any, referrer : @JsRuntime.Any, referrer_policy : @JsRuntime.Any, integrity : @JsRuntime.Any, keepalive : @JsRuntime.Any, duplex : @JsRuntime.Any, priority : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (input, method_, headers, body, mode, credentials, cache, redirect, referrer, referrer_policy, integrity, keepalive, duplex, priority, signal) => {\n  #|   const _i = { signal: signal };\n  #|   if (method_ != null) _i.method = method_;\n  #|   if (headers != null) _i.headers = headers;\n  #|   if (body != null) _i.body = body;\n  #|   if (mode != null) _i.mode = mode;\n  #|   if (credentials != null) _i.credentials = credentials;\n  #|   if (cache != null) _i.cache = cache;\n  #|   if (redirect != null) _i.redirect = redirect;\n  #|   if (referrer != null) _i.referrer = referrer;\n  #|   if (referrer_policy != null) _i.referrerPolicy = referrer_policy;\n  #|   if (integrity != null) _i.integrity = integrity;\n  #|   if (keepalive != null) _i.keepalive = keepalive;\n  #|   if (duplex != null) _i.duplex = duplex;\n  #|   if (priority != null) _i.priority = priority;\n  #|   return fetch(input, _i);\n  #| }\n\n",
   )
   buf.write_string(
-    "///|\n/// Calls the global `fetch()`. The request is aborted when the MoonBit task is\n/// cancelled (or `signal` aborts).\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch\npub async fn fetch(input : String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input, @JsRuntime.from_option(method_), @JsRuntime.from_option(headers), @JsRuntime.from_option(body), combined)\n  })\n}\n\n",
+    "///|\n/// Calls the global `fetch()`. The request is aborted when the MoonBit task is\n/// cancelled (or `signal` aborts).\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch\npub async fn fetch(input : String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, mode? : String, credentials? : String, cache? : String, redirect? : String, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : String, priority? : String, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input, @JsRuntime.from_option(method_), @JsRuntime.from_option(headers), @JsRuntime.from_option(body), @JsRuntime.from_option(mode), @JsRuntime.from_option(credentials), @JsRuntime.from_option(cache), @JsRuntime.from_option(redirect), @JsRuntime.from_option(referrer), @JsRuntime.from_option(referrer_policy), @JsRuntime.from_option(integrity), @JsRuntime.from_option(keepalive), @JsRuntime.from_option(duplex), @JsRuntime.from_option(priority), combined)\n  })\n}\n\n",
+  )
+  buf.write_string(
+    "///|\nextern \"js\" fn fetch_fetch_request(req : Request, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (req, signal) => fetch(req, { signal: signal })\n\n",
+  )
+  buf.write_string(
+    "///|\n/// Calls the global `fetch(request)`. The request is aborted when the MoonBit\n/// task is cancelled (or `signal` / `req.signal()` aborts).\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch\npub async fn fetch_request(req : Request, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([req.signal(), auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, req.signal(), auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_request(req, combined)\n  })\n}\n\n",
   )
 }
 
@@ -924,7 +1005,7 @@ fn js_ctor_expr(iface : IrIface) -> String {
   let js_name = js_host_name(iface)
   let js_mod = read_config(iface.pkg).js_module
   if js_mod != "" {
-    "require(\"\{js_mod}\").\{js_name}"
+    "__m.\{js_name}"
   } else {
     js_name
   }
@@ -940,7 +1021,7 @@ fn js_ctor_call(js_name : String, args : String) -> String {
   match js_name {
     "Symbol" | "BigInt" => call
     _ =>
-      if js_name.has_prefix("require(") {
+      if js_name.has_prefix("require(") || js_name.has_prefix("__m.") {
         "new (\{js_name})(\{args})"
       } else {
         "new \{call}"
@@ -951,6 +1032,8 @@ fn js_ctor_call(js_name : String, args : String) -> String {
 ///|
 fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : String) -> Unit {
   let tn = iface_mbt(iface)
+  let js_mod = read_config(iface.pkg).js_module
+  let use_mod = js_mod != ""
   let js_name = js_ctor_expr(iface)
   let ctor_name = ctor_pub_name(iface, suffix)
   let sym = ffi_sym(iface.pkg, iface.name, "new" + suffix)
@@ -959,31 +1042,39 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
   let raise_s = raise_jserror_s(false, raises)
   let dict = dict_params(ps)
   if ps.is_empty() {
-    buf.write_string(
-      "///|\nextern \"js\" fn \{sym}() -> \{tn} =\n  #| () => \{js_ctor_call(js_name, "")}\n\n",
-    )
-    if raises {
+    if use_mod {
       buf.write_string(
-        "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}() -> \{tn}\{raise_s} {\n  \{try_sync_wrap("\{sym}()")}\n}\n\n",
+        "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{tn} =\n  #| (__m) => \{js_ctor_call(js_name, "")}\n\n",
       )
     } else {
       buf.write_string(
-        "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}() -> \{tn} {\n  \{sym}()\n}\n\n",
+        "///|\nextern \"js\" fn \{sym}() -> \{tn} =\n  #| () => \{js_ctor_call(js_name, "")}\n\n",
+      )
+    }
+    let call = if use_mod { "\{sym}(node_module())" } else { "\{sym}()" }
+    if raises {
+      buf.write_string(
+        "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}() -> \{tn}\{raise_s} {\n  \{try_sync_wrap(call)}\n}\n\n",
+      )
+    } else {
+      buf.write_string(
+        "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}() -> \{tn} {\n  \{call}\n}\n\n",
       )
     }
   } else {
     let js_args = js_args_list(ps)
-    let decl = ffi_decl_args(ps, "")
+    let js_params = if use_mod { "__m, \{js_args}" } else { js_args }
+    let decl = ffi_decl_args(ps, if use_mod { "__m : @JsRuntime.Any" } else { "" })
     buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{tn} =\n")
     if dict.length() > 0 {
-      buf.write_string("  #| (\{js_args}) =>")
+      buf.write_string("  #| (\{js_params}) =>")
       emit_js_dict_return(
         buf,
         ps,
         "\{js_ctor_head(js_name)}(...__a)",
       )
     } else if has_optional_param(ps) {
-      buf.write_string("  #| (\{js_args}) => {\n")
+      buf.write_string("  #| (\{js_params}) => {\n")
       emit_js_omit_tail(
         buf,
         js_args,
@@ -994,10 +1085,10 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
       let a0 = ps[0].name
       if ps[0].optional {
         buf.write_string(
-          "  #| (\{a0}) => (\{a0} == null ? \{js_ctor_call(js_name, "")} : \{js_ctor_call(js_name, a0)})\n\n",
+          "  #| (\{js_params}) => (\{a0} == null ? \{js_ctor_call(js_name, "")} : \{js_ctor_call(js_name, a0)})\n\n",
         )
       } else {
-        buf.write_string("  #| (\{a0}) => \{js_ctor_call(js_name, a0)}\n\n")
+        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, a0)}\n\n")
       }
     } else if ps.length() == 2 {
       let a0 = ps[0].name
@@ -1005,21 +1096,24 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
       let opt1 = ps[1].optional
       if opt1 {
         buf.write_string(
-          "  #| (\{a0}, \{a1}) => (\{a1} == null ? \{js_ctor_call(js_name, a0)} : \{js_ctor_call(js_name, "\{a0}, \{a1}")})\n\n",
+          "  #| (\{js_params}) => (\{a1} == null ? \{js_ctor_call(js_name, a0)} : \{js_ctor_call(js_name, "\{a0}, \{a1}")})\n\n",
         )
       } else {
-        buf.write_string("  #| (\{a0}, \{a1}) => \{js_ctor_call(js_name, "\{a0}, \{a1}")}\n\n")
+        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, "\{a0}, \{a1}")}\n\n")
       }
     } else {
-      buf.write_string("  #| (")
-      buf.write_string(js_args)
-      buf.write_string(") => \{js_ctor_call(js_name, js_args)}\n\n")
+      buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_args)}\n\n")
     }
     let moon_args = moon_args_list(ps, "")
     buf.write_string(
       "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}(\{moon_args}) -> \{tn}\{raise_s}",
     )
-    let call = "\{sym}(\{dict_call_args(ps)})"
+    let call_args = dict_call_args(ps)
+    let call = if use_mod {
+      "\{sym}(node_module(), \{call_args})"
+    } else {
+      "\{sym}(\{call_args})"
+    }
     if raises {
       buf.write_string(" {\n  \{try_sync_wrap(call)}\n}\n\n")
     } else {
@@ -1033,17 +1127,29 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
   let tn = iface_mbt(iface)
   let snake = method_pub_name(iface, mem, suffix)
   let static_m = mem.kind is StaticMethod
+  let js_mod = read_config(iface.pkg).js_module
+  let use_mod = static_m && js_mod != ""
   let sym = ffi_sym(iface.pkg, iface.name, snake)
   let ret = mbt_return_type(mem.ret)
   let ps = mem.params
   let recv = "\{iface.name.to_lower()}_self"
-  let ffi_params = if static_m {
+  let ffi_params = if use_mod {
+    ffi_decl_args(ps, "__m : @JsRuntime.Any")
+  } else if static_m {
     ffi_decl_args(ps, "")
   } else {
     ffi_decl_args(ps, "\{recv} : \{tn}")
   }
-  let js_target = if static_m { js_host_name(iface) } else { recv }
-  let js_params = if static_m {
+  let js_target = if use_mod {
+    "__m.\{js_host_name(iface)}"
+  } else if static_m {
+    js_host_name(iface)
+  } else {
+    recv
+  }
+  let js_params = if use_mod {
+    if ps.is_empty() { "(__m)" } else { "(__m, \{js_args_list(ps)})" }
+  } else if static_m {
     if ps.is_empty() { "()" } else { "(\{js_args_list(ps)})" }
   } else if ps.is_empty() {
     "(\{recv})"
@@ -1111,7 +1217,13 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
   )
   let sync_raise = raises && inner is None
   let args = dict_call_args(ps)
-  let call = if static_m {
+  let call = if use_mod {
+    if args == "" {
+      "\{sym}(node_module())"
+    } else {
+      "\{sym}(node_module(), \{args})"
+    }
+  } else if static_m {
     "\{sym}(\{args})"
   } else if args == "" {
     "\{sym}(self)"
@@ -1135,14 +1247,25 @@ fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
   let tn = iface_mbt(iface)
   let snake = renamed_snake(iface.pkg, mem.name)
   let ret = mbt_return_type(mem.ret)
+  let js_mod = read_config(iface.pkg).js_module
+  let use_mod = js_mod != ""
   let js = js_host_name(iface)
   let sym = ffi_sym(iface.pkg, iface.name, "const_" + snake)
-  buf.write_string(
-    "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js}.\{mem.name}\n\n",
-  )
-  buf.write_string(
-    "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
-  )
+  if use_mod {
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{ffi_ret_ty(ret)} =\n  #| (__m) => __m.\{js}.\{mem.name}\n\n",
+    )
+    buf.write_string(
+      "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}(node_module())", ret)}\n}\n\n",
+    )
+  } else {
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js}.\{mem.name}\n\n",
+    )
+    buf.write_string(
+      "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
+    )
+  }
 }
 
 ///|
@@ -1312,6 +1435,29 @@ pub fn emit_package_sources(res : IrPackage) -> String {
     }
   }
   emit_host_accessors(buf, res)
+  let emitted = buf.to_string()
+  if cfg.js_module != "" && emitted.contains("node_module()") {
+    buf.write_string(
+      "///|\nextern \"js\" fn ffi_require_node_module() -> @JsRuntime.Any =\n  #| () => require(\"\{cfg.js_module}\")\n\n",
+    )
+    buf.write_string(
+      "///|\nlet node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }\n\n",
+    )
+    buf.write_string(
+      "///|\nfn node_module() -> @JsRuntime.Any {\n  let cur = node_module_cache.val\n  if @JsRuntime.is_undefined(cur) {\n    let m = ffi_require_node_module()\n    node_module_cache.val = m\n    m\n  } else {\n    cur\n  }\n}\n\n",
+    )
+  }
+  if res.name == "NodeChildProcess" && emitted.contains("node_util_module()") {
+    buf.write_string(
+      "///|\nextern \"js\" fn ffi_require_node_util() -> @JsRuntime.Any =\n  #| () => require(\"node:util\")\n\n",
+    )
+    buf.write_string(
+      "///|\nlet node_util_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }\n\n",
+    )
+    buf.write_string(
+      "///|\nfn node_util_module() -> @JsRuntime.Any {\n  let cur = node_util_cache.val\n  if @JsRuntime.is_undefined(cur) {\n    let m = ffi_require_node_util()\n    node_util_cache.val = m\n    m\n  } else {\n    cur\n  }\n}\n\n",
+    )
+  }
   if is_guarded_pkg(res.name) {
     let (guarded, n) = apply_feature_guards(buf.to_string())
     let out = StringBuilder()

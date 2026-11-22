@@ -80,6 +80,11 @@
               "name": "port",
               "ty": "long",
               "optional": false
+            },
+            {
+              "name": "host",
+              "ty": "string",
+              "optional": true
             }
           ],
           "ret": "any",

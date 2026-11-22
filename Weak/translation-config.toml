@@ -1,0 +1,3 @@
+# WeakRef is the hand-written generic Weak.WeakRef[T] (typed.mbt, S11).
+[skiplist]
+interfaces = ["WeakRef"]

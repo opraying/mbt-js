@@ -92,3 +92,14 @@ async test "cancel and writer write close" {
     }
   }
 }
+///|
+async test "ReadableStream::next drains chunks then None" {
+  let src = @JsRuntime.json_parse("[1, 2, 3]")
+  let stream = @Streams.ReadableStream::from(src)
+  let got : Array[Int] = []
+  while stream.next() is Some(v) {
+    got.push(v.cast())
+  }
+  assert_eq(got, [1, 2, 3])
+  assert_true(stream.locked())
+}

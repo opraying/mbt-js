@@ -120,7 +120,11 @@ pub fn resolve_package(world : IrWorld, target_pkg : String) -> IrPackage {
   }
   let names = iface_names_for_package(target_pkg)
   let ifaces : Array[IrIface] = []
+  let skip_ifaces = read_config(target_pkg).skip_ifaces
   for n in names {
+    if skip_ifaces.contains(n) {
+      continue
+    }
     match world.ifaces.get(n) {
       Some(i) =>
         if i.pkg == target_pkg {

@@ -92,3 +92,33 @@ test "promise rejection event constructor" {
     ignore(ev.reason())
   }
 }
+///|
+test "EventTarget::on: dispatch twice, cancel, dispatch -> count 2" {
+  let target = @Event.EventTarget::new()
+  let count : Ref[Int] = { val: 0 }
+  let types : Array[String] = []
+  let sub = target.on("click", fn(e) {
+    types.push(e.type_())
+    count.val += 1
+  })
+  assert_true(sub.is_active())
+  ignore(target.dispatch_event(@Event.Event::new("click")))
+  ignore(target.dispatch_event(@Event.Event::new("click")))
+  sub.cancel()
+  sub.cancel()
+  ignore(target.dispatch_event(@Event.Event::new("click")))
+  assert_eq(count.val, 2)
+  assert_eq(types, ["click", "click"])
+  assert_false(sub.is_active())
+}
+
+///|
+test "EventTarget::on once" {
+  let target = @Event.EventTarget::new()
+  let count : Ref[Int] = { val: 0 }
+  let sub = target.on("ping", fn(_e) { count.val += 1 }, once=true)
+  ignore(target.dispatch_event(@Event.Event::new("ping")))
+  ignore(target.dispatch_event(@Event.Event::new("ping")))
+  assert_eq(count.val, 1)
+  assert_false(sub.is_active())
+}

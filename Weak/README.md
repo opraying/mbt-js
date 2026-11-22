@@ -9,7 +9,6 @@ Spec: [documentation](https://tc39.es/ecma262/#sec-weakmap-objects).
 ## Types
 
 - `WeakMap`
-- `WeakRef`
 - `WeakSet`
 - `FinalizationRegistry`
 

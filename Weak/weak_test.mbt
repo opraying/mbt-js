@@ -28,8 +28,8 @@ test "weak set add has" {
 test "weak ref deref is the target" {
   let target = @JsRuntime.new_object()
   target.set("k", @JsRuntime.any(1))
-  let r = @Weak.WeakRef::new(target)
-  match r.deref() {
+  let r : @Weak.WeakRef[@JsRuntime.Any] = @Weak.WeakRef::new(target)
+  match r.get() {
     Some(got) => {
       let n : Int = got.get("k").cast()
       assert_eq(n, 1)
@@ -44,4 +44,25 @@ test "finalization registry constructs" {
   let reg = @Weak.FinalizationRegistry::new(cb)
   let target = @JsRuntime.new_object()
   reg.register(target, @JsRuntime.any("x"))
+}
+///|
+priv struct Point {
+  x : Int
+}
+
+///|
+test "typed WeakRef[T] round-trips a MoonBit value" {
+  let p : Point = { x: 3 }
+  let r = @Weak.WeakRef::new(p)
+  match r.get() {
+    Some(q) => assert_eq(q.x, 3)
+    None => fail("expected live weak ref")
+  }
+  let e = try {
+    ignore(@Weak.WeakRef::new(1))
+    panic()
+  } catch {
+    e => e
+  }
+  assert_eq(e.name(), "TypeError")
 }

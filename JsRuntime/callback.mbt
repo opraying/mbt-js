@@ -10,3 +10,13 @@ pub fn[A, B, C] from_fn2(f : (A, B) -> C) -> Any = "%identity"
 
 ///|
 pub fn[A, B, C, D] from_fn3(f : (A, B, C) -> D) -> Any = "%identity"
+///|
+extern "js" fn ffi_from_fn_rest(f : (FixedArray[Any]) -> Unit) -> Any =
+  #| (f) => (...args) => f(args)
+
+///|
+/// Wrap a MoonBit function as a variadic JavaScript function: the host's
+/// arguments arrive as one array (`(...args) => f(args)`).
+pub fn from_fn_rest(f : (Array[Any]) -> Unit) -> Any {
+  ffi_from_fn_rest(fn(xs) { f(Array::from_fixed_array(xs)) })
+}

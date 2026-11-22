@@ -7,6 +7,9 @@ pub(all) struct PackageConfig {
   stem : String
   docs_url : String
   skip : Array[String]
+  /// `[skiplist] interfaces = [...]`: interfaces bound by a hand-written
+  /// cover in `<Pkg>/typed.mbt` instead (e.g. generic `Weak.WeakRef[T]`).
+  skip_ifaces : Array[String]
   rename : Map[String, String]
   overload : Map[String, String]
   js_module : String
@@ -57,6 +60,7 @@ pub fn default_config(pkg : String) -> PackageConfig {
     stem,
     docs_url: docs,
     skip: [],
+    skip_ifaces: [],
     rename: Map([]),
     overload: Map([]),
     js_module: default_js_module(pkg),
@@ -175,6 +179,7 @@ fn parse_toml_string_array(raw : String, out : Array[String]) -> Unit {
 ///|
 fn parse_translation_toml(cfg : PackageConfig, text : String) -> PackageConfig {
   let skip = cfg.skip
+  let skip_ifaces = cfg.skip_ifaces
   let rename = cfg.rename
   let overload = cfg.overload
   let mut section = ""
@@ -192,7 +197,9 @@ fn parse_translation_toml(cfg : PackageConfig, text : String) -> PackageConfig {
       Some((k, v)) => {
         let key = k.trim().to_owned()
         let val = v.trim().to_owned()
-        if (section == "skiplist" || section == "allowlist") && key == "members" {
+        if section == "skiplist" && key == "interfaces" {
+          parse_toml_string_array(val, skip_ifaces)
+        } else if (section == "skiplist" || section == "allowlist") && key == "members" {
           if section == "skiplist" {
             parse_toml_string_array(val, skip)
           }
@@ -209,6 +216,7 @@ fn parse_translation_toml(cfg : PackageConfig, text : String) -> PackageConfig {
     stem: cfg.stem,
     docs_url: cfg.docs_url,
     skip,
+    skip_ifaces,
     rename,
     overload,
     js_module: cfg.js_module,

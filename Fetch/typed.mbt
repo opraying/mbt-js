@@ -46,3 +46,89 @@ pub async fn fetch_text(
   let resp = fetch(input, method_?, headers?, body?, signal?)
   resp.text()
 }
+
+///|
+fn cancel_reader_silent(
+  reader : @Streams.ReadableStreamDefaultReader,
+  reason : @JsRuntime.Any,
+) -> Unit {
+  let p = @JsRuntime.try_sync(fn() { reader.as_any().call("cancel", [reason]) }) catch {
+    _ => @JsRuntime.undefined()
+  }
+  if @JsRuntime.is_object(p) && @JsRuntime.js_typeof(p["catch"]) == "function" {
+    ignore(
+      @JsRuntime.try_sync(fn() {
+        p.call("catch", [@JsRuntime.from_fn1(fn(_ : @JsRuntime.Any) { () })])
+      }) catch {
+        _ => @JsRuntime.undefined()
+      },
+    )
+  }
+}
+
+///|
+/// Stream `self.body` incrementally via `ReadableStream.getReader()`, invoking
+/// `on_chunk` for each chunk converted from `Uint8Array` / `ArrayBuffer` to
+/// `Bytes`. When `signal` aborts before or during reading, cancels the reader
+/// via `reader.cancel()` and raises `JsError`. Returns immediately when
+/// `self.body` is `None`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Response/body
+pub async fn Response::read_body_chunks(
+  self : Response,
+  on_chunk : (Bytes) -> Unit,
+  signal? : @Abort.AbortSignal,
+) -> Unit raise @JsRuntime.JsError {
+  if signal is Some(sig) {
+    sig.throw_if_aborted()
+  }
+  let stream = match self.body() {
+    Some(s) => s
+    None => return
+  }
+  let reader = stream.get_reader()
+  let abort_cb : Ref[@JsRuntime.Any?] = { val: None }
+  if signal is Some(sig) {
+    let cb = @JsRuntime.from_fn0(fn() {
+      cancel_reader_silent(reader, sig.reason())
+    })
+    sig.add_event_listener("abort", cb, once=true) catch {
+      _ => ()
+    }
+    abort_cb.val = Some(cb)
+  }
+  let cleanup = fn() {
+    match (signal, abort_cb.val) {
+      (Some(sig), Some(cb)) =>
+        sig.remove_event_listener("abort", cb) catch {
+          _ => ()
+        }
+      _ => ()
+    }
+    reader.release_lock() catch {
+      _ => ()
+    }
+  }
+  defer cleanup()
+  while true {
+    if signal is Some(sig) {
+      sig.throw_if_aborted()
+    }
+    match reader.next() {
+      None => {
+        if signal is Some(sig) {
+          sig.throw_if_aborted()
+        }
+        break
+      }
+      Some(chunk) => {
+        if signal is Some(sig) {
+          sig.throw_if_aborted()
+        }
+        let bytes = @JsRuntime.bytes_from_uint8_array(chunk) catch {
+          _ => @JsRuntime.bytes_from_array_buffer(chunk)
+        }
+        on_chunk(bytes)
+      }
+    }
+  }
+}

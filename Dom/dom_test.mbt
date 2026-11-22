@@ -184,5 +184,80 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
   ignore(el.as_event_target().dispatch_event(drop_ev))
   assert_eq(drops.length(), 1)
 
+  // Element::on_context_menu
+  let ctx_coords : Array[(Double, Double)] = []
+  let allow_default : Ref[Bool] = { val: false }
+  let ctx_sub = el.on_context_menu(fn(x, y) {
+    ctx_coords.push((x, y))
+    !allow_default.val
+  })
+  assert_true(ctx_sub.is_active())
+  let ctx_ev1 = @Event.Event::new("contextmenu", cancelable=true)
+  ctx_ev1.as_any().set_prop("clientX", @JsRuntime.any(120.0))
+  ctx_ev1.as_any().set_prop("clientY", @JsRuntime.any(240.0))
+  ignore(el.as_event_target().dispatch_event(ctx_ev1))
+  assert_eq(ctx_coords, [(120.0, 240.0)])
+  assert_true(ctx_ev1.default_prevented())
+  allow_default.val = true
+  let ctx_ev2 = @Event.Event::new("contextmenu", cancelable=true)
+  ctx_ev2.as_any().set_prop("clientX", @JsRuntime.any(15.0))
+  ctx_ev2.as_any().set_prop("clientY", @JsRuntime.any(25.0))
+  ignore(el.as_event_target().dispatch_event(ctx_ev2))
+  assert_eq(ctx_coords.length(), 2)
+  assert_false(ctx_ev2.default_prevented())
+  ctx_sub.cancel()
+  assert_false(ctx_sub.is_active())
+  ignore(el.as_event_target().dispatch_event(ctx_ev1))
+  assert_eq(ctx_coords.length(), 2)
+
+  // Element::on_drag_lifecycle
+  let events : Array[String] = []
+  let accept_over : Ref[Bool] = { val: true }
+  let lc_sub = el.on_drag_lifecycle(
+    on_enter=fn(x, y) { events.push("enter:\{x},\{y}") },
+    on_over=fn(x, y) {
+      events.push("over:\{x},\{y}")
+      accept_over.val
+    },
+    on_leave=fn() { events.push("leave") },
+    on_drop=fn(files, x, y) {
+      let name = if files.length() > 0 { files[0].name() } else { "" }
+      events.push("drop:\{name}:\{x},\{y}")
+    },
+  )
+  assert_true(lc_sub.is_active())
+  let enter_ev = @Event.Event::new("dragenter", cancelable=true)
+  enter_ev.as_any().set_prop("clientX", @JsRuntime.any(30.0))
+  enter_ev.as_any().set_prop("clientY", @JsRuntime.any(50.0))
+  ignore(el.as_event_target().dispatch_event(enter_ev))
+  let over_ev1 = @Event.Event::new("dragover", cancelable=true)
+  over_ev1.as_any().set_prop("clientX", @JsRuntime.any(35.0))
+  over_ev1.as_any().set_prop("clientY", @JsRuntime.any(55.0))
+  ignore(el.as_event_target().dispatch_event(over_ev1))
+  assert_true(over_ev1.default_prevented())
+  accept_over.val = false
+  let over_ev2 = @Event.Event::new("dragover", cancelable=true)
+  over_ev2.as_any().set_prop("clientX", @JsRuntime.any(40.0))
+  over_ev2.as_any().set_prop("clientY", @JsRuntime.any(60.0))
+  ignore(el.as_event_target().dispatch_event(over_ev2))
+  assert_false(over_ev2.default_prevented())
+  let leave_ev = @Event.Event::new("dragleave")
+  ignore(el.as_event_target().dispatch_event(leave_ev))
+  let lc_drop_ev = @Event.Event::new("drop", cancelable=true)
+  lc_drop_ev.as_any().set_prop("clientX", @JsRuntime.any(55.0))
+  lc_drop_ev.as_any().set_prop("clientY", @JsRuntime.any(80.0))
+  lc_drop_ev.as_any().set_prop("dataTransfer", @JsRuntime.from_entries([("files", file_list)]))
+  ignore(el.as_event_target().dispatch_event(lc_drop_ev))
+  assert_true(lc_drop_ev.default_prevented())
+  assert_eq(events, [
+    "enter:20,30",
+    "over:25,35",
+    "over:30,40",
+    "leave",
+    "drop:notes.md:45,60",
+  ])
+  lc_sub.cancel()
+  assert_false(lc_sub.is_active())
+
   uninstall_fake_dom()
 }

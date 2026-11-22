@@ -220,6 +220,71 @@ pub fn Element::scroll_by_xy(
 }
 
 ///|
+fn safe_prevent_default(ev : @Event.Event) -> Unit {
+  if @JsRuntime.js_typeof(ev.as_any().get_prop("preventDefault")) == "function" {
+    ev.prevent_default() catch {
+      _ => ()
+    }
+  }
+}
+
+///|
+fn read_drop_files(raw_ev : @JsRuntime.Any) -> Array[@Blob.File] {
+  let files : Array[@Blob.File] = []
+  let dt = raw_ev.get_prop("dataTransfer")
+  if @JsRuntime.is_object(dt) {
+    let fl = dt.get_prop("files")
+    if @JsRuntime.is_object(fl) {
+      let len = read_number_prop(fl, "length").unwrap_or(0.0).to_int()
+      for i in 0..<len {
+        let item = fl.get_index(i)
+        let file_obj = if @JsRuntime.is_object(item) {
+          item
+        } else if @JsRuntime.js_typeof(fl.get_prop("item")) == "function" {
+          fl.call_method("item", [@JsRuntime.any(i)]) catch {
+            _ => @JsRuntime.undefined()
+          }
+        } else {
+          @JsRuntime.undefined()
+        }
+        if @JsRuntime.is_object(file_obj) {
+          files.push(@JsRuntime.from_any(file_obj))
+        }
+      }
+    }
+  }
+  files
+}
+
+///|
+fn can_listen(el : Element) -> Bool {
+  let raw_el = el.as_any()
+  @JsRuntime.is_object(raw_el) &&
+  @JsRuntime.js_typeof(raw_el.get_prop("addEventListener")) == "function"
+}
+
+///|
+/// Listen for `"contextmenu"` events on this `Element`, extract `(clientX, clientY)`,
+/// and call `preventDefault()` whenever `handler(x, y)` returns `true`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event
+pub fn Element::on_context_menu(
+  self : Element,
+  handler : (Double, Double) -> Bool,
+) -> @JsRuntime.Subscription {
+  if !can_listen(self) {
+    return @JsRuntime.Subscription::empty()
+  }
+  self.on("contextmenu", fn(ev) {
+    let raw_ev = ev.as_any()
+    let x = read_number_prop(raw_ev, "clientX").unwrap_or(0.0)
+    let y = read_number_prop(raw_ev, "clientY").unwrap_or(0.0)
+    if handler(x, y) {
+      safe_prevent_default(ev)
+    }
+  })
+}
+
+///|
 /// Listen for HTML5 file drops on this `Element`: cancels `dragover` default
 /// so drops are accepted, cancels `drop` default, extracts `dataTransfer.files`
 /// and coordinates `(x, y)` (element-relative when `getBoundingClientRect()` is
@@ -229,51 +294,53 @@ pub fn Element::on_file_drop(
   self : Element,
   handler : (Array[@Blob.File], Double, Double) -> Unit,
 ) -> @JsRuntime.Subscription {
-  let raw_el = self.as_any()
-  if !@JsRuntime.is_object(raw_el) ||
-    @JsRuntime.js_typeof(raw_el.get_prop("addEventListener")) != "function" {
+  if !can_listen(self) {
     return @JsRuntime.Subscription::empty()
   }
-  let sub_over = self.on("dragover", fn(ev) {
-    if @JsRuntime.js_typeof(ev.as_any().get_prop("preventDefault")) ==
-      "function" {
-      ev.prevent_default() catch {
-        _ => ()
-      }
-    }
-  })
+  let sub_over = self.on("dragover", fn(ev) { safe_prevent_default(ev) })
   let sub_drop = self.on("drop", fn(ev) {
     let raw_ev = ev.as_any()
-    if @JsRuntime.js_typeof(raw_ev.get_prop("preventDefault")) == "function" {
-      ev.prevent_default() catch {
-        _ => ()
-      }
-    }
-    let files : Array[@Blob.File] = []
-    let dt = raw_ev.get_prop("dataTransfer")
-    if @JsRuntime.is_object(dt) {
-      let fl = dt.get_prop("files")
-      if @JsRuntime.is_object(fl) {
-        let len = read_number_prop(fl, "length").unwrap_or(0.0).to_int()
-        for i in 0..<len {
-          let item = fl.get_index(i)
-          let file_obj = if @JsRuntime.is_object(item) {
-            item
-          } else if @JsRuntime.js_typeof(fl.get_prop("item")) == "function" {
-            fl.call_method("item", [@JsRuntime.any(i)]) catch {
-              _ => @JsRuntime.undefined()
-            }
-          } else {
-            @JsRuntime.undefined()
-          }
-          if @JsRuntime.is_object(file_obj) {
-            files.push(@JsRuntime.from_any(file_obj))
-          }
-        }
-      }
-    }
+    safe_prevent_default(ev)
+    let files = read_drop_files(raw_ev)
     let (x, y) = read_drop_coords(self, raw_ev)
     handler(files, x, y)
   })
   @JsRuntime.Subscription::combine([sub_over, sub_drop])
+}
+
+///|
+/// Listen for the full HTML5 drag-and-drop lifecycle on this `Element`
+/// (`dragenter`, `dragover`, `dragleave`, `drop`) with element-relative `(x, y)`
+/// coordinates. Calls `preventDefault()` on `dragover` whenever `on_over(x, y)`
+/// returns `true`, and always calls `preventDefault()` on `drop`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
+pub fn Element::on_drag_lifecycle(
+  self : Element,
+  on_enter? : (Double, Double) -> Unit = fn(_, _) {},
+  on_over? : (Double, Double) -> Bool = fn(_, _) { false },
+  on_leave? : () -> Unit = fn() {},
+  on_drop? : (Array[@Blob.File], Double, Double) -> Unit = fn(_, _, _) {},
+) -> @JsRuntime.Subscription {
+  if !can_listen(self) {
+    return @JsRuntime.Subscription::empty()
+  }
+  let sub_enter = self.on("dragenter", fn(ev) {
+    let (x, y) = read_drop_coords(self, ev.as_any())
+    on_enter(x, y)
+  })
+  let sub_over = self.on("dragover", fn(ev) {
+    let (x, y) = read_drop_coords(self, ev.as_any())
+    if on_over(x, y) {
+      safe_prevent_default(ev)
+    }
+  })
+  let sub_leave = self.on("dragleave", fn(_ev) { on_leave() })
+  let sub_drop = self.on("drop", fn(ev) {
+    let raw_ev = ev.as_any()
+    safe_prevent_default(ev)
+    let files = read_drop_files(raw_ev)
+    let (x, y) = read_drop_coords(self, raw_ev)
+    on_drop(files, x, y)
+  })
+  @JsRuntime.Subscription::combine([sub_enter, sub_over, sub_leave, sub_drop])
 }

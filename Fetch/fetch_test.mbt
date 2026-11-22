@@ -163,3 +163,105 @@ async test "fetch_text, fetch_bytes, fetch_request, and extended options" {
   )
   assert_eq(resp2.text(), "opts")
 }
+
+///|
+async test "Response::read_body_chunks streams incremental chunks and empty body" {
+  let empty_resp = @Fetch.Response::new()
+  let empty_chunks : Array[Bytes] = []
+  empty_resp.read_body_chunks(fn(c) { empty_chunks.push(c) })
+  assert_eq(empty_chunks.length(), 0)
+
+  let stream = @Streams.ReadableStream::new(
+    underlying_source=@JsRuntime.from_entries([
+      (
+        "start",
+        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+          try {
+            ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"data: 1\n\n"))
+            ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"data: 2\n\n"))
+            ctrl.close()
+          } catch {
+            _ => ()
+          }
+        }),
+      ),
+    ]),
+  )
+  let resp = @Fetch.Response::new(body=stream.as_any())
+  let chunks : Array[Bytes] = []
+  resp.read_body_chunks(fn(c) { chunks.push(c) })
+  assert_eq(chunks, [b"data: 1\n\n", b"data: 2\n\n"])
+}
+
+///|
+async test "Response::read_body_chunks cancels reader when signal aborts" {
+  let cancelled : Ref[Bool] = { val: false }
+  let controller = @Abort.AbortController::new()
+  let stream = @Streams.ReadableStream::new(
+    underlying_source=@JsRuntime.from_entries([
+      (
+        "pull",
+        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+          try {
+            ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"chunk-1"))
+          } catch {
+            _ => ()
+          }
+        }),
+      ),
+      (
+        "cancel",
+        @JsRuntime.from_fn0(fn() { cancelled.val = true }),
+      ),
+    ]),
+  )
+  let resp = @Fetch.Response::new(body=stream.as_any())
+  let chunks : Array[Bytes] = []
+  let threw = try {
+    resp.read_body_chunks(
+      fn(c) {
+        chunks.push(c)
+        controller.abort() catch {
+          _ => ()
+        }
+      },
+      signal=controller.signal(),
+    )
+    false
+  } catch {
+    e => {
+      assert_true(e.is_cancelled())
+      true
+    }
+  }
+  assert_true(threw)
+  assert_eq(chunks, [b"chunk-1"])
+  assert_true(cancelled.val)
+
+  // Also test abort while awaiting a pending read
+  let pending_cancelled : Ref[Bool] = { val: false }
+  let pending_ctrl = @Abort.AbortController::new()
+  let pending_stream = @Streams.ReadableStream::new(
+    underlying_source=@JsRuntime.from_entries([
+      ("cancel", @JsRuntime.from_fn0(fn() { pending_cancelled.val = true })),
+    ]),
+  )
+  let pending_resp = @Fetch.Response::new(body=pending_stream.as_any())
+  let timer_sub = @JsRuntime.on_timeout(10, fn() {
+    pending_ctrl.abort() catch {
+      _ => ()
+    }
+  })
+  let pending_threw = try {
+    pending_resp.read_body_chunks(fn(_) {}, signal=pending_ctrl.signal())
+    false
+  } catch {
+    e => {
+      assert_true(e.is_cancelled())
+      true
+    }
+  }
+  timer_sub.cancel()
+  assert_true(pending_threw)
+  assert_true(pending_cancelled.val)
+}

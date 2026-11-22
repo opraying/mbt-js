@@ -153,12 +153,12 @@ case "${CMD}" in
       echo "error: archive would ship generator / example / metadata files" >&2
       exit 1
     fi
-    n_gen="$(grep -c '^generated/' <<<"${list}" || true)"
+    n_gen="$(awk '/^generated\//{n++} END{print n+0}' <<<"${list}")"
     if [[ "${n_gen}" -ne "${n_stubs}" ]]; then
       echo "error: archive ships ${n_gen} of ${n_stubs} generated stubs" >&2
       exit 1
     fi
-    echo "publish-check: ok (${n_stubs} stubs, $(grep -cE '^[A-Za-z_./-]+$' <<<"${list}" || true) files in the archive)"
+    echo "publish-check: ok (${n_stubs} stubs, $(awk '/^[A-Za-z_.\/-]+$/{n++} END{print n+0}' <<<"${list}") files in the archive)"
     ;;
   pack)
     ./scripts/pack-sdk.sh "$@"

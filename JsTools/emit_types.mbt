@@ -170,6 +170,9 @@ fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
   buf.write_string(
     "\{glue_doc(iface, "View this `\{tn}` as an untyped `@JsRuntime.Any`.")}pub fn \{tn}::as_any(self : \{tn}) -> @JsRuntime.Any = \"%identity\"\n\n",
   )
+  buf.write_string(
+    "\{glue_doc(iface, "`\{tn}` implements `@JsRuntime.JsValue`.")}pub impl @JsRuntime.JsValue for \{tn} with as_any(self : \{tn}) {\n  self.as_any()\n}\n\n",
+  )
   let pkgs = allowlist_iface_pkg()
   for t in upcast_targets(iface) {
     let (anc, p) = t
@@ -197,14 +200,14 @@ fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
         "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any, v : @JsRuntime.Any) -> Bool =\n  #| (__m, v) => { try { const C = __m.\{js_host_name(iface)}; return typeof C === \"function\" && v instanceof C; } catch (_) { return false; } }\n\n",
       )
       buf.write_string(
-        "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn \{tn}::cast(value : @JsRuntime.Any) -> \{tn}? {\n  if !is_available() {\n    return None\n  }\n  if \{sym}(node_module(), value) {\n    Some(@JsRuntime.from_any(value))\n  } else {\n    None\n  }\n}\n\n",
+        "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn[S : @JsRuntime.JsValue] \{tn}::cast(value : S) -> \{tn}? {\n  if !is_available() {\n    return None\n  }\n  let raw = value.as_any()\n  if \{sym}(node_module(), raw) {\n    Some(@JsRuntime.from_any(raw))\n  } else {\n    None\n  }\n}\n\n",
       )
     } else {
       buf.write_string(
         "///|\nextern \"js\" fn \{sym}(v : @JsRuntime.Any) -> Bool =\n  #| (v) => { try { const C = \{ctor}; return typeof C === \"function\" && v instanceof C; } catch (_) { return false; } }\n\n",
       )
       buf.write_string(
-        "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn \{tn}::cast(value : @JsRuntime.Any) -> \{tn}? {\n  if \{sym}(value) {\n    Some(@JsRuntime.from_any(value))\n  } else {\n    None\n  }\n}\n\n",
+        "\{glue_doc(iface, "Checked downcast: `Some` when the value is `instanceof \{js_display(iface)}` (`None` on hosts without it).")}pub fn[S : @JsRuntime.JsValue] \{tn}::cast(value : S) -> \{tn}? {\n  let raw = value.as_any()\n  if \{sym}(raw) {\n    Some(@JsRuntime.from_any(raw))\n  } else {\n    None\n  }\n}\n\n",
       )
     }
   }

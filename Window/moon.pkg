@@ -9,6 +9,7 @@ import {
   "opraying/js/Event",
   "opraying/js/Fetch",
   "opraying/js/Storage",
+  "opraying/js/UiEvent",
   "opraying/js/Navigator",
   "opraying/js/Performance",
   "opraying/js/StorageManager",

@@ -2,7 +2,7 @@
 /// Emit-stamp cache under `_cache/emit-stamps/<Pkg>.stamp`.
 
 ///|
-pub const EMIT_SCHEMA : String = "7"
+pub const EMIT_SCHEMA : String = "8"
 
 ///|
 fn stamp_path(pkg : String) -> String {

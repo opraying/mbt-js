@@ -491,3 +491,125 @@ test "Any::get_prop, set_prop, has_prop, delete_prop, and call_method" {
   }
   assert_eq(err_null.name(), "TypeError")
 }
+
+///|
+test "Subscription::empty and Subscription::combine" {
+  let empty = @JsRuntime.Subscription::empty()
+  assert_false(empty.is_active())
+  empty.cancel()
+  assert_false(empty.is_active())
+
+  let log : Array[String] = []
+  let active_a : Ref[Bool] = { val: true }
+  let active_b : Ref[Bool] = { val: true }
+  let sub_a = @JsRuntime.Subscription::new(
+    fn() {
+      active_a.val = false
+      log.push("a")
+    },
+    is_active=fn() { active_a.val },
+  )
+  let sub_b = @JsRuntime.Subscription::new(
+    fn() {
+      active_b.val = false
+      log.push("b")
+    },
+    is_active=fn() { active_b.val },
+  )
+  let combined = @JsRuntime.Subscription::combine([sub_a, sub_b])
+  assert_true(combined.is_active())
+  sub_a.cancel()
+  assert_true(combined.is_active())
+  combined.cancel()
+  assert_false(combined.is_active())
+  combined.cancel()
+  assert_eq(log, ["a", "b"])
+  assert_false(@JsRuntime.Subscription::combine([]).is_active())
+}
+
+///|
+struct TestJsBox {
+  raw : @JsRuntime.Any
+}
+
+///|
+impl @JsRuntime.JsValue for TestJsBox with as_any(self : TestJsBox) -> @JsRuntime.Any {
+  self.raw
+}
+
+///|
+fn[V : @JsRuntime.JsValue] read_test_tag(v : V) -> String {
+  v.as_any().get_prop("tag").cast()
+}
+
+///|
+test "JsValue trait works for Any and custom types" {
+  let obj = @JsRuntime.new_object()
+  obj.set_prop("tag", @JsRuntime.any("ok"))
+  assert_eq(read_test_tag(obj), "ok")
+  let boxed : TestJsBox = { raw: obj }
+  assert_eq(read_test_tag(boxed), "ok")
+}
+
+///|
+async test "with_async_scope, AsyncTask, and AsyncQueue" {
+  let q : @JsRuntime.AsyncQueue[Int] = @JsRuntime.AsyncQueue::unbounded()
+  let bq : @JsRuntime.AsyncQueue[String] = @JsRuntime.AsyncQueue::bounded(2)
+  assert_true(bq.try_put("x"))
+  assert_true(bq.try_put("y"))
+  assert_false(bq.try_put("z"))
+  assert_eq(bq.try_get(), Some("x"))
+  assert_eq(bq.get(), "y")
+  bq.close()
+
+  let deferred : Ref[Bool] = { val: false }
+  @JsRuntime.with_async_scope(async fn(scope) {
+    scope.add_defer(fn() { deferred.val = true })
+    let t1 = scope.spawn(async fn() {
+      @JsRuntime.sleep_ms(1)
+      q.put(10)
+      21
+    })
+    scope.spawn_bg(async fn() {
+      @JsRuntime.sleep_ms(2)
+      q.put(20)
+    })
+    assert_eq(t1.wait(), 21)
+    assert_true(t1.try_wait() is Some(21))
+    let first = q.get()
+    let second = q.get()
+    assert_eq(first + second, 30)
+  })
+  assert_true(deferred.val)
+}
+
+///|
+async test "MainLoopWaker coalesces wakes, re-arms, and respects close" {
+  let count : Ref[Int] = { val: 0 }
+  let waker = @JsRuntime.MainLoopWaker::new(fn() { count.val += 1 })
+  assert_true(waker.is_active())
+  let sub = waker.to_subscription()
+  assert_true(sub.is_active())
+
+  // 50 synchronous wake() calls coalesce into 1 microtask invocation
+  for _ in 0..<50 {
+    waker.wake()
+  }
+  assert_eq(count.val, 0)
+  @JsRuntime.sleep_ms(0)
+  assert_eq(count.val, 1)
+
+  // Subsequent wake() fires again
+  waker.wake()
+  @JsRuntime.sleep_ms(0)
+  assert_eq(count.val, 2)
+
+  // close() (via Subscription or directly) suppresses pending and future wakes
+  waker.wake()
+  sub.cancel()
+  assert_false(waker.is_active())
+  assert_false(sub.is_active())
+  waker.wake()
+  @JsRuntime.sleep_ms(0)
+  assert_eq(count.val, 2)
+}

@@ -36,6 +36,36 @@ pub fn Subscription::is_active(self : Subscription) -> Bool {
 }
 
 ///|
+/// Return an inert `Subscription` whose `cancel()` is a no-op and whose
+/// `is_active()` is `false`.
+pub fn Subscription::empty() -> Subscription {
+  Subscription::new(fn() { () }, is_active=fn() { false })
+}
+
+///|
+/// Combine `subs` into a single `Subscription` whose `cancel()` cancels every
+/// child subscription (idempotently) and whose `is_active()` is `true` while
+/// any child subscription remains active.
+pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
+  let items = subs.copy()
+  Subscription::new(
+    fn() {
+      for s in items {
+        s.cancel()
+      }
+    },
+    is_active=fn() {
+      for s in items {
+        if s.is_active() {
+          return true
+        }
+      }
+      false
+    },
+  )
+}
+
+///|
 /// Call `f` every `interval_ms` milliseconds (`setInterval`; `once=true`:
 /// a single `setTimeout`) until the subscription is cancelled.
 pub fn on_timeout(
@@ -71,4 +101,63 @@ pub fn on_timeout(
       is_active=fn() { alive.val },
     )
   }
+}
+
+///|
+/// Coalescing main-loop waker backed by `queueMicrotask`.
+/// Multiple synchronous `wake()` calls before the next microtask turn collapse
+/// into a single `on_wake()` invocation; `pending` is cleared before calling
+/// `on_wake()` so nested wakes re-arm cleanly.
+pub struct MainLoopWaker {
+  priv active : Ref[Bool]
+  priv pending : Ref[Bool]
+  priv on_wake : () -> Unit
+}
+
+///|
+/// Create a new active `MainLoopWaker` that invokes `on_wake` on the next
+/// microtask when woken.
+pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
+  { active: { val: true }, pending: { val: false }, on_wake }
+}
+
+///|
+/// Request a wakeup on the next microtask. Repeated synchronous calls before
+/// the microtask runs are coalesced into a single `on_wake()` call. No-op when
+/// closed.
+pub fn MainLoopWaker::wake(self : MainLoopWaker) -> Unit {
+  if !self.active.val || self.pending.val {
+    return
+  }
+  self.pending.val = true
+  let active = self.active
+  let pending = self.pending
+  let on_wake = self.on_wake
+  queue_microtask(
+    from_fn0(fn() {
+      if active.val {
+        pending.val = false
+        on_wake()
+      }
+    }),
+  )
+}
+
+///|
+/// Whether this waker has not been closed yet.
+pub fn MainLoopWaker::is_active(self : MainLoopWaker) -> Bool {
+  self.active.val
+}
+
+///|
+/// Permanently deactivate this waker and suppress any pending microtask wake.
+pub fn MainLoopWaker::close(self : MainLoopWaker) -> Unit {
+  self.active.val = false
+  self.pending.val = false
+}
+
+///|
+/// Wrap this waker as a `Subscription` whose `cancel()` calls `close()`.
+pub fn MainLoopWaker::to_subscription(self : MainLoopWaker) -> Subscription {
+  Subscription::new(fn() { self.close() }, is_active=fn() { self.is_active() })
 }

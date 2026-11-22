@@ -104,6 +104,12 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
   ignore(el.as_event_target().dispatch_event(ev))
   assert_eq(clicked.val, 1)
   sub.cancel()
-  assert_true(@Dom.Element::cast(el.as_any()) is Some(_))
+  assert_true(@Dom.Element::cast(el) is Some(_))
+  // Inherited Node methods promoted onto Element + append_node
+  let child = doc.create_element("span")
+  child.set_text_content("child")
+  let appended = el.append_node(child)
+  assert_eq(appended.node_name(), "SPAN")
+  assert_eq(el.child_nodes().length(), 1)
   uninstall_fake_dom()
 }

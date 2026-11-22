@@ -2566,6 +2566,7 @@ pub fn load_idl_file(path : String, world : IrWorld) -> IrWorld {
   let includes : Array[PendingInclude] = []
   load_idl_file_collect_dom(path, w1, mixins, partials, includes)
   finalize_partials_and_includes_dom(w1, mixins, partials, includes)
+  promote_inherited_members(w1)
   w1
 }
 
@@ -2634,6 +2635,7 @@ pub fn build_ir_world_for_targets(targets : Array[String]) -> IrWorld {
     }
   }
   finalize_partials_and_includes_dom(w2, mixins, partials, includes)
+  promote_inherited_members(w2)
   w2
 }
 

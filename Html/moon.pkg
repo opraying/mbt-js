@@ -5,6 +5,9 @@ import {
   "opraying/js/Css",
   "opraying/js/Dom",
   "opraying/js/Event",
+  "opraying/js/Streams",
+  "opraying/js/UiEvent",
+  "opraying/js/Geometry",
 }
 
 supported_targets = "js"

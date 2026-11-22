@@ -39,3 +39,19 @@ pub fn[T] nullable(opt : T?) -> Any = "%identity"
 
 ///|
 pub fn[T] TypeOf::as_any(self : TypeOf[T]) -> Any = "%identity"
+
+///|
+/// Values viewable as an untyped JavaScript `@JsRuntime.Any`. Every generated
+/// interface type and `Any` itself implement this trait, enabling polymorphic
+/// `T::cast` and generic helpers.
+pub(open) trait JsValue {
+  as_any(Self) -> Any
+}
+
+///|
+pub fn Any::as_any(self : Any) -> Any = "%identity"
+
+///|
+pub impl JsValue for Any with as_any(self : Any) -> Any {
+  self
+}

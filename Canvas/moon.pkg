@@ -2,10 +2,12 @@
 
 import {
   "opraying/js/JsRuntime",
+  "opraying/js/Css",
   "opraying/js/Dom",
   "opraying/js/Blob",
   "opraying/js/Html",
   "opraying/js/Event",
+  "opraying/js/Streams",
   "opraying/js/Geometry",
 }
 

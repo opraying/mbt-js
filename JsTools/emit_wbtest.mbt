@@ -840,7 +840,7 @@ test "S7 feature guards on non-baseline packages only" {
     fail("WinterTC baseline packages are not guarded")
   }
   let (out, n) = apply_feature_guards(
-    "///|\n/// Docs: x\npub fn f() -> Int {\n  1\n}\npub fn T::m(self : T) -> Int {\n  1\n}\npub fn T::cast(value : @JsRuntime.Any) -> T? {\n  None\n}",
+    "///|\n/// Docs: x\npub fn f() -> Int {\n  1\n}\npub fn T::m(self : T) -> Int {\n  1\n}\npub fn[S : @JsRuntime.JsValue] T::cast(value : S) -> T? {\n  None\n}",
   )
   assert_eq(n, 1)
   assert_true(out.contains("pub fn f() -> Int raise @JsRuntime.JsError {\n  require_available()"))
@@ -854,8 +854,14 @@ test "S10 cast and cross-package upcast; S6 iterables" {
   if !abort.contains("pub fn AbortSignal::as_event_target(self : AbortSignal) -> @Event.EventTarget") {
     fail("expected cross-package upcast")
   }
-  if !abort.contains("pub fn AbortSignal::cast(value : @JsRuntime.Any) -> AbortSignal?") {
+  if !abort.contains("pub fn[S : @JsRuntime.JsValue] AbortSignal::cast(value : S) -> AbortSignal?") {
     fail("expected AbortSignal::cast")
+  }
+  if !abort.contains("pub impl @JsRuntime.JsValue for AbortSignal with as_any") {
+    fail("expected JsValue impl for AbortSignal")
+  }
+  if !abort.contains("pub fn AbortSignal::add_event_listener(") {
+    fail("expected promoted EventTarget::add_event_listener on AbortSignal")
   }
   if !collect_cross_imports(resolve_package(w, "Abort")).contains("Event") {
     fail("upcast target package must be imported")
@@ -966,7 +972,8 @@ test "browser DOM emits Is<Type>, as_<anc>, T::cast, nullable identity_option, a
   let src = emit_package_sources(pkg)
   assert_true(src.contains("pub(open) trait IsNode"))
   assert_true(src.contains("pub fn Element::as_node("))
-  assert_true(src.contains("pub fn Element::cast("))
+  assert_true(src.contains("pub fn[S : @JsRuntime.JsValue] Element::cast("))
+  assert_true(src.contains("pub fn Element::node_name("))
   assert_true(src.contains("@JsRuntime.identity_option("))
   assert_true(src.contains("pub fn is_available() -> Bool"))
 }

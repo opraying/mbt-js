@@ -98,3 +98,45 @@ pub async fn show_directory_picker(
   )
   p.wait()
 }
+
+///|
+fn require_clipboard() -> Clipboard raise @JsRuntime.JsError {
+  if !is_available() {
+    raise @JsRuntime.JsError::new(
+      "NotSupportedError",
+      "BrowserSystem clipboard is not available on this host",
+    )
+  }
+  let nav_any = @JsRuntime.global_this()["navigator"]
+  if !@JsRuntime.is_object(nav_any) {
+    raise @JsRuntime.JsError::new(
+      "NotSupportedError",
+      "navigator is not available on this host",
+    )
+  }
+  let nav : @Navigator.Navigator = @JsRuntime.from_any(nav_any)
+  match navigator_clipboard(nav) {
+    Some(cb) => cb
+    None =>
+      raise @JsRuntime.JsError::new(
+        "NotSupportedError",
+        "navigator.clipboard is not available",
+      )
+  }
+}
+
+///|
+/// Read plain text from the system clipboard (`navigator.clipboard.readText()`).
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/readText
+pub async fn clipboard_read_text() -> String raise @JsRuntime.JsError {
+  require_clipboard().read_text()
+}
+
+///|
+/// Write plain text to the system clipboard (`navigator.clipboard.writeText(text)`).
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
+pub async fn clipboard_write_text(
+  text : String,
+) -> Unit raise @JsRuntime.JsError {
+  require_clipboard().write_text(text)
+}

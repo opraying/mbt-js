@@ -180,3 +180,219 @@ pub fn Window::install_virtual_clock(
 ) -> @JsRuntime.VirtualClock raise @JsRuntime.JsError {
   @JsRuntime.install_virtual_clock_on(self.as_any(), start_ms~, frame_ms~)
 }
+
+///|
+fn Window::match_media_matches(self : Window, query : String) -> Bool {
+  if !@JsRuntime.is_object(self.as_any()) ||
+    @JsRuntime.js_typeof(self.as_any()["matchMedia"]) != "function" {
+    return false
+  }
+  let mql = self.match_media(query) catch { _ => return false }
+  if !@JsRuntime.is_object(mql.as_any()) {
+    return false
+  }
+  mql.matches()
+}
+
+///|
+/// Whether `(prefers-color-scheme: dark)` currently matches on this `Window`
+/// (`false` when `matchMedia` is unavailable).
+pub fn Window::is_dark_mode(self : Window) -> Bool {
+  self.match_media_matches("(prefers-color-scheme: dark)")
+}
+
+///|
+/// Whether `(prefers-reduced-motion: reduce)` currently matches on this `Window`
+/// (`false` when `matchMedia` is unavailable).
+pub fn Window::is_reduce_motion_enabled(self : Window) -> Bool {
+  self.match_media_matches("(prefers-reduced-motion: reduce)")
+}
+
+///|
+/// Listen for `(prefers-color-scheme: dark)` changes on this `Window`, passing
+/// the new dark-mode `Bool` to `handler`.
+pub fn Window::on_color_scheme_change(
+  self : Window,
+  handler : (Bool) -> Unit,
+) -> @JsRuntime.Subscription {
+  if !@JsRuntime.is_object(self.as_any()) ||
+    @JsRuntime.js_typeof(self.as_any()["matchMedia"]) != "function" {
+    return @JsRuntime.Subscription::empty()
+  }
+  let mql = self.match_media("(prefers-color-scheme: dark)") catch {
+    _ => return @JsRuntime.Subscription::empty()
+  }
+  if !@JsRuntime.is_object(mql.as_any()) ||
+    @JsRuntime.js_typeof(mql.as_any()["addEventListener"]) != "function" {
+    return @JsRuntime.Subscription::empty()
+  }
+  mql.as_event_target().on("change", fn(ev) {
+    match @Css.MediaQueryListEvent::cast(ev) {
+      Some(mql_ev) => handler(mql_ev.matches())
+      None => handler(mql.matches())
+    }
+  })
+}
+
+///|
+/// Return the user's preferred locale (`navigator.language`), falling back to
+/// `"en-US"` when unavailable or empty.
+pub fn Window::user_locale(self : Window) -> String {
+  if !@JsRuntime.is_object(self.as_any()) {
+    return "en-US"
+  }
+  let nav = self.as_any()["navigator"]
+  if !@JsRuntime.is_object(nav) {
+    return "en-US"
+  }
+  let lang_val = nav["language"]
+  if @JsRuntime.js_typeof(lang_val) == "string" {
+    let lang : String = lang_val.cast()
+    if lang != "" {
+      return lang
+    }
+  }
+  "en-US"
+}
+
+///|
+fn window_event_target(win : Window) -> @Event.EventTarget? {
+  if !@JsRuntime.is_object(win.as_any()) {
+    return None
+  }
+  let et = win.as_event_target()
+  if !@JsRuntime.is_object(et.as_any()) ||
+    @JsRuntime.js_typeof(et.as_any()["addEventListener"]) != "function" {
+    return None
+  }
+  Some(et)
+}
+
+///|
+/// Listen for `resize` events on this `Window`.
+pub fn Window::on_resize(
+  self : Window,
+  handler : (@Event.Event) -> Unit,
+) -> @JsRuntime.Subscription {
+  match window_event_target(self) {
+    None => @JsRuntime.Subscription::empty()
+    Some(et) => et.on("resize", handler)
+  }
+}
+
+///|
+/// Listen for `popstate` events on this `Window`.
+pub fn Window::on_popstate(
+  self : Window,
+  handler : (PopStateEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  match window_event_target(self) {
+    None => @JsRuntime.Subscription::empty()
+    Some(et) =>
+      et.on("popstate", fn(ev) {
+        match PopStateEvent::cast(ev) {
+          Some(pe) => handler(pe)
+          None => ()
+        }
+      })
+  }
+}
+
+///|
+/// Listen for `hashchange` events on this `Window`.
+pub fn Window::on_hashchange(
+  self : Window,
+  handler : (HashChangeEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  match window_event_target(self) {
+    None => @JsRuntime.Subscription::empty()
+    Some(et) =>
+      et.on("hashchange", fn(ev) {
+        match HashChangeEvent::cast(ev) {
+          Some(he) => handler(he)
+          None => ()
+        }
+      })
+  }
+}
+
+///|
+/// Listen for `keydown` events on this `Window`.
+pub fn Window::on_keydown(
+  self : Window,
+  handler : (@UiEvent.KeyboardEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  match window_event_target(self) {
+    None => @JsRuntime.Subscription::empty()
+    Some(et) =>
+      et.on("keydown", fn(ev) {
+        match @UiEvent.KeyboardEvent::cast(ev) {
+          Some(ke) => handler(ke)
+          None => ()
+        }
+      })
+  }
+}
+
+///|
+/// Listen for `keyup` events on this `Window`.
+pub fn Window::on_keyup(
+  self : Window,
+  handler : (@UiEvent.KeyboardEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  match window_event_target(self) {
+    None => @JsRuntime.Subscription::empty()
+    Some(et) =>
+      et.on("keyup", fn(ev) {
+        match @UiEvent.KeyboardEvent::cast(ev) {
+          Some(ke) => handler(ke)
+          None => ()
+        }
+      })
+  }
+}
+
+///|
+/// Schedule `handler(timestamp_ms)` on the next animation frame of the global
+/// host window and return a cancellable `Subscription`.
+pub fn on_animation_frame(
+  handler : (Double) -> Unit,
+) -> @JsRuntime.Subscription raise @JsRuntime.JsError {
+  require_available()
+  @JsRuntime.on_animation_frame(handler)
+}
+
+///|
+/// Schedule `handler(timestamp_ms)` on the next animation frame of this `Window`
+/// (binds `self.requestAnimationFrame` / `self.cancelAnimationFrame` so it
+/// works inside hidden `iframe` `VirtualClock` realms too).
+pub fn Window::on_animation_frame(
+  self : Window,
+  handler : (Double) -> Unit,
+) -> @JsRuntime.Subscription {
+  if !@JsRuntime.is_object(self.as_any()) ||
+    @JsRuntime.js_typeof(self.as_any()["requestAnimationFrame"]) != "function" {
+    return @JsRuntime.Subscription::empty()
+  }
+  let alive : Ref[Bool] = { val: true }
+  let cb = @JsRuntime.from_fn1(fn(ts : Double) {
+    if alive.val {
+      alive.val = false
+      handler(ts)
+    }
+  })
+  let id = self.request_animation_frame(cb) catch {
+    _ => return @JsRuntime.Subscription::empty()
+  }
+  @JsRuntime.Subscription::new(
+    fn() {
+      if alive.val {
+        alive.val = false
+        self.cancel_animation_frame(id) catch {
+          _ => ()
+        }
+      }
+    },
+    is_active=fn() { alive.val },
+  )
+}

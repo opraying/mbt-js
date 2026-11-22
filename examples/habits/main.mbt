@@ -19,14 +19,23 @@ fn render_ui() -> Unit raise @JsRuntime.JsError {
   match doc.query_selector("#app") {
     Some(root) => {
       let btn = doc.create_element("button")
-      btn.as_node().set_text_content("Click me")
-      ignore(root.as_node().append_child(btn.as_node()))
-      let _sub = btn.as_event_target().on("click", fn(e) {
-        match @UiEvent.MouseEvent::cast(e.as_any()) {
+      btn.set_text_content("Click me")
+      ignore(root.append_node(btn))
+      let _sub = btn.on("click", fn(e) {
+        match @UiEvent.MouseEvent::cast(e) {
           Some(me) => println("clicked at \{me.client_x()},\{me.client_y()}")
           None => ()
         }
       })
+      match @Html.HTMLButtonElement::cast(btn) {
+        Some(b) => {
+          b.set_disabled(false)
+          let _bsub = b.on_click(fn(me) {
+            println("button clicked at \{me.client_x()},\{me.client_y()}")
+          })
+        }
+        None => ()
+      }
     }
     None => ()
   }

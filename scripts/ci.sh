@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Main CI gate: tree integrity, JsTools tests, 0-warning check, JsRuntime
-# tests, and examples/hello smoke.
+# Main CI gate: generate (cold checkout), tree integrity, package tests,
+# 0-warning check, examples smoke, feature-guard lint and (when a baseline
+# exists) the public API diff.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -16,5 +17,18 @@ echo "==> 2. package tests (JsRuntime, JsTools, generated)"
 echo "==> 3. whole-module 0-warning check (one moon process)"
 ./scripts/js-build.sh check
 
-echo "==> 4. examples/hello"
+echo "==> 4. examples (hello, counter --smoke, showcase)"
 moon run examples/hello --target js
+moon run examples/counter --target js -- --smoke
+moon run examples/showcase --target js
+
+echo "==> 5. feature-detection guards (non-baseline packages)"
+./scripts/check-feature-guards.sh
+
+baseline="${API_BASELINE_DIR:-$(cd ../.. && pwd)/mbt-platforms/api-baselines/js/0.1.0}"
+if [[ -d "$baseline" ]]; then
+  echo "==> 6. API diff vs $baseline"
+  ./scripts/api-snapshot.sh diff "$baseline"
+else
+  echo "==> 6. API diff skipped (no baseline at $baseline; set API_BASELINE_DIR)"
+fi

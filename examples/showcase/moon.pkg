@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/async",
+  "opraying/js/JsRuntime",
+  "opraying/js/Abort",
+  "opraying/js/Crypto",
+  "opraying/js/Encoding",
+  "opraying/js/Fetch",
+  "opraying/js/IndexedDB",
+  "opraying/js/NodeFs",
+  "opraying/js/Streams",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

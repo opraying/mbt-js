@@ -48,9 +48,11 @@ pub async fn yield_now() -> Unit noraise {
 ///|
 /// Run `f` with a deadline: `Some(result)`, or `None` after `ms`
 /// milliseconds (then `f` is cancelled, which aborts the host operation it
-/// awaits). Errors raised by `f` propagate.
-pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? {
-  @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) })
+/// awaits). Errors raised by `f` propagate as `JsError` (`JsError::from_error`).
+pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? raise JsError {
+  @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) }) catch {
+    e => raise JsError::from_error(e)
+  }
 }
 
 ///|

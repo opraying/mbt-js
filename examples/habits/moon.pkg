@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/async",
+  "moonbitlang/core/env",
+  "opraying/js/JsRuntime",
+  "opraying/js/Event",
+  "opraying/js/Fetch",
+  "opraying/js/NodeFsPromises",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

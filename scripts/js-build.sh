@@ -93,6 +93,12 @@ case "${CMD}" in
           ;;
       esac
     done
+    # metadata/idl/ is untracked (like the Android SDK / Xcode headers for
+    # jni / objc2); without it the WinterTC packages would be silently skipped.
+    if ! compgen -G "metadata/idl/*.json" >/dev/null; then
+      echo "error: metadata/idl/ is empty (fresh clone): run ./scripts/fetch-metadata.sh first" >&2
+      exit 1
+    fi
     moon run JsTools --target "${TARGET}" -- generate ${gen_args[@]+"${gen_args[@]}"}
     ;;
   check)

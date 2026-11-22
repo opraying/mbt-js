@@ -56,4 +56,4 @@ moon run JsTools --target js -- --print-packages
 ./scripts/test-sdk-consumer.sh
 ```
 
-`.moonignore` excludes `JsTools/`, `examples/`, `metadata/`, and `**/pkg.generated.mbti` while preserving `generated/**`. `JsRuntime` always ships. Generated stubs, the `<Pkg>/*.generated.mbt` symlinks and every `pkg.generated.mbti` are untracked in git (as in objc2/jni): a fresh clone runs `./scripts/js-build.sh generate` (step 0 of `ci.sh`) before `check`.
+`.moonignore` excludes `JsTools/`, `examples/`, `metadata/`, and `**/pkg.generated.mbti` while preserving `generated/**`. `JsRuntime` always ships. Generated stubs, the `<Pkg>/*.generated.mbt` symlinks and every `pkg.generated.mbti` are untracked in git (as in objc2/jni): a fresh clone runs `./scripts/fetch-metadata.sh` (~21s, network; `metadata/idl/` and `lib.es*.d.ts` are untracked too) and `./scripts/js-build.sh generate` before `check`. `ci.sh` step 0 does both; `generate` refuses to run with an empty `metadata/idl/` instead of silently skipping the WinterTC packages.

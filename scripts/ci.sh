@@ -6,6 +6,10 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 echo "==> 0. generate (stamp-hit when up to date; recreates untracked stubs on a cold checkout)"
+if ! compgen -G "metadata/idl/*.json" >/dev/null; then
+  echo "    metadata/idl/ missing (fresh clone): ./scripts/fetch-metadata.sh"
+  ./scripts/fetch-metadata.sh
+fi
 ./scripts/js-build.sh generate
 
 echo "==> 1. check-tree"

@@ -28,7 +28,23 @@ extern "js" fn install_fake_dom() -> Unit =
   #|     [Symbol.iterator]() { return this._tokens[Symbol.iterator](); }
   #|   }
   #|   class Element extends Node {
-  #|     constructor(tag) { super(tag.toUpperCase()); this.tagName = tag.toUpperCase(); this._attrs = new Map(); this.classList = new DOMTokenList(); this.id = ""; }
+  #|     constructor(tag) {
+  #|       super(tag.toUpperCase());
+  #|       this.tagName = tag.toUpperCase();
+  #|       this._attrs = new Map();
+  #|       this._styles = new Map();
+  #|       this.style = {
+  #|         setProperty: (k, v) => this._styles.set(String(k), String(v)),
+  #|         removeProperty: (k) => { const old = this._styles.get(String(k)) || ""; this._styles.delete(String(k)); return old; },
+  #|         getPropertyValue: (k) => this._styles.get(String(k)) || "",
+  #|       };
+  #|       this.scrollLeft = 0;
+  #|       this.scrollTop = 0;
+  #|       this._rect = { x: 10, y: 20, left: 10, top: 20, width: 200, height: 100 };
+  #|       this.classList = new DOMTokenList();
+  #|       this.id = "";
+  #|     }
+  #|     getBoundingClientRect() { return this._rect; }
   #|     setAttribute(k, v) { this._attrs.set(k, String(v)); if (k === "id") this.id = String(v); }
   #|     getAttribute(k) { return this._attrs.has(k) ? this._attrs.get(k) : null; }
   #|     querySelector(sel) {
@@ -111,5 +127,62 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
   let appended = el.append_node(child)
   assert_eq(appended.node_name(), "SPAN")
   assert_eq(el.child_nodes().length(), 1)
+
+  // Element::set_cursor, set_style_property, bounding_rect_xywh, scroll_by_xy
+  el.set_cursor("pointer")
+  assert_eq(
+    el.as_any().get_prop("style").call("getPropertyValue", [@JsRuntime.any("cursor")]).cast(),
+    "pointer",
+  )
+  el.set_style_property("opacity", "0.5")
+  assert_eq(
+    el.as_any().get_prop("style").call("getPropertyValue", [@JsRuntime.any("opacity")]).cast(),
+    "0.5",
+  )
+  el.set_style_property("opacity", "")
+  assert_eq(
+    el.as_any().get_prop("style").call("getPropertyValue", [@JsRuntime.any("opacity")]).cast(),
+    "",
+  )
+  assert_eq(el.bounding_rect_xywh(), (10.0, 20.0, 200.0, 100.0))
+  el.scroll_by_xy(12.5, 25.0)
+  assert_eq(el.scroll_left(), 12.5)
+  assert_eq(el.scroll_top(), 25.0)
+
+  // Element::on_file_drop
+  let drops : Array[(Array[String], Double, Double)] = []
+  let drop_sub = el.on_file_drop(fn(files, x, y) {
+    let names : Array[String] = []
+    for f in files {
+      names.push(f.name())
+    }
+    drops.push((names, x, y))
+  })
+  assert_true(drop_sub.is_active())
+  let dragover_ev = @Event.Event::new("dragover", cancelable=true)
+  ignore(el.as_event_target().dispatch_event(dragover_ev))
+  assert_true(dragover_ev.default_prevented())
+  let drop_ev = @Event.Event::new("drop", cancelable=true)
+  drop_ev.as_any().set_prop("clientX", @JsRuntime.any(55.0))
+  drop_ev.as_any().set_prop("clientY", @JsRuntime.any(80.0))
+  let fake_file = @JsRuntime.from_entries([
+    ("name", @JsRuntime.any("notes.md")),
+    ("size", @JsRuntime.any(12)),
+    ("type", @JsRuntime.any("text/markdown")),
+  ])
+  let file_list = @JsRuntime.from_entries([
+    ("length", @JsRuntime.any(1)),
+    ("0", fake_file),
+  ])
+  drop_ev.as_any().set_prop("dataTransfer", @JsRuntime.from_entries([("files", file_list)]))
+  ignore(el.as_event_target().dispatch_event(drop_ev))
+  assert_true(drop_ev.default_prevented())
+  assert_eq(drops.length(), 1)
+  assert_eq(drops[0], (["notes.md"], 45.0, 60.0))
+  drop_sub.cancel()
+  assert_false(drop_sub.is_active())
+  ignore(el.as_event_target().dispatch_event(drop_ev))
+  assert_eq(drops.length(), 1)
+
   uninstall_fake_dom()
 }

@@ -16,6 +16,8 @@ extern "js" fn install_fake_canvas() -> Unit =
   #|     closePath() { this.ops.push("closePath"); }
   #|     fill() { this.ops.push(["fill", this.fillStyle]); }
   #|     getImageData(x, y, w, h) { return new ImageData(w, h); }
+  #|     putImageData(img, dx, dy) { this.ops.push(["putImageData", img, dx, dy]); }
+  #|     measureText(t) { return { width: t.length * 8, fontBoundingBoxAscent: 12, fontBoundingBoxDescent: 4 }; }
   #|   }
   #|   class HTMLCanvasElement {
   #|     constructor() { this.width = 300; this.height = 150; this._ctx = new CanvasRenderingContext2D(); }
@@ -84,6 +86,29 @@ test "Canvas is_available guard and synthetic 2D + CanvasPath + ImageData" {
       assert_eq(px.length(), 16)
       px[0] = b'\xff'
       assert_eq(img.data()[0], b'\xff')
+      let rgba = Bytes::from_array([
+        b'\x11', b'\x22', b'\x33', b'\xff',
+        b'\x44', b'\x55', b'\x66', b'\x80',
+      ][:])
+      ctx.put_rgba_bytes(rgba, 2, 1, dx=3.0, dy=4.0)
+      let ops = ctx.as_any().get_prop("ops")
+      let last = ops.get_index(ops.get_prop("length").cast() - 1)
+      assert_eq(last.get_index(0).cast(), "putImageData")
+      assert_eq(last.get_index(2).cast(), 3)
+      assert_eq(last.get_index(3).cast(), 4)
+      let put_img : @Canvas.ImageData = @JsRuntime.from_any(last.get_index(1))
+      assert_eq(put_img.width(), 2)
+      assert_eq(put_img.height(), 1)
+      assert_eq(put_img.data()[0], b'\x11')
+      assert_eq(put_img.data()[7], b'\x80')
+      assert_eq(ctx.measure_text_box("abc"), (24.0, 12.0, 4.0))
+      let bad = try {
+        ctx.put_rgba_bytes(rgba, 2, 2)
+        false
+      } catch {
+        e => e.name() == "RangeError"
+      }
+      assert_true(bad)
     }
   }
   let p = @Canvas.Path2D::new()

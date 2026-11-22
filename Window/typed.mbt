@@ -42,6 +42,21 @@ pub fn screen() -> Screen raise @JsRuntime.JsError {
 }
 
 ///|
+/// Current device pixel ratio (`globalThis.devicePixelRatio`), defaulting to
+/// `1.0` when unavailable, non-numeric, or non-positive.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio
+pub fn device_pixel_ratio() -> Double {
+  let v = @JsRuntime.global_this().get_prop("devicePixelRatio")
+  if @JsRuntime.js_typeof(v) == "number" {
+    let d : Double = v.cast()
+    if d == d && d > 0.0 {
+      return d
+    }
+  }
+  1.0
+}
+
+///|
 /// Browser `window.localStorage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
 pub fn local_storage() -> @Storage.Storage raise @JsRuntime.JsError {

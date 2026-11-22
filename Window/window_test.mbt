@@ -347,3 +347,20 @@ test "Window media queries, locale, events, and Window::on_animation_frame" {
   clock.restore()
   uninstall_fake_window_env()
 }
+
+///|
+test "Window::device_pixel_ratio free helper" {
+  let g = @JsRuntime.global_this()
+  let prev = g.get_prop("devicePixelRatio")
+  ignore(g.delete_prop("devicePixelRatio"))
+  assert_eq(@Window.device_pixel_ratio(), 1.0)
+  g.set_prop("devicePixelRatio", @JsRuntime.any(2.5))
+  assert_eq(@Window.device_pixel_ratio(), 2.5)
+  g.set_prop("devicePixelRatio", @JsRuntime.any(0.0))
+  assert_eq(@Window.device_pixel_ratio(), 1.0)
+  if @JsRuntime.is_undefined(prev) {
+    ignore(g.delete_prop("devicePixelRatio"))
+  } else {
+    g.set_prop("devicePixelRatio", prev)
+  }
+}

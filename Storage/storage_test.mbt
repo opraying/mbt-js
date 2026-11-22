@@ -33,3 +33,98 @@ test "sessionStorage skipped when missing" {
     assert_eq(@Storage.session_storage_length(), 0)
   }
 }
+
+///|
+extern "js" fn save_local_storage_desc() -> @JsRuntime.Any =
+  #| () => Object.getOwnPropertyDescriptor(globalThis, "localStorage") ?? null
+
+///|
+extern "js" fn restore_local_storage_desc(desc : @JsRuntime.Any) -> Unit =
+  #| (desc) => {
+  #|   if (desc) Object.defineProperty(globalThis, "localStorage", desc);
+  #|   else delete globalThis.localStorage;
+  #| }
+
+///|
+extern "js" fn install_throwing_local_storage_getter() -> Unit =
+  #| () => {
+  #|   Object.defineProperty(globalThis, "localStorage", {
+  #|     configurable: true,
+  #|     get() {
+  #|       const err = new Error("Access is denied for this document.");
+  #|       err.name = "SecurityError";
+  #|       throw err;
+  #|     },
+  #|   });
+  #| }
+
+///|
+extern "js" fn install_throwing_local_storage_methods() -> Unit =
+  #| () => {
+  #|   const deny = () => {
+  #|     const err = new Error("Storage disabled");
+  #|     err.name = "SecurityError";
+  #|     throw err;
+  #|   };
+  #|   Object.defineProperty(globalThis, "localStorage", {
+  #|     configurable: true,
+  #|     writable: true,
+  #|     value: { getItem: deny, setItem: deny, removeItem: deny, clear: deny },
+  #|   });
+  #| }
+
+///|
+extern "js" fn install_fake_local_storage() -> Unit =
+  #| () => {
+  #|   const m = new Map();
+  #|   Object.defineProperty(globalThis, "localStorage", {
+  #|     configurable: true,
+  #|     writable: true,
+  #|     value: {
+  #|       getItem: (k) => (m.has(k) ? m.get(k) : null),
+  #|       setItem: (k, v) => m.set(k, String(v)),
+  #|       removeItem: (k) => m.delete(k),
+  #|       clear: () => m.clear(),
+  #|     },
+  #|   });
+  #| }
+
+///|
+test "safe_storage fallback on SecurityError and pass-through on real localStorage" {
+  let saved = save_local_storage_desc()
+  @Storage.safe_storage_clear()
+
+  // 1. Throwing getter (ADR-5 about:blank / sandboxed iframe)
+  install_throwing_local_storage_getter()
+  assert_eq(@Storage.safe_storage_get("k1"), None)
+  @Storage.safe_storage_set("k1", "v1")
+  @Storage.safe_storage_set("k2", "v2")
+  assert_eq(@Storage.safe_storage_get("k1"), Some("v1"))
+  assert_eq(@Storage.safe_storage_get("k2"), Some("v2"))
+  @Storage.safe_storage_remove("k1")
+  assert_eq(@Storage.safe_storage_get("k1"), None)
+  assert_eq(@Storage.safe_storage_get("k2"), Some("v2"))
+  @Storage.safe_storage_clear()
+  assert_eq(@Storage.safe_storage_get("k2"), None)
+
+  // 2. Throwing methods on localStorage object
+  install_throwing_local_storage_methods()
+  @Storage.safe_storage_set("km", "vm")
+  assert_eq(@Storage.safe_storage_get("km"), Some("vm"))
+  @Storage.safe_storage_clear()
+  assert_eq(@Storage.safe_storage_get("km"), None)
+
+  // 3. Working localStorage pass-through
+  install_fake_local_storage()
+  @Storage.safe_storage_set("real", "yes")
+  assert_eq(@Storage.safe_storage_get("real"), Some("yes"))
+  let ls = @JsRuntime.global_this()["localStorage"]
+  assert_eq(ls.call("getItem", [@JsRuntime.any("real")]).cast(), "yes")
+  @Storage.safe_storage_remove("real")
+  assert_eq(@Storage.safe_storage_get("real"), None)
+  @Storage.safe_storage_set("a", "1")
+  @Storage.safe_storage_clear()
+  assert_eq(@Storage.safe_storage_get("a"), None)
+
+  restore_local_storage_desc(saved)
+}

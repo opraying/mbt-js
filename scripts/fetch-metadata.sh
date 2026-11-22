@@ -13,7 +13,7 @@ TS_BASE="${TS_BASE:-https://cdn.jsdelivr.net/npm/typescript/lib}"
 
 mkdir -p metadata/idl metadata/ecma
 
-# WinterTC / ECMA-429 specs (plus DOM/HTML, which we filter in JsTools).
+# WinterTC / ECMA-429 specs + browser DOM/CSSOM/UI/Canvas/WebGL/WebGPU/Media/WebAudio specs.
 SPECS=(
   url
   urlpattern
@@ -31,6 +31,46 @@ SPECS=(
   dom
   html
   xhr
+  geometry-1
+  cssom-1
+  cssom-view-1
+  css-font-loading-3
+  css-conditional-3
+  css-animations-1
+  css-transitions-1
+  uievents
+  pointerevents4
+  touch-events
+  input-events-2
+  clipboard-apis
+  selection-api
+  web-animations-1
+  web-animations-2
+  resize-observer-1
+  intersection-observer
+  performance-timeline
+  SVG2
+  svg-animations
+  svg-paths
+  webgl1
+  webgl2
+  webgpu
+  webaudio-1.1
+  mediacapture-streams
+  mediastream-recording
+  media-source-2
+  webrtc
+  gamepad
+  permissions
+  notifications
+  screen-wake-lock
+  fs
+  file-system-access
+  geolocation
+  fullscreen
+  eyedropper-api
+  requestidlecallback
+  wai-aria-1.3
 )
 
 # ECMA-262 TypeScript libs. lib.dom* is forbidden.

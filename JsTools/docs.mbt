@@ -83,6 +83,23 @@ pub fn feature_probe(pkg : String) -> String {
     "StorageManager" => nav_has("storage")
     "LockManager" => nav_has("locks")
     "Permissions" => nav_has("permissions")
+    "Geometry" => "\{typeof_fn("DOMPoint")} || \{typeof_fn("DOMRect")} || \{typeof_fn("DOMMatrix")}"
+    "Dom" => "\{typeof_fn("Document")} && \{typeof_fn("Node")} && \{typeof_fn("Element")}"
+    "Css" => "\{typeof_fn("CSSStyleDeclaration")} || \{typeof_fn("CSSStyleSheet")}"
+    "UiEvent" => "\{typeof_fn("UIEvent")} || \{typeof_fn("MouseEvent")} || \{typeof_fn("KeyboardEvent")}"
+    "Animation" => "\{typeof_fn("Animation")} || \{typeof_fn("KeyframeEffect")}"
+    "Observer" => "\{typeof_fn("ResizeObserver")} || \{typeof_fn("IntersectionObserver")}"
+    "Svg" => "\{typeof_fn("SVGElement")} || \{typeof_fn("SVGSVGElement")}"
+    "Html" => typeof_fn("HTMLElement")
+    "Canvas" => "\{typeof_fn("HTMLCanvasElement")} || \{typeof_fn("OffscreenCanvas")}"
+    "Window" => "typeof window === \"object\" && window !== null && \{typeof_fn("Window")}"
+    "WebGL" => "\{typeof_fn("WebGLRenderingContext")} || \{typeof_fn("WebGL2RenderingContext")}"
+    "WebGPU" => "\{nav_has("gpu")} || \{typeof_fn("GPUDevice")}"
+    "Media" => "\{nav_has("mediaDevices")} || \{typeof_fn("MediaStream")}"
+    "WebAudio" => "\{typeof_fn("AudioContext")} || \{typeof_fn("BaseAudioContext")}"
+    "Gamepad" => "\{typeof_fn("Gamepad")} || \{typeof_fn("GamepadEvent")}"
+    "BrowserSystem" =>
+      "(\{nav_has("clipboard")} || \{nav_has("permissions")} || \{nav_has("geolocation")}) || \{typeof_fn("Notification")} || \{typeof_fn("FileReader")}"
     _ => "true"
   }
 }
@@ -306,13 +323,24 @@ pub fn emit_feature_detection(buf : StringBuilder, pkg : String, guards : Int) -
   buf.write_string(
     "///|\nextern \"js\" fn feature_probe() -> Bool =\n  #| () => { try { return !!(\{probe}); } catch (_) { return false; } }\n\n",
   )
-  buf.write_string("///|\nlet feature_available : Bool = feature_probe()\n\n")
-  buf.write_string(
-    "///|\n/// Whether this host provides \{what} (probed once at load: `\{probe}`).\n/// Every constructor, static and free function of this package raises\n/// `JsError` `NotSupportedError` (`is_unavailable()`) when this is false.\n/// \{SINCE_LINE}\npub fn is_available() -> Bool {\n  feature_available\n}\n\n",
-  )
-  if guards > 0 {
+  if pkg_rank(pkg) > 0 {
     buf.write_string(
-      "///|\nfn require_available() -> Unit raise @JsRuntime.JsError {\n  if !feature_available {\n    raise @JsRuntime.JsError::new(\n      \"NotSupportedError\",\n      \"\{pkg} is not available on this JavaScript host\",\n    )\n  }\n}\n\n",
+      "///|\n/// Whether this host provides \{what} (`\{probe}`).\n/// Every constructor, static and free function of this package raises\n/// `JsError` `NotSupportedError` (`is_unavailable()`) when this is false.\n/// \{SINCE_LINE}\npub fn is_available() -> Bool {\n  feature_probe()\n}\n\n",
     )
+    if guards > 0 {
+      buf.write_string(
+        "///|\nfn require_available() -> Unit raise @JsRuntime.JsError {\n  if !feature_probe() {\n    raise @JsRuntime.JsError::new(\n      \"NotSupportedError\",\n      \"\{pkg} is not available on this JavaScript host\",\n    )\n  }\n}\n\n",
+      )
+    }
+  } else {
+    buf.write_string("///|\nlet feature_available : Bool = feature_probe()\n\n")
+    buf.write_string(
+      "///|\n/// Whether this host provides \{what} (probed once at load: `\{probe}`).\n/// Every constructor, static and free function of this package raises\n/// `JsError` `NotSupportedError` (`is_unavailable()`) when this is false.\n/// \{SINCE_LINE}\npub fn is_available() -> Bool {\n  feature_available\n}\n\n",
+    )
+    if guards > 0 {
+      buf.write_string(
+        "///|\nfn require_available() -> Unit raise @JsRuntime.JsError {\n  if !feature_available {\n    raise @JsRuntime.JsError::new(\n      \"NotSupportedError\",\n      \"\{pkg} is not available on this JavaScript host\",\n    )\n  }\n}\n\n",
+      )
+    }
   }
 }

@@ -2,7 +2,8 @@
 /// Closed host-API surface for `JsTools`. The translator may only emit
 /// names that appear here (plus ECMA-262 builtins in `ecma_builtins`).
 /// Phase 1 is ECMA-262 + ECMA-429 / WinterTC Minimum Common Web API (2025).
-/// Phase 2 is host-specific and still non-DOM. DOM, canvas, and npm stay out.
+/// Phase 2 is host-specific: browser non-DOM, Node.js, and 16 browser DOM/Web APIs.
+/// npm packages and `lib.dom.d.ts` remain out of scope.
 
 ///|
 /// One allowlisted host interface or global.
@@ -231,6 +232,11 @@ pub fn browser_non_dom() -> Array[HostApi] {
     api("permissions", "Permissions", "Permissions", 2),
     api("permissions", "PermissionStatus", "Permissions", 2),
     api("webtransport", "WebTransport", "WebTransport", 2),
+    api("hr-time", "PerformanceEntry", "PerformanceObserver", 2),
+    api("hr-time", "PerformanceObserverEntryList", "PerformanceObserver", 2),
+    api("fs", "FileSystemHandle", "StorageManager", 2),
+    api("webstorage", "Storage", "Storage", 2),
+    api("html", "Navigator", "Navigator", 2),
   ]
 }
 
@@ -298,16 +304,384 @@ pub fn node_apis() -> Array[HostApi] {
 }
 
 ///|
-/// Names the translator must never emit. Document tree, graphics-on-canvas,
-/// and npm packages are out of scope for this module.
-pub fn forbidden() -> Array[String] {
+/// Ordered browser DOM/Web API package layers (low -> high).
+/// Existing Phase-1 and ECMA-seeded Phase-2 packages have rank 0 (strictly
+/// below `Geometry`, rank 1) so they never import browser DOM packages.
+pub fn browser_dom_packages() -> Array[String] {
   [
-    "Document", "Element", "Node", "HTMLElement", "SVGElement", "Window",
-    "HTMLCollection", "NodeList", "CSSStyleDeclaration", "DOMTokenList",
-    "CanvasRenderingContext2D", "WebGLRenderingContext", "GPUCanvasContext",
-    "History", "Location", "MutationObserver", "IntersectionObserver",
-    "ResizeObserver", "FileReader", "HTMLFormElement",
+    "Geometry",
+    "Dom",
+    "Css",
+    "UiEvent",
+    "Animation",
+    "Observer",
+    "Svg",
+    "Html",
+    "Canvas",
+    "Window",
+    "WebGL",
+    "WebGPU",
+    "Media",
+    "WebAudio",
+    "Gamepad",
+    "BrowserSystem",
   ]
+}
+
+///|
+pub fn pkg_rank(pkg : String) -> Int {
+  let pkgs = browser_dom_packages()
+  for i, p in pkgs {
+    if p == pkg {
+      return i + 1
+    }
+  }
+  0
+}
+
+///|
+/// All w3c/webref idlparsed spec names used by the 16 browser DOM packages.
+pub fn all_browser_idl_specs() -> Array[String] {
+  [
+    "geometry-1",
+    "dom",
+    "html",
+    "cssom-1",
+    "cssom-view-1",
+    "css-font-loading-3",
+    "css-conditional-3",
+    "css-animations-1",
+    "css-transitions-1",
+    "uievents",
+    "pointerevents4",
+    "touch-events",
+    "input-events-2",
+    "clipboard-apis",
+    "selection-api",
+    "web-animations-1",
+    "web-animations-2",
+    "resize-observer-1",
+    "intersection-observer",
+    "performance-timeline",
+    "hr-time-3",
+    "SVG2",
+    "svg-animations",
+    "svg-paths",
+    "webgl1",
+    "webgl2",
+    "webgpu",
+    "webaudio-1.1",
+    "mediacapture-streams",
+    "mediastream-recording",
+    "media-source-2",
+    "webrtc",
+    "gamepad",
+    "permissions",
+    "notifications",
+    "screen-wake-lock",
+    "fs",
+    "file-system-access",
+    "geolocation",
+    "FileAPI",
+    "fullscreen",
+    "eyedropper-api",
+    "fetch",
+    "url",
+    "streams",
+    "webidl",
+    "xhr",
+    "encoding",
+    "requestidlecallback",
+    "wai-aria-1.3",
+  ]
+}
+
+///|
+/// Phase 2: 16 topologically layered browser DOM/CSSOM/UI/Canvas/GPU/Media/System
+/// packages, deduplicated against existing `opraying/js` packages.
+pub fn browser_dom_apis() -> Array[HostApi] {
+  [
+    // 1. Geometry
+    api("geometry-1", "DOMPointReadOnly", "Geometry", 2),
+    api("geometry-1", "DOMPoint", "Geometry", 2),
+    api("geometry-1", "DOMRectReadOnly", "Geometry", 2),
+    api("geometry-1", "DOMRect", "Geometry", 2),
+    api("geometry-1", "DOMMatrixReadOnly", "Geometry", 2),
+    api("geometry-1", "DOMMatrix", "Geometry", 2),
+    api("geometry-1", "DOMQuad", "Geometry", 2),
+
+    // 2. Dom (EventTarget/Event/CustomEvent stay in Event; Abort* in Abort; Blob/File in Blob)
+    api("dom", "Node", "Dom", 2),
+    api("dom", "CharacterData", "Dom", 2),
+    api("dom", "Text", "Dom", 2),
+    api("dom", "Comment", "Dom", 2),
+    api("dom", "ProcessingInstruction", "Dom", 2),
+    api("dom", "DocumentType", "Dom", 2),
+    api("dom", "DocumentFragment", "Dom", 2),
+    api("dom", "ShadowRoot", "Dom", 2),
+    api("dom", "Element", "Dom", 2),
+    api("dom", "Attr", "Dom", 2),
+    api("dom", "NamedNodeMap", "Dom", 2),
+    api("dom", "DOMTokenList", "Dom", 2),
+    api("dom", "HTMLCollection", "Dom", 2),
+    api("dom", "NodeList", "Dom", 2),
+    api("dom", "Document", "Dom", 2),
+    api("dom", "AbstractRange", "Dom", 2),
+    api("dom", "StaticRange", "Dom", 2),
+    api("dom", "Range", "Dom", 2),
+    api("selection-api", "Selection", "Dom", 2),
+    api("dom", "MutationObserver", "Dom", 2),
+    api("dom", "MutationRecord", "Dom", 2),
+    api("dom", "TreeWalker", "Dom", 2),
+    api("dom", "NodeIterator", "Dom", 2),
+    api("dom", "NodeFilter", "Dom", 2),
+    api("html", "DOMParser", "Dom", 2),
+    api("FileAPI", "FileList", "Dom", 2),
+
+    // 3. Css
+    api("cssom-1", "CSS", "Css", 2),
+    api("cssom-1", "CSSStyleDeclaration", "Css", 2),
+    api("cssom-1", "StyleSheet", "Css", 2),
+    api("cssom-1", "CSSStyleSheet", "Css", 2),
+    api("cssom-1", "StyleSheetList", "Css", 2),
+    api("cssom-1", "CSSRule", "Css", 2),
+    api("cssom-1", "CSSRuleList", "Css", 2),
+    api("cssom-1", "CSSStyleRule", "Css", 2),
+    api("cssom-1", "MediaList", "Css", 2),
+    api("css-conditional-3", "CSSMediaRule", "Css", 2),
+    api("css-animations-1", "CSSKeyframesRule", "Css", 2),
+    api("css-animations-1", "CSSKeyframeRule", "Css", 2),
+    api("cssom-view-1", "MediaQueryList", "Css", 2),
+    api("cssom-view-1", "MediaQueryListEvent", "Css", 2),
+    api("css-font-loading-3", "FontFace", "Css", 2),
+    api("css-font-loading-3", "FontFaceSet", "Css", 2),
+    api("css-font-loading-3", "FontFaceSetLoadEvent", "Css", 2),
+
+    // 4. UiEvent
+    api("uievents", "UIEvent", "UiEvent", 2),
+    api("uievents", "MouseEvent", "UiEvent", 2),
+    api("pointerevents4", "PointerEvent", "UiEvent", 2),
+    api("uievents", "KeyboardEvent", "UiEvent", 2),
+    api("uievents", "WheelEvent", "UiEvent", 2),
+    api("uievents", "InputEvent", "UiEvent", 2),
+    api("uievents", "FocusEvent", "UiEvent", 2),
+    api("uievents", "CompositionEvent", "UiEvent", 2),
+    api("touch-events", "TouchEvent", "UiEvent", 2),
+    api("touch-events", "Touch", "UiEvent", 2),
+    api("touch-events", "TouchList", "UiEvent", 2),
+    api("clipboard-apis", "ClipboardEvent", "UiEvent", 2),
+    api("html", "DragEvent", "UiEvent", 2),
+    api("html", "DataTransfer", "UiEvent", 2),
+    api("html", "DataTransferItem", "UiEvent", 2),
+    api("html", "DataTransferItemList", "UiEvent", 2),
+    api("html", "SubmitEvent", "UiEvent", 2),
+
+    // 5. Animation
+    api("web-animations-1", "AnimationTimeline", "Animation", 2),
+    api("web-animations-1", "DocumentTimeline", "Animation", 2),
+    api("web-animations-1", "AnimationEffect", "Animation", 2),
+    api("web-animations-1", "KeyframeEffect", "Animation", 2),
+    api("web-animations-1", "Animation", "Animation", 2),
+    api("web-animations-2", "AnimationPlaybackEvent", "Animation", 2),
+
+    // 6. Observer (PerformanceObserver/Entry/EntryList stay in PerformanceObserver)
+    api("resize-observer-1", "ResizeObserver", "Observer", 2),
+    api("resize-observer-1", "ResizeObserverEntry", "Observer", 2),
+    api("resize-observer-1", "ResizeObserverSize", "Observer", 2),
+    api("intersection-observer", "IntersectionObserver", "Observer", 2),
+    api("intersection-observer", "IntersectionObserverEntry", "Observer", 2),
+
+    // 7. Svg
+    api("SVG2", "SVGElement", "Svg", 2),
+    api("SVG2", "SVGGraphicsElement", "Svg", 2),
+    api("SVG2", "SVGGeometryElement", "Svg", 2),
+    api("SVG2", "SVGSVGElement", "Svg", 2),
+    api("svg-paths", "SVGPathElement", "Svg", 2),
+    api("SVG2", "SVGRectElement", "Svg", 2),
+    api("SVG2", "SVGCircleElement", "Svg", 2),
+    api("SVG2", "SVGGElement", "Svg", 2),
+    api("SVG2", "SVGLength", "Svg", 2),
+    api("SVG2", "SVGAnimatedLength", "Svg", 2),
+    api("SVG2", "SVGAnimatedRect", "Svg", 2),
+
+    // 8. Html (FormData stays in Fetch)
+    api("html", "HTMLElement", "Html", 2),
+    api("html", "HTMLDivElement", "Html", 2),
+    api("html", "HTMLSpanElement", "Html", 2),
+    api("html", "HTMLParagraphElement", "Html", 2),
+    api("html", "HTMLHeadingElement", "Html", 2),
+    api("html", "HTMLLIElement", "Html", 2),
+    api("html", "HTMLUListElement", "Html", 2),
+    api("html", "HTMLOListElement", "Html", 2),
+    api("html", "HTMLPreElement", "Html", 2),
+    api("html", "HTMLInputElement", "Html", 2),
+    api("html", "HTMLTextAreaElement", "Html", 2),
+    api("html", "HTMLSelectElement", "Html", 2),
+    api("html", "HTMLOptionElement", "Html", 2),
+    api("html", "HTMLOptionsCollection", "Html", 2),
+    api("html", "HTMLButtonElement", "Html", 2),
+    api("html", "HTMLFormElement", "Html", 2),
+    api("html", "HTMLAnchorElement", "Html", 2),
+    api("html", "HTMLImageElement", "Html", 2),
+    api("html", "HTMLMediaElement", "Html", 2),
+    api("html", "HTMLVideoElement", "Html", 2),
+    api("html", "HTMLAudioElement", "Html", 2),
+    api("html", "HTMLTemplateElement", "Html", 2),
+    api("html", "HTMLSlotElement", "Html", 2),
+    api("html", "HTMLDialogElement", "Html", 2),
+    api("html", "HTMLIFrameElement", "Html", 2),
+    api("html", "HTMLLabelElement", "Html", 2),
+    api("html", "HTMLTableElement", "Html", 2),
+    api("html", "HTMLTableRowElement", "Html", 2),
+    api("html", "HTMLTableCellElement", "Html", 2),
+    api("html", "HTMLStyleElement", "Html", 2),
+    api("html", "HTMLScriptElement", "Html", 2),
+    api("html", "ValidityState", "Html", 2),
+    api("html", "TimeRanges", "Html", 2),
+    api("html", "MediaError", "Html", 2),
+
+    // 9. Canvas
+    api("html", "HTMLCanvasElement", "Canvas", 2),
+    api("html", "OffscreenCanvas", "Canvas", 2),
+    api("html", "CanvasRenderingContext2D", "Canvas", 2),
+    api("html", "OffscreenCanvasRenderingContext2D", "Canvas", 2),
+    api("html", "Path2D", "Canvas", 2),
+    api("html", "ImageData", "Canvas", 2),
+    api("html", "ImageBitmap", "Canvas", 2),
+    api("html", "CanvasGradient", "Canvas", 2),
+    api("html", "CanvasPattern", "Canvas", 2),
+    api("html", "TextMetrics", "Canvas", 2),
+    api("html", "ImageBitmapRenderingContext", "Canvas", 2),
+
+    // 10. Window (Navigator stays in Navigator; Storage stays in Storage)
+    api("html", "Window", "Window", 2),
+    api("html", "Location", "Window", 2),
+    api("html", "History", "Window", 2),
+    api("cssom-view-1", "Screen", "Window", 2),
+    api("cssom-view-1", "VisualViewport", "Window", 2),
+    api("html", "BarProp", "Window", 2),
+    api("html", "CustomElementRegistry", "Window", 2),
+    api("html", "PopStateEvent", "Window", 2),
+    api("html", "HashChangeEvent", "Window", 2),
+    api("html", "StorageEvent", "Window", 2),
+    api("requestidlecallback", "IdleDeadline", "Window", 2),
+
+    // 11. WebGL
+    api("webgl1", "WebGLRenderingContext", "WebGL", 2),
+    api("webgl2", "WebGL2RenderingContext", "WebGL", 2),
+    api("webgl1", "WebGLObject", "WebGL", 2),
+    api("webgl1", "WebGLBuffer", "WebGL", 2),
+    api("webgl1", "WebGLFramebuffer", "WebGL", 2),
+    api("webgl1", "WebGLProgram", "WebGL", 2),
+    api("webgl1", "WebGLRenderbuffer", "WebGL", 2),
+    api("webgl1", "WebGLShader", "WebGL", 2),
+    api("webgl1", "WebGLTexture", "WebGL", 2),
+    api("webgl1", "WebGLUniformLocation", "WebGL", 2),
+    api("webgl2", "WebGLVertexArrayObject", "WebGL", 2),
+    api("webgl1", "WebGLActiveInfo", "WebGL", 2),
+    api("webgl1", "WebGLShaderPrecisionFormat", "WebGL", 2),
+    api("webgl1", "WebGLContextEvent", "WebGL", 2),
+    api("webgl2", "WebGLQuery", "WebGL", 2),
+    api("webgl2", "WebGLSampler", "WebGL", 2),
+    api("webgl2", "WebGLSync", "WebGL", 2),
+    api("webgl2", "WebGLTransformFeedback", "WebGL", 2),
+
+    // 12. WebGPU
+    api("webgpu", "GPU", "WebGPU", 2),
+    api("webgpu", "GPUAdapter", "WebGPU", 2),
+    api("webgpu", "GPUAdapterInfo", "WebGPU", 2),
+    api("webgpu", "GPUDevice", "WebGPU", 2),
+    api("webgpu", "GPUQueue", "WebGPU", 2),
+    api("webgpu", "GPUBuffer", "WebGPU", 2),
+    api("webgpu", "GPUTexture", "WebGPU", 2),
+    api("webgpu", "GPUTextureView", "WebGPU", 2),
+    api("webgpu", "GPUSampler", "WebGPU", 2),
+    api("webgpu", "GPUBindGroup", "WebGPU", 2),
+    api("webgpu", "GPUBindGroupLayout", "WebGPU", 2),
+    api("webgpu", "GPUPipelineLayout", "WebGPU", 2),
+    api("webgpu", "GPUShaderModule", "WebGPU", 2),
+    api("webgpu", "GPURenderPipeline", "WebGPU", 2),
+    api("webgpu", "GPUComputePipeline", "WebGPU", 2),
+    api("webgpu", "GPUCommandEncoder", "WebGPU", 2),
+    api("webgpu", "GPURenderPassEncoder", "WebGPU", 2),
+    api("webgpu", "GPUComputePassEncoder", "WebGPU", 2),
+    api("webgpu", "GPUCommandBuffer", "WebGPU", 2),
+    api("webgpu", "GPUCanvasContext", "WebGPU", 2),
+    api("webgpu", "GPUSupportedLimits", "WebGPU", 2),
+    api("webgpu", "GPUSupportedFeatures", "WebGPU", 2),
+    api("webgpu", "GPUCompilationInfo", "WebGPU", 2),
+    api("webgpu", "GPUCompilationMessage", "WebGPU", 2),
+    api("webgpu", "GPUError", "WebGPU", 2),
+    api("webgpu", "GPUValidationError", "WebGPU", 2),
+    api("webgpu", "GPUOutOfMemoryError", "WebGPU", 2),
+    api("webgpu", "GPUInternalError", "WebGPU", 2),
+    api("webgpu", "GPUUncapturedErrorEvent", "WebGPU", 2),
+    api("webgpu", "GPUBufferUsage", "WebGPU", 2),
+    api("webgpu", "GPUTextureUsage", "WebGPU", 2),
+    api("webgpu", "GPUShaderStage", "WebGPU", 2),
+    api("webgpu", "GPUMapMode", "WebGPU", 2),
+    api("webgpu", "GPUColorWrite", "WebGPU", 2),
+
+    // 13. Media
+    api("mediacapture-streams", "MediaDevices", "Media", 2),
+    api("mediacapture-streams", "MediaStream", "Media", 2),
+    api("mediacapture-streams", "MediaStreamTrack", "Media", 2),
+    api("mediastream-recording", "MediaRecorder", "Media", 2),
+    api("mediastream-recording", "BlobEvent", "Media", 2),
+    api("media-source-2", "MediaSource", "Media", 2),
+    api("media-source-2", "SourceBuffer", "Media", 2),
+    api("media-source-2", "SourceBufferList", "Media", 2),
+    api("webrtc", "RTCPeerConnection", "Media", 2),
+    api("webrtc", "RTCDataChannel", "Media", 2),
+    api("webrtc", "RTCSessionDescription", "Media", 2),
+    api("webrtc", "RTCIceCandidate", "Media", 2),
+
+    // 14. WebAudio
+    api("webaudio-1.1", "BaseAudioContext", "WebAudio", 2),
+    api("webaudio-1.1", "AudioContext", "WebAudio", 2),
+    api("webaudio-1.1", "OfflineAudioContext", "WebAudio", 2),
+    api("webaudio-1.1", "AudioNode", "WebAudio", 2),
+    api("webaudio-1.1", "AudioScheduledSourceNode", "WebAudio", 2),
+    api("webaudio-1.1", "AudioDestinationNode", "WebAudio", 2),
+    api("webaudio-1.1", "AudioParam", "WebAudio", 2),
+    api("webaudio-1.1", "AudioBuffer", "WebAudio", 2),
+    api("webaudio-1.1", "AudioBufferSourceNode", "WebAudio", 2),
+    api("webaudio-1.1", "GainNode", "WebAudio", 2),
+    api("webaudio-1.1", "OscillatorNode", "WebAudio", 2),
+    api("webaudio-1.1", "BiquadFilterNode", "WebAudio", 2),
+    api("webaudio-1.1", "AnalyserNode", "WebAudio", 2),
+    api("webaudio-1.1", "DynamicsCompressorNode", "WebAudio", 2),
+    api("webaudio-1.1", "DelayNode", "WebAudio", 2),
+    api("webaudio-1.1", "StereoPannerNode", "WebAudio", 2),
+    api("webaudio-1.1", "ConvolverNode", "WebAudio", 2),
+    api("webaudio-1.1", "AudioListener", "WebAudio", 2),
+    api("webaudio-1.1", "MediaStreamAudioSourceNode", "WebAudio", 2),
+    api("webaudio-1.1", "MediaElementAudioSourceNode", "WebAudio", 2),
+
+    // 15. Gamepad
+    api("gamepad", "Gamepad", "Gamepad", 2),
+    api("gamepad", "GamepadButton", "Gamepad", 2),
+    api("gamepad", "GamepadEvent", "Gamepad", 2),
+
+    // 16. BrowserSystem (Permissions/PermissionStatus in Permissions; FileSystem* in StorageManager)
+    api("clipboard-apis", "Clipboard", "BrowserSystem", 2),
+    api("clipboard-apis", "ClipboardItem", "BrowserSystem", 2),
+    api("notifications", "Notification", "BrowserSystem", 2),
+    api("screen-wake-lock", "WakeLock", "BrowserSystem", 2),
+    api("screen-wake-lock", "WakeLockSentinel", "BrowserSystem", 2),
+    api("geolocation", "Geolocation", "BrowserSystem", 2),
+    api("geolocation", "GeolocationPosition", "BrowserSystem", 2),
+    api("geolocation", "GeolocationCoordinates", "BrowserSystem", 2),
+    api("geolocation", "GeolocationPositionError", "BrowserSystem", 2),
+    api("eyedropper-api", "EyeDropper", "BrowserSystem", 2),
+    api("FileAPI", "FileReader", "BrowserSystem", 2),
+  ]
+}
+
+///|
+/// Legacy non-standard globals that the translator must never emit.
+pub fn forbidden() -> Array[String] {
+  ["ActiveXObject", "DocumentAll"]
 }
 
 ///|
@@ -375,6 +749,7 @@ pub fn phase2_packages() -> Array[String] {
     }
   }
   add(browser_non_dom())
+  add(browser_dom_apis())
   add(node_apis())
   out
 }
@@ -386,6 +761,9 @@ pub fn all_host_apis() -> Array[HostApi] {
     out.push(x)
   }
   for x in browser_non_dom() {
+    out.push(x)
+  }
+  for x in browser_dom_apis() {
     out.push(x)
   }
   for x in node_apis() {

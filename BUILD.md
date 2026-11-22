@@ -16,7 +16,7 @@ The default target is `js` (`moon.mod` `preferred_target`). Pass `--target js` a
 | # | Situation | Command | Measured wall (this machine) |
 | --- | --- | --- | --- |
 | R1 | Inner loop (one package) | `./scripts/js-build.sh generate <Pkg> --with-deps` then `./scripts/js-build.sh check` | **~0.23–0.29s** |
-| R2 | Regenerate all 78 packages | `./scripts/js-build.sh generate -j 8` then `./scripts/js-build.sh check` | **~0.29s** stamp-hit / **~0.26s** `--force` |
+| R2 | Regenerate all 94 packages | `./scripts/js-build.sh generate -j 8` then `./scripts/js-build.sh check` | **~0.29s** stamp-hit / **~0.26s** `--force` |
 | R3 | Whole-module 0-warning check (1 moon process) | `./scripts/js-build.sh check` | **~0.11s** warm (named subset: **~0.06s**) |
 | R4 | Package tests (`JsRuntime`, `JsTools`, generated test pkgs) | `./scripts/js-build.sh test` | **~4.9s** (291 tests) |
 | R5 | Tree invariants (+ feature-guard lint) | `./scripts/check-tree.sh` (`./scripts/check-feature-guards.sh`) | ~0.3s (~0.4s) |

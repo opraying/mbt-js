@@ -1,0 +1,88 @@
+{
+  "spec": {
+    "title": "DOM Sample",
+    "url": "https://dom.spec.whatwg.org/"
+  },
+  "idlparsed": {
+    "idlNames": {
+      "ParentNode": {
+        "type": "interface mixin",
+        "name": "ParentNode",
+        "members": [
+          {
+            "type": "attribute",
+            "name": "childElementCount",
+            "readonly": true,
+            "idlType": { "idlType": "unsigned long", "nullable": false, "generic": "", "union": false }
+          },
+          {
+            "type": "operation",
+            "name": "querySelector",
+            "idlType": { "idlType": "Element", "nullable": true, "generic": "", "union": false },
+            "arguments": [
+              {
+                "name": "selectors",
+                "optional": false,
+                "idlType": { "idlType": "DOMString", "nullable": false, "generic": "", "union": false }
+              }
+            ]
+          }
+        ]
+      },
+      "Node": {
+        "type": "interface",
+        "name": "Node",
+        "inheritance": "EventTarget",
+        "members": [
+          {
+            "type": "attribute",
+            "name": "nodeName",
+            "readonly": true,
+            "idlType": { "idlType": "DOMString", "nullable": false, "generic": "", "union": false }
+          }
+        ]
+      },
+      "Element": {
+        "type": "interface",
+        "name": "Element",
+        "inheritance": "Node",
+        "members": [
+          {
+            "type": "attribute",
+            "name": "tagName",
+            "readonly": true,
+            "idlType": { "idlType": "DOMString", "nullable": false, "generic": "", "union": false }
+          }
+        ]
+      },
+      "EventTarget": {
+        "type": "interface",
+        "name": "EventTarget",
+        "inheritance": null,
+        "members": []
+      }
+    },
+    "idlExtendedNames": {
+      "Element": [
+        {
+          "type": "includes",
+          "target": "Element",
+          "includes": "ParentNode"
+        },
+        {
+          "type": "interface",
+          "name": "Element",
+          "partial": true,
+          "members": [
+            {
+              "type": "attribute",
+              "name": "id",
+              "readonly": false,
+              "idlType": { "idlType": "DOMString", "nullable": false, "generic": "", "union": false }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -21,10 +21,11 @@ echo "==> 2. package tests (JsRuntime, JsTools, generated)"
 echo "==> 3. whole-module 0-warning check (one moon process)"
 ./scripts/js-build.sh check
 
-echo "==> 4. examples (hello, counter --smoke, showcase)"
+echo "==> 4. examples (hello, counter --smoke, showcase, habits)"
 moon run examples/hello --target js
 moon run examples/counter --target js -- --smoke
 moon run examples/showcase --target js
+moon run examples/habits --target js -- --run
 
 echo "==> 5. feature-detection guards (non-baseline packages)"
 ./scripts/check-feature-guards.sh

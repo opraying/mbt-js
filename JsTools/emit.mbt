@@ -52,6 +52,15 @@ fn js_args_list(ps : Array[IrParam]) -> String {
 }
 
 ///|
+fn js_call_args_list(ps : Array[IrParam]) -> String {
+  if ps.is_empty() {
+    ""
+  } else {
+    ps.map(fn(p) { if p.variadic { "...\{p.name}" } else { p.name } }).join(", ")
+  }
+}
+
+///|
 fn ffi_decl_args(ps : Array[IrParam], prefix : String) -> String {
   let chunks : Array[String] = []
   if prefix != "" {
@@ -81,10 +90,10 @@ fn dict_call_args(ps : Array[IrParam]) -> String {
       }
     } else if p.js_prop != "" {
       let ty = mbt_type_for_param(p.ty)
-      if ty == "@JsRuntime.Any" || is_fixed_array_seq_ty(ty) {
-        chunks.push(to_ffi_expr(p))
+      if ty == "@JsRuntime.Any" {
+        chunks.push(p.name)
       } else {
-        chunks.push("@JsRuntime.any(\{p.name})")
+        chunks.push("@JsRuntime.any(\{to_ffi_expr(p)})")
       }
     } else {
       chunks.push(to_ffi_expr(p))
@@ -185,14 +194,14 @@ fn omit_last_optional_js(recv : String, mem_name : String, ps : Array[IrParam]) 
     "(\{ps[0].name} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{ps[0].name}))"
   } else if ps.length() >= 2 && ps[ps.length() - 1].optional {
     let last = ps[ps.length() - 1].name
-    let head = js_args_list(positional_head(ps))
+    let head = js_call_args_list(positional_head(ps))
     if head == "" {
       "(\{last} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{last}))"
     } else {
       "(\{last} == null ? \{recv}.\{mem_name}(\{head}) : \{recv}.\{mem_name}(\{head}, \{last}))"
     }
   } else {
-    "\{recv}.\{mem_name}(\{js_args_list(ps)})"
+    "\{recv}.\{mem_name}(\{js_call_args_list(ps)})"
   }
 }
 
@@ -482,9 +491,26 @@ fn next_name_suffix(
 ) -> String {
   match seen.get(base) {
     None => {
+      if used.get(base) is None {
+        seen.set(base, ps)
+        used.set(base, true)
+        return ""
+      }
+      let mut s = "_op"
+      if ps.length() > 0 {
+        s = "_with_" + ps[0].name
+      }
+      let mut k = 0
+      while used.get(base + s) is Some(_) && k < ps.length() {
+        s = s + "_" + ps[k].name
+        k += 1
+      }
+      while used.get(base + s) is Some(_) {
+        s = s + "_alt"
+      }
       seen.set(base, ps)
-      used.set(base, true)
-      ""
+      used.set(base + s, true)
+      s
     }
     Some(first) => {
       let i = params_differ_at(first, ps)
@@ -500,8 +526,21 @@ fn next_name_suffix(
           "_with_" + ps[i].name
         }
       }
-      if used.get(base + suffix) is Some(_) && i < ps.length() {
-        suffix = suffix + "_" + ps[i].name
+      let mut j = i
+      while used.get(base + suffix) is Some(_) && j < ps.length() {
+        suffix = suffix + "_" + ps[j].name
+        j += 1
+      }
+      if used.get(base + suffix) is Some(_) {
+        for p in ps {
+          if used.get(base + suffix) is None {
+            break
+          }
+          suffix = suffix + "_" + p.name
+        }
+      }
+      while used.get(base + suffix) is Some(_) {
+        suffix = suffix + "_ext"
       }
       used.set(base + suffix, true)
       suffix
@@ -517,7 +556,10 @@ fn instance_names(iface : IrIface) -> Map[String, Bool] {
   let out : Map[String, Bool] = Map([])
   for mem in iface.members {
     match mem.kind {
-      Method | Getter => out.set(renamed_snake(iface.pkg, mem.name), true)
+      Method | Getter | IndexedGetter =>
+        if mem.name != "" {
+          out.set(renamed_snake(iface.pkg, mem.name), true)
+        }
       _ => ()
     }
   }
@@ -549,7 +591,7 @@ fn member_raises(iface : IrIface, mem : IrMember) -> Bool {
   ignore(iface)
   match mem.kind {
     Method | StaticMethod => true
-    Constructor | Getter | Setter | Attribute | Constant | Iterable => false
+    Constructor | Getter | Setter | Attribute | Constant | Iterable | IndexedGetter => false
   }
 }
 
@@ -649,7 +691,8 @@ fn emit_namespace_fn(
   let use_mod = js_mod != ""
   let is_cp_promisify = iface.pkg == "NodeChildProcess" &&
     (mem.name == "exec" || mem.name == "execFile")
-  let sym = ffi_sym(iface.pkg, iface.name, fname)
+  let ns_sym_iface = if iface.name == "navigator" { "ns_" + iface.name } else { iface.name }
+  let sym = ffi_sym(iface.pkg, ns_sym_iface, fname)
   let decl_prefix = if is_cp_promisify {
     "__m : @JsRuntime.Any, __u : @JsRuntime.Any"
   } else if use_mod {
@@ -786,7 +829,7 @@ fn emit_namespace_fn(
       buf.write_string("  #| \{js_params} => {\n")
       emit_js_omit_tail(
         buf,
-        js_args_list(ps),
+        js_call_args_list(ps),
         js_coerce("\{js_ns_recv}.\{mem.name}(...__a)", mem.ret.mbt),
       )
       buf.write_string("  #| }\n\n")
@@ -850,7 +893,8 @@ fn emit_namespace_getter(
   let js_mod = read_config(iface.pkg).js_module
   let use_mod = js_mod != ""
   let js_ns = js_host_name(iface)
-  let sym = ffi_sym(iface.pkg, iface.name, "get_" + fname)
+  let ns_sym_iface = if iface.name == "navigator" { "ns_" + iface.name } else { iface.name }
+  let sym = ffi_sym(iface.pkg, ns_sym_iface, "get_" + fname)
   let host = if use_mod {
     let recv = if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
       "__m.\{js_ns}"
@@ -899,7 +943,8 @@ fn emit_global_fn(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit 
   let js_name = mem.name
   let inner = promise_inner(mem.ret.mbt)
   let ffi_ret = ret
-  let sym = ffi_sym(iface.pkg, iface.name, fname)
+  let ns_sym_iface = if iface.name == "navigator" { "ns_" + iface.name } else { iface.name }
+  let sym = ffi_sym(iface.pkg, ns_sym_iface, fname)
   let decl = ffi_decl_args(ps, "")
   buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{ffi_ret_ty(ffi_ret)} =\n  #| ")
   let call = if ps.is_empty() { "\{js_name}()" } else { "\{js_name}(\{js_args_list(ps)})" }
@@ -1077,7 +1122,7 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
       buf.write_string("  #| (\{js_params}) => {\n")
       emit_js_omit_tail(
         buf,
-        js_args,
+        js_call_args_list(ps),
         "\{js_ctor_head(js_name)}(...__a)",
       )
       buf.write_string("  #| }\n\n")
@@ -1088,7 +1133,7 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
           "  #| (\{js_params}) => (\{a0} == null ? \{js_ctor_call(js_name, "")} : \{js_ctor_call(js_name, a0)})\n\n",
         )
       } else {
-        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, a0)}\n\n")
+        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_call_args_list(ps))}\n\n")
       }
     } else if ps.length() == 2 {
       let a0 = ps[0].name
@@ -1099,10 +1144,10 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
           "  #| (\{js_params}) => (\{a1} == null ? \{js_ctor_call(js_name, a0)} : \{js_ctor_call(js_name, "\{a0}, \{a1}")})\n\n",
         )
       } else {
-        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, "\{a0}, \{a1}")}\n\n")
+        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_call_args_list(ps))}\n\n")
       }
     } else {
-      buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_args)}\n\n")
+      buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_call_args_list(ps))}\n\n")
     }
     let moon_args = moon_args_list(ps, "")
     buf.write_string(
@@ -1163,7 +1208,7 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     "(\{ps[0].name} == null ? \{js_target}.\{mem.name}() : \{js_target}.\{mem.name}(\{ps[0].name}))"
   } else if ps.length() >= 2 && ps[ps.length() - 1].optional {
     let last = ps[ps.length() - 1].name
-    let head = js_args_list(positional_head(ps))
+    let head = js_call_args_list(positional_head(ps))
     if head == "" {
       "(\{last} == null ? \{js_target}.\{mem.name}() : \{js_target}.\{mem.name}(\{last}))"
     } else {
@@ -1172,7 +1217,7 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
   } else if ps.is_empty() {
     "\{js_target}.\{mem.name}()"
   } else {
-    "\{js_target}.\{mem.name}(\{js_args_list(ps)})"
+    "\{js_target}.\{mem.name}(\{js_call_args_list(ps)})"
   }
   buf.write_string(
     "///|\nextern \"js\" fn \{sym}(\{ffi_params}) -> \{ffi_ret_ty(ret)} =\n",
@@ -1188,7 +1233,7 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     buf.write_string("  #| \{js_params} => {\n")
     emit_js_omit_tail(
       buf,
-      js_args_list(ps),
+      js_call_args_list(ps),
       js_coerce("\{js_target}.\{mem.name}(...__a)", mem.ret.mbt),
     )
     buf.write_string("  #| }\n\n")
@@ -1243,9 +1288,43 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
 }
 
 ///|
-fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+fn emit_indexed_getter(
+  buf : StringBuilder,
+  iface : IrIface,
+  mem : IrMember,
+  fname : String,
+  emit_alias : Bool,
+) -> Unit {
   let tn = iface_mbt(iface)
-  let snake = renamed_snake(iface.pkg, mem.name)
+  let sym = ffi_sym(iface.pkg, iface.name, "idx_" + fname)
+  let ret = mbt_return_type(mem.ret)
+  let recv = "\{iface.name.to_lower()}_self"
+  let p0 = mem.params[0]
+  let js_body = if mem.name == "" {
+    "(\{recv}, \{p0.name}) => \{js_coerce("\{recv}[\{p0.name}]", mem.ret.mbt)}"
+  } else {
+    "(\{recv}, \{p0.name}) => \{js_coerce("\{recv}.\{mem.name}(\{p0.name})", mem.ret.mbt)}"
+  }
+  buf.write_string(
+    "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, \{p0.name} : Int) -> \{ffi_ret_ty(ret)} =\n  #| \{js_body}\n\n",
+  )
+  let doc = if mem.name == "" {
+    doc_block("Indexed access on `\{iface.name}`.", iface_docs_url(iface))
+  } else {
+    method_doc(iface, mem)
+  }
+  buf.write_string(doc)
+  if emit_alias {
+    buf.write_string("#alias(\"_[_]\")\n")
+  }
+  buf.write_string(
+    "pub fn \{tn}::\{fname}(self : \{tn}, \{p0.name} : Int) -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}(self, \{p0.name})", ret)}\n}\n\n",
+  )
+}
+
+///|
+fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember, snake : String) -> Unit {
+  let tn = iface_mbt(iface)
   let ret = mbt_return_type(mem.ret)
   let js_mod = read_config(iface.pkg).js_module
   let use_mod = js_mod != ""
@@ -1269,9 +1348,8 @@ fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
 }
 
 ///|
-fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember, snake : String) -> Unit {
   let tn = iface_mbt(iface)
-  let snake = renamed_snake(iface.pkg, mem.name)
   let sym = ffi_sym(iface.pkg, iface.name, "get_" + snake)
   let ret = mbt_return_type(mem.ret)
   let recv = "\{iface.name.to_lower()}_self"
@@ -1295,17 +1373,16 @@ fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
 }
 
 ///|
-fn emit_setter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+fn emit_setter(buf : StringBuilder, iface : IrIface, mem : IrMember, fn_name : String) -> Unit {
   let tn = iface_mbt(iface)
-  let snake = renamed_snake(iface.pkg, mem.name)
-  let sym = ffi_sym(iface.pkg, iface.name, "set_" + snake)
+  let sym = ffi_sym(iface.pkg, iface.name, fn_name)
   let ty = mbt_type_for_param(mem.params[0].ty)
   let recv = "\{iface.name.to_lower()}_self"
   buf.write_string(
     "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : \{ty}) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
   )
   buf.write_string(
-    "\{setter_doc(iface, mem)}pub fn \{tn}::set_\{snake}(self : \{tn}, value : \{as_pub_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty)})\n}\n\n",
+    "\{setter_doc(iface, mem)}pub fn \{tn}::\{fn_name}(self : \{tn}, value : \{as_pub_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty)})\n}\n\n",
   )
 }
 
@@ -1360,10 +1437,25 @@ fn namespace_fn_prefix(iface : IrIface, ns_count : Int) -> String {
 }
 
 ///|
+fn alloc_unique_member_name(base : String, pub_used : Map[String, Bool]) -> String {
+  if pub_used.get(base) is None {
+    pub_used.set(base, true)
+    return base
+  }
+  let mut cand = base + "_prop"
+  while pub_used.get(cand) is Some(_) {
+    cand = cand + "_ext"
+  }
+  pub_used.set(cand, true)
+  cand
+}
+
+///|
 pub fn emit_package_sources(res : IrPackage) -> String {
   let buf = StringBuilder()
   buf.write_string("// Generated by JsTools. Do not edit.\n\n")
   let cfg = read_config(res.name)
+  let is_dom = pkg_rank(res.name) > 0
   emit_is_traits(buf, res)
   let ns_count = namespace_count(res)
   let sorted = res.ifaces.copy()
@@ -1394,7 +1486,18 @@ pub fn emit_package_sources(res : IrPackage) -> String {
         emit_iface_type(buf, iface)
         let pub_seen : Map[String, Array[IrParam]] = Map([])
         let pub_used : Map[String, Bool] = Map([])
+        if is_dom {
+          pub_used.set("as_any", true)
+          if cast_ctor_expr(iface) != "" && !has_member_named(iface, "cast") {
+            pub_used.set("cast", true)
+          }
+          for t in upcast_targets(iface) {
+            let (anc, _) = t
+            pub_used.set("as_" + to_snake_case(mbt_type_name(anc)), true)
+          }
+        }
         let inst = instance_names(iface)
+        let mut emitted_idx_alias = false
         for mem in iface.members {
           if config_skips(cfg, mem.name) || member_skipped(mem) {
             emit_skip_comment(buf, iface.name, mem.name, member_skip_reason(cfg, mem))
@@ -1414,10 +1517,44 @@ pub fn emit_package_sources(res : IrPackage) -> String {
               )
               emit_method(buf, iface, mem, suf)
             }
-            Getter => emit_getter(buf, iface, mem)
-            Setter => emit_setter(buf, iface, mem)
-            Constant => emit_constant(buf, iface, mem)
-            Iterable => emit_iterable(buf, iface, mem)
+            IndexedGetter => {
+              let base = if mem.name == "" {
+                "item"
+              } else {
+                renamed_snake(iface.pkg, mem.name)
+              }
+              let fname = alloc_unique_member_name(base, pub_used)
+              emit_indexed_getter(buf, iface, mem, fname, !emitted_idx_alias)
+              emitted_idx_alias = true
+            }
+            Getter => {
+              let base = renamed_snake(iface.pkg, mem.name)
+              let fname = if is_dom {
+                alloc_unique_member_name(base, pub_used)
+              } else {
+                base
+              }
+              emit_getter(buf, iface, mem, fname)
+            }
+            Setter => {
+              let base = "set_" + renamed_snake(iface.pkg, mem.name)
+              let fname = if is_dom {
+                alloc_unique_member_name(base, pub_used)
+              } else {
+                base
+              }
+              emit_setter(buf, iface, mem, fname)
+            }
+            Constant => {
+              let base = renamed_snake(iface.pkg, mem.name)
+              let fname = if is_dom {
+                alloc_unique_member_name(base, pub_used)
+              } else {
+                base
+              }
+              emit_constant(buf, iface, mem, fname)
+            }
+            Iterable => emit_iterable(buf, iface, mem, pub_used)
             Attribute => ()
           }
         }
@@ -1535,7 +1672,7 @@ pub fn type_imports(res : IrPackage) -> Array[String] {
   }
   let out : Array[String] = []
   for k, _ in imports {
-    if k != res.name && k != "JsRuntime" {
+    if k != res.name && k != "JsRuntime" && can_import_pkg(res.name, k) {
       out.push(k)
     }
   }

@@ -38,6 +38,12 @@ fn type_import_closure(pkg : String, seen : Map[String, Bool]) -> Unit {
 ///|
 /// May `cur` import `anc_pkg` for an upcast without creating a cycle?
 fn upcast_import_ok(cur : String, anc_pkg : String) -> Bool {
+  if pkg_rank(cur) > 0 {
+    return can_import_pkg(cur, anc_pkg)
+  }
+  if pkg_rank(anc_pkg) > 0 {
+    return false
+  }
   let seen : Map[String, Bool] = Map([])
   type_import_closure(anc_pkg, seen)
   seen.get(cur) is None
@@ -205,7 +211,12 @@ fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
 }
 
 ///|
-fn emit_iterable(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+fn emit_iterable(
+  buf : StringBuilder,
+  iface : IrIface,
+  mem : IrMember,
+  pub_used : Map[String, Bool],
+) -> Unit {
   let tn = iface_mbt(iface)
   let v = as_pub_ty(mbt_return_type(mem.ret))
   if v.contains("FixedArray") || v.contains("Array[") || v == "Bytes" || v == "Int64" {
@@ -215,16 +226,18 @@ fn emit_iterable(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
   let url = iface_docs_url(iface)
   if mem.params.length() == 1 {
     let k = as_pub_ty(mbt_type_for_param(mem.params[0].ty))
-    if has_member_named(iface, "iter2") {
+    if pub_used.get("iter2") is Some(_) || has_member_named(iface, "iter2") {
       return
     }
+    pub_used.set("iter2", true)
     buf.write_string(
       "\{doc_block("Iterates the `[key, value]` entries of this `\{js_display(iface)}` (its JS iterator, lazily).", url)}pub fn \{tn}::iter2(self : \{tn}) -> Iter2[\{k}, \{v}] {\n  @JsRuntime.iter2_of(self.as_any())\n}\n\n",
     )
   } else {
-    if has_member_named(iface, "iter") {
+    if pub_used.get("iter") is Some(_) || has_member_named(iface, "iter") {
       return
     }
+    pub_used.set("iter", true)
     buf.write_string(
       "\{doc_block("Iterates the values of this `\{js_display(iface)}` (its JS iterator, lazily).", url)}pub fn \{tn}::iter(self : \{tn}) -> Iter[\{v}] {\n  @JsRuntime.iter_of(self.as_any())\n}\n\n",
     )

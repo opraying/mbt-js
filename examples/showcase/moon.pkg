@@ -2,12 +2,21 @@ import {
   "moonbitlang/async",
   "opraying/js/JsRuntime",
   "opraying/js/Abort",
+  "opraying/js/Canvas",
   "opraying/js/Crypto",
+  "opraying/js/Css",
+  "opraying/js/Dom",
   "opraying/js/Encoding",
   "opraying/js/Fetch",
+  "opraying/js/Geometry",
   "opraying/js/IndexedDB",
   "opraying/js/NodeFs",
   "opraying/js/Streams",
+  "opraying/js/UiEvent",
+  "opraying/js/WebAudio",
+  "opraying/js/WebGL",
+  "opraying/js/WebGPU",
+  "opraying/js/Window",
 }
 
 pkgtype(kind: "executable")

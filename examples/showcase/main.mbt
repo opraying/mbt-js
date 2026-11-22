@@ -77,8 +77,10 @@ async fn tour() -> Unit raise @JsRuntime.JsError {
   }
   println("abort: \{aborted}")
 
-  // feature detection: one present, one absent API on this host
-  println("feature: NodeFs.is_available=\{@NodeFs.is_available()} IndexedDB.is_available=\{@IndexedDB.is_available()}")
+  // feature detection: present vs absent APIs on this host
+  println(
+    "feature: NodeFs=\{@NodeFs.is_available()} IndexedDB=\{@IndexedDB.is_available()} has_raf=\{@JsRuntime.has_animation_frame()} Geometry=\{@Geometry.is_available()} Dom=\{@Dom.is_available()} Css=\{@Css.is_available()} UiEvent=\{@UiEvent.is_available()} Canvas=\{@Canvas.is_available()} Window=\{@Window.is_available()} WebGL=\{@WebGL.is_available()} WebGPU=\{@WebGPU.is_available()} WebAudio=\{@WebAudio.is_available()}",
+  )
   if !@IndexedDB.is_available() {
     let e = try {
       ignore(@IndexedDB.open("showcase"))
@@ -87,6 +89,15 @@ async fn tour() -> Unit raise @JsRuntime.JsError {
       e => describe(e)
     }
     println("feature: IndexedDB.open -> \{e}")
+  }
+  if !@Dom.is_available() {
+    let e = try {
+      ignore(@Dom.Document::new())
+      "opened"
+    } catch {
+      e => describe(e)
+    }
+    println("feature: Dom.Document::new -> \{e}")
   }
 }
 

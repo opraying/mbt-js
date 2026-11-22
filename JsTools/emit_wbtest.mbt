@@ -951,6 +951,46 @@ test "WEB-03: node module cache emits single require and new surfaces" {
   assert_true(f.contains("pub async fn fetch_request("))
   assert_true(f.contains("integrity? : String"))
   let err = emit_package_sources(resolve_package(w, "Error"))
-  assert_true(err.contains("cause? : @JsRuntime.Any"))
-  assert_true(err.contains("pub fn ErrorObject::stack("))
+  if !err.contains("cause? : @JsRuntime.Any") {
+    fail("expected Error cause?")
+  }
+  if !err.contains("pub fn ErrorObject::stack(") {
+    fail("expected ErrorObject::stack")
+  }
+}
+
+///|
+test "browser DOM emits Is<Type>, as_<anc>, T::cast, nullable identity_option, and feature guards" {
+  let w = wb_world_from_file("JsTools/testdata/dom_sample.json")
+  let pkg = resolve_package(w, "Dom")
+  let src = emit_package_sources(pkg)
+  assert_true(src.contains("pub(open) trait IsNode"))
+  assert_true(src.contains("pub fn Element::as_node("))
+  assert_true(src.contains("pub fn Element::cast("))
+  assert_true(src.contains("@JsRuntime.identity_option("))
+  assert_true(src.contains("pub fn is_available() -> Bool"))
+}
+
+///|
+test "browser DOM mutable byte buffers use FixedArray[Byte]" {
+  let w = build_ir_world()
+  let canvas_src = emit_package_sources(resolve_package(w, "Canvas"))
+  assert_true(canvas_src.contains("pub fn ImageData::data(self : ImageData) -> FixedArray[Byte]"))
+  let gl_src = emit_package_sources(resolve_package(w, "WebGL"))
+  assert_true(gl_src.contains("pixels : FixedArray[Byte]"))
+  let gpu_src = emit_package_sources(resolve_package(w, "WebGPU"))
+  assert_true(gpu_src.contains("pub fn GPUBuffer::get_mapped_range("))
+  assert_true(gpu_src.contains("-> FixedArray[Byte]"))
+  let audio_src = emit_package_sources(resolve_package(w, "WebAudio"))
+  assert_true(audio_src.contains("pub fn AnalyserNode::get_byte_frequency_data(self : AnalyserNode, array : FixedArray[Byte])"))
+}
+
+///|
+test "browser DOM indexables emit #alias(\"_[_]\") and iterables emit iter" {
+  let w = build_ir_world()
+  let dom_src = emit_package_sources(resolve_package(w, "Dom"))
+  assert_true(dom_src.contains("#alias(\"_[_]\")"))
+  assert_true(dom_src.contains("pub fn NodeList::iter(self : NodeList) -> Iter[Node]"))
+  assert_true(dom_src.contains("pub fn DOMTokenList::iter(self : DOMTokenList) -> Iter[String]"))
+  assert_true(dom_src.contains("pub fn Node::as_event_target(self : Node) -> @Event.EventTarget"))
 }

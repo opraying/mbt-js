@@ -26,7 +26,8 @@ fn has_pkg(xs : Array[String], p : String) -> Bool {
 ///|
 fn specs_for_package(target_pkg : String) -> Array[String] {
   let out : Array[String] = []
-  for api in phase1() {
+  let apis = if pkg_rank(target_pkg) > 0 { browser_dom_apis() } else { phase1() }
+  for api in apis {
     if pkg(api) == target_pkg {
       let s = spec(api)
       let mut seen = false
@@ -87,6 +88,14 @@ fn stamp_input_paths(target_pkg : String) -> Array[String] {
     let p = spec_json_path(s)
     if p != "" {
       paths.push(p)
+    }
+  }
+  if pkg_rank(target_pkg) > 0 {
+    for extra in ["dom", "html", "cssom-view-1", "fullscreen", "pointerevents4"] {
+      let p = spec_json_path(extra)
+      if p != "" && !has_pkg(paths, p) {
+        paths.push(p)
+      }
     }
   }
   paths.push("JsTools/allowlist.mbt")

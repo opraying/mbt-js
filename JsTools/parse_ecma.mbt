@@ -124,6 +124,7 @@ fn member_from_ecma(json : Json, iface_name : String) -> Result[IrMember, String
                             name: f.name,
                             ty: f.ty,
                             optional: f.optional,
+                            variadic: f.variadic,
                             js_prop: f.js_prop,
                             dict_group: group,
                           },

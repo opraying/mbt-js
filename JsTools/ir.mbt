@@ -28,23 +28,29 @@ pub(all) struct IrParam {
   name : String
   ty : IrType
   optional : Bool
+  variadic : Bool
   js_prop : String
   dict_group : Int
 }
 
 ///|
 pub fn ir_param(name : String, ty : IrType, optional : Bool) -> IrParam {
-  { name, ty, optional, js_prop: "", dict_group: 0 }
+  { name, ty, optional, variadic: false, js_prop: "", dict_group: 0 }
+}
+
+///|
+pub fn ir_variadic_param(name : String, ty : IrType) -> IrParam {
+  { name, ty, optional: false, variadic: true, js_prop: "", dict_group: 0 }
 }
 
 ///|
 pub fn ir_dict_param(js_name : String, ty : IrType) -> IrParam {
-  { name: escape_mbt_ident(js_name), ty, optional: true, js_prop: js_name, dict_group: 1 }
+  { name: escape_mbt_ident(js_name), ty, optional: true, variadic: false, js_prop: js_name, dict_group: 1 }
 }
 
 ///|
 pub fn ir_req_dict_param(js_name : String, ty : IrType) -> IrParam {
-  { name: escape_mbt_ident(js_name), ty, optional: false, js_prop: js_name, dict_group: 1 }
+  { name: escape_mbt_ident(js_name), ty, optional: false, variadic: false, js_prop: js_name, dict_group: 1 }
 }
 
 ///|
@@ -75,6 +81,7 @@ pub fn uniquify_param_names(ps : Array[IrParam]) -> Array[IrParam] {
         name: n,
         ty: p.ty,
         optional: p.optional,
+        variadic: p.variadic,
         js_prop: p.js_prop,
         dict_group: p.dict_group,
       },
@@ -95,6 +102,7 @@ pub(all) enum IrMemberKind {
   /// `iterable<V>` / `setlike<V>` (no params) or `iterable<K, V>` /
   /// `maplike<K, V>` (`params[0]` carries K); `ret` carries V.
   Iterable
+  IndexedGetter
 }
 
 ///|
@@ -114,7 +122,7 @@ pub fn member_skipped(m : IrMember) -> Bool {
   }
   match m.kind {
     Getter | Setter | Attribute | Constant => m.ret.ir_skipped()
-    Method | StaticMethod | Constructor | Iterable =>
+    Method | StaticMethod | Constructor | Iterable | IndexedGetter =>
       m.ret.ir_skipped() || has_skipped_param(m.params)
   }
 }

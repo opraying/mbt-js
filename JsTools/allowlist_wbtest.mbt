@@ -28,22 +28,48 @@ test "phase1 has fetch and AbortController" {
 }
 
 ///|
-test "forbidden includes the document tree" {
-  assert_true(is_forbidden("Document"))
-  assert_true(is_forbidden("HTMLElement"))
-  assert_true(is_forbidden("Window"))
+test "forbidden keeps legacy non-standard globals and allows browser DOM packages" {
+  assert_true(is_forbidden("ActiveXObject"))
+  assert_true(is_forbidden("DocumentAll"))
+  assert_false(is_forbidden("Document"))
+  assert_false(is_forbidden("HTMLElement"))
+  assert_false(is_forbidden("Window"))
   assert_false(is_forbidden("AbortController"))
   assert_false(is_forbidden("Request"))
 }
 
 ///|
-test "phase1 packages do not include Node or DOM" {
+test "phase1 packages do not include Node or browser DOM" {
   let pkgs = phase1_packages()
   assert_true(has(pkgs, "Fetch"))
   assert_true(has(pkgs, "Url"))
   assert_true(has(pkgs, "Streams"))
   assert_false(has(pkgs, "NodeFs"))
   assert_false(has(pkgs, "IndexedDB"))
+  assert_false(has(pkgs, "Dom"))
+  assert_false(has(pkgs, "Canvas"))
+  assert_false(has(pkgs, "Window"))
+  assert_false(has(pkgs, "WebGPU"))
+}
+
+///|
+test "browser_dom_packages are 16 topologically ordered layers above rank 0" {
+  let pkgs = browser_dom_packages()
+  assert_eq(pkgs.length(), 16)
+  assert_eq(pkgs[0], "Geometry")
+  assert_eq(pkgs[1], "Dom")
+  assert_eq(pkgs[7], "Html")
+  assert_eq(pkgs[8], "Canvas")
+  assert_eq(pkgs[15], "BrowserSystem")
+  assert_eq(pkg_rank("Fetch"), 0)
+  assert_eq(pkg_rank("Event"), 0)
+  for i, p in pkgs {
+    assert_eq(pkg_rank(p), i + 1)
+  }
+  let p2 = phase2_packages()
+  for p in ["Dom", "Canvas", "Window", "WebGPU"] {
+    assert_true(has(p2, p))
+  }
 }
 
 ///|

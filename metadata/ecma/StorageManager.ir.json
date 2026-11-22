@@ -38,8 +38,25 @@
       ]
     },
     {
+      "name": "FileSystemHandle",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        { "kind": "attribute", "name": "kind", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "name", "ret": "string", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "isSameEntry",
+          "args": [{ "name": "other", "ty": "FileSystemHandle", "optional": false }],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        }
+      ]
+    },
+    {
       "name": "FileSystemDirectoryHandle",
       "kind": "interface",
+      "inheritance": "FileSystemHandle",
       "docs": "",
       "members": [
         {
@@ -120,6 +137,7 @@
     {
       "name": "FileSystemFileHandle",
       "kind": "interface",
+      "inheritance": "FileSystemHandle",
       "docs": "",
       "members": [
         {

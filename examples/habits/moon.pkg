@@ -2,9 +2,13 @@ import {
   "moonbitlang/async",
   "moonbitlang/core/env",
   "opraying/js/JsRuntime",
+  "opraying/js/Canvas",
   "opraying/js/Event",
   "opraying/js/Fetch",
+  "opraying/js/Html",
   "opraying/js/NodeFsPromises",
+  "opraying/js/UiEvent",
+  "opraying/js/Window",
 }
 
 pkgtype(kind: "executable")

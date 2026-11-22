@@ -5,9 +5,52 @@
 /// offline.
 
 ///|
-/// §3.1 Show text. No window: DOM is out of scope for opraying/js.
+/// §3.1 Show text (browser DOM UI when `@Window.is_available()`).
 fn hello() -> Unit {
   println("Hello from MoonBit")
+}
+
+///|
+fn render_ui() -> Unit raise @JsRuntime.JsError {
+  if !@Window.is_available() {
+    return
+  }
+  let doc = @Window.document()
+  match doc.query_selector("#app") {
+    Some(root) => {
+      let btn = doc.create_element("button")
+      btn.as_node().set_text_content("Click me")
+      ignore(root.as_node().append_child(btn.as_node()))
+      let _sub = btn.as_event_target().on("click", fn(e) {
+        match @UiEvent.MouseEvent::cast(e.as_any()) {
+          Some(me) => println("clicked at \{me.client_x()},\{me.client_y()}")
+          None => ()
+        }
+      })
+    }
+    None => ()
+  }
+}
+
+///|
+fn draw_canvas(canvas : @Canvas.HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
+  match canvas.get_context_2d() {
+    Some(ctx) => {
+      ctx.set_fill_color("#3366ff")
+      ctx.begin_path()
+      ctx.move_to(10.0, 10.0)
+      ctx.line_to(110.0, 10.0)
+      ctx.line_to(60.0, 90.0)
+      ctx.close_path()
+      ctx.fill()
+    }
+    None => ()
+  }
+}
+
+///|
+fn check_html_doc(doc : @Html.HTMLDocument) -> String {
+  doc.title()
 }
 
 ///|
@@ -74,7 +117,11 @@ fn describe(e : @JsRuntime.JsError) -> String {
 ///|
 async fn main {
   hello()
+  ignore(draw_canvas)
+  ignore(check_html_doc)
   if @env.args().contains("--run") {
+    render_ui() catch { e => abort(describe(e)) }
+    let _raf = @JsRuntime.has_animation_frame()
     let count : Ref[Int] = { val: 0 }
     click_twice(count) catch { e => abort(describe(e)) }
     println("clicks=\{count.val}")

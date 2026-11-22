@@ -38,6 +38,45 @@
           "nullable": false
         }
       ]
+    },
+    {
+      "name": "PerformanceEntry",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        { "kind": "attribute", "name": "id", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "name", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "entryType", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "startTime", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "duration", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "navigationId", "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "toJSON", "args": [], "ret": "any", "nullable": false }
+      ]
+    },
+    {
+      "name": "PerformanceObserverEntryList",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        { "kind": "operation", "name": "getEntries", "args": [], "ret": "PerformanceEntry[]", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "getEntriesByType",
+          "args": [{ "name": "type", "ty": "string", "optional": false }],
+          "ret": "PerformanceEntry[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getEntriesByName",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "type", "ty": "string", "optional": true }
+          ],
+          "ret": "PerformanceEntry[]",
+          "nullable": false
+        }
+      ]
     }
   ]
 }

@@ -8,6 +8,7 @@ Spec: [documentation](https://storage.spec.whatwg.org/).
 
 ## Types
 
+- `FileSystemHandle`
 - `FileSystemFileHandle`
 - `FileSystemDirectoryHandle`
 - `FileSystemSyncAccessHandle`

@@ -6,4 +6,8 @@ Availability: outside the WinterTC baseline, for hosts that provide it (browsers
 
 Spec: [documentation](https://html.spec.whatwg.org/multipage/webstorage.html).
 
+## Types
+
+- `Storage`
+
 Part of [opraying/js](../README.md). Do not edit `*.generated.mbt` or this README by hand.

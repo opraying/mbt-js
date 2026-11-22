@@ -155,6 +155,52 @@
           "nullable": false
         }
       ]
+    },
+    {
+      "name": "Storage",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        { "kind": "attribute", "name": "length", "ret": "unsigned long", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "key",
+          "args": [{ "name": "index", "ty": "unsigned long", "optional": false }],
+          "ret": "string",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "getItem",
+          "args": [{ "name": "key", "ty": "string", "optional": false }],
+          "ret": "string",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "setItem",
+          "args": [
+            { "name": "key", "ty": "string", "optional": false },
+            { "name": "value", "ty": "string", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "removeItem",
+          "args": [{ "name": "key", "ty": "string", "optional": false }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "clear",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
     }
   ]
 }

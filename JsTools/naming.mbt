@@ -30,6 +30,12 @@ fn is_ascii_lower(ch : Char) -> Bool {
 }
 
 ///|
+fn is_ascii_digit(ch : Char) -> Bool {
+  let c = ch.to_int()
+  c >= 48 && c <= 57
+}
+
+///|
 /// `NONE`, `CAPTURING_PHASE`, `INDEX_SIZE_ERR` — lowercase the whole token
 /// instead of inserting an underscore before every capital.
 fn is_screaming_snake(raw : String) -> Bool {
@@ -67,10 +73,11 @@ pub fn to_snake_case(raw : String) -> String {
     } else {
       let c = ch.to_int()
       if c >= 65 && c <= 90 {
-        let prev_lower = i > 0 && !is_ascii_upper(chars[i - 1]) && chars[i - 1] != '_'
+        let prev_digit = i > 0 && is_ascii_digit(chars[i - 1])
+        let prev_lower = i > 0 && !is_ascii_upper(chars[i - 1]) && chars[i - 1] != '_' && !prev_digit
         let next_lower = i + 1 < chars.length() && is_ascii_lower(chars[i + 1])
         let prev_upper = i > 0 && is_ascii_upper(chars[i - 1])
-        if !prev_underscore && (prev_lower || (prev_upper && next_lower)) {
+        if !prev_underscore && (prev_lower || ((prev_upper || prev_digit) && next_lower)) {
           out.write_char('_')
         }
         out.write_char(ascii_lower_char(ch))
@@ -133,7 +140,10 @@ pub fn escape_mbt_ident(raw : String) -> String {
     | "assert" | "test" | "match" | "if" | "else" | "loop" | "break" | "continue"
     | "return" | "try" | "catch" | "struct" | "enum" | "let" | "mut" | "guard"
     |     "method" | "impl" | "with" | "as" | "is" | "not" | "and" | "or" | "for"
-    | "defer" | "use" | "move" | "module" | "resume" | "constructor" =>
+    | "in" | "self" | "extern" | "main" | "derive" | "where"
+    | "defer" | "use" | "move" | "module" | "resume" | "constructor"
+    | "errdefer" | "noraise" | "namespace" | "extend" | "using" | "package"
+    | "import" | "readonly" | "operator" | "define" =>
       raw + "_"
     "delete" => "delete_"
     _ => raw

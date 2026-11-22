@@ -140,3 +140,34 @@ test "from_fn4 and from_fn5" {
   ]).cast()
   assert_eq(r5, 15)
 }
+
+///|
+async test "has_animation_frame and NotSupportedError guards on Node" {
+  if !@JsRuntime.has_animation_frame() {
+    let e1 = try {
+      ignore(@JsRuntime.request_animation_frame(fn(_ts) { () }))
+      panic()
+    } catch {
+      e => e
+    }
+    assert_true(e1.is_unavailable())
+    assert_eq(e1.domain(), "NotSupportedError")
+    let e2 = try {
+      ignore(@JsRuntime.on_animation_frame(fn(_ts) { () }))
+      panic()
+    } catch {
+      e => e
+    }
+    assert_true(e2.is_unavailable())
+    assert_eq(e2.domain(), "NotSupportedError")
+    let e3 = try {
+      ignore(@JsRuntime.next_animation_frame())
+      panic()
+    } catch {
+      e => e
+    }
+    assert_true(e3.is_unavailable())
+    assert_eq(e3.domain(), "NotSupportedError")
+    @JsRuntime.cancel_animation_frame(0)
+  }
+}

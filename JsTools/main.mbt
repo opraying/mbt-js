@@ -28,6 +28,7 @@ fn print_allowlist() -> Unit {
   dump(wintercg_interfaces())
   dump(wintercg_globals())
   dump(browser_non_dom())
+  dump(browser_dom_apis())
   dump(node_apis())
 }
 
@@ -205,7 +206,12 @@ fn generate_one(
     Ok(old) => preserve_test_blocks(old)
     Err(_) => ""
   }
-  let uses_runtime = mbt_src.contains("@JsRuntime")
+  let uses_runtime = mbt_src.contains("@JsRuntime") ||
+    (file_exists(typed_path) &&
+    (match read_utf8_file(typed_path) {
+      Ok(ts) => ts.contains("@JsRuntime")
+      Err(_) => false
+    }))
   let moon_pkg_txt = emit_moon_pkg(mod_name, res.name, imports, uses_runtime) + extra_tests
   ignore(write_if_changed(pkg_file, moon_pkg_txt))
   write_package_readme(cfg, type_names(res))
@@ -262,7 +268,11 @@ fn main {
     print_packages()
     return
   }
-  let world = build_ir_world()
+  let world = if generate && !targets.is_empty() {
+    build_ir_world_for_targets(targets)
+  } else {
+    build_ir_world()
+  }
   let available = packages_with_ifaces(world)
   let mod_name = read_module_name()
   if readmes_only {

@@ -44,6 +44,46 @@
           "nullable": false
         }
       ]
+    },
+    {
+      "name": "Navigator",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        { "kind": "attribute", "name": "userAgent", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "language", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "languages", "ret": "string[]", "nullable": false },
+        { "kind": "attribute", "name": "hardwareConcurrency", "ret": "unsigned long", "nullable": false },
+        { "kind": "attribute", "name": "onLine", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "maxTouchPoints", "ret": "unsigned long", "nullable": false },
+        { "kind": "attribute", "name": "cookieEnabled", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "pdfViewerEnabled", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "webdriver", "ret": "boolean", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "sendBeacon",
+          "args": [
+            { "name": "url", "ty": "string", "optional": false },
+            { "name": "data", "ty": "any", "optional": true }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "vibrate",
+          "args": [{ "name": "pattern", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getGamepads",
+          "args": [],
+          "ret": "any[]",
+          "nullable": false
+        }
+      ]
     }
   ]
 }

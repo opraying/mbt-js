@@ -2,7 +2,7 @@
 
 MoonBit bindings for the **JavaScript host** — ECMAScript built-ins and the [Minimum Common Web API](https://min-common-api.proposal.wintertc.org/) (ECMA-429 / WinterTC). MoonBit compiles to JS and these packages call the APIs already on `globalThis` (V8 in a browser, Node, Deno, Bun). This is not a native embedding of an engine.
 
-Phase 1 is the closed WinterTC + ECMA-262 surface. DOM, canvas, and npm packages are out of scope. Node.js and extra browser APIs (IndexedDB, `Storage`, `WebSocket`, Workers) are phase 2.
+Phase 1 is the closed WinterTC + ECMA-262 baseline. Phase 2 adds host-specific APIs: Node.js (`Node*`), browser non-DOM (`IndexedDB`, `Storage`, `WebSocket`, Workers, …), and 16 topologically layered browser DOM/Web API packages (`Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`). npm packages and `lib.dom.d.ts` remain out of scope.
 
 ## Platform requirements
 
@@ -45,7 +45,7 @@ moon run examples/counter --target js -- --smoke
 The same tasks are written the same way on every opraying platform binding (API_CONSISTENCY.md §3). The JS shapes, compiled by the whole-module check from [examples/habits](examples/habits/main.mbt):
 
 ```moonbit
-// Show text: no window, DOM is out of scope
+// Show text / DOM UI (check @Window.is_available() for browser DOM)
 async fn main {
   println("Hello from MoonBit")
 }
@@ -79,7 +79,7 @@ let source = @JsRuntime.from_entries([("start", @JsRuntime.from_fn1(fn(_ctrl : @
 
 Errors: every host failure is `@JsRuntime.JsError` with `name()`/`domain()` (`TypeError`, `AbortError`, …), `message()`, `code()` (`DOMException.code` or 0), `value()` (the thrown JS value), and the classifiers `is_cancelled()` (`AbortError`, incl. a cancelled MoonBit task), `is_timeout()` (`TimeoutError`) and `is_unavailable()` (`NotSupportedError` from a feature guard, or a `ReferenceError` for a missing global).
 
-Feature detection: packages outside the WinterTC baseline (`IndexedDB`, `Storage`, `WebSocket`, `Worker`, `LockManager`, …, every `Node*`) export `is_available() -> Bool`; on a host without the API their constructors, statics and free functions raise `NotSupportedError` (`is_unavailable()`).
+Feature detection: packages outside the WinterTC baseline (`IndexedDB`, `Storage`, `WebSocket`, `Worker`, `LockManager`, `Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`, …, every `Node*`) export `is_available() -> Bool`; on a host without the API their constructors, statics and free functions raise `NotSupportedError` (`is_unavailable()`). `@JsRuntime.has_animation_frame()` guards `request_animation_frame` / `on_animation_frame` / `next_animation_frame`.
 
 Async kit (`@JsRuntime`): `run_async`, `sleep_ms`, `yield_now`, `with_timeout_ms`, `with_timeout`, `all_async`, `any_async`, `on_timeout(ms, f) -> Subscription`. Apps do not import `moonbitlang/async` packages for these.
 
@@ -99,7 +99,7 @@ Naming: constructors are `T::new(...)` (later IDL overloads `T::from_<x>`); gett
 
 - [JsRuntime](JsRuntime) — Hand-written runtime (`Any`, `Nullable` / `Nullish`, `Promise`, `JsError`, async kit, `Subscription`, JSON, timers)
 - [JsTools](JsTools/TRANSLATOR.md) — Web IDL / `lib.es*` translator (not shipped in the registry archive)
-- Generated PascalCase packages (`Json`, `Fetch`, `Url`, `Streams`, …) — phase 1, listed in `JsTools/allowlist.mbt`
+- Generated PascalCase packages (`Json`, `Fetch`, `Url`, `Streams`, `NodeFs`, `Dom`, `Canvas`, `Window`, `WebGPU`, …) — phase 1 & phase 2, listed in `JsTools/allowlist.mbt`
 
 ## Examples
 

@@ -2,7 +2,7 @@
 
 `JsTools` is the single binding generator for `opraying/js`. Packages never invent private emitters or hand-edit `generated/`. If a host API needs a shape listed under **Not yet**, extend `JsTools` with a whitebox test (`*_wbtest.mbt`) and regenerate.
 
-MoonBit compiles **to JavaScript**. The generator emits MoonBit that calls the host through `extern "js"` (or through `JsRuntime` helpers). It does not embed V8, does not link native Node addons, and does not generate DOM bindings.
+MoonBit compiles **to JavaScript**. The generator emits MoonBit that calls the host through `extern "js"` (or through `JsRuntime` helpers). It does not embed V8, does not link native Node addons, and does not bind npm packages or `lib.dom.d.ts`.
 
 ## Source of truth
 
@@ -12,11 +12,12 @@ MoonBit compiles **to JavaScript**. The generator emits MoonBit that calls the h
 | ECMA-262 builtins | TypeScript `lib.es*.d.ts` under `metadata/ecma/` (never `lib.dom.d.ts`) |
 | Minimum Common Web API | [ECMA-429 / WinterTC](https://min-common-api.proposal.wintertc.org/) interface table, implemented from WHATWG/W3C Web IDL (`metadata/idl/`, `@webref/idl`) |
 | Node.js (phase 2) | `@types/node` snapshot under `metadata/node/` |
-| Browser non-DOM (phase 2) | Web IDL filtered by `browser_non_dom()` |
+| Browser non-DOM (phase 2) | Seed IR (`metadata/ecma/*.ir.json`) filtered by `browser_non_dom()` |
+| Browser DOM & Web APIs (phase 2) | 50 `w3c/webref` `idlparsed` JSON specs under `metadata/idl/` filtered by `browser_dom_apis()` (`Geometry` -> ... -> `BrowserSystem`) |
 | Config | `<Pkg>/translation-config.toml` (`[allowlist]`, `[skiplist]` `members`/`interfaces`, `[rename]`, `[overload]`) |
 | CLI | `JsTools/main.mbt` — `generate`, `--with-deps`, `--force`, `--readmes`, `--print-allowlist` |
 
-`allowlist.mbt` is executable documentation. `moon test JsTools --target js` must keep the WinterTC names and the forbidden DOM names in lockstep with this file.
+`allowlist.mbt` is executable documentation. `moon test JsTools --target js` must keep the WinterTC, Node, browser non-DOM, browser DOM, and legacy forbidden names in lockstep with this file.
 
 ## Input sources
 
@@ -31,7 +32,7 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 
 | Bucket | Status | Details |
 | --- | --- | --- |
-| **Allowlist data** | Can | `ecma_builtins`, `wintercg_interfaces`, `wintercg_globals`, `browser_non_dom`, `node_apis`, `forbidden` |
+| **Allowlist data** | Can | `ecma_builtins`, `wintercg_interfaces`, `wintercg_globals`, `browser_non_dom`, `browser_dom_apis`, `node_apis`, `forbidden` |
 | **CLI** | Can | `generate`, `--with-deps`, `--force`, `--readmes`, `--print-allowlist`, `--print-packages` |
 | **ECMA-262 builtins** | Can (seed IR) | `metadata/ecma/*.ir.json`; full `lib.es*.d.ts` parse still **Not yet** |
 | **WinterTC / ECMA-429** | Can (phase 1 subset) | Parse vendored `metadata/idl/*.json`; emit when metadata + IR map (e.g. `Json`, `Url`); unmapped members skipped with comments |
@@ -40,10 +41,10 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 | **`Nullable[T]` / `Nullish[T]`** | Can (runtime) | Struct fields that are `T \| null` / `T \| null \| undefined`. `T?` only at function params/returns after `identity_option` |
 | **Promises** | Can (runtime) | Private FFI returns `Promise[T]`; public API is `async fn` + `wait()` on `moonbitlang/async`. `fetch` uses `run_js_promise` so cancel aborts the host `AbortSignal`. |
 | **Errors** | Can (runtime) | Host throws → `raise JsError`; MoonBit `raise` exported to JS via `export_sync` |
-| **FixedArray in FFI** | Can (runtime) | `extern "js"` takes `FixedArray[T]`; public wrappers may return `Array[T]` |
-| **DOM / HTML / Window / Canvas** | Cannot | `forbidden()`; out of scope for this module |
+| **FixedArray in FFI** | Can (runtime) | `extern "js"` takes `FixedArray[T]`; public wrappers may return `Array[T]`. Mutable pixel/GL/audio/GPU buffers stay `FixedArray[Byte]` |
+| **Browser DOM / CSSOM / Canvas / WebGL / WebGPU / WebAudio / Media / System** | Can (phase 2) | 16 topologically layered packages (`Geometry` -> ... -> `BrowserSystem`) from `w3c/webref` `idlparsed` JSONs, deduplicated against Phase-1 & ECMA-seeded packages |
 | **npm packages** | Cannot | Not `opraying/js`. A later overlay (analogous to `JniUi`) may exist as a different module |
-| **WebGPU / WebNN / FileReader** | Cannot (phase 1) | Not in ECMA-429. Do not add because `mizchi/js_web` has them |
+| **`lib.dom.d.ts` input** | Cannot | Strictly banned; browser DOM uses `w3c/webref` `idlparsed` JSONs under `metadata/idl/` |
 | **Node / IndexedDB / Storage / Worker / WebSocket** | Can (phase 2) | Seed IR + skip-on-host tests. Node FFI uses `require("node:…")` (`#module` cannot wrap arrow-function bodies) |
 | **Phase 3 hosts** | Can | WinterTC Tag/Exception/streaming; thickened Node/browser slices; BroadcastChannel/CacheStorage/EventSource/PerformanceObserver/OPFS/Web Locks; Node crypto/zlib/dns/tls/workers/readline/timers/util/ALS/fs.promises; Intl/Temporal/Error subclasses |
 | **`wasm-gc` target** | Not yet | `js_core` in mizchi dual-targets wasm-gc. `opraying/js` is `supported_targets = "js"` until someone measures it |
@@ -73,7 +74,7 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 - **No GIL.** The JS host is single-threaded from MoonBit's point of view. There is no `linux_gil` / `objc2_gil`. Blocking belongs to `async fn` / Promises, not a mutex.
 - **No `moonbit_make_external_object`.** That API is the native Perceus backend. JS handles are `#external` types + `%identity`.
 - **No prebuild linker flags.** `moon.pkg` does not grow `-l` / `-framework`. ESM `#module("...")` is how generated Node/npm imports will work later.
-- **Naming.** Public MoonBit APIs are `snake_case` (`json_stringify`, `set_timeout`, `object_keys`). Host constructor types stay PascalCase (`Request`, `URL` → type `Url` if `URL` collides, otherwise `URL`). Do **not** copy MDN camelCase onto public functions (`createElement` is DOM anyway).
+- **Naming.** Public MoonBit APIs are `snake_case` (`json_stringify`, `set_timeout`, `object_keys`, `create_element`). Host constructor types stay PascalCase (`Request`, `URL` → type `Url` if `URL` collides, otherwise `URL`). Do **not** copy MDN camelCase onto public functions.
 - **Errors.** Every constructor and every sync method / namespace / global operation `raise @JsRuntime.JsError` via `try_sync`. Getters and setters stay non-raising. Vendored IDL has no `[Throws]` strings; this is generator policy. `Option` is only for nullability. `JsError::Thrown(name~, message~, value~)` keeps the host error name and the thrown value; a cancelled MoonBit task surfaces as `AbortError`.
 - **Escape hatches.** `Any::get` / `set` / `call` / `invoke` live on `JsRuntime` for the translator and for tests. Generated **typed** APIs must not be the untyped `Any` surface. App code does not write `extern "js"`.
 - **Constructors.** The first IDL constructor is `T::new(...)` (API_CONSISTENCY.md D10/S1). Later overloads are `T::from_<distinguishing param>` (typed-array views `from_buffer`, `URLPattern(input?, options?)` `from_init`); an `[overload]` pin keyed `new_<suffix>` wins.

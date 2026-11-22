@@ -8,6 +8,8 @@ Spec: [documentation](https://w3c.github.io/performance-timeline/).
 
 ## Types
 
+- `PerformanceEntry`
 - `PerformanceObserver`
+- `PerformanceObserverEntryList`
 
 Part of [opraying/js](../README.md). Do not edit `*.generated.mbt` or this README by hand.

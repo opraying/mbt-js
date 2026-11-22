@@ -4,6 +4,7 @@ import {
   "opraying/js/JsRuntime",
   "opraying/js/Css",
   "opraying/js/Dom",
+  "opraying/js/Html",
   "opraying/js/Abort",
   "opraying/js/Event",
   "opraying/js/Fetch",

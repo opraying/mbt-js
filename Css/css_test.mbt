@@ -46,3 +46,36 @@ test "Css is_available guard and synthetic CSS namespace" {
   assert_eq(style.get_property_value("color"), "red")
   uninstall_fake_css()
 }
+
+///|
+extern "js" fn make_styled_element(with_style : Bool) -> @Dom.Element =
+  #| (withStyle) => {
+  #|   if (!withStyle) return {};
+  #|   const m = new Map();
+  #|   return {
+  #|     style: {
+  #|       setProperty(k, v) { m.set(k, String(v)); },
+  #|       getPropertyValue(k) { return m.get(k) || ""; },
+  #|     },
+  #|   };
+  #| }
+
+///|
+test "Css::element_style returns Some when style object exists and None otherwise" {
+  let styled = make_styled_element(true)
+  match @Css.element_style(styled) {
+    Some(s) => {
+      s.set_property("opacity", "0.5")
+      assert_eq(s.get_property_value("opacity"), "0.5")
+    }
+    None => fail("expected Some(CSSStyleDeclaration)")
+  }
+  let plain = make_styled_element(false)
+  assert_true(@Css.element_style(plain) is None)
+  let non_obj : @Dom.Element = @JsRuntime.from_any({
+    let o = @JsRuntime.new_object()
+    o.set("style", @JsRuntime.any("color: red"))
+    o
+  })
+  assert_true(@Css.element_style(non_obj) is None)
+}

@@ -105,3 +105,44 @@ pub extend Any with @debug.Debug::{to_repr}
 ///|
 pub extern "js" fn log(message : Any) -> Unit =
   #| (message) => { console.log(message); }
+
+///|
+/// Safe property read (`undefined` when `self` is `null` or `undefined`).
+pub extern "js" fn Any::get_prop(self : Any, key : String) -> Any =
+  #| (self, key) => (self == null ? undefined : self[key])
+
+///|
+/// Safe property write (no-op when `self` is `null` or `undefined`).
+pub extern "js" fn Any::set_prop(
+  self : Any,
+  key : String,
+  value : Any,
+) -> Unit =
+  #| (self, key, value) => {
+  #|   if (self != null) {
+  #|     self[key] = value;
+  #|   }
+  #| }
+
+///|
+/// Property existence check (`key in self`), returning `false` for primitives
+/// and nullish values.
+pub extern "js" fn Any::has_prop(self : Any, key : String) -> Bool =
+  #| (self, key) => self != null && (typeof self === "object" || typeof self === "function") && (key in self)
+
+///|
+/// Delete a property (`delete self[key]`), returning `false` for primitives
+/// and nullish values.
+pub extern "js" fn Any::delete_prop(self : Any, key : String) -> Bool =
+  #| (self, key) => (self != null && (typeof self === "object" || typeof self === "function") ? delete self[key] : false)
+
+///|
+/// Call `self[name](...args)`, converting host throws into `JsError`.
+pub fn Any::call_method(
+  self : Any,
+  name : String,
+  args : Array[Any],
+) -> Any raise JsError {
+  let fixed = FixedArray::from_array(args[:])
+  try_sync(fn() { self.call(name, fixed) })
+}

@@ -171,3 +171,323 @@ async test "has_animation_frame and NotSupportedError guards on Node" {
     @JsRuntime.cancel_animation_frame(0)
   }
 }
+
+///|
+extern "js" fn test_make_cross_realm_window() -> @JsRuntime.Any =
+  #| () => {
+  #|   class RealmWindow {}
+  #|   const realm = new RealmWindow();
+  #|   realm.document = {};
+  #|   realm.eval = (code) => {
+  #|     return new Function("realm", `with (realm) { return (${code}); }`)(realm);
+  #|   };
+  #|   return realm;
+  #| }
+
+///|
+extern "js" fn test_make_realm_with_builtins() -> @JsRuntime.Any =
+  #| () => {
+  #|   const realm = {
+  #|     document: {},
+  #|     Date: Object.assign(function FakeDate() {}, {
+  #|       now: () => 999999,
+  #|       marker: "orig-date",
+  #|     }),
+  #|     performance: {
+  #|       now: () => 888888,
+  #|       marker: "orig-perf",
+  #|     },
+  #|     requestAnimationFrame: () => -1,
+  #|     cancelAnimationFrame: () => {},
+  #|   };
+  #|   realm.eval = (code) => {
+  #|     return new Function("realm", `with (realm) { return (${code}); }`)(realm);
+  #|   };
+  #|   return realm;
+  #| }
+
+///|
+test "is_window_like and realm eval/slot helpers" {
+  assert_false(@JsRuntime.is_window_like(@JsRuntime.null()))
+  assert_false(@JsRuntime.is_window_like(@JsRuntime.undefined()))
+  assert_false(@JsRuntime.is_window_like(@JsRuntime.any(42)))
+  assert_false(@JsRuntime.is_window_like(@JsRuntime.new_object()))
+  let bad_doc = @JsRuntime.new_object()
+  bad_doc.set("document", @JsRuntime.null())
+  bad_doc.set("eval", @JsRuntime.from_fn1(fn(x : @JsRuntime.Any) { x }))
+  assert_false(@JsRuntime.is_window_like(bad_doc))
+
+  let realm = test_make_cross_realm_window()
+  assert_true(@JsRuntime.is_window_like(realm))
+  @JsRuntime.realm_set(
+    realm,
+    "__holt_add",
+    @JsRuntime.from_fn2(fn(a : Int, b : Int) -> Int { a + b }),
+  )
+  let got_fn = @JsRuntime.realm_get(realm, "__holt_add")
+  assert_false(@JsRuntime.is_undefined(got_fn))
+  let res : Int = @JsRuntime.realm_eval(realm, "__holt_add(19, 23)").cast()
+  assert_eq(res, 42)
+
+  let err = try {
+    ignore(@JsRuntime.realm_eval(realm, "(() => { throw new TypeError('realm-boom'); })()"))
+    panic()
+  } catch {
+    e => e
+  }
+  assert_eq(err.name(), "TypeError")
+  assert_eq(err.message(), "realm-boom")
+
+  // Nullish safety on realm_get / realm_set
+  @JsRuntime.realm_set(@JsRuntime.null(), "x", @JsRuntime.any(1))
+  assert_true(@JsRuntime.is_undefined(@JsRuntime.realm_get(@JsRuntime.null(), "x")))
+}
+
+///|
+test "VirtualClock deterministic frames, RAF scheduling, cancel, error, and restore" {
+  let orig_global_date_now = @JsRuntime.global_this()["Date"]["now"]
+  let orig_global_raf = @JsRuntime.global_this()["requestAnimationFrame"]
+
+  // 1. Minimal mock without Date / performance initially
+  let minimal = test_make_cross_realm_window()
+  let c1 = @JsRuntime.install_virtual_clock_on(minimal)
+  assert_eq(c1.now(), 0.0)
+  assert_eq(c1.frame(), 0)
+  assert_eq(c1.frame_ms(), 1000.0 / 60.0)
+  assert_eq(c1.pending_count(), 0)
+
+  let log : Array[String] = []
+  let timestamps : Array[Double] = []
+  let nested_timestamps : Array[Double] = []
+  let seen_date_now : Ref[Double] = { val: -1.0 }
+  let seen_perf_now : Ref[Double] = { val: -1.0 }
+
+  let raf = minimal["requestAnimationFrame"]
+  let caf = minimal["cancelAnimationFrame"]
+
+  let id1 : Int = raf.invoke([
+    @JsRuntime.from_fn1(fn(ts : Double) {
+      log.push("cb1")
+      timestamps.push(ts)
+      seen_date_now.val = minimal["Date"].call("now", []).cast()
+      seen_perf_now.val = minimal["performance"].call("now", []).cast()
+      // Scheduled inside frame 1 -> must run on frame 2
+      ignore(
+        raf.invoke([
+          @JsRuntime.from_fn1(fn(ts2 : Double) {
+            log.push("nested")
+            nested_timestamps.push(ts2)
+          }),
+        ]),
+      )
+    }),
+  ]).cast()
+  ignore(id1)
+
+  let id_cancelled : Int = raf.invoke([
+    @JsRuntime.from_fn1(fn(_ts : Double) { log.push("should-not-run") }),
+  ]).cast()
+
+  let id2 : Int = raf.invoke([
+    @JsRuntime.from_fn1(fn(ts : Double) {
+      log.push("cb2")
+      timestamps.push(ts)
+    }),
+  ]).cast()
+  ignore(id2)
+
+  // Cancel before step_frames
+  ignore(caf.invoke([@JsRuntime.any(id_cancelled)]))
+  assert_eq(c1.pending_count(), 2)
+
+  // Global host must not have been mutated
+  assert_true(
+    @JsRuntime.js_equal(
+      @JsRuntime.global_this()["Date"]["now"],
+      orig_global_date_now,
+    ),
+  )
+  assert_true(
+    @JsRuntime.js_equal(
+      @JsRuntime.global_this()["requestAnimationFrame"],
+      orig_global_raf,
+    ),
+  )
+
+  let t1 = c1.step_frames()
+  assert_eq(t1, 1000.0 / 60.0)
+  assert_eq(seen_date_now.val, t1)
+  assert_eq(seen_perf_now.val, t1)
+  assert_eq(c1.frame(), 1)
+  assert_eq(c1.now(), t1)
+  assert_eq(log, ["cb1", "cb2"])
+  assert_eq(timestamps, [t1, t1])
+  assert_eq(c1.pending_count(), 1)
+
+  let t2 = c1.step_frames()
+  assert_eq(t2, 2.0 * (1000.0 / 60.0))
+  assert_eq(c1.frame(), 2)
+  assert_eq(log, ["cb1", "cb2", "nested"])
+  assert_eq(nested_timestamps, [t2])
+  assert_eq(c1.pending_count(), 0)
+
+  // Cancelling a sibling callback queued in the same frame skips it
+  let same_frame_log : Array[String] = []
+  let victim_ref : Ref[Int] = { val: 0 }
+  ignore(
+    raf.invoke([
+      @JsRuntime.from_fn1(fn(_ts : Double) {
+        same_frame_log.push("first")
+        ignore(caf.invoke([@JsRuntime.any(victim_ref.val)]))
+      }),
+    ]),
+  )
+  victim_ref.val = raf.invoke([
+    @JsRuntime.from_fn1(fn(_ts : Double) { same_frame_log.push("victim") }),
+  ]).cast()
+  ignore(c1.step_frames())
+  assert_eq(same_frame_log, ["first"])
+
+  // set_now advances cleanly on subsequent step_frames
+  c1.set_now(500.0)
+  assert_eq(c1.now(), 500.0)
+  let t4 = c1.step_frames(count=2)
+  assert_eq(c1.frame(), 5)
+  assert_eq(t4, 500.0 + 2.0 * (1000.0 / 60.0))
+
+  // Callback error propagates as JsError
+  ignore(
+    raf.invoke([
+      @JsRuntime.from_fn1(fn(_ts : Double) {
+        @JsRuntime.throw_error("raf-failure")
+      }),
+    ]),
+  )
+  let step_err = try {
+    ignore(c1.step_frames())
+    panic()
+  } catch {
+    e => e
+  }
+  assert_eq(step_err.message(), "raf-failure")
+
+  c1.restore()
+  c1.restore() // idempotent
+  assert_true(@JsRuntime.is_undefined(minimal["Date"]))
+  assert_true(@JsRuntime.is_undefined(minimal["performance"]))
+  assert_true(@JsRuntime.is_undefined(minimal["requestAnimationFrame"]))
+
+  // 2. Realm with existing Date & performance preserves other properties & restores originals
+  let with_builtins = test_make_realm_with_builtins()
+  let c2 = @JsRuntime.install_virtual_clock_on(
+    with_builtins,
+    start_ms=100.0,
+    frame_ms=10.0,
+  )
+  let d_marker : String = with_builtins["Date"]["marker"].cast()
+  let p_marker : String = with_builtins["performance"]["marker"].cast()
+  assert_eq(d_marker, "orig-date")
+  assert_eq(p_marker, "orig-perf")
+  assert_eq(
+    (@JsRuntime.realm_eval(with_builtins, "Date.now()") : @JsRuntime.Any).cast(),
+    100.0,
+  )
+  ignore(c2.step_frames(count=3))
+  assert_eq(
+    (@JsRuntime.realm_eval(with_builtins, "performance.now()") : @JsRuntime.Any).cast(),
+    130.0,
+  )
+  c2.restore()
+  assert_eq(
+    (@JsRuntime.realm_eval(with_builtins, "Date.now()") : @JsRuntime.Any).cast(),
+    999999.0,
+  )
+  assert_eq(
+    (@JsRuntime.realm_eval(with_builtins, "performance.now()") : @JsRuntime.Any).cast(),
+    888888.0,
+  )
+  let restored_raf : Int = with_builtins["requestAnimationFrame"]
+    .invoke([])
+    .cast()
+  assert_eq(restored_raf, -1)
+}
+
+///|
+extern "js" fn test_make_method_target() -> @JsRuntime.Any =
+  #| () => {
+  #|   const proto = { inherited: 77 };
+  #|   const obj = Object.create(proto);
+  #|   obj.sum = function(a, b) { return this.base + a + b; };
+  #|   obj.base = 10;
+  #|   obj.boom = function() { throw new RangeError("method-boom"); };
+  #|   return obj;
+  #| }
+
+///|
+test "Any::get_prop, set_prop, has_prop, delete_prop, and call_method" {
+  let obj = test_make_method_target()
+  assert_true(obj.has_prop("base"))
+  assert_true(obj.has_prop("inherited"))
+  assert_false(obj.has_prop("missing"))
+
+  assert_eq((obj.get_prop("base").cast() : Int), 10)
+  assert_true(@JsRuntime.is_undefined(obj.get_prop("missing")))
+
+  obj.set_prop("extra", @JsRuntime.any("hello"))
+  assert_true(obj.has_prop("extra"))
+  assert_eq((obj.get_prop("extra").cast() : String), "hello")
+  assert_true(obj.delete_prop("extra"))
+  assert_false(obj.has_prop("extra"))
+
+  // Function receivers support has_prop / delete_prop / get_prop
+  let fn_val = @JsRuntime.from_fn1(fn(x : Int) -> Int { x })
+  fn_val.set_prop("tag", @JsRuntime.any("fn-tag"))
+  assert_true(fn_val.has_prop("tag"))
+  assert_eq((fn_val.get_prop("tag").cast() : String), "fn-tag")
+  assert_true(fn_val.delete_prop("tag"))
+  assert_false(fn_val.has_prop("tag"))
+
+  // Nullish and primitive safety
+  let nul = @JsRuntime.null()
+  let undef = @JsRuntime.undefined()
+  let num = @JsRuntime.any(123)
+  assert_true(@JsRuntime.is_undefined(nul.get_prop("a")))
+  assert_true(@JsRuntime.is_undefined(undef.get_prop("a")))
+  nul.set_prop("a", @JsRuntime.any(1))
+  undef.set_prop("a", @JsRuntime.any(1))
+  assert_false(nul.has_prop("a"))
+  assert_false(undef.has_prop("a"))
+  assert_false(num.has_prop("toFixed"))
+  assert_false(nul.delete_prop("a"))
+  assert_false(undef.delete_prop("a"))
+  assert_false(num.delete_prop("a"))
+
+  // call_method preserves `this` binding and converts throws to JsError
+  let res : Int = obj.call_method("sum", [@JsRuntime.any(5), @JsRuntime.any(3)]).cast()
+  assert_eq(res, 18)
+
+  let err_boom = try {
+    ignore(obj.call_method("boom", []))
+    panic()
+  } catch {
+    e => e
+  }
+  assert_eq(err_boom.name(), "RangeError")
+  assert_eq(err_boom.message(), "method-boom")
+
+  let err_missing = try {
+    ignore(obj.call_method("notAMethod", []))
+    panic()
+  } catch {
+    e => e
+  }
+  assert_eq(err_missing.name(), "TypeError")
+
+  let err_null = try {
+    ignore(nul.call_method("foo", []))
+    panic()
+  } catch {
+    e => e
+  }
+  assert_eq(err_null.name(), "TypeError")
+}

@@ -6,3 +6,23 @@ test "Svg is_available guard on Node" {
   }
   ignore(check_upcast)
 }
+
+///|
+extern "js" fn make_fake_svg_element() -> @JsRuntime.Any =
+  #| () => {
+  #|   const m = new Map();
+  #|   return {
+  #|     style: {
+  #|       setProperty(k, v) { m.set(k, String(v)); },
+  #|       getPropertyValue(k) { return m.get(k) || ""; },
+  #|     },
+  #|   };
+  #| }
+
+///|
+test "SVGElement::style returns CSSStyleDeclaration" {
+  let el : @Svg.SVGElement = @JsRuntime.from_any(make_fake_svg_element())
+  let style : @Css.CSSStyleDeclaration = el.style()
+  style.set_property("fill", "rebeccapurple")
+  assert_eq(style.get_property_value("fill"), "rebeccapurple")
+}

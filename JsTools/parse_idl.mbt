@@ -1318,6 +1318,15 @@ fn resolve_iface_type_dom(
   if idl_name == "HTMLDocument" {
     return resolve_iface_type_dom("Document", nullable, cur_pkg, pkg_map, depth + 1)
   }
+  if idl_name == "CSSStyleProperties" {
+    return resolve_iface_type_dom(
+      "CSSStyleDeclaration",
+      nullable,
+      cur_pkg,
+      pkg_map,
+      depth + 1,
+    )
+  }
   let prim = match idl_name {
     "undefined" | "void" => "Unit"
     "boolean" => "Bool"

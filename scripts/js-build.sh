@@ -134,6 +134,25 @@ case "${CMD}" in
   publish-check)
     ./scripts/check-tree.sh
     "$0" check "$@"
+    n_stubs="$(find generated -name '*.generated.mbt' 2>/dev/null | wc -l | tr -d ' ')"
+    if [[ "${n_stubs}" -eq 0 ]]; then
+      echo "error: no generated stubs (run ./scripts/js-build.sh generate)" >&2
+      exit 1
+    fi
+    # .moonignore dry run: what `moon package` / `moon publish` would ship.
+    # Own target dir: `moon package` runs its own check and would otherwise
+    # invalidate the warm whole-module check cache in _build/.
+    list="$(moon package --list --target-dir _build/publish-check 2>&1)"
+    if grep -E '^(JsTools|examples|metadata)/' <<<"${list}" >&2; then
+      echo "error: archive would ship generator / example / metadata files" >&2
+      exit 1
+    fi
+    n_gen="$(grep -c '^generated/' <<<"${list}" || true)"
+    if [[ "${n_gen}" -ne "${n_stubs}" ]]; then
+      echo "error: archive ships ${n_gen} of ${n_stubs} generated stubs" >&2
+      exit 1
+    fi
+    echo "publish-check: ok (${n_stubs} stubs, $(grep -cE '^[A-Za-z_./-]+$' <<<"${list}" || true) files in the archive)"
     ;;
   pack)
     ./scripts/pack-sdk.sh "$@"

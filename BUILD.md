@@ -18,10 +18,10 @@ The default target is `js` (`moon.mod` `preferred_target`). Pass `--target js` a
 | R1 | Inner loop (one package) | `./scripts/js-build.sh generate <Pkg> --with-deps` then `./scripts/js-build.sh check` | **~0.23–0.29s** |
 | R2 | Regenerate all 78 packages | `./scripts/js-build.sh generate -j 8` then `./scripts/js-build.sh check` | **~0.29s** stamp-hit / **~0.26s** `--force` |
 | R3 | Whole-module 0-warning check (1 moon process) | `./scripts/js-build.sh check` | **~0.11s** warm (named subset: **~0.06s**) |
-| R4 | Package tests (`JsRuntime`, `JsTools`, generated test pkgs) | `./scripts/js-build.sh test` | **~3.90s** (263 tests) |
-| R5 | Tree invariants | `./scripts/check-tree.sh` | ~0.1s |
-| R6 | PR gate (once, at the end) | `./scripts/ci.sh` | ~4.5s |
-| R7 | Consumer SDK tarball | `./scripts/js-build.sh pack --check` | **~1.54s** |
+| R4 | Package tests (`JsRuntime`, `JsTools`, generated test pkgs) | `./scripts/js-build.sh test` | **~4.9s** (291 tests) |
+| R5 | Tree invariants (+ feature-guard lint) | `./scripts/check-tree.sh` (`./scripts/check-feature-guards.sh`) | ~0.3s (~0.4s) |
+| R6 | PR gate (once, at the end): generate, tree, tests, check, examples, guards, API diff | `./scripts/ci.sh` | ~10s |
+| R7 | Consumer SDK tarball | `./scripts/js-build.sh pack --check` | **~3.9s** (cold stage check) |
 | R14 | Ignore emit stamps (`_cache/emit-stamps/`) | `./scripts/js-build.sh generate … --force` | **~0.23s** (1 pkg) / **~0.26s** (full) |
 | R15 | Refresh package READMEs only | `moon run JsTools --target js -- --readmes` | — |
 
@@ -42,8 +42,12 @@ moon run JsTools --target js -- --print-packages
 ## Shipping (Consumer Source SDK)
 
 ```bash
-# Verify tree + 0-warning check
+# Verify tree + 0-warning check + the .moonignore dry run (`moon package --list`:
+# no JsTools/examples/metadata, every generated stub shipped)
 ./scripts/js-build.sh publish-check
+
+# Public API vs the frozen 0.1.0 baseline (JsTools excluded)
+./scripts/api-snapshot.sh diff
 
 # Stage consumer tarball under _release/js-<ver>.tar.gz
 ./scripts/pack-sdk.sh --check
@@ -52,4 +56,4 @@ moon run JsTools --target js -- --print-packages
 ./scripts/test-sdk-consumer.sh
 ```
 
-`.moonignore` excludes `JsTools/`, `examples/`, `metadata/`, and `**/pkg.generated.mbti` while preserving `generated/**` once it exists. `JsRuntime` always ships.
+`.moonignore` excludes `JsTools/`, `examples/`, `metadata/`, and `**/pkg.generated.mbti` while preserving `generated/**`. `JsRuntime` always ships. Generated stubs, the `<Pkg>/*.generated.mbt` symlinks and every `pkg.generated.mbti` are untracked in git (as in objc2/jni): a fresh clone runs `./scripts/js-build.sh generate` (step 0 of `ci.sh`) before `check`.

@@ -10,13 +10,14 @@ Reference for FFI mechanics only: [mizchi/js.mbt](https://github.com/mizchi/js.m
 
 | Path | Role |
 | --- | --- |
-| `JsRuntime/` | Hand-written MoonBit runtime: `Any`, `Nullable`/`Nullish`, `Promise`, `JsError`, JSON, timers. **Only** hand-written `extern "js"` |
+| `JsRuntime/` | Hand-written MoonBit runtime: `Any`, `Nullable`/`Nullish`, `Promise`, `JsError`, async kit, `Subscription`, JSON, timers. **Only** hand-written `extern "js"` |
 | `JsTools/` | Allowlist + translator CLI (`moon run JsTools --target js -- …`). Emitter landed |
 | `Json/` `Fetch/` `Url/` `NodeFs/` `Intl/` … | Generated PascalCase packages (phase 1 + 2 + 3). Appear after `generate` |
-| `generated/<Pkg>/` | Translator output. Gitignored; shipped in consumer SDK tarballs via `.moonignore` |
+| `generated/<Pkg>/` | Translator output. Gitignored (as are the `<Pkg>/*.generated.mbt` symlinks and every `pkg.generated.mbti`, same as objc2/jni); shipped in consumer SDK tarballs via `.moonignore` |
+| `<Pkg>/typed.mbt` | Hand-written covers over generated code (`Event`, `NodeEvents`, `Streams`, `Weak`); no `extern "js"` |
 | `metadata/` | Vendored `lib.es*.d.ts` and Web IDL snapshots (gitignored once fetch exists) |
-| `scripts/` | `js-build.sh`, `check-tree.sh`, `ci.sh`, `pack-sdk.sh`, `test-sdk-consumer.sh`, `new-app.sh`, `api-snapshot.sh` |
-| `examples/` | `hello/` (`JsRuntime` smoke) |
+| `scripts/` | `js-build.sh`, `check-tree.sh`, `check-feature-guards.sh`, `ci.sh`, `pack-sdk.sh`, `test-sdk-consumer.sh`, `new-app.sh` (counter), `api-snapshot.sh` (baseline: `mbt-platforms/api-baselines/js/0.1.0`) |
+| `examples/` | `hello/` (`JsRuntime` smoke), `counter/` (`--smoke`), `showcase/`, `habits/` (README snippets, compile-checked) |
 | `BUILD.md` | Check, test, generate, packaging cookbook |
 | `JsTools/TRANSLATOR.md` | Translator contract, allowlist, skip triage |
 
@@ -40,7 +41,8 @@ Boards, handoffs, and the port plan live in the coordinator workspace (`mbt-plat
 | R2 | Emitter schema bump or regenerate everything | `./scripts/js-build.sh generate -j 8` then `./scripts/js-build.sh check` | per-package generate; `rm -rf _cache` unless schema changed |
 | R3 | “Did I break types?” after a small MoonBit edit, no generate | `./scripts/js-build.sh check` | per-package `moon check` loop; whole `ci.sh` |
 | R4 | Package unit tests (`JsRuntime`, `JsTools`, generated test pkgs) | `./scripts/js-build.sh test` | — |
-| R5 | Tree / symlink / import invariants | `./scripts/check-tree.sh` | — |
+| R5 | Tree / symlink / import invariants | `./scripts/check-tree.sh` (+ `./scripts/check-feature-guards.sh` after emitter edits) | — |
+| R8 | Public API vs the 0.1.0 baseline | `./scripts/api-snapshot.sh diff` (after `check`) | diffing `pkg.generated.mbti` in git (untracked) |
 | R6 | PR / release gate (**once**, at the end) | `./scripts/ci.sh` | `ci.sh` after every file save |
 | R7 | Consumer SDK tarball | `./scripts/js-build.sh pack --check` | packing without `--check` when preparing a release |
 | R14 | Ignore generate stamps (`_cache/emit-stamps/`) | `./scripts/js-build.sh generate … --force` | deleting `_cache/` as the first move |

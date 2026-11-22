@@ -13,7 +13,7 @@ MoonBit compiles **to JavaScript**. The generator emits MoonBit that calls the h
 | Minimum Common Web API | [ECMA-429 / WinterTC](https://min-common-api.proposal.wintertc.org/) interface table, implemented from WHATWG/W3C Web IDL (`metadata/idl/`, `@webref/idl`) |
 | Node.js (phase 2) | `@types/node` snapshot under `metadata/node/` |
 | Browser non-DOM (phase 2) | Web IDL filtered by `browser_non_dom()` |
-| Config | `<Pkg>/translation-config.toml` (`[allowlist]`, `[skiplist]`, `[rename]`, `[overload]`) |
+| Config | `<Pkg>/translation-config.toml` (`[allowlist]`, `[skiplist]` `members`/`interfaces`, `[rename]`, `[overload]`) |
 | CLI | `JsTools/main.mbt` — `generate`, `--with-deps`, `--force`, `--readmes`, `--print-allowlist` |
 
 `allowlist.mbt` is executable documentation. `moon test JsTools --target js` must keep the WinterTC names and the forbidden DOM names in lockstep with this file.
@@ -74,15 +74,21 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 - **No `moonbit_make_external_object`.** That API is the native Perceus backend. JS handles are `#external` types + `%identity`.
 - **No prebuild linker flags.** `moon.pkg` does not grow `-l` / `-framework`. ESM `#module("...")` is how generated Node/npm imports will work later.
 - **Naming.** Public MoonBit APIs are `snake_case` (`json_stringify`, `set_timeout`, `object_keys`). Host constructor types stay PascalCase (`Request`, `URL` → type `Url` if `URL` collides, otherwise `URL`). Do **not** copy MDN camelCase onto public functions (`createElement` is DOM anyway).
-- **Errors.** Every constructor and every sync method / namespace / global operation `raise @JsRuntime.JsError` via `try_sync`. Getters and setters stay non-raising. Vendored IDL has no `[Throws]` strings; this is generator policy. `Option` is only for nullability.
+- **Errors.** Every constructor and every sync method / namespace / global operation `raise @JsRuntime.JsError` via `try_sync`. Getters and setters stay non-raising. Vendored IDL has no `[Throws]` strings; this is generator policy. `Option` is only for nullability. `JsError::Thrown(name~, message~, value~)` keeps the host error name and the thrown value; a cancelled MoonBit task surfaces as `AbortError`.
 - **Escape hatches.** `Any::get` / `set` / `call` / `invoke` live on `JsRuntime` for the translator and for tests. Generated **typed** APIs must not be the untyped `Any` surface. App code does not write `extern "js"`.
-- **Constructors.** `fn Type::Type(...)` (MoonBit canonical form). Secondary factories are `from_*`.
-- **Inheritance.** Prefer `pub(open) trait Is<Type>` + `as_<ancestor>()` (same as JNI / GTK) over copying every parent method onto every child. A small forwarding generator is acceptable if traits cannot express a host hierarchy.
+- **Constructors.** The first IDL constructor is `T::new(...)` (API_CONSISTENCY.md D10/S1). Later overloads are `T::from_<distinguishing param>` (typed-array views `from_buffer`, `URLPattern(input?, options?)` `from_init`); an `[overload]` pin keyed `new_<suffix>` wins.
+- **snake_case.** `to_snake_case` keeps acronym runs together: an upper-case letter starts a word after a lower-case letter/digit, or before a lower-case letter (`ignoreBOM` → `ignore_bom`, `baseURL` → `base_url`, `toISOString` → `to_iso_string`). Function names and every parameter label go through it; the JS property name stays in `js_prop`. When two flattened dictionaries collide, the later one is prefixed with the first word of its argument (`readable_high_water_mark`).
+- **Overloads (S3).** The first overload keeps the bare name; a later one is suffixed by its first distinguishing parameter: an options dictionary → `_with_options`, otherwise its type word (`FormData.append(name, Blob)` → `append_blob`), else `_with_<param>`. Never numeric. A static operation whose name is also an instance member becomes `from_<name>` (`Response.json(data)` → `Response::from_json`). `[overload]` pins (base name → public name) win.
+- **Inheritance / casts (S10).** `as_<ancestor>()` for every bound IDL ancestor; across packages too, unless the ancestor's package already (transitively) imports this one (e.g. `MessagePort` → `EventTarget` is skipped: `Event` imports `Message`). `pub(open) trait Is<Type>` for local bases. `T::cast(@JsRuntime.Any) -> T?` tests `instanceof` against the host constructor (`None` on hosts without it; not emitted for lower-case names, `Symbol`, `BigInt`).
+- **Iteration (S6).** `iterable<V>`/`setlike<V>` → `iter() -> Iter[V]`, `iterable<K, V>`/`maplike<K, V>` → `iter2() -> Iter2[K, V]` (lazy over the JS iterator via `JsRuntime.iter_of`/`iter2_of`); ECMA `Map`/`Set` too. Async iterables are hand-written (`ReadableStream::next`).
+- **Docs (S4).** Every generated `pub` item: `///|`, a summary naming the JS member, an optional `Since:` line, `/// Docs: <url>` last. URLs: MDN `Web/API/<Iface>/<member>` (`<member>_static` for statics and `console`), MDN JavaScript reference for ECMAScript built-ins, MDN WebAssembly JavaScript interface, `nodejs.org/api/<module>.html` for `Node*`.
+- **Feature detection (S7, D9).** Packages outside the WinterTC baseline (allowlist phase 2: browser-only hosts and `Node*`) get `is_available() -> Bool` (a probe evaluated once at load: `typeof X`, `navigator.X`, or `process.versions.node` + `require` for `Node*`) and `require_available()` as the first statement of every constructor, static, constant and free function (which therefore raise `JsError` `NotSupportedError`, `is_unavailable()`), plus `/// Since: outside the WinterTC baseline; check is_available().`. `T::cast` is not guarded. `scripts/check-feature-guards.sh` (in `ci.sh`) lints it.
+- **Callbacks (S5).** IDL callback parameters stay `@JsRuntime.Any` (one public shape per member). Typed closures come from the hand-written habit helpers `EventTarget::on(type, (Event) -> Unit) -> Subscription` and `EventEmitter::on_event(name, (Array[Any]) -> Unit) -> Subscription`.
 
 ## Caching & determinism
 
 - Output lives in `generated/<Pkg>/` (gitignored) with a symlink `<Pkg>/<stem>.generated.mbt`.
-- Emit stamps under `_cache/emit-stamps/`, schema id in the stamp file, `--force` ignores them.
+- Emit stamps under `_cache/emit-stamps/`, schema id in the stamp file (`EMIT_SCHEMA`, bump on emitter changes), inputs = metadata + `allowlist.mbt` + `<Pkg>/translation-config.toml`; `--force` ignores them.
 - Sorted declarations, stable package order from `phase1_packages()`.
 - `<Pkg>/README.md` is always generated (`--readmes`). Never hand-edit.
 

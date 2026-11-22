@@ -30,32 +30,83 @@ pkgtype(kind: "executable")
 supported_targets = "js"
 ```
 
-Run the included example or scaffold a new app:
+Run the included examples or scaffold a new app (the JS `counter`):
 
 ```bash
 moon run examples/hello --target js
+moon run examples/counter --target js -- --smoke
 ./scripts/new-app.sh my-app
 ```
+
+`async fn main` needs `"moonbitlang/async"` in the app's `moon.pkg` (a toolchain rule). Without it, start async work from `fn main` with `@JsRuntime.run_async(async fn() { ... })`.
+
+## Habits
+
+The same tasks are written the same way on every opraying platform binding (API_CONSISTENCY.md §3). The JS shapes, compiled by the whole-module check from [examples/habits](examples/habits/main.mbt):
+
+```moonbit
+// Show text: no window, DOM is out of scope
+async fn main {
+  println("Hello from MoonBit")
+}
+
+// HTTP GET (bytes)
+async fn fetch(url : String) -> Bytes raise @JsRuntime.JsError {
+  @Fetch.fetch(url).bytes()
+}
+
+// Async with a timeout: the host fetch is aborted on timeout
+@JsRuntime.run_async(async fn() {
+  match @JsRuntime.with_timeout_ms(5000, async fn() { fetch(url) }) {
+    Some(bytes) => println("got \{bytes.length()} bytes")
+    None => println("timed out")
+  }
+})
+// raising form: @JsRuntime.with_timeout(5000, f) catch { e => if e.is_timeout() { ... } }
+
+// Handle a "click": an EventTarget stands in for the button
+let target = @Event.EventTarget::new()
+let sub = target.on("click", fn(_e) { count.val += 1 })   // -> @JsRuntime.Subscription
+ignore(target.dispatch_event(@Event.Event::new("click")))
+sub.cancel()
+
+// Read a file (Node only: @NodeFsPromises.is_available())
+let text = @NodeFsPromises.read_file(path)
+
+// No host classes to subclass: pass a host-shaped object
+let source = @JsRuntime.from_entries([("start", @JsRuntime.from_fn1(fn(_ctrl : @JsRuntime.Any) { () }))])
+```
+
+Errors: every host failure is `@JsRuntime.JsError` with `name()`/`domain()` (`TypeError`, `AbortError`, …), `message()`, `code()` (`DOMException.code` or 0), `value()` (the thrown JS value), and the classifiers `is_cancelled()` (`AbortError`, incl. a cancelled MoonBit task), `is_timeout()` (`TimeoutError`) and `is_unavailable()` (`NotSupportedError` from a feature guard, or a `ReferenceError` for a missing global).
+
+Feature detection: packages outside the WinterTC baseline (`IndexedDB`, `Storage`, `WebSocket`, `Worker`, `LockManager`, …, every `Node*`) export `is_available() -> Bool`; on a host without the API their constructors, statics and free functions raise `NotSupportedError` (`is_unavailable()`).
+
+Async kit (`@JsRuntime`): `run_async`, `sleep_ms`, `yield_now`, `with_timeout_ms`, `with_timeout`, `all_async`, `any_async`, `on_timeout(ms, f) -> Subscription`. Apps do not import `moonbitlang/async` packages for these.
+
+Naming: constructors are `T::new(...)` (later IDL overloads `T::from_<x>`); getters have no `get_`; labels are snake_case; overloads are suffixed by their distinguishing parameter (`FormData::append_blob`), statics that clash with an instance member get `from_` (`Response::from_json`); `T::cast(any) -> T?` checks `instanceof`; `x.as_<base>()` upcasts; iterable host objects have `iter()` / `iter2()`. Every generated item links its MDN / nodejs.org page (`/// Docs:`).
 
 ## API conventions
 
 - **Host JS, not native FFI.** `extern "js"` and `%identity` only. There is no GIL, no `moonbit_make_external_object`, and no linker prebuild.
 - **Opaque handles are `#external pub type T`.** A zero-field `struct T {}` is a ZST on the JS backend and returns `undefined`. This is the opposite of the native-platform rule.
 - **`null` is not `T?`.** Use `@JsRuntime.Nullable[T]` / `Nullish[T]` on fields and `identity_option` at the boundary.
-- **Errors.** Host throws become `raise @JsRuntime.JsError` on every constructor and sync method. Public typed APIs do not return `Result` for that.
+- **Errors.** Host throws become `raise @JsRuntime.JsError` (name, message, the thrown value) on every constructor and sync method. Public typed APIs do not return `Result` for that.
 - **Promises.** Private FFI may return `@JsRuntime.Promise[T]`; the public function is `async fn` and calls `wait()`.
 - **No raw `extern "js"` in app code.** Only `JsRuntime` (hand-written) and `generated/` (from `JsTools`) contain it.
 - **`snake_case` public functions**, PascalCase types. Host constructor names stay recognizable (`Request`, `URL`).
 
 ## Key packages
 
-- [JsRuntime](JsRuntime) — Hand-written runtime (`Any`, `Nullable` / `Nullish`, `Promise`, `JsError`, JSON, timers)
-- [JsTools](JsTools/TRANSLATOR.md) — Web IDL / `lib.es*` translator (emitter not landed; allowlist is executable)
+- [JsRuntime](JsRuntime) — Hand-written runtime (`Any`, `Nullable` / `Nullish`, `Promise`, `JsError`, async kit, `Subscription`, JSON, timers)
+- [JsTools](JsTools/TRANSLATOR.md) — Web IDL / `lib.es*` translator (not shipped in the registry archive)
 - Generated PascalCase packages (`Json`, `Fetch`, `Url`, `Streams`, …) — phase 1, listed in `JsTools/allowlist.mbt`
 
 ## Examples
 
-- [hello](examples/hello) — `JsRuntime` smoke: objects, JSON, `try_sync`, a resolved Promise
+- [hello](examples/hello) — `JsRuntime` smoke: objects, JSON, `try_sync`, a resolved Promise, a `data:` fetch
+- [counter](examples/counter) — the cross-platform counter: an `EventTarget` clicked by a timer (`--smoke`: two clicks, `count=2`)
+- [showcase](examples/showcase) — fetch, streams, Web Crypto, timeouts, abort, feature detection
+- [habits](examples/habits) — the README "Habits" snippets, compile-checked
 
 ## Documentation
 

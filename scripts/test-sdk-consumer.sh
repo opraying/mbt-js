@@ -49,15 +49,38 @@ EOF
 cat > "${DEMO}/moon.pkg" <<'EOF'
 import {
   "opraying/js/JsRuntime",
+  "opraying/js/Event",
+  "opraying/js/Fetch",
+  "opraying/js/IndexedDB",
 }
 pkgtype(kind: "executable")
 supported_targets = "js"
 EOF
 
+# Habit-shaped consumer: T::new, EventTarget::on -> Subscription, iter2,
+# JsError classification, feature detection, and run_async (no direct
+# moonbitlang/async import needed without `async fn main`).
 cat > "${DEMO}/main.mbt" <<'EOF'
 fn main {
-  let obj = @JsRuntime.from_entries([("ok", @JsRuntime.any(true))])
-  println(@JsRuntime.json_stringify(obj))
+  let count : Ref[Int] = { val: 0 }
+  let target = @Event.EventTarget::new() catch { e => abort("\{e}") }
+  let sub = target.on("click", fn(_e) { count.val += 1 })
+  for _ in 0..<2 {
+    let ev = @Event.Event::new("click") catch { e => abort("\{e}") }
+    ignore(target.dispatch_event(ev)) catch { e => abort("\{e}") }
+  }
+  sub.cancel()
+  let h = @Fetch.Headers::new() catch { e => abort("\{e}") }
+  h.append("x", "1") catch { e => abort("\{e}") }
+  let unavailable = (try { ignore(@IndexedDB.open("x")); false } catch { e => e.is_unavailable() }) ||
+    @IndexedDB.is_available()
+  @JsRuntime.run_async(async fn() {
+    let body = @Fetch.fetch("data:,sdk").text()
+    let obj = @JsRuntime.from_entries([
+      ("ok", @JsRuntime.any(count.val == 2 && h.iter2().iter().count() == 1 && unavailable && body == "sdk")),
+    ])
+    println(@JsRuntime.json_stringify(obj))
+  })
 }
 EOF
 

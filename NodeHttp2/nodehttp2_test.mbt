@@ -46,7 +46,7 @@ async test "http2 loopback connect close" {
     ),
   )
   ignore(server.listen(0, host="127.0.0.1"))
-  let ac = @Abort.AbortController::AbortController()
+  let ac = @Abort.AbortController::new()
   ignore(
     @JsRuntime.set_timeout(
       fn() {

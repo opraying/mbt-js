@@ -78,7 +78,7 @@ async test "http loopback listen request close" {
     ),
   )
   ignore(server.listen(0))
-  let ac = @Abort.AbortController::AbortController()
+  let ac = @Abort.AbortController::new()
   ignore(
     @JsRuntime.set_timeout(
       fn() {

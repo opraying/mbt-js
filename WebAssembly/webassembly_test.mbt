@@ -15,7 +15,7 @@ test "validate accepts empty wasm module" {
 
 ///|
 test "Module constructor compiles empty wasm" {
-  let wasm_mod = @WebAssembly.Module::Module(empty_wasm_module())
+  let wasm_mod = @WebAssembly.Module::new(empty_wasm_module())
   assert_eq(
     @JsRuntime.js_instanceof(
       wasm_mod.as_any(),
@@ -41,7 +41,7 @@ async test "compile empty module" {
 
 ///|
 test "Memory initial page is 64KiB" {
-  let mem = @WebAssembly.Memory::Memory(initial=1)
+  let mem = @WebAssembly.Memory::new(initial=1)
   assert_eq(mem.buffer().byte_length(), 65536)
   assert_eq(
     @JsRuntime.js_instanceof(
@@ -54,8 +54,8 @@ test "Memory initial page is 64KiB" {
 
 ///|
 test "Table and Global construct with dictionary fields" {
-  let table = @WebAssembly.Table::Table(element="anyfunc", initial=1)
+  let table = @WebAssembly.Table::new(element="anyfunc", initial=1)
   assert_eq(table.length(), 1)
-  let global_ = @WebAssembly.Global::Global(value="i32", v=@JsRuntime.any(1))
+  let global_ = @WebAssembly.Global::new(value="i32", v=@JsRuntime.any(1))
   ignore(global_.value_of())
 }

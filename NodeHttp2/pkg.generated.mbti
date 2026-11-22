@@ -12,7 +12,7 @@ pub fn constants() -> @JsRuntime.Any
 
 pub fn create_secure_server(options? : @JsRuntime.Any) -> Http2Server raise @JsRuntime.JsError
 
-pub fn create_server(onRequestHandler? : @JsRuntime.Any) -> Http2Server raise @JsRuntime.JsError
+pub fn create_server(on_request_handler? : @JsRuntime.Any) -> Http2Server raise @JsRuntime.JsError
 
 pub fn get_default_settings() -> @JsRuntime.Any raise @JsRuntime.JsError
 

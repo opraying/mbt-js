@@ -10,12 +10,12 @@ test "readable stream from skipped when missing" {
 
 ///|
 fn empty_readable() -> @Streams.ReadableStream raise @JsRuntime.JsError {
-  @Streams.ReadableStream::ReadableStream()
+  @Streams.ReadableStream::new()
 }
 
 ///|
 fn identity_transform() -> @Streams.TransformStream raise @JsRuntime.JsError {
-  @Streams.TransformStream::TransformStream()
+  @Streams.TransformStream::new()
 }
 
 ///|
@@ -54,10 +54,10 @@ test "pipe_through transform" {
 
 ///|
 test "queuing strategy constructors" {
-  let count = @Streams.CountQueuingStrategy::CountQueuingStrategy(highWaterMark=1.0)
+  let count = @Streams.CountQueuingStrategy::new(high_water_mark=1.0)
   ignore(count.as_any())
-  let bytes = @Streams.ByteLengthQueuingStrategy::ByteLengthQueuingStrategy(
-    highWaterMark=1.0,
+  let bytes = @Streams.ByteLengthQueuingStrategy::new(
+    high_water_mark=1.0,
   )
   ignore(bytes.as_any())
 }
@@ -66,7 +66,7 @@ test "queuing strategy constructors" {
 test "tee cancel and writer" {
   let stream = empty_readable()
   ignore(stream.tee())
-  let ws = @Streams.WritableStream::WritableStream()
+  let ws = @Streams.WritableStream::new()
   let writer = ws.get_writer()
   ignore(writer.desired_size())
   ignore(@Streams.ReadableStreamBYOBReader::release_lock)
@@ -77,7 +77,7 @@ test "tee cancel and writer" {
 async test "cancel and writer write close" {
   let stream = empty_readable()
   stream.cancel()
-  let ws = @Streams.WritableStream::WritableStream()
+  let ws = @Streams.WritableStream::new()
   let writer = ws.get_writer()
   try {
     writer.write(chunk=@JsRuntime.any("x"))

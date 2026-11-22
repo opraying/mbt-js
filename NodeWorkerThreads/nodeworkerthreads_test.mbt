@@ -10,7 +10,7 @@ test "is_main_thread on the test runner" {
 ///|
 test "eval worker terminate" {
   try {
-    let w = @NodeWorkerThreads.ThreadWorker::ThreadWorker(
+    let w = @NodeWorkerThreads.ThreadWorker::new(
       "process.exit(0)",
       options=@JsRuntime.json_parse("{\"eval\":true}"),
     )

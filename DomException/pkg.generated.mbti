@@ -12,7 +12,6 @@ import {
 // Types and methods
 #external
 pub type DOMException
-pub fn DOMException::DOMException(message? : String, name? : String) -> Self raise @JsRuntime.JsError
 pub fn DOMException::abort_err() -> Int32
 pub fn DOMException::as_any(Self) -> @JsRuntime.Any
 pub fn DOMException::code(Self) -> Int32
@@ -30,6 +29,7 @@ pub fn DOMException::message(Self) -> String
 pub fn DOMException::name(Self) -> String
 pub fn DOMException::namespace_err() -> Int32
 pub fn DOMException::network_err() -> Int32
+pub fn DOMException::new(message? : String, name? : String) -> Self raise @JsRuntime.JsError
 pub fn DOMException::no_data_allowed_err() -> Int32
 pub fn DOMException::no_modification_allowed_err() -> Int32
 pub fn DOMException::not_found_err() -> Int32

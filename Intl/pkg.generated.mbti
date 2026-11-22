@@ -12,67 +12,67 @@ import {
 // Types and methods
 #external
 pub type Collator
-pub fn Collator::Collator(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Collator::as_any(Self) -> @JsRuntime.Any
 pub fn Collator::compare(Self, String, String) -> Int32 raise @JsRuntime.JsError
+pub fn Collator::new(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Collator::resolved_options(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
 
 #external
 pub type DateTimeFormat
-pub fn DateTimeFormat::DateTimeFormat(locale? : String) -> Self raise @JsRuntime.JsError
 pub fn DateTimeFormat::as_any(Self) -> @JsRuntime.Any
 pub fn DateTimeFormat::format(Self, Double) -> String raise @JsRuntime.JsError
 pub fn DateTimeFormat::format_to_parts(Self, value? : Double) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn DateTimeFormat::new(locale? : String) -> Self raise @JsRuntime.JsError
 
 #external
 pub type DisplayNames
-pub fn DisplayNames::DisplayNames(locale? : String, localeMatcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn DisplayNames::as_any(Self) -> @JsRuntime.Any
+pub fn DisplayNames::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn DisplayNames::of(Self, String) -> String? raise @JsRuntime.JsError
 
 #external
 pub type DurationFormat
-pub fn DurationFormat::DurationFormat(locale? : String, localeMatcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn DurationFormat::as_any(Self) -> @JsRuntime.Any
 pub fn DurationFormat::format(Self, @JsRuntime.Any) -> String raise @JsRuntime.JsError
+pub fn DurationFormat::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 
 #external
 pub type ListFormat
-pub fn ListFormat::ListFormat(locale? : String, localeMatcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn ListFormat::as_any(Self) -> @JsRuntime.Any
 pub fn ListFormat::format(Self, @JsRuntime.Any) -> String raise @JsRuntime.JsError
 pub fn ListFormat::format_to_parts(Self, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn ListFormat::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Locale
-pub fn Locale::Locale(String, localeMatcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn Locale::as_any(Self) -> @JsRuntime.Any
 pub fn Locale::base_name(Self) -> String
 pub fn Locale::language(Self) -> String
+pub fn Locale::new(String, locale_matcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 
 #external
 pub type NumberFormat
-pub fn NumberFormat::NumberFormat(locale? : String) -> Self raise @JsRuntime.JsError
 pub fn NumberFormat::as_any(Self) -> @JsRuntime.Any
 pub fn NumberFormat::format(Self, Double) -> String raise @JsRuntime.JsError
 pub fn NumberFormat::format_to_parts(Self, value? : Double) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn NumberFormat::new(locale? : String) -> Self raise @JsRuntime.JsError
 
 #external
 pub type PluralRules
-pub fn PluralRules::PluralRules(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn PluralRules::as_any(Self) -> @JsRuntime.Any
+pub fn PluralRules::new(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn PluralRules::select(Self, Double) -> String raise @JsRuntime.JsError
 
 #external
 pub type RelativeTimeFormat
-pub fn RelativeTimeFormat::RelativeTimeFormat(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn RelativeTimeFormat::as_any(Self) -> @JsRuntime.Any
 pub fn RelativeTimeFormat::format(Self, Double, String) -> String raise @JsRuntime.JsError
+pub fn RelativeTimeFormat::new(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Segmenter
-pub fn Segmenter::Segmenter(locale? : String, localeMatcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn Segmenter::as_any(Self) -> @JsRuntime.Any
+pub fn Segmenter::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String) -> Self raise @JsRuntime.JsError
 pub fn Segmenter::segment(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
 
 // Type aliases

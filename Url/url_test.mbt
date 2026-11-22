@@ -1,6 +1,6 @@
 ///|
 test "URL constructor parses href protocol pathname search" {
-  let url = @Url.URL::URL("https://example.com/path?x=1")
+  let url = @Url.URL::new("https://example.com/path?x=1")
   assert_eq(url.href(), "https://example.com/path?x=1")
   assert_eq(url.protocol(), "https:")
   assert_eq(url.pathname(), "/path")
@@ -18,14 +18,14 @@ test "can_parse accepts a URL and rejects garbage" {
 
 ///|
 test "URLSearchParams append and get" {
-  let params = @Url.URLSearchParams::URLSearchParams()
+  let params = @Url.URLSearchParams::new()
   params.append("x", "1")
   assert_eq(params.get("x"), Some("1"))
 }
 
 ///|
 test "URLSearchParams get_all two values" {
-  let params = @Url.URLSearchParams::URLSearchParams()
+  let params = @Url.URLSearchParams::new()
   params.append("x", "1")
   params.append("x", "2")
   let all = params.get_all("x")
@@ -37,7 +37,7 @@ test "URLSearchParams get_all two values" {
 ///|
 test "URL constructor rejects garbage" {
   let threw = try {
-    ignore(@Url.URL::URL("not a url"))
+    ignore(@Url.URL::new("not a url"))
     false
   } catch {
     @JsRuntime.JsError::Thrown(message~, ..) => {
@@ -51,7 +51,7 @@ test "URL constructor rejects garbage" {
 ///|
 test "URLPattern construct and test_" {
   let pattern = try {
-    Some(@Url.URLPattern::URLPattern("https://example.com/*"))
+    Some(@Url.URLPattern::new("https://example.com/*"))
   } catch {
     _ => None
   }
@@ -75,7 +75,7 @@ test "URLPattern from_init skipped when missing" {
 
 ///|
 fn example_url() -> @Url.URL raise @JsRuntime.JsError {
-  @Url.URL::URL("https://example.com/path?x=1")
+  @Url.URL::new("https://example.com/path?x=1")
 }
 
 ///|

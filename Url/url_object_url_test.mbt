@@ -5,7 +5,7 @@ test "create_object_url skipped when missing" {
     @JsRuntime.is_undefined(url.get("createObjectURL")) {
     ()
   } else {
-    let blob = @Blob.Blob::Blob()
+    let blob = @Blob.Blob::new()
     let object_url = @Url.URL::create_object_url(blob.as_any())
     assert_true(object_url.length() > 0)
     @Url.URL::revoke_object_url(object_url)

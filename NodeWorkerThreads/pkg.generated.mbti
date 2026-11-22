@@ -19,8 +19,8 @@ pub fn worker_data() -> @JsRuntime.Any?
 // Types and methods
 #external
 pub type ThreadWorker
-pub fn ThreadWorker::ThreadWorker(String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn ThreadWorker::as_any(Self) -> @JsRuntime.Any
+pub fn ThreadWorker::new(String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn ThreadWorker::post_message(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn ThreadWorker::terminate(Self) -> Unit raise @JsRuntime.JsError
 pub fn ThreadWorker::unref(Self) -> Unit raise @JsRuntime.JsError

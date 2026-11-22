@@ -269,7 +269,7 @@ fn urlpattern_ctor_params(iface : String, ps : Array[IrParam]) -> Array[IrParam]
   }
   let out : Array[IrParam] = []
   for p in ps {
-    if p.name == "baseURL" {
+    if p.name == "baseURL" || p.name == "base_url" {
       out.push({ name: p.name, ty: p.ty, optional: true, js_prop: p.js_prop, dict_group: p.dict_group })
     } else {
       out.push(p)
@@ -448,10 +448,33 @@ fn append_parsed_params(
     let fields = if dname != "" { dict_fields(dname) } else { [] }
     if fields.length() > 0 {
       group += 1
+      // Two QueuingStrategy dicts on TransformStream both flatten to
+      // `highWaterMark`/`size`: prefix the later one with the first word of
+      // its argument name (`readableStrategy` -> `readable_high_water_mark`).
+      let arg_word = match json_object(a) {
+        Ok(obj) => {
+          let s = to_snake_case(opt_string(obj, "name"))
+          match s.split_once("_") {
+            Some((w, _)) => w.to_owned()
+            None => s
+          }
+        }
+        Err(_) => ""
+      }
       for f in fields {
+        let mut clash = false
+        for o in out {
+          if o.name == f.name {
+            clash = true
+          }
+        }
         out.push(
           {
-            name: f.name,
+            name: if clash && arg_word != "" {
+              "\{arg_word}_\{to_snake_case(f.name)}"
+            } else {
+              f.name
+            },
             ty: f.ty,
             optional: f.optional,
             js_prop: f.js_prop,

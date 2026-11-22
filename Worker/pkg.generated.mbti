@@ -12,13 +12,13 @@ import {
 // Types and methods
 #external
 pub type Worker
-pub fn Worker::Worker(String, type_? : String, name? : String) -> Self raise @JsRuntime.JsError
 pub fn Worker::as_any(Self) -> @JsRuntime.Any
+pub fn Worker::new(String, type_? : String, name? : String) -> Self raise @JsRuntime.JsError
 pub fn Worker::onerror(Self) -> @JsRuntime.Any
 pub fn Worker::onmessage(Self) -> @JsRuntime.Any
 pub fn Worker::onmessageerror(Self) -> @JsRuntime.Any
 pub fn Worker::post_message(Self, @JsRuntime.Any, Array[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
-pub fn Worker::post_message_2(Self, @JsRuntime.Any, transfer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Worker::post_message_with_options(Self, @JsRuntime.Any, transfer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn Worker::set_onerror(Self, @JsRuntime.Any) -> Unit
 pub fn Worker::set_onmessage(Self, @JsRuntime.Any) -> Unit
 pub fn Worker::set_onmessageerror(Self, @JsRuntime.Any) -> Unit

@@ -63,13 +63,13 @@ fn unique_param_name(base : String, used : Map[String, Bool]) -> String {
 }
 
 ///|
-/// Two QueuingStrategy dicts on TransformStream both flatten to
-/// `highWaterMark`/`size`; suffix the colliding MoonBit labels.
+/// MoonBit labels are snake_case (`blobParts` -> `blob_parts`; the JS
+/// property name stays in `js_prop`). Colliding labels are suffixed.
 pub fn uniquify_param_names(ps : Array[IrParam]) -> Array[IrParam] {
   let used : Map[String, Bool] = Map([])
   let out : Array[IrParam] = []
   for p in ps {
-    let n = unique_param_name(p.name, used)
+    let n = unique_param_name(to_snake_case(p.name), used)
     out.push(
       {
         name: n,

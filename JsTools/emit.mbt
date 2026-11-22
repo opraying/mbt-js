@@ -211,16 +211,22 @@ fn is_typed_array(name : String) -> Bool {
 }
 
 ///|
+/// D10/S1: the first IDL constructor is `T::new`; later overloads are
+/// `from_<distinguishing param>` (typed-array views: `from_buffer`;
+/// `URLPattern(input?, options?)`: `from_init`).
 fn ctor_pub_name(iface : IrIface, suffix : String) -> String {
-  let tn = iface_mbt(iface)
   if suffix == "" {
-    tn
-  } else if is_typed_array(iface.name) && suffix == "_2" {
+    "new"
+  } else if is_typed_array(iface.name) {
     "from_buffer"
-  } else if iface.name == "URLPattern" && suffix == "_2" {
+  } else if iface.name == "URLPattern" {
     "from_init"
   } else {
-    "from" + suffix
+    let cfg = read_config(iface.pkg)
+    match cfg.overload.get("new" + suffix) {
+      Some(n) => n
+      None => "from" + suffix
+    }
   }
 }
 
@@ -240,7 +246,11 @@ fn renamed_snake(pkg : String, js_name : String) -> String {
 
 ///|
 fn method_pub_name(iface : IrIface, mem : IrMember, suffix : String) -> String {
-  let snake = renamed_snake(iface.pkg, mem.name)
+  let snake = if mem.kind is StaticMethod && instance_names(iface).get(renamed_snake(iface.pkg, mem.name)) is Some(_) {
+    "from_" + renamed_snake(iface.pkg, mem.name)
+  } else {
+    renamed_snake(iface.pkg, mem.name)
+  }
   if suffix == "" {
     return snake
   }
@@ -460,17 +470,95 @@ fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
 }
 
 ///|
-fn next_name_suffix(seen : Map[String, Int], base : String) -> String {
+/// The word naming a parameter's type in an overload suffix
+/// (`@Blob.Blob` -> `blob`, `String` -> `string`); `""` for `Any`/generics.
+fn type_word(p : IrParam) -> String {
+  let t = strip_qmark(mbt_type_for_param(p.ty))
+  if t.contains("[") || t == "@JsRuntime.Any" {
+    return ""
+  }
+  let last = match t.rev_find(".") {
+    Some(i) => t[i + 1:].to_owned()
+    None => t
+  }
+  to_snake_case(last)
+}
+
+///|
+fn params_differ_at(a : Array[IrParam], b : Array[IrParam]) -> Int {
+  let mut i = 0
+  while i < a.length() && i < b.length() {
+    if a[i].name != b[i].name || a[i].ty.mbt != b[i].ty.mbt ||
+      a[i].js_prop != b[i].js_prop {
+      return i
+    }
+    i += 1
+  }
+  i
+}
+
+///|
+/// D10/S3 overload naming. The first overload of `base` keeps the bare name
+/// (`""`); a later one is suffixed by its first distinguishing parameter:
+/// an options dictionary -> `_with_options`, otherwise its type word
+/// (`FormData.append(name, Blob)` -> `_blob`) or its name. Never numeric.
+fn next_name_suffix(
+  seen : Map[String, Array[IrParam]],
+  used : Map[String, Bool],
+  base : String,
+  ps : Array[IrParam],
+) -> String {
   match seen.get(base) {
     None => {
-      seen.set(base, 1)
+      seen.set(base, ps)
+      used.set(base, true)
       ""
     }
-    Some(n) => {
-      let next = n + 1
-      seen.set(base, next)
-      "_\{next}"
+    Some(first) => {
+      let i = params_differ_at(first, ps)
+      let mut suffix = if i >= ps.length() {
+        "_simple"
+      } else if ps[i].js_prop != "" {
+        "_with_options"
+      } else {
+        let w = type_word(ps[i])
+        if w != "" {
+          "_" + w
+        } else {
+          "_with_" + ps[i].name
+        }
+      }
+      if used.get(base + suffix) is Some(_) && i < ps.length() {
+        suffix = suffix + "_" + ps[i].name
+      }
+      used.set(base + suffix, true)
+      suffix
     }
+  }
+}
+
+///|
+/// Instance-side names of an interface (methods, attributes). A static
+/// operation with the same name becomes `from_<name>` (S3:
+/// `Response.json(data)` -> `Response::from_json` beside `response.json()`).
+fn instance_names(iface : IrIface) -> Map[String, Bool] {
+  let out : Map[String, Bool] = Map([])
+  for mem in iface.members {
+    match mem.kind {
+      Method | Getter => out.set(renamed_snake(iface.pkg, mem.name), true)
+      _ => ()
+    }
+  }
+  out
+}
+
+///|
+fn static_base(iface : IrIface, mem : IrMember, inst : Map[String, Bool]) -> String {
+  let snake = renamed_snake(iface.pkg, mem.name)
+  if mem.kind is StaticMethod && inst.get(snake) is Some(_) {
+    "from_" + snake
+  } else {
+    snake
   }
 }
 
@@ -1133,13 +1221,19 @@ pub fn emit_package_sources(res : IrPackage) -> String {
   for iface in sorted {
     match iface.kind {
       Namespace => {
-        let pub_seen : Map[String, Int] = Map([])
+        let pub_seen : Map[String, Array[IrParam]] = Map([])
+        let pub_used : Map[String, Bool] = Map([])
         let npre = namespace_fn_prefix(iface, ns_count)
         for mem in iface.members {
           if config_skips(cfg, mem.name) || member_skipped(mem) {
             emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
           } else if mem.kind is StaticMethod || mem.kind is Method {
-            let suf = next_name_suffix(pub_seen, npre + renamed_snake(iface.pkg, mem.name))
+            let suf = next_name_suffix(
+              pub_seen,
+              pub_used,
+              npre + renamed_snake(iface.pkg, mem.name),
+              mem.params,
+            )
             emit_namespace_fn(buf, iface, mem, suf, npre)
           } else if mem.kind is Getter || mem.kind is Constant {
             emit_namespace_getter(buf, iface, mem, npre)
@@ -1148,7 +1242,9 @@ pub fn emit_package_sources(res : IrPackage) -> String {
       }
       Interface => {
         emit_iface_type(buf, iface)
-        let pub_seen : Map[String, Int] = Map([])
+        let pub_seen : Map[String, Array[IrParam]] = Map([])
+        let pub_used : Map[String, Bool] = Map([])
+        let inst = instance_names(iface)
         for mem in iface.members {
           if config_skips(cfg, mem.name) || member_skipped(mem) {
             emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
@@ -1156,11 +1252,16 @@ pub fn emit_package_sources(res : IrPackage) -> String {
           }
           match mem.kind {
             Constructor => {
-              let suf = next_name_suffix(pub_seen, iface_mbt(iface))
+              let suf = next_name_suffix(pub_seen, pub_used, "new", mem.params)
               emit_constructor(buf, iface, mem, suf)
             }
             Method | StaticMethod => {
-              let suf = next_name_suffix(pub_seen, renamed_snake(iface.pkg, mem.name))
+              let suf = next_name_suffix(
+                pub_seen,
+                pub_used,
+                static_base(iface, mem, inst),
+                mem.params,
+              )
               emit_method(buf, iface, mem, suf)
             }
             Getter => emit_getter(buf, iface, mem)

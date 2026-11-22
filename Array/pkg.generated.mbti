@@ -64,15 +64,15 @@ pub fn slice(@JsRuntime.Any, Int32, end? : Int32) -> Array[@JsRuntime.Any] raise
 
 pub fn some(@JsRuntime.Any, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
 
-pub fn sort(@JsRuntime.Any, compareFn? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn sort(@JsRuntime.Any, compare_fn? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
 
-pub fn splice(@JsRuntime.Any, Int32, deleteCount? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn splice(@JsRuntime.Any, Int32, delete_count? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 
 pub fn to_reversed(@JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 
-pub fn to_sorted(@JsRuntime.Any, compareFn? : @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn to_sorted(@JsRuntime.Any, compare_fn? : @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 
-pub fn to_spliced(@JsRuntime.Any, Int32, deleteCount? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn to_spliced(@JsRuntime.Any, Int32, delete_count? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 
 pub fn unshift(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
 

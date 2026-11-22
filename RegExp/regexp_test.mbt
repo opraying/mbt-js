@@ -1,6 +1,6 @@
 ///|
 test "test matches with ignore-case flag" {
-  let re = @RegExp.RegExp::RegExp("a+", flags="i")
+  let re = @RegExp.RegExp::new("a+", flags="i")
   assert_eq(re.test_("A"), true)
   assert_eq(re.test_("b"), false)
   assert_eq(re.source(), "a+")

@@ -18,6 +18,18 @@ fn ascii_lower_string(s : String) -> String {
 }
 
 ///|
+fn is_ascii_upper(ch : Char) -> Bool {
+  let c = ch.to_int()
+  c >= 65 && c <= 90
+}
+
+///|
+fn is_ascii_lower(ch : Char) -> Bool {
+  let c = ch.to_int()
+  c >= 97 && c <= 122
+}
+
+///|
 /// `NONE`, `CAPTURING_PHASE`, `INDEX_SIZE_ERR` — lowercase the whole token
 /// instead of inserting an underscore before every capital.
 fn is_screaming_snake(raw : String) -> Bool {
@@ -40,9 +52,13 @@ pub fn to_snake_case(raw : String) -> String {
   if is_screaming_snake(raw) {
     return fix_known_snake(escape_mbt_ident(ascii_lower_string(raw)))
   }
+  // Acronym runs stay one word: `ignoreBOM` -> `ignore_bom`, `baseURL` ->
+  // `base_url`, `toISOString` -> `to_iso_string` (an upper-case letter starts
+  // a word after a lower-case letter/digit, or before a lower-case letter).
   let out = StringBuilder()
   let mut prev_underscore = true
-  for ch in raw {
+  let chars = raw.to_array()
+  for i, ch in chars {
     if ch == '-' || ch == '_' || ch == ' ' || ch == '.' {
       if !prev_underscore {
         out.write_char('_')
@@ -51,7 +67,10 @@ pub fn to_snake_case(raw : String) -> String {
     } else {
       let c = ch.to_int()
       if c >= 65 && c <= 90 {
-        if !prev_underscore {
+        let prev_lower = i > 0 && !is_ascii_upper(chars[i - 1]) && chars[i - 1] != '_'
+        let next_lower = i + 1 < chars.length() && is_ascii_lower(chars[i + 1])
+        let prev_upper = i > 0 && is_ascii_upper(chars[i - 1])
+        if !prev_underscore && (prev_lower || (prev_upper && next_lower)) {
           out.write_char('_')
         }
         out.write_char(ascii_lower_char(ch))

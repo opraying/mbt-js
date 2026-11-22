@@ -1,6 +1,6 @@
 ///|
 fn empty_blob() -> @Blob.Blob raise @JsRuntime.JsError {
-  @Blob.Blob::Blob()
+  @Blob.Blob::new()
 }
 
 ///|
@@ -13,7 +13,7 @@ test "empty blob size is 0" {
 ///|
 fn blob_from_hello_or_empty() -> @Blob.Blob raise @JsRuntime.JsError {
   try {
-    @Blob.Blob::Blob(blobParts=[@JsRuntime.any("hello")])
+    @Blob.Blob::new(blob_parts=[@JsRuntime.any("hello")])
   } catch {
     _ => empty_blob()
   }
@@ -38,7 +38,7 @@ async test "blob with string part" {
 
 ///|
 fn named_file(name : String) -> @Blob.File raise @JsRuntime.JsError {
-  @Blob.File::File(([] : Array[@JsRuntime.Any]), name)
+  @Blob.File::new(([] : Array[@JsRuntime.Any]), name)
 }
 
 ///|

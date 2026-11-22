@@ -10,7 +10,7 @@ pub async fn query() -> @JsRuntime.Any raise @JsRuntime.JsError
 
 pub async fn request(String, @JsRuntime.Any) -> Lock raise @JsRuntime.JsError
 
-pub async fn request_2(String, @JsRuntime.Any, @JsRuntime.Any) -> Lock raise @JsRuntime.JsError
+pub async fn request_with_options(String, @JsRuntime.Any, @JsRuntime.Any) -> Lock raise @JsRuntime.JsError
 
 // Errors
 

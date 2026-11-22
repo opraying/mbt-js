@@ -8,7 +8,7 @@ test "runInNewContext evaluates" {
     let ctx = @NodeVm.create_context()
     assert_eq(@NodeVm.is_context(ctx), true)
     ignore(@NodeVm.compile_function("return 1"))
-    let script = @NodeVm.Script::Script("1+2")
+    let script = @NodeVm.Script::new("1+2")
     let r : Int = script.run_in_this_context().cast()
     assert_eq(r, 3)
     ignore(script.run_in_new_context())

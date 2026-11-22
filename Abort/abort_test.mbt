@@ -1,6 +1,6 @@
 ///|
 fn returned_controller() -> @Abort.AbortController raise @JsRuntime.JsError {
-  @Abort.AbortController::AbortController()
+  @Abort.AbortController::new()
 }
 
 ///|

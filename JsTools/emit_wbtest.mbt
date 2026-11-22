@@ -7,7 +7,7 @@ test "zero-arg constructor uses a block body" {
     fail("zero-arg ctor must not use `= ffi()` (parsed as inline wasm)")
   }
   if !src.contains(
-    "pub fn AbortController::AbortController() -> AbortController raise @JsRuntime.JsError {",
+    "pub fn AbortController::new() -> AbortController raise @JsRuntime.JsError {",
   ) {
     fail("missing PascalCase constructor wrapper that raises JsError")
   }
@@ -65,16 +65,16 @@ test "Request.method is escaped and FormData overloads are unique" {
   if !src.contains("pub fn Request::method_(") {
     fail("expected Request::method_")
   }
-  if !src.contains("pub fn FormData::append_2(") {
-    fail("expected FormData::append_2 for the Blob overload")
+  if !src.contains("pub fn FormData::append_blob(") {
+    fail("expected FormData::append_blob for the Blob overload")
   }
-  if !src.contains("extern \"js\" fn fetch_formdata_append_2(") {
+  if !src.contains("extern \"js\" fn fetch_formdata_append_blob(") {
     fail("expected unique FFI symbol for FormData.append overload")
   }
-  if !src.contains("pub fn Headers::Headers(") {
+  if !src.contains("pub fn Headers::new(") {
     fail("expected Headers constructor after dropping optional HeadersInit")
   }
-  if !src.contains("pub fn Request::Request(") {
+  if !src.contains("pub fn Request::new(") {
     fail("expected Request constructor (RequestInfo → String)")
   }
 }
@@ -113,7 +113,7 @@ test "EventTarget listeners are emitted" {
 ///|
 test "URL constructor raises JsError" {
   let src = emit_package_sources(resolve_package(build_ir_world(), "Url"))
-  if !src.contains("pub fn URL::URL(") {
+  if !src.contains("pub fn URL::new(") {
     fail("expected URL constructor")
   }
   if !src.contains("-> URL raise @JsRuntime.JsError") {
@@ -176,10 +176,10 @@ test "ArrayBuffer-shaped returns coerce to Uint8Array" {
 ///|
 test "URLPattern constructor takes a String input" {
   let src = emit_package_sources(resolve_package(build_ir_world(), "Url"))
-  if !src.contains("pub fn URLPattern::URLPattern(input : String") {
+  if !src.contains("pub fn URLPattern::new(input : String") {
     fail("expected URLPattern(input : String, baseURL?)")
   }
-  if src.contains("pub fn URLPattern::URLPattern() -> URLPattern") {
+  if src.contains("pub fn URLPattern::new() -> URLPattern") {
     fail("zero-arg URLPattern constructor should be dropped")
   }
   if !src.contains("new URLPattern(...__a)") {
@@ -381,7 +381,7 @@ test "Int32Array is a distinct typed array, not Bytes" {
   if !src.contains("pub type Int32Array") {
     fail("expected Int32Array type")
   }
-  if !src.contains("pub fn Int32Array::Int32Array(length : Int)") {
+  if !src.contains("pub fn Int32Array::new(length : Int)") {
     fail("expected Int32Array(length)")
   }
   if !src.contains("new Int32Array(length)") {
@@ -413,7 +413,7 @@ test "AsyncDisposableStack is generated" {
 test "Event and Blob constructors survive optional unmapped args" {
   let w = build_ir_world()
   let ev = emit_package_sources(resolve_package(w, "Event"))
-  if !ev.contains("pub fn Event::Event(type_ : String") {
+  if !ev.contains("pub fn Event::new(type_ : String") {
     fail("expected Event(type, labelled EventInit fields)")
   }
   if !ev.contains("-> Event raise @JsRuntime.JsError") {
@@ -432,7 +432,7 @@ test "Event and Blob constructors survive optional unmapped args" {
     fail("expected CustomEvent::as_event")
   }
   let blob = emit_package_sources(resolve_package(w, "Blob"))
-  if !blob.contains("pub fn Blob::Blob(") {
+  if !blob.contains("pub fn Blob::new(") {
     fail("expected Blob constructor")
   }
 }
@@ -441,7 +441,7 @@ test "Event and Blob constructors survive optional unmapped args" {
 test "phase 4 generator unskips WinterTC holes" {
   let w = build_ir_world()
   let worker = emit_package_sources(resolve_package(w, "Worker"))
-  if !worker.contains("pub fn Worker::Worker(scriptURL : String") {
+  if !worker.contains("pub fn Worker::new(script_url : String") {
     fail("expected Worker constructor")
   }
   if !worker.contains("pub fn Worker::post_message(") {
@@ -509,7 +509,7 @@ test "phase 4 generator unskips WinterTC holes" {
   if !locks.contains("pub type Lock") {
     fail("expected Lock type")
   }
-  if !locks.contains("pub async fn request_2(") {
+  if !locks.contains("pub async fn request_with_options(") {
     fail("expected locks.request(name, options, callback) overload")
   }
 }
@@ -537,7 +537,7 @@ test "phase 5 generator constants optional-null and unskips" {
     !ev.contains("capture? : Bool") {
     fail("AddEventListenerOptions/boolean union should flatten")
   }
-  if !ev.contains("pub fn PromiseRejectionEvent::PromiseRejectionEvent(") {
+  if !ev.contains("pub fn PromiseRejectionEvent::new(") {
     fail("expected PromiseRejectionEvent constructor")
   }
   if !ev.contains("promise~ :") {
@@ -554,10 +554,10 @@ test "phase 5 generator constants optional-null and unskips" {
     !streams.contains("pub fn from(") {
     fail("expected ReadableStream.from")
   }
-  if !streams.contains("pub fn CountQueuingStrategy::CountQueuingStrategy(") {
+  if !streams.contains("pub fn CountQueuingStrategy::new(") {
     fail("expected CountQueuingStrategy constructor")
   }
-  if !streams.contains("pub fn ByteLengthQueuingStrategy::ByteLengthQueuingStrategy(") {
+  if !streams.contains("pub fn ByteLengthQueuingStrategy::new(") {
     fail("expected ByteLengthQueuingStrategy constructor")
   }
   if streams.contains(
@@ -565,8 +565,8 @@ test "phase 5 generator constants optional-null and unskips" {
   ) {
     fail("TransformStream must uniquify duplicate QueuingStrategy labels")
   }
-  if !streams.contains("highWaterMark_2") {
-    fail("expected uniquified readableStrategy highWaterMark_2")
+  if !streams.contains("readable_high_water_mark") {
+    fail("expected readable_high_water_mark for the second QueuingStrategy")
   }
   if !streams.contains("__a.pop()") {
     fail("ReadableStream/TransformStream must omit trailing null ctor args")
@@ -719,7 +719,7 @@ test "phase 13 complete surfaces" {
   if !vm.contains("pub fn compile_function(") {
     fail("expected vm.compileFunction")
   }
-  if !vm.contains("pub fn Script::Script(") {
+  if !vm.contains("pub fn Script::new(") {
     fail("expected vm.Script")
   }
   let http2 = emit_package_sources(resolve_package(w, "NodeHttp2"))

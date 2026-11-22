@@ -12,10 +12,10 @@ import {
 // Types and methods
 #external
 pub type BroadcastChannel
-pub fn BroadcastChannel::BroadcastChannel(String) -> Self raise @JsRuntime.JsError
 pub fn BroadcastChannel::as_any(Self) -> @JsRuntime.Any
 pub fn BroadcastChannel::close(Self) -> Unit raise @JsRuntime.JsError
 pub fn BroadcastChannel::name(Self) -> String
+pub fn BroadcastChannel::new(String) -> Self raise @JsRuntime.JsError
 pub fn BroadcastChannel::onmessage(Self) -> @JsRuntime.Any
 pub fn BroadcastChannel::onmessageerror(Self) -> @JsRuntime.Any
 pub fn BroadcastChannel::post_message(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError

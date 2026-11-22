@@ -2,7 +2,7 @@
 package "opraying/js/JsTools"
 
 // Values
-pub const EMIT_SCHEMA : String = "1"
+pub const EMIT_SCHEMA : String = "2"
 
 pub fn all_host_apis() -> Array[HostApi]
 

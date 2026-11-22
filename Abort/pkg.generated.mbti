@@ -12,9 +12,9 @@ import {
 // Types and methods
 #external
 pub type AbortController
-pub fn AbortController::AbortController() -> Self raise @JsRuntime.JsError
 pub fn AbortController::abort(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn AbortController::as_any(Self) -> @JsRuntime.Any
+pub fn AbortController::new() -> Self raise @JsRuntime.JsError
 pub fn AbortController::signal(Self) -> AbortSignal
 
 #external

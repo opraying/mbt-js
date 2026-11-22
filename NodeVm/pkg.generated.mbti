@@ -8,11 +8,11 @@ import {
 // Values
 pub fn compile_function(String) -> @JsRuntime.Any raise @JsRuntime.JsError
 
-pub fn create_context(contextObject? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn create_context(context_object? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
 
 pub fn is_context(@JsRuntime.Any) -> Bool raise @JsRuntime.JsError
 
-pub fn run_in_new_context(String, contextifiedObject? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn run_in_new_context(String, contextified_object? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
 
 pub fn run_in_this_context(String) -> @JsRuntime.Any raise @JsRuntime.JsError
 
@@ -21,10 +21,10 @@ pub fn run_in_this_context(String) -> @JsRuntime.Any raise @JsRuntime.JsError
 // Types and methods
 #external
 pub type Script
-pub fn Script::Script(String) -> Self raise @JsRuntime.JsError
 pub fn Script::as_any(Self) -> @JsRuntime.Any
+pub fn Script::new(String) -> Self raise @JsRuntime.JsError
 pub fn Script::run_in_context(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Script::run_in_new_context(Self, contextObject? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Script::run_in_new_context(Self, context_object? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
 pub fn Script::run_in_this_context(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
 
 // Type aliases

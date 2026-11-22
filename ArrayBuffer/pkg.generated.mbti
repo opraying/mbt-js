@@ -12,115 +12,115 @@ import {
 // Types and methods
 #external
 pub type ArrayBuffer
-pub fn ArrayBuffer::ArrayBuffer(Int32) -> Self raise @JsRuntime.JsError
 pub fn ArrayBuffer::as_any(Self) -> @JsRuntime.Any
 pub fn ArrayBuffer::byte_length(Self) -> Int32
+pub fn ArrayBuffer::new(Int32) -> Self raise @JsRuntime.JsError
 pub fn ArrayBuffer::slice(Self, Int32, end? : Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type BigInt64Array
-pub fn BigInt64Array::BigInt64Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn BigInt64Array::as_any(Self) -> @JsRuntime.Any
 pub fn BigInt64Array::buffer(Self) -> ArrayBuffer
 pub fn BigInt64Array::byte_length(Self) -> Int32
 pub fn BigInt64Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn BigInt64Array::length(Self) -> Int32
+pub fn BigInt64Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type BigUint64Array
-pub fn BigUint64Array::BigUint64Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn BigUint64Array::as_any(Self) -> @JsRuntime.Any
 pub fn BigUint64Array::buffer(Self) -> ArrayBuffer
 pub fn BigUint64Array::byte_length(Self) -> Int32
 pub fn BigUint64Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn BigUint64Array::length(Self) -> Int32
+pub fn BigUint64Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type DataView
-pub fn DataView::DataView(ArrayBuffer) -> Self raise @JsRuntime.JsError
 pub fn DataView::as_any(Self) -> @JsRuntime.Any
 pub fn DataView::buffer(Self) -> ArrayBuffer
 pub fn DataView::byte_length(Self) -> Int32
 pub fn DataView::get_uint8(Self, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn DataView::new(ArrayBuffer) -> Self raise @JsRuntime.JsError
 pub fn DataView::set_uint8(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
 
 #external
 pub type Float32Array
-pub fn Float32Array::Float32Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Float32Array::as_any(Self) -> @JsRuntime.Any
 pub fn Float32Array::buffer(Self) -> ArrayBuffer
 pub fn Float32Array::byte_length(Self) -> Int32
 pub fn Float32Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Float32Array::length(Self) -> Int32
+pub fn Float32Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Float64Array
-pub fn Float64Array::Float64Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Float64Array::as_any(Self) -> @JsRuntime.Any
 pub fn Float64Array::buffer(Self) -> ArrayBuffer
 pub fn Float64Array::byte_length(Self) -> Int32
 pub fn Float64Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Float64Array::length(Self) -> Int32
+pub fn Float64Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Int16Array
-pub fn Int16Array::Int16Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Int16Array::as_any(Self) -> @JsRuntime.Any
 pub fn Int16Array::buffer(Self) -> ArrayBuffer
 pub fn Int16Array::byte_length(Self) -> Int32
 pub fn Int16Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Int16Array::length(Self) -> Int32
+pub fn Int16Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Int32Array
-pub fn Int32Array::Int32Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Int32Array::as_any(Self) -> @JsRuntime.Any
 pub fn Int32Array::buffer(Self) -> ArrayBuffer
 pub fn Int32Array::byte_length(Self) -> Int32
 pub fn Int32Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Int32Array::length(Self) -> Int32
+pub fn Int32Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Int8Array
-pub fn Int8Array::Int8Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Int8Array::as_any(Self) -> @JsRuntime.Any
 pub fn Int8Array::buffer(Self) -> ArrayBuffer
 pub fn Int8Array::byte_length(Self) -> Int32
 pub fn Int8Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Int8Array::length(Self) -> Int32
+pub fn Int8Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type SharedArrayBuffer
-pub fn SharedArrayBuffer::SharedArrayBuffer(Int32) -> Self raise @JsRuntime.JsError
 pub fn SharedArrayBuffer::as_any(Self) -> @JsRuntime.Any
 pub fn SharedArrayBuffer::byte_length(Self) -> Int32
+pub fn SharedArrayBuffer::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Uint16Array
-pub fn Uint16Array::Uint16Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Uint16Array::as_any(Self) -> @JsRuntime.Any
 pub fn Uint16Array::buffer(Self) -> ArrayBuffer
 pub fn Uint16Array::byte_length(Self) -> Int32
 pub fn Uint16Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Uint16Array::length(Self) -> Int32
+pub fn Uint16Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Uint32Array
-pub fn Uint32Array::Uint32Array(Int32) -> Self raise @JsRuntime.JsError
 pub fn Uint32Array::as_any(Self) -> @JsRuntime.Any
 pub fn Uint32Array::buffer(Self) -> ArrayBuffer
 pub fn Uint32Array::byte_length(Self) -> Int32
 pub fn Uint32Array::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Uint32Array::length(Self) -> Int32
+pub fn Uint32Array::new(Int32) -> Self raise @JsRuntime.JsError
 
 #external
 pub type Uint8ClampedArray
-pub fn Uint8ClampedArray::Uint8ClampedArray(Int32) -> Self raise @JsRuntime.JsError
 pub fn Uint8ClampedArray::as_any(Self) -> @JsRuntime.Any
 pub fn Uint8ClampedArray::buffer(Self) -> ArrayBuffer
 pub fn Uint8ClampedArray::byte_length(Self) -> Int32
 pub fn Uint8ClampedArray::from_buffer(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn Uint8ClampedArray::length(Self) -> Int32
+pub fn Uint8ClampedArray::new(Int32) -> Self raise @JsRuntime.JsError
 
 // Type aliases
 

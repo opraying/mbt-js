@@ -4,7 +4,7 @@ test "WebSocket skipped when missing" {
     ()
   } else {
     let ws = try {
-      Some(@WebSocket.WebSocket::WebSocket("ws://127.0.0.1:1"))
+      Some(@WebSocket.WebSocket::new("ws://127.0.0.1:1"))
     } catch {
       _ => None
     }

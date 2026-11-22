@@ -1,6 +1,6 @@
 ///|
 fn new_channel() -> @Message.MessageChannel raise @JsRuntime.JsError {
-  @Message.MessageChannel::MessageChannel()
+  @Message.MessageChannel::new()
 }
 
 ///|
@@ -31,7 +31,7 @@ test "MessagePort start post_message_2 and close" {
   let port2 = channel_port2(channel)
   port1.start()
   port2.start()
-  port1.post_message_2(@JsRuntime.any("mbt-js"))
+  port1.post_message_with_options(@JsRuntime.any("mbt-js"))
   port1.close()
   port2.close()
 }

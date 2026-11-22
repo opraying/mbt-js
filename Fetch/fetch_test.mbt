@@ -1,6 +1,6 @@
 ///|
 test "Headers append content-type has and get" {
-  let headers = @Fetch.Headers::Headers()
+  let headers = @Fetch.Headers::new()
   headers.append("content-type", "text/plain")
   assert_eq(headers.has("content-type"), true)
   assert_eq(headers.get("content-type"), Some("text/plain"))
@@ -8,20 +8,20 @@ test "Headers append content-type has and get" {
 
 ///|
 test "Headers get_set_cookie returns array" {
-  let cookies = @Fetch.Headers::Headers().get_set_cookie()
+  let cookies = @Fetch.Headers::new().get_set_cookie()
   inspect(cookies.length() >= 0, content="true")
 }
 
 ///|
 test "Request init method_ labelled optional is POST" {
-  let req = @Fetch.Request::Request("https://example.com/x", method_="POST")
+  let req = @Fetch.Request::new("https://example.com/x", method_="POST")
   assert_eq(req.method_(), "POST")
   ignore(req.mode())
 }
 
 ///|
 test "Request url contains example.com and method is GET" {
-  let req = @Fetch.Request::Request("https://example.com/x")
+  let req = @Fetch.Request::new("https://example.com/x")
   inspect(req.url().contains("example.com"), content="true")
   let verb = req.method_()
   if verb == "GET" {
@@ -39,7 +39,7 @@ test "Response.error is not ok" {
 
 ///|
 test "FormData append and has" {
-  let form = @Fetch.FormData::FormData()
+  let form = @Fetch.FormData::new()
   form.append("name", "value")
   assert_eq(form.has("name"), true)
   ignore(form.get("name"))
@@ -48,7 +48,7 @@ test "FormData append and has" {
 
 ///|
 fn example_request() -> @Fetch.Request raise @JsRuntime.JsError {
-  @Fetch.Request::Request("https://example.com/x")
+  @Fetch.Request::new("https://example.com/x")
 }
 
 ///|
@@ -75,7 +75,7 @@ async test "fetch data URL text is hello" {
 
 ///|
 async test "fetch aborted signal raises JsError" {
-  let controller = @Abort.AbortController::AbortController()
+  let controller = @Abort.AbortController::new()
   controller.abort()
   let threw = try {
     ignore(@Fetch.fetch("data:text/plain,hello", signal=controller.signal()))
@@ -93,6 +93,6 @@ async test "fetch aborted signal raises JsError" {
 
 ///|
 test "Request.duplex is a string" {
-  let req = @Fetch.Request::Request("https://example.com/x")
+  let req = @Fetch.Request::new("https://example.com/x")
   ignore(req.duplex())
 }

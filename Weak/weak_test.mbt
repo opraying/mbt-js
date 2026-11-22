@@ -1,6 +1,6 @@
 ///|
 test "weak map set get has" {
-  let m = @Weak.WeakMap::WeakMap()
+  let m = @Weak.WeakMap::new()
   let key = @JsRuntime.new_object()
   m.set(key, @JsRuntime.any(1))
   assert_eq(m.has(key), true)
@@ -17,7 +17,7 @@ test "weak map set get has" {
 
 ///|
 test "weak set add has" {
-  let s = @Weak.WeakSet::WeakSet()
+  let s = @Weak.WeakSet::new()
   let v = @JsRuntime.new_object()
   s.add(v)
   assert_eq(s.has(v), true)
@@ -28,7 +28,7 @@ test "weak set add has" {
 test "weak ref deref is the target" {
   let target = @JsRuntime.new_object()
   target.set("k", @JsRuntime.any(1))
-  let r = @Weak.WeakRef::WeakRef(target)
+  let r = @Weak.WeakRef::new(target)
   match r.deref() {
     Some(got) => {
       let n : Int = got.get("k").cast()
@@ -41,7 +41,7 @@ test "weak ref deref is the target" {
 ///|
 test "finalization registry constructs" {
   let cb = @JsRuntime.from_fn1(fn(_held : @JsRuntime.Any) { () })
-  let reg = @Weak.FinalizationRegistry::FinalizationRegistry(cb)
+  let reg = @Weak.FinalizationRegistry::new(cb)
   let target = @JsRuntime.new_object()
   reg.register(target, @JsRuntime.any("x"))
 }

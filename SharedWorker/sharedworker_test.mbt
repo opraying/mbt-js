@@ -4,7 +4,7 @@ test "SharedWorker skipped when missing" {
     ()
   } else {
     try {
-      let w = @SharedWorker.SharedWorker::SharedWorker("data:text/javascript,")
+      let w = @SharedWorker.SharedWorker::new("data:text/javascript,")
       ignore(w.port())
     } catch {
       _ => ()

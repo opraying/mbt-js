@@ -1,6 +1,6 @@
 ///|
 fn not_found_error() -> @DomException.DOMException raise @JsRuntime.JsError {
-  @DomException.DOMException::DOMException(
+  @DomException.DOMException::new(
     message="missing",
     name="NotFoundError",
   )
@@ -8,7 +8,7 @@ fn not_found_error() -> @DomException.DOMException raise @JsRuntime.JsError {
 
 ///|
 test "DOMException defaults" {
-  let err = @DomException.DOMException::DOMException()
+  let err = @DomException.DOMException::new()
   assert_eq(err.name(), "Error")
   assert_eq(err.message(), "")
   assert_eq(err.code(), 0)
@@ -16,7 +16,7 @@ test "DOMException defaults" {
 
 ///|
 test "DOMException message and name" {
-  let err = @DomException.DOMException::DOMException(
+  let err = @DomException.DOMException::new(
     message="oops",
     name="NotFoundError",
   )

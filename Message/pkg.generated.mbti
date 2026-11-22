@@ -12,8 +12,8 @@ import {
 // Types and methods
 #external
 pub type MessageChannel
-pub fn MessageChannel::MessageChannel() -> Self raise @JsRuntime.JsError
 pub fn MessageChannel::as_any(Self) -> @JsRuntime.Any
+pub fn MessageChannel::new() -> Self raise @JsRuntime.JsError
 pub fn MessageChannel::port1(Self) -> MessagePort
 pub fn MessageChannel::port2(Self) -> MessagePort
 
@@ -24,7 +24,7 @@ pub fn MessagePort::close(Self) -> Unit raise @JsRuntime.JsError
 pub fn MessagePort::onmessage(Self) -> @JsRuntime.Any
 pub fn MessagePort::onmessageerror(Self) -> @JsRuntime.Any
 pub fn MessagePort::post_message(Self, @JsRuntime.Any, Array[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
-pub fn MessagePort::post_message_2(Self, @JsRuntime.Any, transfer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn MessagePort::post_message_with_options(Self, @JsRuntime.Any, transfer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn MessagePort::set_onmessage(Self, @JsRuntime.Any) -> Unit
 pub fn MessagePort::set_onmessageerror(Self, @JsRuntime.Any) -> Unit
 pub fn MessagePort::start(Self) -> Unit raise @JsRuntime.JsError

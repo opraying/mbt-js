@@ -1,6 +1,6 @@
 ///|
 test "map set get has size and delete" {
-  let m = @Collection.Map::Map()
+  let m = @Collection.Map::new()
   let key = @JsRuntime.any("a")
   m.set(key, @JsRuntime.any(1))
   assert_eq(m.has(key), true)
@@ -23,7 +23,7 @@ test "map set get has size and delete" {
 
 ///|
 test "set add has size and delete" {
-  let s = @Collection.Set::Set()
+  let s = @Collection.Set::new()
   let v = @JsRuntime.any("x")
   s.add(v)
   assert_eq(s.has(v), true)

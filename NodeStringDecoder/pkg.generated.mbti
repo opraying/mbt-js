@@ -12,9 +12,9 @@ import {
 // Types and methods
 #external
 pub type StringDecoder
-pub fn StringDecoder::StringDecoder(encoding? : String) -> Self raise @JsRuntime.JsError
 pub fn StringDecoder::as_any(Self) -> @JsRuntime.Any
 pub fn StringDecoder::end(Self) -> String raise @JsRuntime.JsError
+pub fn StringDecoder::new(encoding? : String) -> Self raise @JsRuntime.JsError
 pub fn StringDecoder::write(Self, Bytes) -> String raise @JsRuntime.JsError
 
 // Type aliases

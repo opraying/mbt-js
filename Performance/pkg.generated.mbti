@@ -14,13 +14,13 @@ pub fn performance() -> Performance
 #external
 pub type Performance
 pub fn Performance::as_any(Self) -> @JsRuntime.Any
-pub fn Performance::clear_marks(Self, markName? : String) -> Unit raise @JsRuntime.JsError
-pub fn Performance::clear_measures(Self, measureName? : String) -> Unit raise @JsRuntime.JsError
+pub fn Performance::clear_marks(Self, mark_name? : String) -> Unit raise @JsRuntime.JsError
+pub fn Performance::clear_measures(Self, measure_name? : String) -> Unit raise @JsRuntime.JsError
 pub fn Performance::get_entries(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 pub fn Performance::get_entries_by_name(Self, String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 pub fn Performance::get_entries_by_type(Self, String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
 pub fn Performance::mark(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Performance::measure(Self, String, startOrMeasureOptions? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Performance::measure(Self, String, start_or_measure_options? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
 pub fn Performance::now(Self) -> Double raise @JsRuntime.JsError
 pub fn Performance::time_origin(Self) -> Double
 pub fn Performance::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError

@@ -1,11 +1,11 @@
 ///|
 fn ping_event() -> @Event.Event raise @JsRuntime.JsError {
-  @Event.Event::Event("ping")
+  @Event.Event::new("ping")
 }
 
 ///|
 test "event type is ping" {
-  let event = @Event.Event::Event("ping")
+  let event = @Event.Event::new("ping")
   assert_eq(event.type_(), "ping")
   assert_eq(event.bubbles(), false)
   assert_eq(event.cancelable(), false)
@@ -17,21 +17,21 @@ test "event type is ping" {
 
 ///|
 test "event target dispatches event" {
-  let target = @Event.EventTarget::EventTarget()
-  let event = @Event.Event::Event("ping")
+  let target = @Event.EventTarget::new()
+  let event = @Event.Event::new("ping")
   assert_eq(target.dispatch_event(event), true)
 }
 
 ///|
 test "event target add_event_listener" {
-  let target = @Event.EventTarget::EventTarget()
+  let target = @Event.EventTarget::new()
   target.add_event_listener("ping", @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }))
   target.add_event_listener(
     "ping",
     @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
     capture=true,
   )
-  assert_eq(target.dispatch_event(@Event.Event::Event("ping")), true)
+  assert_eq(target.dispatch_event(@Event.Event::new("ping")), true)
 }
 
 ///|
@@ -50,14 +50,14 @@ test "helper returns event type" {
 
 ///|
 test "event init labelled optionals set bubbles" {
-  let event = @Event.Event::Event("ping", bubbles=true)
+  let event = @Event.Event::new("ping", bubbles=true)
   assert_eq(event.type_(), "ping")
   assert_eq(event.bubbles(), true)
 }
 
 ///|
 test "custom event constructor" {
-  let event = @Event.CustomEvent::CustomEvent("ping")
+  let event = @Event.CustomEvent::new("ping")
   let _ = event.detail()
   let as_ev = event.as_event()
   assert_eq(as_ev.type_(), "ping")
@@ -65,13 +65,13 @@ test "custom event constructor" {
 
 ///|
 test "error event constructor" {
-  let event = @Event.ErrorEvent::ErrorEvent("error")
+  let event = @Event.ErrorEvent::new("error")
   assert_eq(event.message(), "")
 }
 
 ///|
 test "message event constructor" {
-  let event = @Event.MessageEvent::MessageEvent("message")
+  let event = @Event.MessageEvent::new("message")
   assert_eq(event.origin(), "")
   ignore(event.source())
 }
@@ -84,7 +84,7 @@ test "promise rejection event constructor" {
     ()
   } else {
     let p = @JsRuntime.Promise::resolve(1).to_any()
-    let ev = @Event.PromiseRejectionEvent::PromiseRejectionEvent(
+    let ev = @Event.PromiseRejectionEvent::new(
       "unhandledrejection",
       promise=p,
     )

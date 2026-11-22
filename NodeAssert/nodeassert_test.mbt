@@ -23,7 +23,7 @@ test "ok strictEqual deepEqual smoke" {
   } catch {
     _ => ()
   }
-  @NodeAssert.match_("abc", @RegExp.RegExp::RegExp("a").as_any())
-  @NodeAssert.does_not_match("abc", @RegExp.RegExp::RegExp("z").as_any())
+  @NodeAssert.match_("abc", @RegExp.RegExp::new("a").as_any())
+  @NodeAssert.does_not_match("abc", @RegExp.RegExp::new("z").as_any())
   @NodeAssert.if_error(@JsRuntime.undefined())
 }

@@ -12,11 +12,11 @@ import {
 // Types and methods
 #external
 pub type Symbol
-pub fn Symbol::Symbol(description? : String) -> Self raise @JsRuntime.JsError
 pub fn Symbol::as_any(Self) -> @JsRuntime.Any
 pub fn Symbol::description(Self) -> String?
 pub fn Symbol::for_(String) -> Self raise @JsRuntime.JsError
 pub fn Symbol::key_for(Self) -> String? raise @JsRuntime.JsError
+pub fn Symbol::new(description? : String) -> Self raise @JsRuntime.JsError
 
 // Type aliases
 

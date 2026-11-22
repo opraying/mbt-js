@@ -3,7 +3,7 @@ test "EventSource skipped when missing" {
   if @JsRuntime.is_undefined(@JsRuntime.global_this().get("EventSource")) {
     ()
   } else {
-    let src = @EventSource.EventSource::EventSource("https://example.com/events")
+    let src = @EventSource.EventSource::new("https://example.com/events")
     ignore(src.url())
     ignore(src.ready_state())
     ignore(@EventSource.EventSource::connecting())

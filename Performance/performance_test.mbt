@@ -30,7 +30,7 @@ test "handle identity returns Performance" {
 test "mark measure getEntriesByName" {
   let perf = @Performance.performance()
   ignore(perf.mark("mbt-js-mark"))
-  ignore(perf.measure("mbt-js-measure", startOrMeasureOptions="mbt-js-mark"))
+  ignore(perf.measure("mbt-js-measure", start_or_measure_options="mbt-js-mark"))
   ignore(perf.get_entries_by_name("mbt-js-mark"))
   ignore(perf.get_entries_by_type("mark"))
   ignore(perf.get_entries())

@@ -4,7 +4,7 @@ test "WebTransport skipped when missing" {
     ()
   } else {
     try {
-      let t = @WebTransport.WebTransport::WebTransport("https://localhost/")
+      let t = @WebTransport.WebTransport::new("https://localhost/")
       ignore(t.datagrams())
       ignore(@WebTransport.WebTransport::ready)
       ignore(@WebTransport.WebTransport::closed)

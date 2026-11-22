@@ -90,6 +90,10 @@ fn stamp_input_paths(target_pkg : String) -> Array[String] {
     }
   }
   paths.push("JsTools/allowlist.mbt")
+  let cfg = "\{target_pkg}/translation-config.toml"
+  if file_exists(cfg) {
+    paths.push(cfg)
+  }
   paths
 }
 

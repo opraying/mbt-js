@@ -1,12 +1,12 @@
 ///|
 test "event emitter constructs" {
-  let ee = @NodeEvents.EventEmitter::EventEmitter()
+  let ee = @NodeEvents.EventEmitter::new()
   ignore(ee.as_any())
 }
 
 ///|
 test "once off listener_count" {
-  let ee = @NodeEvents.EventEmitter::EventEmitter()
+  let ee = @NodeEvents.EventEmitter::new()
   let cb = @JsRuntime.from_fn0(fn() { () })
   ignore(ee.once("x", cb))
   assert_eq(ee.listener_count("x"), 1)
@@ -18,7 +18,7 @@ test "once off listener_count" {
 
 ///|
 async test "events.once wait" {
-  let ee = @NodeEvents.EventEmitter::EventEmitter()
+  let ee = @NodeEvents.EventEmitter::new()
   ignore(
     @JsRuntime.set_timeout(
       fn() {

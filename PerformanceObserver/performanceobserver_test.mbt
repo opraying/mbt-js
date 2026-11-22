@@ -5,7 +5,7 @@ test "PerformanceObserver skipped when missing" {
   ) {
     ()
   } else {
-    let obs = @PerformanceObserver.PerformanceObserver::PerformanceObserver(
+    let obs = @PerformanceObserver.PerformanceObserver::new(
       @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
     )
     obs.disconnect()

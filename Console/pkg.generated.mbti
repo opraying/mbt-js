@@ -32,7 +32,7 @@ pub fn info(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 
 pub fn log(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 
-pub fn table(tabularData? : @JsRuntime.Any, properties? : Array[String]) -> Unit raise @JsRuntime.JsError
+pub fn table(tabular_data? : @JsRuntime.Any, properties? : Array[String]) -> Unit raise @JsRuntime.JsError
 
 pub fn time(label? : String) -> Unit raise @JsRuntime.JsError
 

@@ -8,7 +8,7 @@ import {
 // Values
 pub fn controller() -> @JsRuntime.Any?
 
-pub async fn get_registration(clientURL? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn get_registration(client_url? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
 
 pub async fn get_registrations() -> @JsRuntime.Any raise @JsRuntime.JsError
 

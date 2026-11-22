@@ -6,7 +6,7 @@ test "now is a positive unix timestamp" {
 
 ///|
 test "constructed date has an iso string with T" {
-  let d = @Date.Date::Date()
+  let d = @Date.Date::new()
   inspect(d.to_iso_string().contains("T"), content="true")
   inspect(d.get_time() > 0L, content="true")
   ignore(d.to_utc_string())

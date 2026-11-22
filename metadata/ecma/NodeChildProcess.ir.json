@@ -22,6 +22,19 @@
         },
         {
           "kind": "operation",
+          "name": "execSyncBytes",
+          "args": [
+            {
+              "name": "command",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
           "name": "spawnSync",
           "args": [
             {
@@ -90,6 +103,24 @@
             }
           ],
           "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "execFileSyncBytes",
+          "args": [
+            {
+              "name": "file",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "args",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "bytes",
           "nullable": false
         },
         {

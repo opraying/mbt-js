@@ -27,5 +27,14 @@ test "pbkdf2_sync derives key bytes" {
   ignore(@NodeCrypto.random_int(10))
   assert_true(@NodeCrypto.get_hashes().length() > 0)
   assert_true(@NodeCrypto.get_ciphers().length() > 0)
-  ignore(@NodeCrypto.random_fill_sync(Bytes::new(8)))
+  let buf = FixedArray::make(8, b'\x00')
+  let filled = @NodeCrypto.random_fill_sync(buf)
+  assert_eq(filled.length(), 8)
+  let mut any_nz = false
+  for i in 0..<8 {
+    if buf[i] != b'\x00' {
+      any_nz = true
+    }
+  }
+  assert_true(any_nz)
 }

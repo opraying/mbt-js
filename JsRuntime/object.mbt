@@ -42,16 +42,45 @@ pub fn from_entries(entries : Array[(String, Any)]) -> Any {
 }
 
 ///|
-pub extern "js" fn json_stringify(value : Any) -> String =
+extern "js" fn ffi_json_stringify(value : Any) -> Any =
   #| (value) => JSON.stringify(value)
 
 ///|
-pub extern "js" fn json_stringify_pretty(value : Any, space : Int) -> String =
+extern "js" fn ffi_json_stringify_pretty(value : Any, space : Int) -> Any =
   #| (value, space) => JSON.stringify(value, null, space)
 
 ///|
-pub extern "js" fn json_parse(text : String) -> Any =
+extern "js" fn ffi_json_parse(text : String) -> Any =
   #| (text) => JSON.parse(text)
+
+///|
+/// `JSON.stringify(value)`. Host throws (circular objects, BigInt) become
+/// `raise JsError`; `undefined` returns `""`.
+pub fn json_stringify(value : Any) -> String raise JsError {
+  let res = try_sync(fn() { ffi_json_stringify(value) })
+  if is_undefined(res) {
+    ""
+  } else {
+    res.cast()
+  }
+}
+
+///|
+/// `JSON.stringify(value, null, space)`.
+pub fn json_stringify_pretty(value : Any, space : Int) -> String raise JsError {
+  let res = try_sync(fn() { ffi_json_stringify_pretty(value, space) })
+  if is_undefined(res) {
+    ""
+  } else {
+    res.cast()
+  }
+}
+
+///|
+/// `JSON.parse(text)`. Invalid JSON raises `JsError` (`SyntaxError`).
+pub fn json_parse(text : String) -> Any raise JsError {
+  try_sync(fn() { ffi_json_parse(text) })
+}
 
 ///|
 pub extern "js" fn Any::to_string(self : Any) -> String =

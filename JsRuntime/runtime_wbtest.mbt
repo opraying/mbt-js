@@ -136,3 +136,101 @@ test "call method" {
   inspect(s, content="[object Object]")
 }
 
+///|
+test "json_parse, json_stringify, atob, btoa, structured_clone raise JsError on invalid input" {
+  let bad_json = try {
+    ignore(json_parse("{bad"))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_eq(bad_json, "SyntaxError")
+
+  let circ = new_object()
+  circ.set("self", circ)
+  let bad_stringify = try {
+    ignore(json_stringify(circ))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_eq(bad_stringify, "TypeError")
+  assert_eq(json_stringify(undefined()), "")
+
+  let bad_atob = try {
+    ignore(atob("!!!"))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_true(bad_atob != "")
+
+  let bad_btoa = try {
+    ignore(btoa("你好"))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_true(bad_btoa != "")
+
+  let bad_clone = try {
+    ignore(structured_clone(from_fn0(fn() { () })))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_true(bad_clone != "")
+}
+
+///|
+test "set_timeout and set_interval return numeric Int IDs even on Node Timeout" {
+  let t = set_timeout(fn() { () }, 10000)
+  assert_eq(js_typeof(any(t)), "number")
+  assert_true(t != 0)
+  clear_timeout(t)
+  let iv = set_interval(fn() { () }, 10000)
+  assert_eq(js_typeof(any(iv)), "number")
+  assert_true(iv != 0)
+  clear_interval(iv)
+}
+
+///|
+test "Bytes <-> Uint8Array / ArrayBuffer conversions do not alias Bytes" {
+  let orig = b"abc"
+  let u8 = bytes_to_uint8_array(orig)
+  assert_true(js_instanceof(u8, global_this()["Uint8Array"]))
+  // Mutating the JS Uint8Array must not mutate orig
+  u8.set("0", any(120))
+  assert_eq(orig[0].to_int(), 97)
+  let back_u8 = bytes_from_uint8_array(u8)
+  assert_eq(back_u8[0].to_int(), 120)
+  u8.set("0", any(121))
+  assert_eq(back_u8[0].to_int(), 120)
+
+  let ab = bytes_to_array_buffer(orig)
+  assert_true(js_instanceof(ab, global_this()["ArrayBuffer"]))
+  let back_ab = bytes_from_array_buffer(ab)
+  assert_eq(back_ab, orig)
+
+  let bad_u8 = try {
+    ignore(bytes_from_uint8_array(any(123)))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_eq(bad_u8, "TypeError")
+  let bad_ab = try {
+    ignore(bytes_from_array_buffer(any("nope")))
+    ""
+  } catch {
+    e => e.name()
+  }
+  assert_eq(bad_ab, "TypeError")
+
+  let fa = bytes_to_fixed_array(orig)
+  fa[0] = b'z'
+  assert_eq(orig[0].to_int(), 97)
+  let from_fa = bytes_from_fixed_array(fa)
+  assert_eq(from_fa[0].to_int(), 122)
+}
+

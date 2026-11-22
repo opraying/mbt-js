@@ -25,7 +25,7 @@ test "random_uuid length 36 contains hyphen" {
 
 ///|
 test "get_random_values fills 16 bytes" {
-  let buf = Bytes::new(16)
+  let buf = FixedArray::make(16, b'\x00')
   let filled = global_crypto().get_random_values(buf)
   assert_eq(filled.length(), 16)
   let mut nonzero = false
@@ -35,6 +35,12 @@ test "get_random_values fills 16 bytes" {
     }
   }
   inspect(nonzero, content="true")
+}
+
+///|
+test "random_bytes returns immutable Bytes" {
+  let rb = global_crypto().random_bytes(16)
+  assert_eq(rb.length(), 16)
 }
 
 ///|
@@ -81,7 +87,7 @@ async test "aes-gcm encrypt decrypt" {
     .subtle()
     .generate_key(algo, true, ["encrypt", "decrypt"])
   let key : @Crypto.CryptoKey = @JsRuntime.from_any(key_any)
-  let iv = global_crypto().get_random_values(Bytes::new(12))
+  let iv = global_crypto().random_bytes(12)
   let params = @JsRuntime.json_parse("{\"name\":\"AES-GCM\"}")
   params.set("iv", @JsRuntime.any(iv))
   let data = b"mbt-js"

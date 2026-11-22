@@ -3,24 +3,57 @@
 /// a generated package. Generated `Global` (phase 1) will re-export these.
 
 ///|
-pub extern "js" fn atob(data : String) -> String =
+extern "js" fn ffi_atob(data : String) -> String =
   #| (data) => atob(data)
 
 ///|
-pub extern "js" fn btoa(data : String) -> String =
+/// Decode base64 ASCII (`atob`). Invalid input raises `JsError`.
+pub fn atob(data : String) -> String raise JsError {
+  from_any(try_sync(fn() { any(ffi_atob(data)) }))
+}
+
+///|
+extern "js" fn ffi_btoa(data : String) -> String =
   #| (data) => btoa(data)
+
+///|
+/// Encode ASCII string to base64 (`btoa`). Non-Latin1 input raises `JsError`.
+pub fn btoa(data : String) -> String raise JsError {
+  from_any(try_sync(fn() { any(ffi_btoa(data)) }))
+}
 
 ///|
 pub extern "js" fn queue_microtask(cb : Any) -> Unit =
   #| (cb) => queueMicrotask(cb)
 
 ///|
-pub extern "js" fn structured_clone(value : Any) -> Any =
+extern "js" fn ffi_structured_clone(value : Any) -> Any =
   #| (value) => structuredClone(value)
 
 ///|
+/// Deep-clone a JS value (`structuredClone`). Uncloneable values raise `JsError`.
+pub fn structured_clone(value : Any) -> Any raise JsError {
+  try_sync(fn() { ffi_structured_clone(value) })
+}
+
+///|
 extern "js" fn ffi_set_timeout(cb : Any, ms : Int) -> Int =
-  #| (cb, ms) => setTimeout(cb, ms)
+  #| (cb, ms) => {
+  #|   const g = globalThis;
+  #|   const map = g.__mbt_timers || (g.__mbt_timers = new Map());
+  #|   let id;
+  #|   const wrapped = () => {
+  #|     if (id !== undefined && id < 0) map.delete(id);
+  #|     cb();
+  #|   };
+  #|   const t = setTimeout(wrapped, ms);
+  #|   if (typeof t === "number") return t | 0;
+  #|   const n = Number(t);
+  #|   if (Number.isInteger(n) && n > 0 && n <= 0x7fffffff) return n | 0;
+  #|   id = (g.__mbt_next_timer = (g.__mbt_next_timer || 0) - 1) | 0;
+  #|   map.set(id, t);
+  #|   return id;
+  #| }
 
 ///|
 pub fn set_timeout(cb : () -> Unit, ms : Int) -> Int {
@@ -29,11 +62,32 @@ pub fn set_timeout(cb : () -> Unit, ms : Int) -> Int {
 
 ///|
 pub extern "js" fn clear_timeout(id : Int) -> Unit =
-  #| (id) => clearTimeout(id)
+  #| (id) => {
+  #|   if (id < 0) {
+  #|     const map = globalThis.__mbt_timers;
+  #|     if (map && map.has(id)) {
+  #|       const t = map.get(id);
+  #|       map.delete(id);
+  #|       clearTimeout(t);
+  #|       return;
+  #|     }
+  #|   }
+  #|   clearTimeout(id);
+  #| }
 
 ///|
 extern "js" fn ffi_set_interval(cb : Any, ms : Int) -> Int =
-  #| (cb, ms) => setInterval(cb, ms)
+  #| (cb, ms) => {
+  #|   const t = setInterval(cb, ms);
+  #|   if (typeof t === "number") return t | 0;
+  #|   const n = Number(t);
+  #|   if (Number.isInteger(n) && n > 0 && n <= 0x7fffffff) return n | 0;
+  #|   const g = globalThis;
+  #|   const map = g.__mbt_timers || (g.__mbt_timers = new Map());
+  #|   const id = (g.__mbt_next_timer = (g.__mbt_next_timer || 0) - 1) | 0;
+  #|   map.set(id, t);
+  #|   return id;
+  #| }
 
 ///|
 pub fn set_interval(cb : () -> Unit, ms : Int) -> Int {
@@ -42,7 +96,18 @@ pub fn set_interval(cb : () -> Unit, ms : Int) -> Int {
 
 ///|
 pub extern "js" fn clear_interval(id : Int) -> Unit =
-  #| (id) => clearInterval(id)
+  #| (id) => {
+  #|   if (id < 0) {
+  #|     const map = globalThis.__mbt_timers;
+  #|     if (map && map.has(id)) {
+  #|       const t = map.get(id);
+  #|       map.delete(id);
+  #|       clearInterval(t);
+  #|       return;
+  #|     }
+  #|   }
+  #|   clearInterval(id);
+  #| }
 
 ///|
 pub extern "js" fn report_error(error : Any) -> Unit =

@@ -165,11 +165,11 @@
           "args": [
             {
               "name": "buffer",
-              "ty": "bytes",
+              "ty": "mut_bytes",
               "optional": false
             }
           ],
-          "ret": "bytes",
+          "ret": "mut_bytes",
           "nullable": false
         }
       ]

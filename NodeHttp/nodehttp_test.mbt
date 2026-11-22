@@ -20,9 +20,20 @@ test "create_server can close" {
 }
 
 ///|
-test "IncomingMessage type exists" {
+test "IncomingMessage type exists and nullable url/method_" {
   let _m : @NodeHttp.IncomingMessage? = None
   let _r : @NodeHttp.ServerResponse? = None
+  let msg : @NodeHttp.IncomingMessage = @JsRuntime.from_any(
+    @JsRuntime.new_object(),
+  )
+  msg.as_any().set("url", @JsRuntime.null())
+  msg.as_any().set("method", @JsRuntime.undefined())
+  assert_eq(msg.url(), None)
+  assert_eq(msg.method_(), None)
+  msg.as_any().set("url", @JsRuntime.any("/ok"))
+  msg.as_any().set("method", @JsRuntime.any("POST"))
+  assert_eq(msg.url(), Some("/ok"))
+  assert_eq(msg.method_(), Some("POST"))
 }
 
 ///|
@@ -57,10 +68,14 @@ test "http server request slice" {
 ///|
 async test "http loopback listen request close" {
   let bag = @JsRuntime.Promise::with_resolvers()
+  let seen_req : Ref[Bool] = { val: false }
   let server = @NodeHttp.create_server(
     listener=@JsRuntime.from_fn2(
-      fn(_req : @NodeHttp.IncomingMessage, res : @NodeHttp.ServerResponse) {
+      fn(req : @NodeHttp.IncomingMessage, res : @NodeHttp.ServerResponse) {
         try {
+          assert_eq(req.url(), Some("/"))
+          assert_eq(req.method_(), Some("GET"))
+          seen_req.val = true
           ignore(res.write_head(200))
           ignore(res.end(chunk=@JsRuntime.any("ok")))
         } catch {
@@ -111,5 +126,6 @@ async test "http loopback listen request close" {
   let port : Int = addr.get("port").cast()
   let resp = @Fetch.fetch("http://127.0.0.1:\{port}/")
   assert_eq(resp.text(), "ok")
+  assert_true(seen_req.val)
   server.close()
 }

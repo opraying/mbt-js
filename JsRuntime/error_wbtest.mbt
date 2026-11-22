@@ -185,3 +185,24 @@ test "Subscription::new cancel is idempotent" {
   assert_eq(n.val, 1)
   assert_false(s.is_active())
 }
+
+///|
+async test "sleep_ms cancellation does not panic" {
+  let r = with_timeout_ms(15, async fn() {
+    sleep_ms(5000)
+    42
+  })
+  assert_true(r is None)
+  let e = try {
+    ignore(
+      with_timeout(15, async fn() {
+        sleep_ms(5000)
+        42
+      }),
+    )
+    panic()
+  } catch {
+    err => err
+  }
+  assert_true(e.is_timeout())
+}

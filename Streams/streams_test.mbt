@@ -63,14 +63,53 @@ test "queuing strategy constructors" {
 }
 
 ///|
-test "tee cancel and writer" {
+async test "tee cancel and writer" {
   let stream = empty_readable()
   ignore(stream.tee())
   let ws = @Streams.WritableStream::new()
   let writer = ws.get_writer()
-  ignore(writer.desired_size())
+  assert_eq(writer.desired_size(), Some(1.0))
+  ignore(writer.abort())
+  assert_eq(writer.desired_size(), None)
   ignore(@Streams.ReadableStreamBYOBReader::release_lock)
   let _byob : @Streams.ReadableStreamBYOBReader? = None
+}
+
+///|
+async test "ReadableStreamBYOBReader reads into FixedArray[Byte] and view is nullable" {
+  let underlying = @JsRuntime.from_entries([
+    ("type", @JsRuntime.any("bytes")),
+    (
+      "pull",
+      @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableByteStreamController) {
+        try {
+          assert_true(ctrl.desired_size() is Some(_))
+          match ctrl.byob_request() {
+            Some(req) => {
+              match req.view() {
+                Some(v) => assert_true(v.length() >= 2)
+                None => assert_true(false)
+              }
+              req.respond(2)
+              // After respond(), req.view() is null -> None
+              assert_true(req.view() is None)
+            }
+            None => ()
+          }
+          ctrl.close()
+        } catch {
+          _ => ()
+        }
+      }),
+    ),
+  ])
+  let stream = @Streams.ReadableStream::new(underlying_source=underlying)
+  let reader = @Streams.ReadableStreamBYOBReader::new(stream)
+  let buf = FixedArray::make(4, b'\x00')
+  let res = reader.read(buf)
+  let done : Bool = res["done"].cast()
+  assert_false(done)
+  reader.release_lock()
 }
 
 ///|

@@ -35,6 +35,19 @@
         },
         {
           "kind": "operation",
+          "name": "readFileSyncBytes",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
           "name": "writeFileSync",
           "args": [
             {
@@ -233,7 +246,7 @@
             },
             {
               "name": "buffer",
-              "ty": "bytes",
+              "ty": "mut_bytes",
               "optional": false
             }
           ],

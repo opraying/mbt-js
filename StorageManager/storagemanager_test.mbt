@@ -19,7 +19,7 @@ async test "navigator.storage skipped when missing" {
     try {
       let h = fh.create_sync_access_handle()
       ignore(h.get_size())
-      ignore(h.read(b"\x00"))
+      ignore(h.read(FixedArray::make(1, b'\x00')))
       ignore(h.write(b"x"))
       h.flush()
       h.truncate(0.0)

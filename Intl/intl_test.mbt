@@ -23,7 +23,13 @@ test "ListFormat DisplayNames Segmenter Locale" {
   )
   ignore(lf.format_to_parts(@JsRuntime.json_parse("[\"a\",\"b\"]")))
   let dn = @Intl.DisplayNames::new(locale="en", type_="language")
-  ignore(dn.of("en"))
+  assert_true(dn.of("en") is Some(_))
+  let dn_none = @Intl.DisplayNames::new(
+    locale="en",
+    type_="language",
+    fallback="none",
+  )
+  assert_eq(dn_none.of("qaa"), None)
   let seg = @Intl.Segmenter::new(locale="en", granularity="word")
   ignore(seg.segment("hello world"))
   let loc = @Intl.Locale::new("en-US")

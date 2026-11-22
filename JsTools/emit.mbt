@@ -74,14 +74,14 @@ fn dict_call_args(ps : Array[IrParam]) -> String {
   for p in ps {
     if p.optional {
       let ty = mbt_type_for_param(p.ty)
-      if is_fixed_array_ty(ty) {
+      if is_fixed_array_seq_ty(ty) {
         chunks.push("@JsRuntime.from_option(\{to_ffi_expr(p)})")
       } else {
         chunks.push("@JsRuntime.from_option(\{p.name})")
       }
     } else if p.js_prop != "" {
       let ty = mbt_type_for_param(p.ty)
-      if ty == "@JsRuntime.Any" || is_fixed_array_ty(ty) {
+      if ty == "@JsRuntime.Any" || is_fixed_array_seq_ty(ty) {
         chunks.push(to_ffi_expr(p))
       } else {
         chunks.push("@JsRuntime.any(\{p.name})")
@@ -100,10 +100,17 @@ fn is_fixed_array_ty(mbt : String) -> Bool {
 }
 
 ///|
+/// `FixedArray[Byte]` represents a mutable `Uint8Array` buffer across FFI and
+/// stays `FixedArray[Byte]` in public APIs (unlike `sequence<T>` -> `Array[T]`).
+fn is_fixed_array_seq_ty(mbt : String) -> Bool {
+  is_fixed_array_ty(mbt) && strip_qmark(mbt) != "FixedArray[Byte]"
+}
+
+///|
 fn as_pub_ty(mbt : String) -> String {
   let q = mbt.has_suffix("?")
   let core = strip_qmark(mbt)
-  if is_fixed_array_ty(core) {
+  if is_fixed_array_seq_ty(core) {
     let prefix = "FixedArray["
     let inner = core[prefix.length():core.length() - 1].to_owned()
     let p = "Array[\{inner}]"
@@ -119,7 +126,7 @@ fn as_pub_ty(mbt : String) -> String {
 
 ///|
 fn to_ffi_val(name : String, ty : String) -> String {
-  if is_fixed_array_ty(ty) {
+  if is_fixed_array_seq_ty(ty) {
     "FixedArray::from_array(\{name}[:])"
   } else {
     name
@@ -129,7 +136,7 @@ fn to_ffi_val(name : String, ty : String) -> String {
 ///|
 fn to_ffi_expr(p : IrParam) -> String {
   let ty = mbt_type_for_param(p.ty)
-  if is_fixed_array_ty(ty) && p.optional {
+  if is_fixed_array_seq_ty(ty) && p.optional {
     "(match \{p.name} { None => None; Some(a) => Some(FixedArray::from_array(a[:])) })"
   } else {
     to_ffi_val(p.name, ty)
@@ -138,10 +145,15 @@ fn to_ffi_expr(p : IrParam) -> String {
 
 ///|
 fn from_ffi_expr(expr : String, ty : String) -> String {
-  if is_fixed_array_ty(ty) {
+  if ty.has_suffix("?") {
+    let core = strip_qmark(ty)
+    if is_fixed_array_seq_ty(core) {
+      "(match (@JsRuntime.identity_option(\{expr}) : \{core}?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })"
+    } else {
+      "@JsRuntime.identity_option(\{expr})"
+    }
+  } else if is_fixed_array_seq_ty(ty) {
     "Array::from_fixed_array(\{expr})"
-  } else if ty == "@JsRuntime.Any?" {
-    "@JsRuntime.identity_option(\{expr})"
   } else {
     expr
   }
@@ -149,10 +161,19 @@ fn from_ffi_expr(expr : String, ty : String) -> String {
 
 ///|
 fn ffi_ret_ty(mbt : String) -> String {
-  if mbt == "@JsRuntime.Any?" {
-    "@JsRuntime.Any"
-  } else {
-    mbt
+  match promise_inner(mbt) {
+    Some(inn) =>
+      if inn.has_suffix("?") {
+        "@JsRuntime.Promise[@JsRuntime.Any]"
+      } else {
+        mbt
+      }
+    None =>
+      if mbt.has_suffix("?") {
+        "@JsRuntime.Any"
+      } else {
+        mbt
+      }
   }
 }
 
@@ -225,7 +246,12 @@ fn ctor_pub_name(iface : IrIface, suffix : String) -> String {
     let cfg = read_config(iface.pkg)
     match cfg.overload.get("new" + suffix) {
       Some(n) => n
-      None => "from" + suffix
+      None =>
+        if suffix.has_prefix("_with_") {
+          "from_" + suffix[6:].to_owned()
+        } else {
+          "from" + suffix
+        }
     }
   }
 }
@@ -559,29 +585,29 @@ fn try_sync_wrap(expr : String) -> String {
 
 ///|
 fn js_as_bytes(expr : String) -> String {
-  "((x) => (x instanceof Uint8Array ? x : new Uint8Array(x)))(\{expr})"
+  "((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(\{expr})"
 }
 
 ///|
 fn js_coerce(expr : String, ret : String) -> String {
   let inner = promise_inner(ret)
   let core = match inner {
-    Some(t) => t
+    Some(t) => strip_qmark(t)
     None => strip_qmark(ret)
   }
   match inner {
     Some(_) =>
-      if core == "Bytes" {
-        "\{expr}.then((x) => (x instanceof Uint8Array ? x : new Uint8Array(x)))"
+      if core == "Bytes" || core == "FixedArray[Byte]" {
+        "\{expr}.then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))"
       } else if core == "Int64" {
-        "\{expr}.then((x) => BigInt(x))"
+        "\{expr}.then((x) => (x == null ? x : BigInt(x)))"
       } else {
         expr
       }
     None =>
       if core == "Int64" {
-        "BigInt(\{expr})"
-      } else if core == "Bytes" {
+        "((x) => (x == null ? x : BigInt(x)))(\{expr})"
+      } else if core == "Bytes" || core == "FixedArray[Byte]" {
         js_as_bytes(expr)
       } else {
         expr
@@ -605,7 +631,7 @@ fn emit_namespace_fn(
     buf.write_string(
       "\{method_doc(iface, mem)}pub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
     )
-    buf.write_string("  @JsRuntime.try_sync(fn() { @JsRuntime.json_parse(\{pn}) })\n}\n\n")
+    buf.write_string("  @JsRuntime.json_parse(\{pn})\n}\n\n")
     return
   }
   if iface.name == "JSON" && mem.name == "stringify" && mem.params.length() >= 1 {
@@ -613,9 +639,7 @@ fn emit_namespace_fn(
     buf.write_string(
       "\{method_doc(iface, mem)}pub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
     )
-    buf.write_string(
-      "  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.any(@JsRuntime.json_stringify(\{pn})) }))\n}\n\n",
-    )
+    buf.write_string("  @JsRuntime.json_stringify(\{pn})\n}\n\n")
     return
   }
   let ps = mem.params
@@ -658,6 +682,42 @@ fn emit_namespace_fn(
       buf.write_string(
         "  #| \{js_params} => \{js_coerce(array_instance_js(ps[0].name, mem.name, ps), mem.ret.mbt)}\n\n",
       )
+    } else if iface.pkg == "NodeFs" && mem.name == "readFileSync" && ret == "String" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.readFileSync(\{ps[0].name}, \"utf8\")\n\n",
+      )
+    } else if iface.pkg == "NodeFs" && mem.name == "readFileSyncBytes" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFileSync(\{ps[0].name})", mem.ret.mbt)}\n\n",
+      )
+    } else if iface.pkg == "NodeFsPromises" && mem.name == "readFile" && ret == "@JsRuntime.Promise[String]" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.readFile(\{ps[0].name}, \"utf8\")\n\n",
+      )
+    } else if iface.pkg == "NodeFsPromises" && mem.name == "readFileBytes" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFile(\{ps[0].name})", mem.ret.mbt)}\n\n",
+      )
+    } else if iface.pkg == "NodeChildProcess" && mem.name == "execSync" && ret == "String" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.execSync(\{ps[0].name}, { encoding: \"utf8\" })\n\n",
+      )
+    } else if iface.pkg == "NodeChildProcess" && mem.name == "execSyncBytes" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.execSync(\{ps[0].name})", mem.ret.mbt)}\n\n",
+      )
+    } else if iface.pkg == "NodeChildProcess" && mem.name == "execFileSync" && ret == "String" && ps.length() == 2 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_ns_recv}.execFileSync(\{ps[0].name}, \{ps[1].name} == null ? undefined : \{ps[1].name}, { encoding: \"utf8\" })\n\n",
+      )
+    } else if iface.pkg == "NodeChildProcess" && mem.name == "execFileSyncBytes" && ps.length() == 2 {
+      buf.write_string("  #| \{js_params} => {\n")
+      emit_js_omit_tail(
+        buf,
+        js_args_list(ps),
+        js_coerce("\{js_ns_recv}.execFileSync(...__a)", mem.ret.mbt),
+      )
+      buf.write_string("  #| }\n\n")
     } else if iface.pkg == "NodeChildProcess" &&
       (mem.name == "exec" || mem.name == "execFile") {
       buf.write_string("  #| \{js_params} => {\n")
@@ -1127,6 +1187,25 @@ fn emit_setter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
 }
 
 ///|
+fn member_skip_reason(cfg : PackageConfig, mem : IrMember) -> String {
+  if mem.skip_reason != "" {
+    return mem.skip_reason
+  }
+  if config_skips(cfg, mem.name) {
+    return "config skiplist"
+  }
+  if mem.ret.ir_skipped() {
+    return mem.ret.skip_reason
+  }
+  for p in mem.params {
+    if p.ty.ir_skipped() {
+      return p.ty.skip_reason
+    }
+  }
+  "unmapped"
+}
+
+///|
 fn emit_skip_comment(buf : StringBuilder, iface : String, mem : String, reason : String) -> Unit {
   let r = if reason == "" { "unmapped" } else { reason }
   buf.write_string("// skip \{iface}.\{mem}: \{r}\n")
@@ -1174,7 +1253,7 @@ pub fn emit_package_sources(res : IrPackage) -> String {
         let npre = namespace_fn_prefix(iface, ns_count)
         for mem in iface.members {
           if config_skips(cfg, mem.name) || member_skipped(mem) {
-            emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
+            emit_skip_comment(buf, iface.name, mem.name, member_skip_reason(cfg, mem))
           } else if mem.kind is StaticMethod || mem.kind is Method {
             let suf = next_name_suffix(
               pub_seen,
@@ -1195,7 +1274,7 @@ pub fn emit_package_sources(res : IrPackage) -> String {
         let inst = instance_names(iface)
         for mem in iface.members {
           if config_skips(cfg, mem.name) || member_skipped(mem) {
-            emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
+            emit_skip_comment(buf, iface.name, mem.name, member_skip_reason(cfg, mem))
             continue
           }
           match mem.kind {
@@ -1224,7 +1303,7 @@ pub fn emit_package_sources(res : IrPackage) -> String {
       Global => {
         for mem in iface.members {
           if config_skips(cfg, mem.name) || member_skipped(mem) {
-            emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
+            emit_skip_comment(buf, iface.name, mem.name, member_skip_reason(cfg, mem))
           } else if mem.kind is StaticMethod || mem.kind is Method {
             emit_global_fn(buf, iface, mem)
           }

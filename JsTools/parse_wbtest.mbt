@@ -46,3 +46,26 @@ test "build_ir_world includes URL from vendored idl" {
     None => fail("URL missing (metadata/idl/url.json)")
   }
 }
+
+///|
+test "parse_union_type widens primitive + skipped arm to Any" {
+  let j = match
+    parse_json_text(
+      "{\"union\":true,\"nullable\":false,\"idlType\":[{\"idlType\":\"DOMString\",\"nullable\":false,\"union\":false,\"generic\":\"\"},{\"idlType\":\"NoSuchType\",\"nullable\":false,\"union\":false,\"generic\":\"\"}]}",
+    ) {
+    Ok(v) => v
+    Err(e) => fail(e)
+  }
+  let ty = parse_type_node(j, "Fetch", allowlist_iface_pkg())
+  assert_eq(ty.mbt, "@JsRuntime.Any")
+}
+
+///|
+test "ffi_ret_ty and from_ffi_expr handle Promise[T?] and FixedArray[E]?" {
+  assert_eq(ffi_ret_ty("String?"), "@JsRuntime.Any")
+  assert_eq(ffi_ret_ty("@JsRuntime.Promise[String?]"), "@JsRuntime.Promise[@JsRuntime.Any]")
+  assert_eq(ffi_ret_ty("@JsRuntime.Promise[FixedArray[String]?]"), "@JsRuntime.Promise[@JsRuntime.Any]")
+  let arr_opt = from_ffi_expr("x", "FixedArray[String]?")
+  assert_true(arr_opt.contains("identity_option(x)"))
+  assert_true(arr_opt.contains("Array::from_fixed_array"))
+}

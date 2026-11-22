@@ -21,6 +21,13 @@ test "URLSearchParams append and get" {
   let params = @Url.URLSearchParams::new()
   params.append("x", "1")
   assert_eq(params.get("x"), Some("1"))
+  assert_eq(params.get("missing"), None)
+}
+
+///|
+test "URL::parse hit and miss" {
+  assert_true(@Url.URL::parse("https://example.com/a") is Some(_))
+  assert_true(@Url.URL::parse("not a url") is None)
 }
 
 ///|

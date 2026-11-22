@@ -8,6 +8,10 @@ fn ecma_ir_path(pkg : String) -> String {
 
 ///|
 fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
+  if ty.has_suffix("?") {
+    let inner_s = ty[:ty.length() - 1].to_owned()
+    return ir_type_from_ecma(inner_s, true)
+  }
   if ty.has_prefix("@") {
     if nullable {
       return ir_ok("\{ty}?", true)
@@ -16,11 +20,11 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
   }
   if ty.has_prefix("Promise<") && ty.has_suffix(">") {
     let inner_s = ty["Promise<".length():ty.length() - 1].to_owned()
-    let inner = ir_type_from_ecma(inner_s, false)
+    let inner = ir_type_from_ecma(inner_s, nullable)
     if inner.ir_skipped() {
       return inner
     }
-    return ir_ok("@JsRuntime.Promise[\{inner.mbt}]", nullable)
+    return ir_ok("@JsRuntime.Promise[\{inner.mbt}]", false)
   }
   if ty.has_suffix("[]") {
     let inner_s = ty[:ty.length() - 2].to_owned()
@@ -43,6 +47,7 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     "undefined" | "void" => "Unit"
     "any" | "object" => "@JsRuntime.Any"
     "bytes" | "Uint8Array" => "Bytes"
+    "mut_bytes" => "FixedArray[Byte]"
     "bigint" | "BigInt" => "BigInt"
     "ArrayBuffer" => "ArrayBuffer"
     "SharedArrayBuffer" => "SharedArrayBuffer"
@@ -235,7 +240,23 @@ fn iface_from_ecma(json : Json, pkg : String) -> Result[IrIface, String] {
               for m in ms {
                 match member_from_ecma(m, iname) {
                   Ok(mem) => members.push(mem)
-                  Err(_) => ()
+                  Err(reason) =>
+                    match json_object(m) {
+                      Ok(mo) => {
+                        let mname = opt_string(mo, "name")
+                        if mname != "" {
+                          members.push({
+                            kind: Method,
+                            name: mname,
+                            params: [],
+                            ret: ir_ok("Unit", false),
+                            read_only: false,
+                            skip_reason: reason,
+                          })
+                        }
+                      }
+                      Err(_) => ()
+                    }
                 }
               }
           }

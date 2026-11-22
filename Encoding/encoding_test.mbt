@@ -35,8 +35,21 @@ test "stream constructors" {
 }
 
 ///|
-test "encode_into writes into a buffer" {
+test "encode_into writes into a FixedArray buffer" {
   let encoder = @Encoding.TextEncoder::new()
-  let dest = Bytes::new(8)
-  ignore(encoder.encode_into("hi", dest))
+  let dest = FixedArray::make(8, b'\x00')
+  let stats = encoder.encode_into_stats("hi", dest)
+  assert_eq(stats.read, 2)
+  assert_eq(stats.written, 2)
+  assert_eq(dest[0], b'h')
+  assert_eq(dest[1], b'i')
+}
+
+///|
+test "TextDecoderOptions and TextDecodeOptions work" {
+  let dec = @Encoding.TextDecoder::new(fatal=true, ignore_bom=true)
+  assert_eq(dec.fatal(), true)
+  assert_eq(dec.ignore_bom(), true)
+  let s = dec.decode(input=b"ok", stream=false)
+  assert_eq(s, "ok")
 }

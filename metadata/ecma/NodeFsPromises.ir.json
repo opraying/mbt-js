@@ -22,6 +22,19 @@
         },
         {
           "kind": "operation",
+          "name": "readFileBytes",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<bytes>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
           "name": "writeFile",
           "args": [
             {

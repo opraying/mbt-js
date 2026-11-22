@@ -150,7 +150,7 @@
         {
           "kind": "operation",
           "name": "read",
-          "args": [{ "name": "buffer", "ty": "bytes", "optional": false }],
+          "args": [{ "name": "buffer", "ty": "mut_bytes", "optional": false }],
           "ret": "double",
           "nullable": false
         },

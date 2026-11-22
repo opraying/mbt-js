@@ -6,7 +6,8 @@ async fn main {
   let obj = @JsRuntime.from_entries(
     [("platform", @JsRuntime.any("js")), ("runtime", @JsRuntime.any("host"))],
   )
-  println("json=\{@JsRuntime.json_stringify(obj)}")
+  let j = @JsRuntime.json_stringify(obj) catch { e => abort("json: \{e}") }
+  println("json=\{j}")
 
   obj.set("n", @JsRuntime.any(1))
   let n : Int = obj.get("n").cast()

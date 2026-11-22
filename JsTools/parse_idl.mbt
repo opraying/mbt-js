@@ -2,6 +2,12 @@
 /// Walk w3c/webref `idlparsed` JSON into `IrWorld`.
 
 ///|
+let idl_enums : Map[String, Bool] = Map([])
+
+///|
+let idl_dicts : Map[String, Json] = Map([])
+
+///|
 fn iface_pkg_map() -> Map[String, String] {
   allowlist_iface_pkg()
 }
@@ -71,6 +77,12 @@ fn resolve_iface_type(
     }
     return ir_ok(mapped, false)
   }
+  if idl_enums.get(idl_name) is Some(_) {
+    if nullable {
+      return ir_ok("String?", true)
+    }
+    return ir_ok("String", false)
+  }
   let tn = mbt_type_name(idl_name)
   match pkg_map.get(idl_name) {
     Some(p) =>
@@ -132,15 +144,8 @@ fn parse_union_type(
     return ir_skip("union type")
   }
   let t0 = mapped[0]
-  let core = if mapped.length() == 1 {
-    if skipped {
-      match t0 {
-        "String" | "Int" | "Double" | "Bytes" | "BigInt" => t0
-        _ => "@JsRuntime.Any"
-      }
-    } else {
-      t0
-    }
+  let core = if mapped.length() == 1 && !skipped {
+    t0
   } else {
     "@JsRuntime.Any"
   }
@@ -377,6 +382,7 @@ fn dict_fields(idl_name : String) -> Array[IrParam] {
       ir_dict_param("type", ir_ok("String", false)),
       ir_dict_param("style", ir_ok("String", false)),
       ir_dict_param("granularity", ir_ok("String", false)),
+      ir_dict_param("fallback", ir_ok("String", false)),
     ]
     "FileSystemGetFileOptions" | "FileSystemGetDirectoryOptions" => [
       ir_dict_param("create", ir_ok("Bool", false)),
@@ -391,7 +397,77 @@ fn dict_fields(idl_name : String) -> Array[IrParam] {
 }
 
 ///|
-fn dict_name_from_type_node(node : Json) -> String {
+fn resolve_dict_fields(
+  dname : String,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+  depth : Int,
+) -> Array[IrParam] {
+  let preset = dict_fields(dname)
+  if preset.length() > 0 {
+    return preset
+  }
+  if depth >= 8 {
+    return []
+  }
+  match idl_dicts.get(dname) {
+    None => []
+    Some(dj) =>
+      match json_object(dj) {
+        Err(_) => []
+        Ok(obj) => {
+          let out : Array[IrParam] = []
+          let inh = opt_string(obj, "inheritance")
+          if inh != "" {
+            for p in resolve_dict_fields(inh, cur_pkg, pkg_map, depth + 1) {
+              out.push(p)
+            }
+          }
+          match obj.get("members") {
+            Some(mj) =>
+              match json_array(mj) {
+                Ok(ms) =>
+                  for m in ms {
+                    match json_object(m) {
+                      Ok(mo) =>
+                        if opt_string(mo, "type") == "field" {
+                          let fname = opt_string(mo, "name")
+                          let req = opt_bool(mo, "required")
+                          match mo.get("idlType") {
+                            Some(tj) => {
+                              let ty = parse_type_node(tj, cur_pkg, pkg_map)
+                              if fname != "" && !ty.ir_skipped() {
+                                out.push(
+                                  if req {
+                                    ir_req_dict_param(fname, ty)
+                                  } else {
+                                    ir_dict_param(fname, ty)
+                                  },
+                                )
+                              }
+                            }
+                            None => ()
+                          }
+                        }
+                      Err(_) => ()
+                    }
+                  }
+                Err(_) => ()
+              }
+            None => ()
+          }
+          out
+        }
+      }
+  }
+}
+
+///|
+fn dict_name_from_type_node(
+  node : Json,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> String {
   match json_object(node) {
     Err(_) => ""
     Ok(obj) =>
@@ -401,9 +477,14 @@ fn dict_name_from_type_node(node : Json) -> String {
             match json_array(j) {
               Ok(arr) => {
                 for item in arr {
-                  let n = dict_name_from_type_node(item)
-                  if dict_fields(n).length() > 0 {
-                    return n
+                  match json_object(item) {
+                    Ok(iobj) => {
+                      let n = opt_string(iobj, "idlType")
+                      if dict_fields(n).length() > 0 {
+                        return n
+                      }
+                    }
+                    Err(_) => ()
                   }
                 }
                 ""
@@ -414,7 +495,7 @@ fn dict_name_from_type_node(node : Json) -> String {
         }
       } else {
         let n = opt_string(obj, "idlType")
-        if dict_fields(n).length() > 0 {
+        if resolve_dict_fields(n, cur_pkg, pkg_map, 0).length() > 0 {
           n
         } else {
           ""
@@ -424,13 +505,61 @@ fn dict_name_from_type_node(node : Json) -> String {
 }
 
 ///|
-fn dict_name_from_arg(arg : Json) -> String {
+fn dict_name_from_arg(
+  arg : Json,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> String {
   match json_object(arg) {
     Err(_) => ""
     Ok(obj) =>
       match obj.get("idlType") {
         None => ""
-        Some(tj) => dict_name_from_type_node(tj)
+        Some(tj) => dict_name_from_type_node(tj, cur_pkg, pkg_map)
+      }
+  }
+}
+
+///|
+fn is_trusted_string_union(arg : Json) -> Bool {
+  match json_object(arg) {
+    Err(_) => false
+    Ok(obj) =>
+      match obj.get("idlType") {
+        None => false
+        Some(tj) =>
+          match json_object(tj) {
+            Err(_) => false
+            Ok(tobj) =>
+              if !opt_bool(tobj, "union") {
+                false
+              } else {
+                let mut has_str = false
+                let mut has_trusted = false
+                match tobj.get("idlType") {
+                  Some(arr_j) =>
+                    match json_array(arr_j) {
+                      Ok(arr) =>
+                        for item in arr {
+                          match json_object(item) {
+                            Ok(io) => {
+                              let n = opt_string(io, "idlType")
+                              if n == "USVString" || n == "DOMString" {
+                                has_str = true
+                              } else if n.has_prefix("Trusted") {
+                                has_trusted = true
+                              }
+                            }
+                            Err(_) => ()
+                          }
+                        }
+                      Err(_) => ()
+                    }
+                  None => ()
+                }
+                has_str && has_trusted
+              }
+          }
       }
   }
 }
@@ -441,11 +570,16 @@ fn append_parsed_params(
   args : Array[Json],
   cur_pkg : String,
   pkg_map : Map[String, String],
+  trusted_as_string? : Bool = false,
 ) -> Unit {
   let mut group = 0
   for a in args {
-    let dname = dict_name_from_arg(a)
-    let fields = if dname != "" { dict_fields(dname) } else { [] }
+    let dname = dict_name_from_arg(a, cur_pkg, pkg_map)
+    let fields = if dname != "" {
+      resolve_dict_fields(dname, cur_pkg, pkg_map, 0)
+    } else {
+      []
+    }
     if fields.length() > 0 {
       group += 1
       // Two QueuingStrategy dicts on TransformStream both flatten to
@@ -484,7 +618,12 @@ fn append_parsed_params(
       }
     } else {
       match parse_param(a, cur_pkg, pkg_map) {
-        Some(p) => out.push(p)
+        Some(p) =>
+          if trusted_as_string && is_trusted_string_union(a) {
+            out.push(ir_param(p.name, ir_ok("String", false), p.optional))
+          } else {
+            out.push(p)
+          }
         None => ()
       }
     }
@@ -508,14 +647,56 @@ fn keep_mapped_params(ps : Array[IrParam]) -> Array[IrParam]? {
 }
 
 ///|
+fn has_trusted_string_union_arg(args : Array[Json]) -> Bool {
+  for a in args {
+    if is_trusted_string_union(a) {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn adjust_mutable_bytes_params(
+  iface_name : String,
+  op_name : String,
+  ps : Array[IrParam],
+) -> Array[IrParam] {
+  let mut_param = match (iface_name, op_name) {
+    ("Crypto", "getRandomValues") => "array"
+    ("TextEncoder", "encodeInto") => "destination"
+    ("ReadableStreamBYOBReader", "read") => "view"
+    _ => ""
+  }
+  if mut_param == "" {
+    return ps
+  }
+  let out : Array[IrParam] = []
+  for p in ps {
+    if p.name == mut_param {
+      out.push({
+        name: p.name,
+        ty: ir_ok("FixedArray[Byte]", p.ty.nullable),
+        optional: p.optional,
+        js_prop: p.js_prop,
+        dict_group: p.dict_group,
+      })
+    } else {
+      out.push(p)
+    }
+  }
+  out
+}
+
+///|
 fn parse_member(
   mem : Json,
   iface_name : String,
   cur_pkg : String,
   pkg_map : Map[String, String],
-) -> IrMember? {
+) -> Array[IrMember] {
   match json_object(mem) {
-    Err(_) => None
+    Err(_) => []
     Ok(obj) => {
       let kind_s = opt_string(obj, "type")
       let special = opt_string(obj, "special")
@@ -534,113 +715,135 @@ fn parse_member(
             None => ()
           }
           if tys.is_empty() || tys.length() > 2 {
-            return None
+            return []
           }
           let params = if tys.length() == 2 {
             [ir_param("key", tys[0], false)]
           } else {
             []
           }
-          Some({
+          [{
             kind: Iterable,
             name: kind_s,
             params,
             ret: tys[tys.length() - 1],
             read_only: true,
             skip_reason: "",
-          })
+          }]
         }
         "constructor" => {
-          let ps : Array[IrParam] = []
-          match obj.get("arguments") {
+          let raw_args = match obj.get("arguments") {
             Some(aj) =>
               match json_array(aj) {
-                Ok(args) => append_parsed_params(ps, args, cur_pkg, pkg_map)
-                Err(_) => ()
+                Ok(args) => args
+                Err(_) => []
               }
-            None => ()
+            None => []
           }
-          match keep_mapped_params(filter_params(ps)) {
-            None =>
-              Some({
-                kind: Constructor,
-                name: iface_name,
-                params: [],
-                ret: ir_ok(mbt_type_name(iface_name), false),
-                read_only: false,
-                skip_reason: "unmapped required param",
-              })
-            Some(ps2) =>
-              match urlpattern_ctor_params(iface_name, ps2) {
-                None =>
-                  Some({
-                    kind: Constructor,
-                    name: iface_name,
-                    params: [],
-                    ret: ir_ok(mbt_type_name(iface_name), false),
-                    read_only: false,
-                    skip_reason: "skipped URLPattern overload",
-                  })
-                Some(ps3) =>
-                  Some({
-                    kind: Constructor,
-                    name: iface_name,
-                    params: ps3,
-                    ret: ir_ok(mbt_type_name(iface_name), false),
-                    read_only: false,
-                    skip_reason: "",
-                  })
-              }
+          let out : Array[IrMember] = []
+          let variants = if has_trusted_string_union_arg(raw_args) {
+            [true, false]
+          } else {
+            [false]
           }
+          for trusted_as_str in variants {
+            let ps : Array[IrParam] = []
+            append_parsed_params(
+              ps,
+              raw_args,
+              cur_pkg,
+              pkg_map,
+              trusted_as_string=trusted_as_str,
+            )
+            match keep_mapped_params(filter_params(ps)) {
+              None =>
+                out.push({
+                  kind: Constructor,
+                  name: iface_name,
+                  params: [],
+                  ret: ir_ok(mbt_type_name(iface_name), false),
+                  read_only: false,
+                  skip_reason: "unmapped required param",
+                })
+              Some(ps2) =>
+                match urlpattern_ctor_params(iface_name, ps2) {
+                  None =>
+                    out.push({
+                      kind: Constructor,
+                      name: iface_name,
+                      params: [],
+                      ret: ir_ok(mbt_type_name(iface_name), false),
+                      read_only: false,
+                      skip_reason: "skipped URLPattern overload",
+                    })
+                  Some(ps3) =>
+                    out.push({
+                      kind: Constructor,
+                      name: iface_name,
+                      params: ps3,
+                      ret: ir_ok(mbt_type_name(iface_name), false),
+                      read_only: false,
+                      skip_reason: "",
+                    })
+                }
+            }
+          }
+          out
         }
         "operation" => {
           let op_name = opt_string(obj, "name")
           if op_name == "" {
-            return None
+            return []
           }
-          let ps : Array[IrParam] = []
-          match obj.get("arguments") {
+          let raw_args = match obj.get("arguments") {
             Some(aj) =>
               match json_array(aj) {
-                Ok(args) => append_parsed_params(ps, args, cur_pkg, pkg_map)
-                Err(_) => ()
+                Ok(args) => args
+                Err(_) => []
               }
-            None => ()
+            None => []
           }
+          let ps : Array[IrParam] = []
+          append_parsed_params(ps, raw_args, cur_pkg, pkg_map)
           let ps2 = match keep_mapped_params(filter_params(ps)) {
             None =>
-              return Some({
+              return [{
                 kind: Method,
                 name: op_name,
                 params: [],
                 ret: ir_ok("Unit", false),
                 read_only: false,
                 skip_reason: "unmapped required param",
-              })
-            Some(kept) => kept
+              }]
+            Some(kept) => adjust_mutable_bytes_params(iface_name, op_name, kept)
           }
-          let ret = match obj.get("idlType") {
+          let raw_ret = match obj.get("idlType") {
             Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
             None => ir_ok("Unit", false)
           }
+          let ret = if iface_name == "Crypto" && op_name == "getRandomValues" {
+            ir_ok("FixedArray[Byte]", raw_ret.nullable)
+          } else {
+            raw_ret
+          }
           if special == "static" || opt_string(obj, "special") == "static" {
-            Some({
+            [{
               kind: StaticMethod,
               name: op_name,
               params: ps2,
               ret,
               read_only: false,
               skip_reason: "",
-            })
+            }]
           } else {
-            Some({
+            [{
               kind: Method,
               name: op_name,
               params: ps2,
               ret,
               read_only: false,
               skip_reason: "",
-            })
+            }]
           }
         }
         "attribute" => {
@@ -650,35 +853,34 @@ fn parse_member(
             Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
             None => ir_skip("attribute without type")
           }
-          let getter = {
+          [{
             kind: Getter,
             name: aname,
             params: [],
             ret: ty,
             read_only: ro,
             skip_reason: "",
-          }
-          Some(getter)
+          }]
         }
         "const" => {
           let cname = opt_string(obj, "name")
           if cname == "" {
-            return None
+            return []
           }
           let ty = match obj.get("idlType") {
             Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
             None => ir_skip("const without type")
           }
-          Some({
+          [{
             kind: Constant,
             name: cname,
             params: [],
             ret: ty,
             read_only: true,
             skip_reason: "",
-          })
+          }]
         }
-        _ => None
+        _ => []
       }
     }
   }
@@ -717,8 +919,43 @@ fn parse_iface(
           match json_array(mj) {
             Ok(ms) =>
               for m in ms {
-                match parse_member(m, name, pkg, pkg_map) {
-                  Some(mem) => {
+                let parsed = parse_member(m, name, pkg, pkg_map)
+                if parsed.is_empty() {
+                  match json_object(m) {
+                    Err(_) => ()
+                    Ok(mo) => {
+                      let n = opt_string(mo, "name")
+                      let t = opt_string(mo, "type")
+                      let sp = opt_string(mo, "special")
+                      let skip_name = if n != "" {
+                        n
+                      } else if sp != "" {
+                        sp
+                      } else {
+                        t
+                      }
+                      if skip_name != "" {
+                        let reason = if t == "async_iterable" ||
+                          (t == "iterable" && opt_bool(mo, "async")) {
+                          "async iterable"
+                        } else if sp != "" {
+                          "special \{sp}"
+                        } else {
+                          "unsupported IDL member (\{t})"
+                        }
+                        members.push({
+                          kind: Method,
+                          name: skip_name,
+                          params: [],
+                          ret: ir_ok("Unit", false),
+                          read_only: false,
+                          skip_reason: reason,
+                        })
+                      }
+                    }
+                  }
+                } else {
+                  for mem in parsed {
                     members.push(mem)
                     if !member_skipped(mem) &&
                       mem.kind is Getter &&
@@ -734,23 +971,6 @@ fn parse_iface(
                       })
                     }
                   }
-                  None =>
-                    match json_object(m) {
-                      Err(_) => ()
-                      Ok(mo) => {
-                        let n = opt_string(mo, "name")
-                        if n != "" {
-                          members.push({
-                            kind: Method,
-                            name: n,
-                            params: [],
-                            ret: ir_ok("Unit", false),
-                            read_only: false,
-                            skip_reason: "unmapped",
-                          })
-                        }
-                      }
-                    }
                 }
               }
             Err(_) => ()
@@ -913,7 +1133,56 @@ fn apply_extended(world : IrWorld, ext : Map[String, Json], docs_url : String) -
 }
 
 ///|
-fn load_idl_file(path : String, world : IrWorld) -> IrWorld {
+fn collect_idl_defs_from_file(path : String) -> Unit {
+  if !file_exists(path) {
+    return
+  }
+  match read_utf8_file(path) {
+    Err(_) => ()
+    Ok(text) =>
+      match parse_json_text(text) {
+        Err(_) => ()
+        Ok(root) =>
+          match json_object(root) {
+            Err(_) => ()
+            Ok(doc) =>
+              match doc.get("idlparsed") {
+                Some(idl_j) =>
+                  match json_object(idl_j) {
+                    Err(_) => ()
+                    Ok(idl) =>
+                      match idl.get("idlNames") {
+                        Some(names_j) =>
+                          match json_object(names_j) {
+                            Err(_) => ()
+                            Ok(names) => {
+                              for n, def_j in names {
+                                match json_object(def_j) {
+                                  Ok(obj) => {
+                                    let t = opt_string(obj, "type")
+                                    if t == "enum" {
+                                      idl_enums.set(n, true)
+                                    } else if t == "dictionary" {
+                                      idl_dicts.set(n, def_j)
+                                    }
+                                  }
+                                  Err(_) => ()
+                                }
+                              }
+                            }
+                          }
+                        None => ()
+                      }
+                  }
+                None => ()
+              }
+          }
+      }
+  }
+}
+
+///|
+fn load_idl_file_only(path : String, world : IrWorld) -> IrWorld {
   if !file_exists(path) {
     return world
   }
@@ -977,17 +1246,31 @@ fn load_idl_file(path : String, world : IrWorld) -> IrWorld {
 }
 
 ///|
+pub fn load_idl_file(path : String, world : IrWorld) -> IrWorld {
+  collect_idl_defs_from_file(path)
+  load_idl_file_only(path, world)
+}
+
+///|
 pub fn build_ir_world() -> IrWorld {
+  idl_enums.clear()
+  idl_dicts.clear()
   let w : IrWorld = { ifaces: Map([]) }
   let specs : Map[String, Bool] = Map([])
   for api in phase1() {
     specs.set(spec(api), true)
   }
+  for s, _ in specs {
+    let path = spec_json_path(s)
+    if path != "" {
+      collect_idl_defs_from_file(path)
+    }
+  }
   let mut w1 = w
   for s, _ in specs {
     let path = spec_json_path(s)
     if path != "" {
-      w1 = load_idl_file(path, w1)
+      w1 = load_idl_file_only(path, w1)
     }
   }
   let mut w2 = w1

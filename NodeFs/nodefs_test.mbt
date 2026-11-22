@@ -58,8 +58,10 @@ test "create_read_stream and watch exist" {
 ///|
 test "openSync readSync writeSync constants" {
   let fd = @NodeFs.open_sync("moon.mod", "r")
-  let buf = Bytes::new(8)
-  ignore(@NodeFs.read_sync(fd, buf))
+  let buf = FixedArray::make(8, b'\x00')
+  let nread = @NodeFs.read_sync(fd, buf)
+  assert_true(nread > 0)
+  assert_true(buf[0] != b'\x00')
   @NodeFs.close_sync(fd)
   let path = "._mbt_js_fd.bin"
   try {
@@ -84,4 +86,17 @@ test "openSync readSync writeSync constants" {
 test "feature detection: Node built-ins present under Node" {
   assert_true(@NodeFs.is_available())
   assert_true(@NodeFs.exists_sync("."))
+}
+
+///|
+test "read_file_sync returns real String and read_file_sync_bytes returns Bytes" {
+  let path = "._mbt_js_read_sync.txt"
+  @NodeFs.write_file_sync(path, "hello moonbit")
+  let s = @NodeFs.read_file_sync(path)
+  assert_eq(s, "hello moonbit")
+  assert_true(s.contains("moonbit"))
+  assert_eq(s.length(), 13)
+  let bs = @NodeFs.read_file_sync_bytes(path)
+  assert_eq(bs, b"hello moonbit")
+  @NodeFs.unlink_sync(path)
 }

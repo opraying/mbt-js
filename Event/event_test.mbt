@@ -67,13 +67,54 @@ test "custom event constructor" {
 test "error event constructor" {
   let event = @Event.ErrorEvent::new("error")
   assert_eq(event.message(), "")
+  let event2 = @Event.ErrorEvent::new(
+    "error",
+    bubbles=true,
+    message="boom",
+    lineno=42,
+  )
+  assert_eq(event2.as_event().bubbles(), true)
+  assert_eq(event2.message(), "boom")
+  assert_eq(event2.lineno(), 42)
 }
 
 ///|
 test "message event constructor" {
   let event = @Event.MessageEvent::new("message")
   assert_eq(event.origin(), "")
-  ignore(event.source())
+  assert_true(event.source() is None)
+  let event2 = @Event.MessageEvent::new(
+    "message",
+    data=@JsRuntime.any("hi"),
+    origin="https://example.com",
+  )
+  assert_eq(event2.origin(), "https://example.com")
+  let d : String = event2.data().cast()
+  assert_eq(d, "hi")
+}
+
+///|
+test "Event target/current_target/source_element hit and miss" {
+  let ev = @Event.Event::new("ping")
+  assert_true(ev.target() is None)
+  assert_true(ev.current_target() is None)
+  assert_true(ev.source_element() is None)
+  let t = @Event.EventTarget::new()
+  let seen : Ref[Bool] = { val: false }
+  let saw_target : Ref[Bool] = { val: false }
+  let saw_cur : Ref[Bool] = { val: false }
+  let sub = t.on("ping", fn(e) {
+    saw_target.val = e.target() is Some(_)
+    saw_cur.val = e.current_target() is Some(_)
+    seen.val = true
+  })
+  ignore(t.dispatch_event(ev))
+  assert_true(seen.val)
+  assert_true(saw_target.val)
+  assert_true(saw_cur.val)
+  assert_true(ev.target() is Some(_))
+  assert_true(ev.current_target() is None)
+  sub.cancel()
 }
 
 ///|

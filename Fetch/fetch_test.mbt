@@ -4,6 +4,23 @@ test "Headers append content-type has and get" {
   headers.append("content-type", "text/plain")
   assert_eq(headers.has("content-type"), true)
   assert_eq(headers.get("content-type"), Some("text/plain"))
+  assert_eq(headers.get("x-missing-header"), None)
+}
+
+///|
+test "Request/Response nullable body and ResponseInit" {
+  let req = @Fetch.Request::new("https://example.com/x")
+  assert_true(req.body() is None)
+  let empty_res = @Fetch.Response::new()
+  assert_true(empty_res.body() is None)
+  let res = @Fetch.Response::new(
+    body=@JsRuntime.any("hello"),
+    status=201,
+    status_text="Created",
+  )
+  assert_eq(res.status(), 201)
+  assert_eq(res.status_text(), "Created")
+  assert_true(res.body() is Some(_))
 }
 
 ///|

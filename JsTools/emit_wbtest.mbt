@@ -196,7 +196,7 @@ test "URLPattern constructor takes a String input" {
 ///|
 test "WebAssembly compile unwraps Promise and Module is nested" {
   let src = emit_package_sources(resolve_package(build_ir_world(), "WebAssembly"))
-  if !src.contains("pub async fn compile(bytes : Bytes)") {
+  if !src.contains("pub async fn compile(bytes : Bytes") {
     fail("expected async compile(bytes : Bytes)")
   }
   if src.contains("pub fn compile(") {
@@ -879,4 +879,51 @@ test "to_snake_case collapses acronym runs" {
   assert_eq(to_snake_case("Float32Array"), "float32_array")
   assert_eq(to_snake_case("isIPv4"), "is_ipv4")
   assert_eq(to_snake_case("highWaterMark"), "high_water_mark")
+}
+
+///|
+test "WEB-01: no extern js returns T? directly" {
+  let w = build_ir_world()
+  let pkgs = [
+    "Fetch", "Url", "Streams", "Event", "Symbol", "Intl", "Storage", "NodeHttp",
+    "NodeChildProcess", "NodeReadline", "WebAssembly",
+  ]
+  for p in pkgs {
+    let src = emit_package_sources(resolve_package(w, p))
+    for raw in src.split("\n") {
+      let line = raw.trim()
+      if line.has_prefix("extern \"js\" fn ") && line.contains("?") {
+        fail("nullable extern js return in \{p}: \{line}")
+      }
+    }
+    if src.contains("@JsRuntime.Promise[") && src.contains("?]") {
+      fail("nullable Promise return across FFI in \{p}")
+    }
+  }
+}
+
+///|
+test "WEB-03: skip comments, parsed dictionaries/enums, and union widening" {
+  let w = build_ir_world()
+  let streams = emit_package_sources(resolve_package(w, "Streams"))
+  assert_true(streams.contains("// skip ReadableStream.async_iterable:"))
+  let url = emit_package_sources(resolve_package(w, "Url"))
+  assert_true(url.contains("// skip URLSearchParams.stringifier:"))
+  let shared = emit_package_sources(resolve_package(w, "SharedWorker"))
+  assert_true(shared.contains("options? : @JsRuntime.Any"))
+  assert_true(shared.contains("pub fn SharedWorker::new(script_url : String"))
+  assert_true(shared.contains("pub fn SharedWorker::from_script_url(script_url : @JsRuntime.Any"))
+  let blob = emit_package_sources(resolve_package(w, "Blob"))
+  assert_true(blob.contains("type_? : String"))
+  assert_true(blob.contains("endings? : String"))
+  assert_true(blob.contains("last_modified? : Int"))
+  let fetch = emit_package_sources(resolve_package(w, "Fetch"))
+  assert_true(fetch.contains("status? : Int, status_text? : String"))
+  let enc = emit_package_sources(resolve_package(w, "Encoding"))
+  assert_true(enc.contains("fatal? : Bool, ignore_bom? : Bool"))
+  assert_true(enc.contains("stream? : Bool"))
+  assert_true(enc.contains("destination : FixedArray[Byte]"))
+  let ev = emit_package_sources(resolve_package(w, "Event"))
+  assert_true(ev.contains("lineno? : Int, colno? : Int"))
+  assert_true(ev.contains("last_event_id? : String"))
 }

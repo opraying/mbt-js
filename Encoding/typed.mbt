@@ -1,0 +1,18 @@
+///|
+/// Result of `TextEncoder.prototype.encodeInto()`.
+pub(all) struct EncodeIntoResult {
+  read : Int
+  written : Int
+}
+
+///|
+/// Encode `source` into `destination`, returning `{ read, written }`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
+pub fn TextEncoder::encode_into_stats(
+  self : TextEncoder,
+  source : String,
+  destination : FixedArray[Byte],
+) -> EncodeIntoResult raise @JsRuntime.JsError {
+  let raw = self.encode_into(source, destination)
+  { read: raw["read"].cast(), written: raw["written"].cast() }
+}

@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Encoding"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type TextDecoder
+pub fn TextDecoder::TextDecoder(label? : String) -> Self raise @JsRuntime.JsError
+pub fn TextDecoder::as_any(Self) -> @JsRuntime.Any
+pub fn TextDecoder::decode(Self, input? : Bytes) -> String raise @JsRuntime.JsError
+pub fn TextDecoder::encoding(Self) -> String
+pub fn TextDecoder::fatal(Self) -> Bool
+pub fn TextDecoder::ignore_b_o_m(Self) -> Bool
+
+#external
+pub type TextDecoderStream
+pub fn TextDecoderStream::TextDecoderStream(label? : String) -> Self raise @JsRuntime.JsError
+pub fn TextDecoderStream::as_any(Self) -> @JsRuntime.Any
+pub fn TextDecoderStream::encoding(Self) -> String
+pub fn TextDecoderStream::fatal(Self) -> Bool
+pub fn TextDecoderStream::ignore_b_o_m(Self) -> Bool
+pub fn TextDecoderStream::readable(Self) -> @Streams.ReadableStream
+pub fn TextDecoderStream::writable(Self) -> @Streams.WritableStream
+
+#external
+pub type TextEncoder
+pub fn TextEncoder::TextEncoder() -> Self raise @JsRuntime.JsError
+pub fn TextEncoder::as_any(Self) -> @JsRuntime.Any
+pub fn TextEncoder::encode(Self, input? : String) -> Bytes raise @JsRuntime.JsError
+pub fn TextEncoder::encode_into(Self, String, Bytes) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn TextEncoder::encoding(Self) -> String
+
+#external
+pub type TextEncoderStream
+pub fn TextEncoderStream::TextEncoderStream() -> Self raise @JsRuntime.JsError
+pub fn TextEncoderStream::as_any(Self) -> @JsRuntime.Any
+pub fn TextEncoderStream::encoding(Self) -> String
+pub fn TextEncoderStream::readable(Self) -> @Streams.ReadableStream
+pub fn TextEncoderStream::writable(Self) -> @Streams.WritableStream
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Reflect"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn apply(@JsRuntime.Any, @JsRuntime.Any, Array[@JsRuntime.Any]) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn construct(@JsRuntime.Any, Array[@JsRuntime.Any]) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn delete_property(@JsRuntime.Any, String) -> Bool raise @JsRuntime.JsError
+
+pub fn get(@JsRuntime.Any, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn get_prototype_of(@JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn has(@JsRuntime.Any, String) -> Bool raise @JsRuntime.JsError
+
+pub fn is_extensible(@JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn own_keys(@JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn set(@JsRuntime.Any, String, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn set_prototype_of(@JsRuntime.Any, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

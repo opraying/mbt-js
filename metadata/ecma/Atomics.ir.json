@@ -1,0 +1,64 @@
+{
+  "package": "Atomics",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Atomics",
+      "kind": "namespace",
+      "docs": "https://tc39.es/ecma262/#sec-atomics-object",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "isLockFree",
+          "args": [{ "name": "size", "ty": "unsigned long", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "load",
+          "args": [
+            { "name": "typedArray", "ty": "@ArrayBuffer.Int32Array", "optional": false },
+            { "name": "index", "ty": "unsigned long", "optional": false }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "store",
+          "args": [
+            { "name": "typedArray", "ty": "@ArrayBuffer.Int32Array", "optional": false },
+            { "name": "index", "ty": "unsigned long", "optional": false },
+            { "name": "value", "ty": "long", "optional": false }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "add",
+          "args": [
+            { "name": "typedArray", "ty": "@ArrayBuffer.Int32Array", "optional": false },
+            { "name": "index", "ty": "unsigned long", "optional": false },
+            { "name": "value", "ty": "long", "optional": false }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "compareExchange",
+          "args": [
+            { "name": "typedArray", "ty": "@ArrayBuffer.Int32Array", "optional": false },
+            { "name": "index", "ty": "unsigned long", "optional": false },
+            { "name": "expectedValue", "ty": "long", "optional": false },
+            { "name": "replacementValue", "ty": "long", "optional": false }
+          ],
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "package": "Symbol",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Symbol",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-symbol-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "description", "ty": "string", "optional": true }]
+        },
+        {
+          "kind": "operation",
+          "name": "for",
+          "static": true,
+          "args": [{ "name": "key", "ty": "string", "optional": false }],
+          "ret": "Symbol",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "keyFor",
+          "static": true,
+          "args": [{ "name": "sym", "ty": "Symbol", "optional": false }],
+          "ret": "string",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "description",
+          "ret": "string",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

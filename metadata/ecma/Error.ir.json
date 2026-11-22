@@ -1,0 +1,185 @@
+{
+  "package": "Error",
+  "source": "ecma262+phase3",
+  "interfaces": [
+    {
+      "name": "Error",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-error-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "message",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "TypeError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "message",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "RangeError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "message",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "SyntaxError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "message",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "URIError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "message",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "AggregateError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "errors",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "message",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

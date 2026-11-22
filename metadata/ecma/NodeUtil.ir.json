@@ -1,0 +1,102 @@
+{
+  "package": "NodeUtil",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "util",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "inspect",
+          "args": [
+            {
+              "name": "obj",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "promisify",
+          "args": [
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "parseArgs",
+          "args": [
+            {
+              "name": "config",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "callbackify",
+          "args": [
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "types",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "inherits",
+          "args": [
+            {
+              "name": "ctor",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "super_ctor",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

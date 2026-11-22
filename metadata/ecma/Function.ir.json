@@ -1,0 +1,69 @@
+{
+  "package": "Function",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Function",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-function-objects",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "apply",
+          "args": [
+            {
+              "name": "thisArg",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "argArray",
+              "ty": "any[]",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "call",
+          "args": [
+            {
+              "name": "thisArg",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "length",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "bind",
+          "args": [
+            {
+              "name": "thisArg",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

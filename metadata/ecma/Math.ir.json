@@ -1,0 +1,247 @@
+{
+  "package": "Math",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Math",
+      "kind": "namespace",
+      "docs": "https://tc39.es/ecma262/#sec-math-object",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "PI",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "E",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "abs",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "floor",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "ceil",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "round",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "sqrt",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "max",
+          "args": [
+            {
+              "name": "a",
+              "ty": "double",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "min",
+          "args": [
+            {
+              "name": "a",
+              "ty": "double",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "random",
+          "args": [],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "trunc",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "sign",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "hypot",
+          "args": [
+            {
+              "name": "a",
+              "ty": "double",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pow",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            },
+            {
+              "name": "y",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "log",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "exp",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "sin",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cos",
+          "args": [
+            {
+              "name": "x",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

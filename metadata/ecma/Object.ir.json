@@ -1,0 +1,314 @@
+{
+  "package": "Object",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Object",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-object-objects",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "keys",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "values",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "assign",
+          "static": true,
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "source",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "hasOwn",
+          "static": true,
+          "args": [
+            {
+              "name": "object",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "property",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "entries",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "fromEntries",
+          "static": true,
+          "args": [
+            {
+              "name": "entries",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "freeze",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getPrototypeOf",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "isFrozen",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "seal",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isSealed",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isExtensible",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "create",
+          "static": true,
+          "args": [
+            {
+              "name": "proto",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getOwnPropertyNames",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "preventExtensions",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "defineProperty",
+          "args": [
+            {
+              "name": "object",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "property",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "descriptor",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "getOwnPropertyDescriptor",
+          "args": [
+            {
+              "name": "object",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "property",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "is",
+          "args": [
+            {
+              "name": "value1",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value2",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "setPrototypeOf",
+          "args": [
+            {
+              "name": "object",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "proto",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        }
+      ]
+    }
+  ]
+}

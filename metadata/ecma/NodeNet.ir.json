@@ -1,0 +1,170 @@
+{
+  "package": "NodeNet",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "net",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "isIP",
+          "args": [
+            {
+              "name": "input",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createServer",
+          "args": [],
+          "ret": "NetServer",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "connect",
+          "args": [
+            {
+              "name": "port",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "host",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "Socket",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isIPv4",
+          "args": [
+            {
+              "name": "input",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isIPv6",
+          "args": [
+            {
+              "name": "input",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Socket",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [
+            {
+              "name": "chunk",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "end",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "destroy",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unref",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "NetServer",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "listen",
+          "args": [
+            {
+              "name": "port",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "address",
+          "args": [],
+          "ret": "any",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

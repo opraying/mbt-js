@@ -1,0 +1,31 @@
+{
+  "package": "NodeStringDecoder",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "StringDecoder",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "encoding", "ty": "string", "optional": true }]
+        },
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [{ "name": "buffer", "ty": "bytes", "optional": false }],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "end",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

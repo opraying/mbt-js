@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Blob"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Blob
+pub fn Blob::Blob(blobParts? : Array[@JsRuntime.Any]) -> Self raise @JsRuntime.JsError
+pub async fn Blob::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Blob::as_any(Self) -> @JsRuntime.Any
+pub fn Blob::as_blob(Self) -> Self
+pub async fn Blob::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Blob::size(Self) -> Int32
+pub fn Blob::slice(Self, start? : Int32, end? : Int32, contentType? : String) -> Self raise @JsRuntime.JsError
+pub fn Blob::stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub async fn Blob::text(Self) -> String raise @JsRuntime.JsError
+pub fn Blob::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn Blob::type_(Self) -> String
+pub impl IsBlob for Blob
+
+#external
+pub type File
+pub fn File::File(Array[@JsRuntime.Any], String) -> Self raise @JsRuntime.JsError
+pub fn File::as_any(Self) -> @JsRuntime.Any
+pub fn File::as_blob(Self) -> Blob
+pub fn File::last_modified(Self) -> Int32
+pub fn File::name(Self) -> String
+pub impl IsBlob for File
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBlob {
+  fn as_blob(Self) -> Blob
+}

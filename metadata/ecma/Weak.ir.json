@@ -1,0 +1,120 @@
+{
+  "package": "Weak",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "WeakMap",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-weakmap-objects",
+      "members": [
+        { "kind": "constructor", "args": [] },
+        {
+          "kind": "operation",
+          "name": "set",
+          "args": [
+            { "name": "key", "ty": "any", "optional": false },
+            { "name": "value", "ty": "any", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [{ "name": "key", "ty": "any", "optional": false }],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "has",
+          "args": [{ "name": "key", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [{ "name": "key", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "WeakSet",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-weakset-objects",
+      "members": [
+        { "kind": "constructor", "args": [] },
+        {
+          "kind": "operation",
+          "name": "add",
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "has",
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "WeakRef",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-weak-ref-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "target", "ty": "any", "optional": false }]
+        },
+        {
+          "kind": "operation",
+          "name": "deref",
+          "args": [],
+          "ret": "any",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "FinalizationRegistry",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-finalization-registry-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "cleanupCallback", "ty": "any", "optional": false }]
+        },
+        {
+          "kind": "operation",
+          "name": "register",
+          "args": [
+            { "name": "target", "ty": "any", "optional": false },
+            { "name": "heldValue", "ty": "any", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unregister",
+          "args": [{ "name": "unregisterToken", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

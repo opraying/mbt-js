@@ -1,0 +1,44 @@
+{
+  "package": "CookieStore",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "cookieStore",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [{ "name": "name", "ty": "string", "optional": false }],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getAll",
+          "args": [],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "set",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "value", "ty": "string", "optional": false }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [{ "name": "name", "ty": "string", "optional": false }],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

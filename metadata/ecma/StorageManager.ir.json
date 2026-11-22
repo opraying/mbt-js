@@ -1,0 +1,194 @@
+{
+  "package": "StorageManager",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "StorageManager",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "getDirectory",
+          "args": [],
+          "ret": "Promise<FileSystemDirectoryHandle>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "estimate",
+          "args": [],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FileSystemDirectoryHandle",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getFileHandle",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<FileSystemFileHandle>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getDirectoryHandle",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<FileSystemDirectoryHandle>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "removeEntry",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "FileSystemRemoveOptions",
+              "optional": true
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FileSystemFileHandle",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getFile",
+          "args": [],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createWritable",
+          "args": [],
+          "ret": "Promise<FileSystemWritableFileStream>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createSyncAccessHandle",
+          "args": [],
+          "ret": "Promise<FileSystemSyncAccessHandle>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FileSystemSyncAccessHandle",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "getSize",
+          "args": [],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "flush",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "truncate",
+          "args": [{ "name": "size", "ty": "double", "optional": false }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "read",
+          "args": [{ "name": "buffer", "ty": "bytes", "optional": false }],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [{ "name": "buffer", "ty": "bytes", "optional": false }],
+          "ret": "double",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FileSystemWritableFileStream",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [
+            {
+              "name": "data",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

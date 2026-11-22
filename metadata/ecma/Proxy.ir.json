@@ -1,0 +1,20 @@
+{
+  "package": "Proxy",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Proxy",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-proxy-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "target", "ty": "any", "optional": false },
+            { "name": "handler", "ty": "any", "optional": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

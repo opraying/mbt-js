@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeCrypto"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn create_hash(String) -> Hash raise @JsRuntime.JsError
+
+pub fn create_hmac(String, String) -> Hash raise @JsRuntime.JsError
+
+pub fn get_ciphers() -> Array[String] raise @JsRuntime.JsError
+
+pub fn get_hashes() -> Array[String] raise @JsRuntime.JsError
+
+pub fn pbkdf2_sync(String, String, Int32, Int32, String) -> Bytes raise @JsRuntime.JsError
+
+pub fn random_bytes(Int32) -> Bytes raise @JsRuntime.JsError
+
+pub fn random_fill_sync(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn random_int(Int32) -> Int32 raise @JsRuntime.JsError
+
+pub fn random_uuid() -> String raise @JsRuntime.JsError
+
+pub fn scrypt_sync(String, String, Int32) -> Bytes raise @JsRuntime.JsError
+
+pub fn timing_safe_equal(Bytes, Bytes) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Hash
+pub fn Hash::as_any(Self) -> @JsRuntime.Any
+pub fn Hash::digest(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Hash::update(Self, String) -> Self raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,29 @@
+{
+  "package": "Json",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "JSON",
+      "kind": "namespace",
+      "docs": "https://tc39.es/ecma262/#sec-json",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "parse",
+          "static": true,
+          "args": [{ "name": "text", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "stringify",
+          "static": true,
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

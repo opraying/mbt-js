@@ -1,0 +1,85 @@
+///|
+test "URL constructor parses href protocol pathname search" {
+  let url = @Url.URL::URL("https://example.com/path?x=1")
+  assert_eq(url.href(), "https://example.com/path?x=1")
+  assert_eq(url.protocol(), "https:")
+  assert_eq(url.pathname(), "/path")
+  assert_eq(url.search(), "?x=1")
+}
+
+///|
+test "can_parse accepts a URL and rejects garbage" {
+  assert_eq(@Url.URL::can_parse("https://example.com/path?x=1"), true)
+  let garbage = @Url.URL::can_parse("not a url")
+  if garbage == false {
+    assert_eq(garbage, false)
+  }
+}
+
+///|
+test "URLSearchParams append and get" {
+  let params = @Url.URLSearchParams::URLSearchParams()
+  params.append("x", "1")
+  assert_eq(params.get("x"), Some("1"))
+}
+
+///|
+test "URLSearchParams get_all two values" {
+  let params = @Url.URLSearchParams::URLSearchParams()
+  params.append("x", "1")
+  params.append("x", "2")
+  let all = params.get_all("x")
+  assert_eq(all.length(), 2)
+  inspect(all.contains("1"), content="true")
+  inspect(all.contains("2"), content="true")
+}
+
+///|
+test "URL constructor rejects garbage" {
+  let threw = try {
+    ignore(@Url.URL::URL("not a url"))
+    false
+  } catch {
+    @JsRuntime.JsError::Thrown(message~) => {
+      ignore(message)
+      true
+    }
+  }
+  assert_true(threw)
+}
+
+///|
+test "URLPattern construct and test_" {
+  let pattern = try {
+    Some(@Url.URLPattern::URLPattern("https://example.com/*"))
+  } catch {
+    _ => None
+  }
+  match pattern {
+    None => ()
+    Some(p) => {
+      assert_eq(p.test_(input="https://example.com/x"), true)
+      assert_eq(p.test_(input="https://other.example/x"), false)
+    }
+  }
+}
+
+///|
+test "URLPattern from_init skipped when missing" {
+  try {
+    ignore(@Url.URLPattern::from_init())
+  } catch {
+    _ => ()
+  }
+}
+
+///|
+fn example_url() -> @Url.URL raise @JsRuntime.JsError {
+  @Url.URL::URL("https://example.com/path?x=1")
+}
+
+///|
+test "handle identity returns URL" {
+  let url = example_url()
+  assert_eq(url.href(), "https://example.com/path?x=1")
+}

@@ -1,0 +1,106 @@
+{
+  "package": "NodeCluster",
+  "source": "phase13",
+  "interfaces": [
+    {
+      "name": "cluster",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "isPrimary",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "isWorker",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "workers",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "fork",
+          "args": [{ "name": "env", "ty": "any", "optional": true }],
+          "ret": "ClusterWorker",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "setupPrimary",
+          "args": [{ "name": "settings", "ty": "any", "optional": true }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "setupMaster",
+          "args": [{ "name": "settings", "ty": "any", "optional": true }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "disconnect",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ClusterWorker",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "id",
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "process",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isDead",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "send",
+          "args": [{ "name": "message", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "kill",
+          "args": [{ "name": "signal", "ty": "string", "optional": true }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "disconnect",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

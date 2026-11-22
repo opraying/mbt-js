@@ -1,0 +1,525 @@
+{
+  "package": "IndexedDB",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "indexedDB",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "open",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "IDBOpenDBRequest",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "deleteDatabase",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IDBDatabase",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "transaction",
+          "args": [
+            {
+              "name": "storeNames",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "mode",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "IDBTransaction",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createObjectStore",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "IDBObjectStore",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IDBTransaction",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "objectStore",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "IDBObjectStore",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "abort",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "commit",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "mode",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IDBObjectStore",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "put",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "add",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "index",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "IDBIndex",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createIndex",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "keyPath",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "IDBIndex",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "openCursor",
+          "args": [
+            {
+              "name": "query",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "IDBRequest",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "count",
+          "args": [],
+          "ret": "IDBRequest",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "clear",
+          "args": [],
+          "ret": "IDBRequest",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getAll",
+          "args": [],
+          "ret": "IDBRequest",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getAllKeys",
+          "args": [],
+          "ret": "IDBRequest",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IDBRequest",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "result",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "error",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "readyState",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "setter",
+          "name": "onsuccess",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "setter",
+          "name": "onerror",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IDBOpenDBRequest",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "result",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "error",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "setter",
+          "name": "onsuccess",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "setter",
+          "name": "onerror",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "setter",
+          "name": "onupgradeneeded",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IDBIndex",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "openCursor",
+          "args": [
+            {
+              "name": "query",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "count",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IDBCursor",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "key",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "value",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "primaryKey",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "continue",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "advance",
+          "args": [
+            {
+              "name": "count",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IDBKeyRange",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "only",
+          "static": true,
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "IDBKeyRange",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "bound",
+          "static": true,
+          "args": [
+            {
+              "name": "lower",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "upper",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "IDBKeyRange",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "lowerBound",
+          "static": true,
+          "args": [
+            {
+              "name": "lower",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "IDBKeyRange",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "upperBound",
+          "static": true,
+          "args": [
+            {
+              "name": "upper",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "IDBKeyRange",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

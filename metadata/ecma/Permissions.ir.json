@@ -1,0 +1,45 @@
+{
+  "package": "Permissions",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "Permissions",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "query",
+          "args": [
+            {
+              "name": "permissionDesc",
+              "ty": "PermissionDescriptor",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<PermissionStatus>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PermissionStatus",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "state",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

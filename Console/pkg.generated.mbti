@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Console"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn assert_(condition? : Bool, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn clear() -> Unit raise @JsRuntime.JsError
+
+pub fn count(label? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn count_reset(label? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn debug(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn dir(item? : @JsRuntime.Any, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn dirxml(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn error(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn group(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn group_collapsed(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn group_end() -> Unit raise @JsRuntime.JsError
+
+pub fn info(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn log(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn table(tabularData? : @JsRuntime.Any, properties? : Array[String]) -> Unit raise @JsRuntime.JsError
+
+pub fn time(label? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn time_end(label? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn time_log(label? : String, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn trace(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn warn(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

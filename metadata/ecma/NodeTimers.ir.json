@@ -1,0 +1,33 @@
+{
+  "package": "NodeTimers",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "timers",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "setTimeout",
+          "args": [
+            {
+              "name": "delay",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "setImmediate",
+          "args": [],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

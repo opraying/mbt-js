@@ -1,0 +1,90 @@
+{
+  "package": "Disposable",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "DisposableStack",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-disposablestack-objects",
+      "members": [
+        { "kind": "constructor", "args": [] },
+        {
+          "kind": "attribute",
+          "name": "disposed",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "dispose",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "defer",
+          "args": [{ "name": "onDispose", "ty": "any", "optional": false }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "use",
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "move",
+          "args": [],
+          "ret": "DisposableStack",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "AsyncDisposableStack",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-asyncdisposablestack-objects",
+      "members": [
+        { "kind": "constructor", "args": [] },
+        {
+          "kind": "attribute",
+          "name": "disposed",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "disposeAsync",
+          "args": [],
+          "ret": "Promise<void>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "defer",
+          "args": [{ "name": "onDispose", "ty": "any", "optional": false }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "use",
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "move",
+          "args": [],
+          "ret": "AsyncDisposableStack",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

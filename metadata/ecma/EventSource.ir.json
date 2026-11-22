@@ -1,0 +1,42 @@
+{
+  "package": "EventSource",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "EventSource",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "url",
+              "ty": "string",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "url",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "readyState",
+          "ret": "unsigned long",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

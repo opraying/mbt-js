@@ -1,0 +1,176 @@
+{
+  "package": "Collection",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Map",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-map-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": []
+        },
+        {
+          "kind": "operation",
+          "name": "set",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "has",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [
+            {
+              "name": "key",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "clear",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "size",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "forEach",
+          "args": [
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Set",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-set-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": []
+        },
+        {
+          "kind": "operation",
+          "name": "add",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "has",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "clear",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "size",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "forEach",
+          "args": [
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

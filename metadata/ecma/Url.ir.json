@@ -1,0 +1,41 @@
+{
+  "package": "Url",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "URL",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "createObjectURL",
+          "args": [
+            {
+              "name": "obj",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "revokeObjectURL",
+          "args": [
+            {
+              "name": "url",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false,
+          "static": true
+        }
+      ]
+    }
+  ]
+}

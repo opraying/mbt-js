@@ -1,0 +1,75 @@
+{
+  "package": "NodeDgram",
+  "source": "phase13",
+  "interfaces": [
+    {
+      "name": "dgram",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "createSocket",
+          "args": [
+            { "name": "type", "ty": "string", "optional": false }
+          ],
+          "ret": "DgramSocket",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "DgramSocket",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "bind",
+          "args": [{ "name": "port", "ty": "long", "optional": true }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "send",
+          "args": [
+            { "name": "msg", "ty": "bytes", "optional": false },
+            { "name": "port", "ty": "long", "optional": false },
+            { "name": "address", "ty": "string", "optional": false }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "address",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "ref",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unref",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

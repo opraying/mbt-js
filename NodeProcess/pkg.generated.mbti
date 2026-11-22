@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeProcess"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn arch() -> String
+
+pub fn argv() -> Array[String]
+
+pub fn cwd() -> String raise @JsRuntime.JsError
+
+pub fn env() -> @JsRuntime.Any
+
+pub fn exec_path() -> String
+
+pub fn exit(code? : Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn exit_code() -> @JsRuntime.Any?
+
+pub fn hrtime() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn memory_usage() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn next_tick(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn pid() -> Int32
+
+pub fn platform() -> String
+
+pub fn ppid() -> Int32
+
+pub fn stderr() -> @JsRuntime.Any
+
+pub fn stdin() -> @JsRuntime.Any
+
+pub fn stdout() -> @JsRuntime.Any
+
+pub fn uptime() -> Double raise @JsRuntime.JsError
+
+pub fn version() -> String
+
+pub fn versions() -> @JsRuntime.Any
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

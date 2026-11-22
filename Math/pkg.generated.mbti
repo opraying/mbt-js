@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Math"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn abs(Double) -> Double raise @JsRuntime.JsError
+
+pub fn ceil(Double) -> Double raise @JsRuntime.JsError
+
+pub fn cos(Double) -> Double raise @JsRuntime.JsError
+
+pub fn e() -> Double
+
+pub fn exp(Double) -> Double raise @JsRuntime.JsError
+
+pub fn floor(Double) -> Double raise @JsRuntime.JsError
+
+pub fn hypot(Double, Double) -> Double raise @JsRuntime.JsError
+
+pub fn log(Double) -> Double raise @JsRuntime.JsError
+
+pub fn max(Double, Double) -> Double raise @JsRuntime.JsError
+
+pub fn min(Double, Double) -> Double raise @JsRuntime.JsError
+
+pub fn pi() -> Double
+
+pub fn pow(Double, Double) -> Double raise @JsRuntime.JsError
+
+pub fn random() -> Double raise @JsRuntime.JsError
+
+pub fn round(Double) -> Double raise @JsRuntime.JsError
+
+pub fn sign(Double) -> Double raise @JsRuntime.JsError
+
+pub fn sin(Double) -> Double raise @JsRuntime.JsError
+
+pub fn sqrt(Double) -> Double raise @JsRuntime.JsError
+
+pub fn trunc(Double) -> Double raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

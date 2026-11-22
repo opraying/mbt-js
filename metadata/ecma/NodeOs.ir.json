@@ -1,0 +1,131 @@
+{
+  "package": "NodeOs",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "os",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "platform",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "homedir",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "tmpdir",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cpus",
+          "args": [],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "networkInterfaces",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "endianness",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "arch",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "hostname",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "EOL",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "freemem",
+          "args": [],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "totalmem",
+          "args": [],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "uptime",
+          "args": [],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "loadavg",
+          "args": [],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "type",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "release",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "userInfo",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "availableParallelism",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "package": "BroadcastChannel",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "BroadcastChannel",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "postMessage",
+          "args": [
+            {
+              "name": "message",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "name",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

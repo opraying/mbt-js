@@ -1,0 +1,49 @@
+{
+  "package": "Iterator",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Iterator",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-iterator-objects",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "static": true,
+          "args": [{ "name": "value", "ty": "any", "optional": false }],
+          "ret": "Iterator",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "next",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toArray",
+          "args": [],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "drop",
+          "args": [{ "name": "count", "ty": "unsigned long", "optional": false }],
+          "ret": "Iterator",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "take",
+          "args": [{ "name": "limit", "ty": "unsigned long", "optional": false }],
+          "ret": "Iterator",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

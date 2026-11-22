@@ -1,0 +1,99 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Fetch"
+
+import {
+  "opraying/js/Abort",
+  "opraying/js/Blob",
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+pub async fn fetch(String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type FormData
+pub fn FormData::FormData() -> Self raise @JsRuntime.JsError
+pub fn FormData::append(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::append_2(Self, String, @Blob.Blob, filename? : String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::as_any(Self) -> @JsRuntime.Any
+pub fn FormData::delete_(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::get(Self, String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn FormData::get_all(Self, String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn FormData::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn FormData::set(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::set_2(Self, String, @Blob.Blob, filename? : String) -> Unit raise @JsRuntime.JsError
+
+#external
+pub type Headers
+pub fn Headers::Headers(init? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Headers::append(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Headers::as_any(Self) -> @JsRuntime.Any
+pub fn Headers::delete_(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Headers::get(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Headers::get_set_cookie(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn Headers::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Headers::set(Self, String, String) -> Unit raise @JsRuntime.JsError
+
+#external
+pub type Request
+pub fn Request::Request(String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, signal? : @Abort.AbortSignal, mode? : String, credentials? : String, cache? : String, redirect? : String, referrerPolicy? : String) -> Self raise @JsRuntime.JsError
+pub async fn Request::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Request::as_any(Self) -> @JsRuntime.Any
+pub async fn Request::blob(Self) -> @Blob.Blob raise @JsRuntime.JsError
+pub fn Request::body(Self) -> @Streams.ReadableStream?
+pub fn Request::body_used(Self) -> Bool
+pub async fn Request::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Request::cache(Self) -> String
+pub fn Request::clone(Self) -> Self raise @JsRuntime.JsError
+pub fn Request::credentials(Self) -> String
+pub fn Request::destination(Self) -> String
+pub fn Request::duplex(Self) -> String
+pub async fn Request::form_data(Self) -> FormData raise @JsRuntime.JsError
+pub fn Request::headers(Self) -> Headers
+pub fn Request::integrity(Self) -> String
+pub fn Request::is_history_navigation(Self) -> Bool
+pub fn Request::is_reload_navigation(Self) -> Bool
+pub async fn Request::json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Request::keepalive(Self) -> Bool
+pub fn Request::method_(Self) -> String
+pub fn Request::mode(Self) -> String
+pub fn Request::redirect(Self) -> String
+pub fn Request::referrer(Self) -> String
+pub fn Request::referrer_policy(Self) -> String
+pub fn Request::signal(Self) -> @Abort.AbortSignal
+pub async fn Request::text(Self) -> String raise @JsRuntime.JsError
+pub fn Request::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn Request::url(Self) -> String
+
+#external
+pub type Response
+pub fn Response::Response(body? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub async fn Response::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Response::as_any(Self) -> @JsRuntime.Any
+pub async fn Response::blob(Self) -> @Blob.Blob raise @JsRuntime.JsError
+pub fn Response::body(Self) -> @Streams.ReadableStream?
+pub fn Response::body_used(Self) -> Bool
+pub async fn Response::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Response::clone(Self) -> Self raise @JsRuntime.JsError
+pub fn Response::error() -> Self raise @JsRuntime.JsError
+pub async fn Response::form_data(Self) -> FormData raise @JsRuntime.JsError
+pub fn Response::headers(Self) -> Headers
+pub fn Response::json(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub async fn Response::json_2(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Response::ok(Self) -> Bool
+pub fn Response::redirect(String, status? : Int32) -> Self raise @JsRuntime.JsError
+pub fn Response::redirected(Self) -> Bool
+pub fn Response::status(Self) -> Int32
+pub fn Response::status_text(Self) -> String
+pub async fn Response::text(Self) -> String raise @JsRuntime.JsError
+pub fn Response::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn Response::type_(Self) -> String
+pub fn Response::url(Self) -> String
+
+// Type aliases
+
+// Traits

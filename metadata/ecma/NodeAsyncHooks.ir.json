@@ -1,0 +1,42 @@
+{
+  "package": "NodeAsyncHooks",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "AsyncLocalStorage",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": []
+        },
+        {
+          "kind": "operation",
+          "name": "getStore",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "run",
+          "args": [
+            {
+              "name": "store",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "callback",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

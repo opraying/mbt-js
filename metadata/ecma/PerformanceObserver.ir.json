@@ -1,0 +1,43 @@
+{
+  "package": "PerformanceObserver",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "PerformanceObserver",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "callback",
+              "ty": "any",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "observe",
+          "args": [
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "disconnect",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

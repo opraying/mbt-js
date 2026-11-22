@@ -1,0 +1,170 @@
+{
+  "package": "NodePath",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "path",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "join",
+          "args": [
+            {
+              "name": "a",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "basename",
+          "args": [
+            {
+              "name": "p",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "dirname",
+          "args": [
+            {
+              "name": "p",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolve",
+          "args": [
+            {
+              "name": "a",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "relative",
+          "args": [
+            {
+              "name": "from",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "to",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "parse",
+          "args": [
+            {
+              "name": "p",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "sep",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "extname",
+          "args": [
+            {
+              "name": "p",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isAbsolute",
+          "args": [
+            {
+              "name": "p",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "normalize",
+          "args": [
+            {
+              "name": "p",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [
+            {
+              "name": "pathObject",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "delimiter",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

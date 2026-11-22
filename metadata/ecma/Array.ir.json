@@ -1,0 +1,661 @@
+{
+  "package": "Array",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Array",
+      "kind": "namespace",
+      "docs": "https://tc39.es/ecma262/#sec-array-objects",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "isArray",
+          "args": [
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "items",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "of",
+          "args": [
+            {
+              "name": "items",
+              "ty": "any[]",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "join",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "sep",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "includes",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "at",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "index",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "slice",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "start",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "end",
+              "ty": "long",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "concat",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "other",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "indexOf",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "push",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pop",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "reverse",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "map",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "filter",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "find",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "findIndex",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "some",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "every",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "reduce",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "initial",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "sort",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "compareFn",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "splice",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "start",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "deleteCount",
+              "ty": "long",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "shift",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "unshift",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "flat",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "depth",
+              "ty": "long",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "forEach",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "lastIndexOf",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toSorted",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "compareFn",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toReversed",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "with",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "index",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toSpliced",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "start",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "deleteCount",
+              "ty": "long",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "fill",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "copyWithin",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "target",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "start",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "flatMap",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "findLast",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "findLastIndex",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "reduceRight",
+          "args": [
+            {
+              "name": "array",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "fn",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "initial",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

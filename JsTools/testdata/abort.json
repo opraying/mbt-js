@@ -1,0 +1,56 @@
+{
+  "spec": {
+    "title": "DOM",
+    "url": "https://dom.spec.whatwg.org/"
+  },
+  "idlparsed": {
+    "idlNames": {
+      "AbortController": {
+        "type": "interface",
+        "name": "AbortController",
+        "inheritance": null,
+        "members": [
+          {
+            "type": "constructor",
+            "arguments": []
+          },
+          {
+            "type": "attribute",
+            "name": "signal",
+            "readonly": true,
+            "idlType": {
+              "idlType": "AbortSignal",
+              "nullable": false,
+              "generic": "",
+              "union": false
+            }
+          },
+          {
+            "type": "operation",
+            "name": "abort",
+            "idlType": { "idlType": "undefined", "nullable": false, "generic": "", "union": false },
+            "arguments": [
+              {
+                "name": "reason",
+                "optional": true,
+                "idlType": { "idlType": "any", "nullable": false, "generic": "", "union": false }
+              }
+            ]
+          }
+        ]
+      },
+      "AbortSignal": {
+        "type": "interface",
+        "name": "AbortSignal",
+        "inheritance": "EventTarget",
+        "members": []
+      },
+      "Document": {
+        "type": "interface",
+        "name": "Document",
+        "inheritance": "Node",
+        "members": []
+      }
+    }
+  }
+}

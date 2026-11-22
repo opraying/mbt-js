@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeStream"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Readable
+pub fn Readable::as_any(Self) -> @JsRuntime.Any
+pub fn Readable::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Readable::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Readable::pause(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Readable::pipe(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Readable::read(Self, size? : Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Readable::readable(Self) -> Bool
+pub fn Readable::resume_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+#external
+pub type Writable
+pub fn Writable::as_any(Self) -> @JsRuntime.Any
+pub fn Writable::cork(Self) -> Unit raise @JsRuntime.JsError
+pub fn Writable::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Writable::end(Self) -> Unit raise @JsRuntime.JsError
+pub fn Writable::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Writable::uncork(Self) -> Unit raise @JsRuntime.JsError
+pub fn Writable::write(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

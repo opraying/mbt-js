@@ -1,0 +1,131 @@
+{
+  "package": "CacheStorage",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "caches",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "open",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<Cache>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "has",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [
+            {
+              "name": "name",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Cache",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "match",
+          "args": [
+            {
+              "name": "request",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "put",
+          "args": [
+            {
+              "name": "request",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "response",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "addAll",
+          "args": [
+            {
+              "name": "requests",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "add",
+          "args": [{ "name": "request", "ty": "any", "optional": false }],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "delete",
+          "args": [{ "name": "request", "ty": "any", "optional": false }],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "keys",
+          "args": [],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "matchAll",
+          "args": [{ "name": "request", "ty": "any", "optional": true }],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

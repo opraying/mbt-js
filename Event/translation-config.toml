@@ -1,0 +1,3 @@
+# Public names that snake_case alone would leave awkward.
+[rename]
+srcElement = "source_element"

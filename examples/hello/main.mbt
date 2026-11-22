@@ -1,0 +1,33 @@
+///|
+/// JsRuntime smoke example. Runs on any ECMA-429 host (Node 18+, Deno, Bun,
+/// browsers) after `moon run examples/hello --target js`.
+/// Uses `async fn main` so `Promise.wait` / `fetch` share `moonbitlang/async`.
+async fn main {
+  let obj = @JsRuntime.from_entries(
+    [("platform", @JsRuntime.any("js")), ("runtime", @JsRuntime.any("host"))],
+  )
+  println("json=\{@JsRuntime.json_stringify(obj)}")
+
+  obj.set("n", @JsRuntime.any(1))
+  let n : Int = obj.get("n").cast()
+  println("n=\{n}")
+
+  let missing : String? = @JsRuntime.identity_option(obj.get("nope"))
+  println("missing=\{missing is None}")
+
+  let ok = @JsRuntime.try_sync(fn() { @JsRuntime.any("ok") }) catch {
+    e => abort("try_sync: \{e}")
+  }
+  let s : String = ok.cast()
+  println("try_sync=\{s}")
+
+  let v : Int = @JsRuntime.Promise::resolve(7).wait() catch { _ => panic() }
+  println("promise=\{v}")
+  let body = try {
+    @Fetch.fetch("data:text/plain,hello").text()
+  } catch {
+    _ => abort("fetch")
+  }
+  println("fetch=\{body}")
+  println("hello: ok")
+}

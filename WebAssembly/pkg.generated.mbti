@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/WebAssembly"
+
+import {
+  "opraying/js/ArrayBuffer",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn compile(Bytes) -> Module raise @JsRuntime.JsError
+
+pub async fn compile_streaming(@JsRuntime.Any) -> Module raise @JsRuntime.JsError
+
+pub async fn from_module(Module, importObject? : @JsRuntime.Any) -> Instance raise @JsRuntime.JsError
+
+pub async fn instantiate(Bytes, importObject? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn instantiate_streaming(@JsRuntime.Any, importObject? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn js_tag() -> Tag
+
+pub fn validate(Bytes) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type CompileError
+pub fn CompileError::CompileError(message? : String) -> Self raise @JsRuntime.JsError
+pub fn CompileError::as_any(Self) -> @JsRuntime.Any
+
+#external
+pub type Exception
+pub fn Exception::Exception(Tag, Array[@JsRuntime.Any], traceStack? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Exception::as_any(Self) -> @JsRuntime.Any
+pub fn Exception::get_arg(Self, Tag, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Exception::is_(Self, Tag) -> Bool raise @JsRuntime.JsError
+pub fn Exception::stack(Self) -> String?
+
+#external
+pub type Global
+pub fn Global::Global(value? : String, mutable? : Bool, v? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Global::as_any(Self) -> @JsRuntime.Any
+pub fn Global::set_value(Self, @JsRuntime.Any) -> Unit
+pub fn Global::value(Self) -> @JsRuntime.Any
+pub fn Global::value_of(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+#external
+pub type Instance
+pub fn Instance::Instance(Module, importObject? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Instance::as_any(Self) -> @JsRuntime.Any
+pub fn Instance::exports(Self) -> @JsRuntime.Any
+
+#external
+pub type LinkError
+pub fn LinkError::LinkError(message? : String) -> Self raise @JsRuntime.JsError
+pub fn LinkError::as_any(Self) -> @JsRuntime.Any
+
+#external
+pub type Memory
+pub fn Memory::Memory(initial? : Int32, maximum? : Int32, address? : String) -> Self raise @JsRuntime.JsError
+pub fn Memory::as_any(Self) -> @JsRuntime.Any
+pub fn Memory::buffer(Self) -> @ArrayBuffer.ArrayBuffer
+pub fn Memory::grow(Self, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn Memory::to_fixed_length_buffer(Self) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+pub fn Memory::to_resizable_buffer(Self) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+
+#external
+pub type Module
+pub fn Module::Module(Bytes) -> Self raise @JsRuntime.JsError
+pub fn Module::as_any(Self) -> @JsRuntime.Any
+pub fn Module::custom_sections(Self, String) -> Array[@ArrayBuffer.ArrayBuffer] raise @JsRuntime.JsError
+pub fn Module::exports(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Module::imports(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+#external
+pub type RuntimeError
+pub fn RuntimeError::RuntimeError(message? : String) -> Self raise @JsRuntime.JsError
+pub fn RuntimeError::as_any(Self) -> @JsRuntime.Any
+
+#external
+pub type Table
+pub fn Table::Table(element? : String, initial? : Int32, maximum? : Int32, address? : String, value? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Table::as_any(Self) -> @JsRuntime.Any
+pub fn Table::get(Self, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Table::grow(Self, Int32, value? : @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+pub fn Table::length(Self) -> Int32
+pub fn Table::set(Self, Int32, value? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+#external
+pub type Tag
+pub fn Tag::Tag(parameters? : Array[String]) -> Self raise @JsRuntime.JsError
+pub fn Tag::as_any(Self) -> @JsRuntime.Any
+
+// Type aliases
+
+// Traits

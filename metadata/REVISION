@@ -1,0 +1,5 @@
+webref_base=https://w3c.github.io/webref/ed/idlparsed
+typescript_base=https://cdn.jsdelivr.net/npm/typescript/lib
+fetched_at=2026-11-21T12:11:31Z
+idl_files=16
+ecma_files=22

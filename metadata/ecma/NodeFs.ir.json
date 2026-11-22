@@ -1,0 +1,372 @@
+{
+  "package": "NodeFs",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "fs",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "existsSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "readFileSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "writeFileSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "mkdirSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "readdirSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "statSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "rmSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "renameSync",
+          "args": [
+            {
+              "name": "from",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "to",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "copyFileSync",
+          "args": [
+            {
+              "name": "src",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "dest",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "rmdirSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unlinkSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createReadStream",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "@NodeStream.Readable",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "watch",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "FSWatcher",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "openSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "flags",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "closeSync",
+          "args": [
+            {
+              "name": "fd",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "readSync",
+          "args": [
+            {
+              "name": "fd",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "buffer",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "writeSync",
+          "args": [
+            {
+              "name": "fd",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "buffer",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "appendFileSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "constants",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "chmodSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "mode",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "accessSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "realpathSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "mkdtempSync",
+          "args": [
+            {
+              "name": "prefix",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "lstatSync",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FSWatcher",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

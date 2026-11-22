@@ -1,0 +1,162 @@
+{
+  "package": "NodeChildProcess",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "child_process",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "execSync",
+          "args": [
+            {
+              "name": "command",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "spawnSync",
+          "args": [
+            {
+              "name": "command",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "spawn",
+          "args": [
+            {
+              "name": "command",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "args",
+              "ty": "any",
+              "optional": true
+            },
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "ChildProcess",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "execFile",
+          "args": [
+            {
+              "name": "file",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "args",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "execFileSync",
+          "args": [
+            {
+              "name": "file",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "args",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "exec",
+          "args": [
+            {
+              "name": "command",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ChildProcess",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "pid",
+          "ret": "long",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "kill",
+          "args": [
+            {
+              "name": "signal",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unref",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "stdout",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "stderr",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "stdio",
+          "ret": "any",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

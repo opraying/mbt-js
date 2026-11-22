@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/IndexedDB"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn delete_database(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn open(String) -> IDBOpenDBRequest raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type IDBCursor
+pub fn IDBCursor::advance(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn IDBCursor::as_any(Self) -> @JsRuntime.Any
+pub fn IDBCursor::continue_(Self) -> Unit raise @JsRuntime.JsError
+pub fn IDBCursor::key(Self) -> @JsRuntime.Any
+pub fn IDBCursor::primary_key(Self) -> @JsRuntime.Any
+pub fn IDBCursor::value(Self) -> @JsRuntime.Any?
+
+#external
+pub type IDBDatabase
+pub fn IDBDatabase::as_any(Self) -> @JsRuntime.Any
+pub fn IDBDatabase::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn IDBDatabase::create_object_store(Self, String) -> IDBObjectStore raise @JsRuntime.JsError
+pub fn IDBDatabase::name(Self) -> String
+pub fn IDBDatabase::transaction(Self, String, mode? : String) -> IDBTransaction raise @JsRuntime.JsError
+
+#external
+pub type IDBIndex
+pub fn IDBIndex::as_any(Self) -> @JsRuntime.Any
+pub fn IDBIndex::count(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBIndex::get(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBIndex::name(Self) -> String
+pub fn IDBIndex::open_cursor(Self, query? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+#external
+pub type IDBKeyRange
+pub fn IDBKeyRange::as_any(Self) -> @JsRuntime.Any
+pub fn IDBKeyRange::bound(@JsRuntime.Any, @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn IDBKeyRange::lower_bound(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn IDBKeyRange::only(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn IDBKeyRange::upper_bound(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+
+#external
+pub type IDBObjectStore
+pub fn IDBObjectStore::add(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBObjectStore::as_any(Self) -> @JsRuntime.Any
+pub fn IDBObjectStore::clear(Self) -> IDBRequest raise @JsRuntime.JsError
+pub fn IDBObjectStore::count(Self) -> IDBRequest raise @JsRuntime.JsError
+pub fn IDBObjectStore::create_index(Self, String, String) -> IDBIndex raise @JsRuntime.JsError
+pub fn IDBObjectStore::delete_(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBObjectStore::get(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBObjectStore::get_all(Self) -> IDBRequest raise @JsRuntime.JsError
+pub fn IDBObjectStore::get_all_keys(Self) -> IDBRequest raise @JsRuntime.JsError
+pub fn IDBObjectStore::index(Self, String) -> IDBIndex raise @JsRuntime.JsError
+pub fn IDBObjectStore::name(Self) -> String
+pub fn IDBObjectStore::open_cursor(Self, query? : @JsRuntime.Any) -> IDBRequest raise @JsRuntime.JsError
+pub fn IDBObjectStore::put(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+#external
+pub type IDBOpenDBRequest
+pub fn IDBOpenDBRequest::as_any(Self) -> @JsRuntime.Any
+pub fn IDBOpenDBRequest::error(Self) -> @JsRuntime.Any?
+pub fn IDBOpenDBRequest::result(Self) -> @JsRuntime.Any
+pub fn IDBOpenDBRequest::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn IDBOpenDBRequest::set_onsuccess(Self, @JsRuntime.Any) -> Unit
+pub fn IDBOpenDBRequest::set_onupgradeneeded(Self, @JsRuntime.Any) -> Unit
+
+#external
+pub type IDBRequest
+pub fn IDBRequest::as_any(Self) -> @JsRuntime.Any
+pub fn IDBRequest::error(Self) -> @JsRuntime.Any?
+pub fn IDBRequest::ready_state(Self) -> String
+pub fn IDBRequest::result(Self) -> @JsRuntime.Any
+pub fn IDBRequest::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn IDBRequest::set_onsuccess(Self, @JsRuntime.Any) -> Unit
+
+#external
+pub type IDBTransaction
+pub fn IDBTransaction::abort(Self) -> Unit raise @JsRuntime.JsError
+pub fn IDBTransaction::as_any(Self) -> @JsRuntime.Any
+pub fn IDBTransaction::commit(Self) -> Unit raise @JsRuntime.JsError
+pub fn IDBTransaction::mode(Self) -> String
+pub fn IDBTransaction::object_store(Self, String) -> IDBObjectStore raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

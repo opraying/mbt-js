@@ -1,0 +1,42 @@
+{
+  "package": "WebTransport",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "WebTransport",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "url", "ty": "string", "optional": false }]
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "closed",
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "ready",
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "datagrams",
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

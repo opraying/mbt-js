@@ -1,0 +1,43 @@
+{
+  "package": "Worker",
+  "source": "phase2",
+  "interfaces": [
+    {
+      "name": "Worker",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "scriptURL",
+              "ty": "string",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "postMessage",
+          "args": [
+            {
+              "name": "message",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "terminate",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "package": "NodeBuffer",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "Buffer",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "isBuffer",
+          "args": [
+            {
+              "name": "obj",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "alloc",
+          "args": [
+            {
+              "name": "size",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "byteLength",
+          "args": [
+            {
+              "name": "str",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "unsigned long",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "concat",
+          "args": [{ "name": "list", "ty": "any", "optional": false }],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "allocUnsafe",
+          "args": [{ "name": "size", "ty": "long", "optional": false }],
+          "ret": "any",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "isEncoding",
+          "args": [{ "name": "encoding", "ty": "string", "optional": false }],
+          "ret": "boolean",
+          "nullable": false,
+          "static": true
+        }
+      ]
+    }
+  ]
+}

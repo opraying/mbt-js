@@ -1,0 +1,65 @@
+{
+  "package": "NodeDns",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "dns",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "lookup",
+          "args": [
+            {
+              "name": "hostname",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolve4",
+          "args": [
+            {
+              "name": "hostname",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolve",
+          "args": [
+            {
+              "name": "hostname",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "reverse",
+          "args": [
+            {
+              "name": "ip",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

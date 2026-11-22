@@ -1,0 +1,1248 @@
+///|
+/// Emit `generated/<Pkg>/*.generated.mbt`, `moon.pkg`, and package symlinks.
+
+///|
+fn ffi_sym(pkg : String, iface : String, suffix : String) -> String {
+  "\{pkg.to_lower()}_\{iface.to_lower()}_\{suffix}"
+}
+
+///|
+fn iface_mbt(iface : IrIface) -> String {
+  mbt_type_name(iface.name)
+}
+
+///|
+fn strip_qmark(s : String) -> String {
+  if s.has_suffix("?") {
+    s[:s.length() - 1].to_owned()
+  } else {
+    s
+  }
+}
+
+///|
+fn mbt_type_for_param(ty : IrType) -> String {
+  if ty.mbt.has_suffix("?") {
+    strip_qmark(ty.mbt)
+  } else {
+    ty.mbt
+  }
+}
+
+///|
+fn mbt_return_type(ty : IrType) -> String {
+  if ty.mbt == "Unit" {
+    "Unit"
+  } else if ty.mbt.has_suffix("?") {
+    ty.mbt
+  } else if ty.nullable {
+    ty.mbt + "?"
+  } else {
+    ty.mbt
+  }
+}
+
+///|
+fn js_args_list(ps : Array[IrParam]) -> String {
+  if ps.is_empty() {
+    ""
+  } else {
+    ps.map(fn(p) { p.name }).join(", ")
+  }
+}
+
+///|
+fn ffi_decl_args(ps : Array[IrParam], prefix : String) -> String {
+  let chunks : Array[String] = []
+  if prefix != "" {
+    chunks.push(prefix)
+  }
+  for p in ps {
+    if p.js_prop != "" || p.optional {
+      chunks.push("\{p.name} : @JsRuntime.Any")
+    } else {
+      let ty = mbt_type_for_param(p.ty)
+      chunks.push("\{p.name} : \{ty}")
+    }
+  }
+  chunks.join(", ")
+}
+
+///|
+fn dict_call_args(ps : Array[IrParam]) -> String {
+  let chunks : Array[String] = []
+  for p in ps {
+    if p.optional {
+      let ty = mbt_type_for_param(p.ty)
+      if is_fixed_array_ty(ty) {
+        chunks.push("@JsRuntime.from_option(\{to_ffi_expr(p)})")
+      } else {
+        chunks.push("@JsRuntime.from_option(\{p.name})")
+      }
+    } else if p.js_prop != "" {
+      let ty = mbt_type_for_param(p.ty)
+      if ty == "@JsRuntime.Any" || is_fixed_array_ty(ty) {
+        chunks.push(to_ffi_expr(p))
+      } else {
+        chunks.push("@JsRuntime.any(\{p.name})")
+      }
+    } else {
+      chunks.push(to_ffi_expr(p))
+    }
+  }
+  chunks.join(", ")
+}
+
+///|
+fn is_fixed_array_ty(mbt : String) -> Bool {
+  let core = strip_qmark(mbt)
+  core.has_prefix("FixedArray[") && core.has_suffix("]")
+}
+
+///|
+fn as_pub_ty(mbt : String) -> String {
+  let q = mbt.has_suffix("?")
+  let core = strip_qmark(mbt)
+  if is_fixed_array_ty(core) {
+    let prefix = "FixedArray["
+    let inner = core[prefix.length():core.length() - 1].to_owned()
+    let p = "Array[\{inner}]"
+    if q {
+      p + "?"
+    } else {
+      p
+    }
+  } else {
+    mbt
+  }
+}
+
+///|
+fn to_ffi_val(name : String, ty : String) -> String {
+  if is_fixed_array_ty(ty) {
+    "FixedArray::from_array(\{name}[:])"
+  } else {
+    name
+  }
+}
+
+///|
+fn to_ffi_expr(p : IrParam) -> String {
+  let ty = mbt_type_for_param(p.ty)
+  if is_fixed_array_ty(ty) && p.optional {
+    "(match \{p.name} { None => None; Some(a) => Some(FixedArray::from_array(a[:])) })"
+  } else {
+    to_ffi_val(p.name, ty)
+  }
+}
+
+///|
+fn from_ffi_expr(expr : String, ty : String) -> String {
+  if is_fixed_array_ty(ty) {
+    "Array::from_fixed_array(\{expr})"
+  } else if ty == "@JsRuntime.Any?" {
+    "@JsRuntime.identity_option(\{expr})"
+  } else {
+    expr
+  }
+}
+
+///|
+fn ffi_ret_ty(mbt : String) -> String {
+  if mbt == "@JsRuntime.Any?" {
+    "@JsRuntime.Any"
+  } else {
+    mbt
+  }
+}
+
+///|
+fn omit_last_optional_js(recv : String, mem_name : String, ps : Array[IrParam]) -> String {
+  if ps.is_empty() {
+    "\{recv}.\{mem_name}()"
+  } else if ps.length() == 1 && ps[0].optional {
+    "(\{ps[0].name} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{ps[0].name}))"
+  } else if ps.length() >= 2 && ps[ps.length() - 1].optional {
+    let last = ps[ps.length() - 1].name
+    let head = js_args_list(positional_head(ps))
+    if head == "" {
+      "(\{last} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{last}))"
+    } else {
+      "(\{last} == null ? \{recv}.\{mem_name}(\{head}) : \{recv}.\{mem_name}(\{head}, \{last}))"
+    }
+  } else {
+    "\{recv}.\{mem_name}(\{js_args_list(ps)})"
+  }
+}
+
+///|
+fn array_instance_js(recv : String, mem_name : String, ps : Array[IrParam]) -> String {
+  if ps.length() == 1 {
+    "\{recv}.\{mem_name}()"
+  } else if ps.length() == 2 && ps[1].optional {
+    "(\{ps[1].name} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{ps[1].name}))"
+  } else if ps.length() == 2 {
+    "\{recv}.\{mem_name}(\{ps[1].name})"
+  } else {
+    let last = ps[ps.length() - 1]
+    let head : Array[String] = []
+    let mut i = 1
+    while i < ps.length() - 1 {
+      head.push(ps[i].name)
+      i += 1
+    }
+    let head_s = head.join(", ")
+    if last.optional {
+      "(\{last.name} == null ? \{recv}.\{mem_name}(\{head_s}) : \{recv}.\{mem_name}(\{head_s}, \{last.name}))"
+    } else {
+      "\{recv}.\{mem_name}(\{head_s}, \{last.name})"
+    }
+  }
+}
+
+///|
+fn is_typed_array(name : String) -> Bool {
+  match name {
+    "Int8Array" | "Uint8ClampedArray" | "Int16Array" | "Uint16Array" | "Int32Array"
+    | "Uint32Array" | "Float32Array" | "Float64Array" | "BigInt64Array"
+    | "BigUint64Array" => true
+    _ => false
+  }
+}
+
+///|
+fn ctor_pub_name(iface : IrIface, suffix : String) -> String {
+  let tn = iface_mbt(iface)
+  if suffix == "" {
+    tn
+  } else if is_typed_array(iface.name) && suffix == "_2" {
+    "from_buffer"
+  } else if iface.name == "URLPattern" && suffix == "_2" {
+    "from_init"
+  } else {
+    "from" + suffix
+  }
+}
+
+///|
+fn renamed_snake(pkg : String, js_name : String) -> String {
+  let cfg = read_config(pkg)
+  let snake = to_snake_case(js_name)
+  match cfg.rename.get(js_name) {
+    Some(n) => n
+    None =>
+      match cfg.rename.get(snake) {
+        Some(n) => n
+        None => snake
+      }
+  }
+}
+
+///|
+fn method_pub_name(iface : IrIface, mem : IrMember, suffix : String) -> String {
+  let snake = renamed_snake(iface.pkg, mem.name)
+  if suffix == "" {
+    return snake
+  }
+  let cfg = read_config(iface.pkg)
+  match cfg.overload.get(snake) {
+    Some(n) => n
+    None =>
+      match cfg.overload.get(mem.name) {
+        Some(n) => n
+        None => snake + suffix
+      }
+  }
+}
+
+///|
+fn dict_params(ps : Array[IrParam]) -> Array[IrParam] {
+  let out : Array[IrParam] = []
+  for p in ps {
+    if p.js_prop != "" {
+      out.push(p)
+    }
+  }
+  out
+}
+
+///|
+fn positional_head(ps : Array[IrParam]) -> Array[IrParam] {
+  if ps.length() <= 1 {
+    return []
+  }
+  let out : Array[IrParam] = []
+  let last = ps.length() - 1
+  let mut i = 0
+  while i < last {
+    out.push(ps[i])
+    i += 1
+  }
+  out
+}
+
+///|
+fn dict_var(group : Int) -> String {
+  if group <= 1 {
+    "_i"
+  } else {
+    "_i\{group}"
+  }
+}
+
+///|
+fn js_args_with_dict(ps : Array[IrParam]) -> String {
+  let chunks : Array[String] = []
+  let mut last_group = 0
+  for p in ps {
+    if p.js_prop == "" {
+      chunks.push(p.name)
+      last_group = 0
+    } else if p.dict_group != last_group {
+      let v = dict_var(p.dict_group)
+      chunks.push("Object.keys(\{v}).length ? \{v} : null")
+      last_group = p.dict_group
+    }
+  }
+  chunks.join(", ")
+}
+
+///|
+fn has_optional_param(ps : Array[IrParam]) -> Bool {
+  for p in ps {
+    if p.optional {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn js_ctor_head(js_name : String) -> String {
+  match js_name {
+    "Symbol" | "BigInt" => js_name
+    _ =>
+      if js_name.has_prefix("require(") {
+        "new (\{js_name})"
+      } else {
+        "new \{js_name}"
+      }
+  }
+}
+
+///|
+/// Drop trailing JS `null` from `from_option(None)` so hosts that reject
+/// `null` (DOMException message, ReadableStream source) see an omitted arg.
+fn emit_js_omit_tail(buf : StringBuilder, arg_list : String, invoke_spread : String) -> Unit {
+  buf.write_string("  #|   const __a = [\{arg_list}];\n")
+  buf.write_string(
+    "  #|   while (__a.length && __a[__a.length - 1] == null) __a.pop();\n",
+  )
+  buf.write_string(
+    "  #|   for (let i = 0; i < __a.length; i++) if (__a[i] == null) __a[i] = undefined;\n",
+  )
+  buf.write_string("  #|   return \{invoke_spread};\n")
+}
+
+///|
+fn emit_js_dict_return(
+  buf : StringBuilder,
+  ps : Array[IrParam],
+  invoke_spread : String,
+) -> Unit {
+  let dict = dict_params(ps)
+  buf.write_string(" {\n")
+  let mut last_group = 0
+  for p in dict {
+    if p.dict_group != last_group {
+      buf.write_string("  #|   const \{dict_var(p.dict_group)} = {};\n")
+      last_group = p.dict_group
+    }
+    if p.optional {
+      buf.write_string(
+        "  #|   if (\{p.name} != null) \{dict_var(p.dict_group)}.\{p.js_prop} = \{p.name};\n",
+      )
+    } else {
+      buf.write_string(
+        "  #|   \{dict_var(p.dict_group)}.\{p.js_prop} = \{p.name};\n",
+      )
+    }
+  }
+  emit_js_omit_tail(buf, js_args_with_dict(ps), invoke_spread)
+  buf.write_string("  #| }\n\n")
+}
+
+///|
+fn moon_args_list(ps : Array[IrParam], prefix : String) -> String {
+  let chunks : Array[String] = []
+  if prefix != "" {
+    chunks.push(prefix)
+  }
+  for p in ps {
+    let suffix = if p.optional {
+      "?"
+    } else if p.js_prop != "" {
+      "~"
+    } else {
+      ""
+    }
+    chunks.push(
+      "\{p.name}\{suffix} : \{as_pub_ty(mbt_type_for_param(p.ty))}",
+    )
+  }
+  chunks.join(", ")
+}
+
+///|
+fn ffi_args_list(ps : Array[IrParam], prefix : String) -> String {
+  let chunks : Array[String] = []
+  if prefix != "" {
+    chunks.push(prefix)
+  }
+  for p in ps {
+    chunks.push(to_ffi_expr(p))
+  }
+  chunks.join(", ")
+}
+
+///|
+fn emit_is_traits(buf : StringBuilder, res : IrPackage) -> Unit {
+  let ancestors : Map[String, Bool] = Map([])
+  for iface in res.ifaces {
+    if iface.inheritance != "" {
+      for i in res.ifaces {
+        if i.name == iface.inheritance {
+          ancestors.set(iface.inheritance, true)
+        }
+      }
+    }
+  }
+  for anc, _ in ancestors {
+    let tn = mbt_type_name(anc)
+    let snake = to_snake_case(tn)
+    buf.write_string(
+      "///|\npub(open) trait Is\{tn} {\n  as_\{snake}(Self) -> \{tn}\n}\n\n",
+    )
+    buf.write_string(
+      "///|\npub fn \{tn}::as_\{snake}(self : \{tn}) -> \{tn} {\n  self\n}\n\n",
+    )
+    buf.write_string(
+      "///|\npub impl Is\{tn} for \{tn} with as_\{snake}(self : \{tn}) {\n  self\n}\n\n",
+    )
+  }
+}
+
+///|
+fn ancestor_is_local(name : String, cur_pkg : String) -> Bool {
+  match allowlist_iface_pkg().get(name) {
+    Some(p) => p == cur_pkg
+    None => false
+  }
+}
+
+///|
+fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
+  let tn = iface_mbt(iface)
+  buf.write_string("///|\n#external\npub type \{tn}\n\n")
+  buf.write_string(
+    "///|\npub fn \{tn}::as_any(self : \{tn}) -> @JsRuntime.Any = \"%identity\"\n\n",
+  )
+  if iface.inheritance != "" && ancestor_is_local(iface.inheritance, iface.pkg) {
+    let anc = mbt_type_name(iface.inheritance)
+    let snake = to_snake_case(anc)
+    buf.write_string(
+      "///|\npub fn \{tn}::as_\{snake}(self : \{tn}) -> \{anc} = \"%identity\"\n\n",
+    )
+    buf.write_string(
+      "///|\npub impl Is\{anc} for \{tn} with as_\{snake}(self : \{tn}) {\n  @JsRuntime.from_any(self.as_any())\n}\n\n",
+    )
+  }
+}
+
+///|
+fn next_name_suffix(seen : Map[String, Int], base : String) -> String {
+  match seen.get(base) {
+    None => {
+      seen.set(base, 1)
+      ""
+    }
+    Some(n) => {
+      let next = n + 1
+      seen.set(base, next)
+      "_\{next}"
+    }
+  }
+}
+
+///|
+fn promise_inner(mbt : String) -> String? {
+  let prefix = "@JsRuntime.Promise["
+  if mbt.has_prefix(prefix) && mbt.has_suffix("]") {
+    Some(mbt[prefix.length():mbt.length() - 1].to_owned())
+  } else {
+    None
+  }
+}
+
+///|
+fn member_raises(iface : IrIface, mem : IrMember) -> Bool {
+  ignore(iface)
+  match mem.kind {
+    Method | StaticMethod => true
+    Constructor | Getter | Setter | Attribute | Constant => false
+  }
+}
+
+///|
+fn ctor_raises(_iface : IrIface) -> Bool {
+  true
+}
+
+///|
+fn emit_sync_raise_stmt(buf : StringBuilder, expr : String, ffi_core : String) -> Unit {
+  if ffi_core == "Unit" {
+    buf.write_string(
+      "  ignore(@JsRuntime.try_sync(fn() {\n    \{expr}\n    @JsRuntime.undefined()\n  }))\n",
+    )
+  } else {
+    buf.write_string("  \{from_ffi_expr(try_sync_wrap(expr), ffi_core)}\n")
+  }
+}
+
+///|
+fn raise_jserror_s(async_wait : Bool, raises : Bool) -> String {
+  if async_wait || raises {
+    " raise @JsRuntime.JsError"
+  } else {
+    ""
+  }
+}
+
+///|
+fn try_sync_wrap(expr : String) -> String {
+  "@JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(\{expr}) }))"
+}
+
+///|
+fn js_as_bytes(expr : String) -> String {
+  "((x) => (x instanceof Uint8Array ? x : new Uint8Array(x)))(\{expr})"
+}
+
+///|
+fn js_coerce(expr : String, ret : String) -> String {
+  let inner = promise_inner(ret)
+  let core = match inner {
+    Some(t) => t
+    None => strip_qmark(ret)
+  }
+  match inner {
+    Some(_) =>
+      if core == "Bytes" {
+        "\{expr}.then((x) => (x instanceof Uint8Array ? x : new Uint8Array(x)))"
+      } else if core == "Int64" {
+        "\{expr}.then((x) => BigInt(x))"
+      } else {
+        expr
+      }
+    None =>
+      if core == "Int64" {
+        "BigInt(\{expr})"
+      } else if core == "Bytes" {
+        js_as_bytes(expr)
+      } else {
+        expr
+      }
+  }
+}
+
+///|
+fn emit_namespace_fn(
+  buf : StringBuilder,
+  iface : IrIface,
+  mem : IrMember,
+  suffix : String,
+  name_prefix : String,
+) -> Unit {
+  let fname = name_prefix + method_pub_name(iface, mem, suffix)
+  let args = moon_args_list(mem.params, "")
+  let ret = mbt_return_type(mem.ret)
+  if iface.name == "JSON" && mem.name == "parse" && mem.params.length() >= 1 {
+    let pn = mem.params[0].name
+    buf.write_string(
+      "///|\npub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
+    )
+    buf.write_string("  @JsRuntime.try_sync(fn() { @JsRuntime.json_parse(\{pn}) })\n}\n\n")
+    return
+  }
+  if iface.name == "JSON" && mem.name == "stringify" && mem.params.length() >= 1 {
+    let pn = mem.params[0].name
+    buf.write_string(
+      "///|\npub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
+    )
+    buf.write_string(
+      "  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.any(@JsRuntime.json_stringify(\{pn})) }))\n}\n\n",
+    )
+    return
+  }
+  let ps = mem.params
+  let dict = dict_params(ps)
+  let js_ns = js_host_name(iface)
+  let js_mod = read_config(iface.pkg).js_module
+  let sym = ffi_sym(iface.pkg, iface.name, fname)
+  let decl = ffi_decl_args(ps, "")
+  buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{ffi_ret_ty(ret)} =\n")
+  let js_params = if ps.is_empty() { "()" } else { "(\{js_args_list(ps)})" }
+  if dict.length() > 0 {
+    let recv = if js_mod != "" {
+      if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
+        "require(\"\{js_mod}\").\{js_ns}"
+      } else {
+        "require(\"\{js_mod}\")"
+      }
+    } else {
+      js_ns
+    }
+    let js_call = "\{recv}.\{mem.name}(...__a)"
+    buf.write_string("  #| \{js_params} =>")
+    emit_js_dict_return(buf, ps, js_coerce(js_call, mem.ret.mbt))
+  } else {
+    let js_ns_recv = if js_mod != "" {
+      if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
+        "require(\"\{js_mod}\").\{js_ns}"
+      } else {
+        "require(\"\{js_mod}\")"
+      }
+    } else {
+      js_ns
+    }
+    if iface.name == "Array" && mem.name == "of" && ps.length() == 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce("Array.from(\{ps[0].name})", mem.ret.mbt)}\n\n",
+      )
+    } else if iface.name == "Array" && mem.name != "isArray" && mem.name != "from" &&
+      mem.name != "of" && ps.length() >= 1 {
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce(array_instance_js(ps[0].name, mem.name, ps), mem.ret.mbt)}\n\n",
+      )
+    } else if iface.pkg == "NodeChildProcess" &&
+      (mem.name == "exec" || mem.name == "execFile") {
+      buf.write_string("  #| \{js_params} => {\n")
+      emit_js_omit_tail(
+        buf,
+        js_args_list(ps),
+        js_coerce(
+          "require(\"node:util\").promisify(require(\"node:child_process\").\{mem.name})(...__a)",
+          mem.ret.mbt,
+        ),
+      )
+      buf.write_string("  #| }\n\n")
+    } else if has_optional_param(ps) {
+      buf.write_string("  #| \{js_params} => {\n")
+      emit_js_omit_tail(
+        buf,
+        js_args_list(ps),
+        js_coerce("\{js_ns_recv}.\{mem.name}(...__a)", mem.ret.mbt),
+      )
+      buf.write_string("  #| }\n\n")
+    } else {
+      let js_call = omit_last_optional_js(js_ns_recv, mem.name, ps)
+      buf.write_string(
+        "  #| \{js_params} => \{js_coerce(js_call, mem.ret.mbt)}\n\n",
+      )
+    }
+  }
+  let inner = promise_inner(mem.ret.mbt)
+  let async_s = if inner is Some(_) { "async " } else { "" }
+  let ffi_core = match inner {
+    Some(inn) => inn
+    None => ret
+  }
+  let pub_ret = as_pub_ty(ffi_core)
+  let sync_raise = inner is None
+  let raise_s = raise_jserror_s(inner is Some(_), sync_raise)
+  buf.write_string(
+    "///|\npub \{async_s}fn \{fname}(\{moon_args_list(ps, "")}) -> \{pub_ret}\{raise_s}",
+  )
+  let call = "\{sym}(\{dict_call_args(ps)})"
+  let waited = match inner {
+    Some(_) => call + ".wait()"
+    None => call
+  }
+  buf.write_string(" {\n")
+  if sync_raise {
+    emit_sync_raise_stmt(buf, waited, ffi_core)
+  } else {
+    buf.write_string("  \{from_ffi_expr(waited, ffi_core)}\n")
+  }
+  buf.write_string("}\n\n")
+}
+
+///|
+fn emit_namespace_getter(
+  buf : StringBuilder,
+  iface : IrIface,
+  mem : IrMember,
+  name_prefix : String,
+) -> Unit {
+  let fname = name_prefix + renamed_snake(iface.pkg, mem.name)
+  let ret = mbt_return_type(mem.ret)
+  let js_mod = read_config(iface.pkg).js_module
+  let js_ns = js_host_name(iface)
+  let sym = ffi_sym(iface.pkg, iface.name, "get_" + fname)
+  let host = if js_mod != "" {
+    let recv = if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
+      "require(\"\{js_mod}\").\{js_ns}"
+    } else {
+      "require(\"\{js_mod}\")"
+    }
+    "\{recv}.\{mem.name}"
+  } else {
+    "\{js_ns}.\{mem.name}"
+  }
+  buf.write_string(
+    "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js_coerce(host, mem.ret.mbt)}\n\n",
+  )
+  let inner = promise_inner(mem.ret.mbt)
+  let ffi_core = match inner {
+    Some(inn) => inn
+    None => ret
+  }
+  let async_s = if inner is Some(_) { "async " } else { "" }
+  let raise_s = raise_jserror_s(inner is Some(_), false)
+  let call = match inner {
+    Some(_) => "\{sym}().wait()"
+    None => "\{sym}()"
+  }
+  buf.write_string(
+    "///|\npub \{async_s}fn \{fname}() -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
+  )
+}
+
+///|
+fn emit_global_fn(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+  let fname = to_snake_case(mem.name)
+  if fname == "fetch" {
+    emit_fetch_global(buf, mem)
+    return
+  }
+  let ret = mbt_return_type(mem.ret)
+  let ps = mem.params
+  let js_name = mem.name
+  let inner = promise_inner(mem.ret.mbt)
+  let ffi_ret = ret
+  let sym = ffi_sym(iface.pkg, iface.name, fname)
+  let decl = ffi_decl_args(ps, "")
+  buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{ffi_ret_ty(ffi_ret)} =\n  #| ")
+  let call = if ps.is_empty() { "\{js_name}()" } else { "\{js_name}(\{js_args_list(ps)})" }
+  if ps.is_empty() {
+    buf.write_string("() => \{js_coerce(call, mem.ret.mbt)}\n\n")
+  } else {
+    buf.write_string("(\{js_args_list(ps)}) => \{js_coerce(call, mem.ret.mbt)}\n\n")
+  }
+  match inner {
+    Some(inn) => {
+      buf.write_string(
+        "///|\npub async fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(inn)} raise @JsRuntime.JsError {\n  \{from_ffi_expr("\{sym}(\{ffi_args_list(ps, "")}).wait()", inn)}\n}\n\n",
+      )
+    }
+    None => {
+      buf.write_string(
+        "///|\npub fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(ret)} raise @JsRuntime.JsError {\n",
+      )
+      emit_sync_raise_stmt(buf, "\{sym}(\{ffi_args_list(ps, "")})", ret)
+      buf.write_string("}\n\n")
+    }
+  }
+}
+
+///|
+fn emit_fetch_global(buf : StringBuilder, mem : IrMember) -> Unit {
+  ignore(mem)
+  buf.write_string(
+    "///|\nextern \"js\" fn fetch_fetch_fetch(input : String, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (input, method_, headers, body, signal) => {\n  #|   const _i = { signal: signal };\n  #|   if (method_ != null) _i.method = method_;\n  #|   if (headers != null) _i.headers = headers;\n  #|   if (body != null) _i.body = body;\n  #|   return fetch(input, _i);\n  #| }\n\n",
+  )
+  buf.write_string(
+    "///|\npub async fn fetch(input : String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input, @JsRuntime.from_option(method_), @JsRuntime.from_option(headers), @JsRuntime.from_option(body), combined)\n  })\n}\n\n",
+  )
+}
+
+///|
+fn emit_host_accessors(buf : StringBuilder, res : IrPackage) -> Unit {
+  for api in wintercg_globals() {
+    if pkg(api) != res.name {
+      continue
+    }
+    let g = name(api)
+    if g == "fetch" || g == "console" {
+      continue
+    }
+    let tn = mbt_type_name(g)
+    let mut found = false
+    for iface in res.ifaces {
+      if iface.kind is Interface && iface_mbt(iface) == tn {
+        found = true
+      }
+    }
+    if !found {
+      continue
+    }
+    let sym = ffi_sym(res.name, g, "global")
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}() -> \{tn} =\n  #| () => \{g}\n\n",
+    )
+    buf.write_string("///|\npub fn \{g}() -> \{tn} {\n  \{sym}()\n}\n\n")
+  }
+}
+
+///|
+fn js_host_name(iface : IrIface) -> String {
+  if iface.pkg == "WebAssembly" && iface.name != "WebAssembly" {
+    "WebAssembly.\{iface.name}"
+  } else if iface.pkg == "Intl" && iface.name != "Intl" {
+    "Intl.\{iface.name}"
+  } else if iface.pkg == "Temporal" && iface.name != "Temporal" {
+    "Temporal.\{iface.name}"
+  } else if iface.pkg == "ServiceWorker" && iface.name == "ServiceWorkerContainer" {
+    "navigator.serviceWorker"
+  } else if iface.name == "StorageManager" {
+    "navigator.storage"
+  } else if iface.name == "LockManager" {
+    "navigator.locks"
+  } else if iface.pkg == "NodeWorkerThreads" && iface.name == "ThreadWorker" {
+    "Worker"
+  } else if iface.pkg == "NodeCluster" && iface.name == "ClusterWorker" {
+    "Worker"
+  } else if iface.pkg == "NodeReadline" && iface.name == "ReadlineInterface" {
+    "Interface"
+  } else if iface.name == "Permissions" {
+    "navigator.permissions"
+  } else if iface.name == "cookieStore" {
+    "cookieStore"
+  } else {
+    iface.name
+  }
+}
+
+///|
+fn js_ctor_expr(iface : IrIface) -> String {
+  let js_name = js_host_name(iface)
+  let js_mod = read_config(iface.pkg).js_module
+  if js_mod != "" {
+    "require(\"\{js_mod}\").\{js_name}"
+  } else {
+    js_name
+  }
+}
+
+///|
+fn js_ctor_call(js_name : String, args : String) -> String {
+  let call = if args == "" {
+    "\{js_name}()"
+  } else {
+    "\{js_name}(\{args})"
+  }
+  match js_name {
+    "Symbol" | "BigInt" => call
+    _ =>
+      if js_name.has_prefix("require(") {
+        "new (\{js_name})(\{args})"
+      } else {
+        "new \{call}"
+      }
+  }
+}
+
+///|
+fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : String) -> Unit {
+  let tn = iface_mbt(iface)
+  let js_name = js_ctor_expr(iface)
+  let ctor_name = ctor_pub_name(iface, suffix)
+  let sym = ffi_sym(iface.pkg, iface.name, "new" + suffix)
+  let ps = mem.params
+  let raises = ctor_raises(iface)
+  let raise_s = raise_jserror_s(false, raises)
+  let dict = dict_params(ps)
+  if ps.is_empty() {
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}() -> \{tn} =\n  #| () => \{js_ctor_call(js_name, "")}\n\n",
+    )
+    if raises {
+      buf.write_string(
+        "///|\npub fn \{tn}::\{ctor_name}() -> \{tn}\{raise_s} {\n  \{try_sync_wrap("\{sym}()")}\n}\n\n",
+      )
+    } else {
+      buf.write_string(
+        "///|\npub fn \{tn}::\{ctor_name}() -> \{tn} {\n  \{sym}()\n}\n\n",
+      )
+    }
+  } else {
+    let js_args = js_args_list(ps)
+    let decl = ffi_decl_args(ps, "")
+    buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{tn} =\n")
+    if dict.length() > 0 {
+      buf.write_string("  #| (\{js_args}) =>")
+      emit_js_dict_return(
+        buf,
+        ps,
+        "\{js_ctor_head(js_name)}(...__a)",
+      )
+    } else if has_optional_param(ps) {
+      buf.write_string("  #| (\{js_args}) => {\n")
+      emit_js_omit_tail(
+        buf,
+        js_args,
+        "\{js_ctor_head(js_name)}(...__a)",
+      )
+      buf.write_string("  #| }\n\n")
+    } else if ps.length() == 1 {
+      let a0 = ps[0].name
+      if ps[0].optional {
+        buf.write_string(
+          "  #| (\{a0}) => (\{a0} == null ? \{js_ctor_call(js_name, "")} : \{js_ctor_call(js_name, a0)})\n\n",
+        )
+      } else {
+        buf.write_string("  #| (\{a0}) => \{js_ctor_call(js_name, a0)}\n\n")
+      }
+    } else if ps.length() == 2 {
+      let a0 = ps[0].name
+      let a1 = ps[1].name
+      let opt1 = ps[1].optional
+      if opt1 {
+        buf.write_string(
+          "  #| (\{a0}, \{a1}) => (\{a1} == null ? \{js_ctor_call(js_name, a0)} : \{js_ctor_call(js_name, "\{a0}, \{a1}")})\n\n",
+        )
+      } else {
+        buf.write_string("  #| (\{a0}, \{a1}) => \{js_ctor_call(js_name, "\{a0}, \{a1}")}\n\n")
+      }
+    } else {
+      buf.write_string("  #| (")
+      buf.write_string(js_args)
+      buf.write_string(") => \{js_ctor_call(js_name, js_args)}\n\n")
+    }
+    let moon_args = moon_args_list(ps, "")
+    buf.write_string(
+      "///|\npub fn \{tn}::\{ctor_name}(\{moon_args}) -> \{tn}\{raise_s}",
+    )
+    let call = "\{sym}(\{dict_call_args(ps)})"
+    if raises {
+      buf.write_string(" {\n  \{try_sync_wrap(call)}\n}\n\n")
+    } else {
+      buf.write_string(" {\n  \{call}\n}\n\n")
+    }
+  }
+}
+
+///|
+fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : String) -> Unit {
+  let tn = iface_mbt(iface)
+  let snake = method_pub_name(iface, mem, suffix)
+  let static_m = mem.kind is StaticMethod
+  let sym = ffi_sym(iface.pkg, iface.name, snake)
+  let ret = mbt_return_type(mem.ret)
+  let ps = mem.params
+  let recv = "\{iface.name.to_lower()}_self"
+  let ffi_params = if static_m {
+    ffi_decl_args(ps, "")
+  } else {
+    ffi_decl_args(ps, "\{recv} : \{tn}")
+  }
+  let js_target = if static_m { js_host_name(iface) } else { recv }
+  let js_params = if static_m {
+    if ps.is_empty() { "()" } else { "(\{js_args_list(ps)})" }
+  } else if ps.is_empty() {
+    "(\{recv})"
+  } else {
+    "(\{recv}, \{js_args_list(ps)})"
+  }
+  let dict = dict_params(ps)
+  let js_call = if dict.length() > 0 {
+    "\{js_target}.\{mem.name}(\{js_args_with_dict(ps)})"
+  } else if ps.length() == 1 && ps[0].optional {
+    "(\{ps[0].name} == null ? \{js_target}.\{mem.name}() : \{js_target}.\{mem.name}(\{ps[0].name}))"
+  } else if ps.length() >= 2 && ps[ps.length() - 1].optional {
+    let last = ps[ps.length() - 1].name
+    let head = js_args_list(positional_head(ps))
+    if head == "" {
+      "(\{last} == null ? \{js_target}.\{mem.name}() : \{js_target}.\{mem.name}(\{last}))"
+    } else {
+      "(\{last} == null ? \{js_target}.\{mem.name}(\{head}) : \{js_target}.\{mem.name}(\{head}, \{last}))"
+    }
+  } else if ps.is_empty() {
+    "\{js_target}.\{mem.name}()"
+  } else {
+    "\{js_target}.\{mem.name}(\{js_args_list(ps)})"
+  }
+  buf.write_string(
+    "///|\nextern \"js\" fn \{sym}(\{ffi_params}) -> \{ffi_ret_ty(ret)} =\n",
+  )
+  if dict.length() > 0 {
+    buf.write_string("  #| \{js_params} =>")
+    emit_js_dict_return(
+      buf,
+      ps,
+      js_coerce("\{js_target}.\{mem.name}(...__a)", mem.ret.mbt),
+    )
+  } else if has_optional_param(ps) {
+    buf.write_string("  #| \{js_params} => {\n")
+    emit_js_omit_tail(
+      buf,
+      js_args_list(ps),
+      js_coerce("\{js_target}.\{mem.name}(...__a)", mem.ret.mbt),
+    )
+    buf.write_string("  #| }\n\n")
+  } else {
+    buf.write_string("  #| \{js_params} => \{js_coerce(js_call, mem.ret.mbt)}\n\n")
+  }
+  let inner = promise_inner(mem.ret.mbt)
+  let raises = member_raises(iface, mem)
+  let raise_s = raise_jserror_s(inner is Some(_), raises)
+  let async_s = if inner is Some(_) { "async " } else { "" }
+  let ffi_core = match inner {
+    Some(inn) => inn
+    None => ret
+  }
+  let pub_ret = as_pub_ty(ffi_core)
+  let self_prefix = if static_m { "" } else { "self : \{tn}" }
+  let moon_args = if static_m {
+    moon_args_list(ps, "")
+  } else if ps.is_empty() {
+    self_prefix
+  } else {
+    "\{self_prefix}, \{moon_args_list(ps, "")}"
+  }
+  buf.write_string(
+    "///|\npub \{async_s}fn \{tn}::\{snake}(\{moon_args}) -> \{pub_ret}\{raise_s} {\n",
+  )
+  let sync_raise = raises && inner is None
+  let args = dict_call_args(ps)
+  let call = if static_m {
+    "\{sym}(\{args})"
+  } else if args == "" {
+    "\{sym}(self)"
+  } else {
+    "\{sym}(self, \{args})"
+  }
+  let waited = match inner {
+    Some(_) => call + ".wait()"
+    None => call
+  }
+  if sync_raise {
+    emit_sync_raise_stmt(buf, waited, ffi_core)
+  } else {
+    buf.write_string("  \{from_ffi_expr(waited, ffi_core)}\n")
+  }
+  buf.write_string("}\n\n")
+}
+
+///|
+fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+  let tn = iface_mbt(iface)
+  let snake = renamed_snake(iface.pkg, mem.name)
+  let ret = mbt_return_type(mem.ret)
+  let js = js_host_name(iface)
+  let sym = ffi_sym(iface.pkg, iface.name, "const_" + snake)
+  buf.write_string(
+    "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js}.\{mem.name}\n\n",
+  )
+  buf.write_string(
+    "///|\npub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
+  )
+}
+
+///|
+fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+  let tn = iface_mbt(iface)
+  let snake = renamed_snake(iface.pkg, mem.name)
+  let sym = ffi_sym(iface.pkg, iface.name, "get_" + snake)
+  let ret = mbt_return_type(mem.ret)
+  let recv = "\{iface.name.to_lower()}_self"
+  buf.write_string(
+    "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}) -> \{ffi_ret_ty(ret)} =\n  #| (\{recv}) => \{js_coerce("\{recv}.\{mem.name}", ret)}\n\n",
+  )
+  let inner = promise_inner(mem.ret.mbt)
+  let ffi_core = match inner {
+    Some(inn) => inn
+    None => ret
+  }
+  let async_s = if inner is Some(_) { "async " } else { "" }
+  let raise_s = raise_jserror_s(inner is Some(_), false)
+  let call = match inner {
+    Some(_) => "\{sym}(self).wait()"
+    None => "\{sym}(self)"
+  }
+  buf.write_string(
+    "///|\npub \{async_s}fn \{tn}::\{snake}(self : \{tn}) -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
+  )
+}
+
+///|
+fn emit_setter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
+  let tn = iface_mbt(iface)
+  let snake = renamed_snake(iface.pkg, mem.name)
+  let sym = ffi_sym(iface.pkg, iface.name, "set_" + snake)
+  let ty = mbt_type_for_param(mem.params[0].ty)
+  let recv = "\{iface.name.to_lower()}_self"
+  buf.write_string(
+    "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : \{ty}) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
+  )
+  buf.write_string(
+    "///|\npub fn \{tn}::set_\{snake}(self : \{tn}, value : \{as_pub_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty)})\n}\n\n",
+  )
+}
+
+///|
+fn emit_skip_comment(buf : StringBuilder, iface : String, mem : String, reason : String) -> Unit {
+  let r = if reason == "" { "unmapped" } else { reason }
+  buf.write_string("// skip \{iface}.\{mem}: \{r}\n")
+}
+
+///|
+fn iface_cmp(a : IrIface, b : IrIface) -> Int {
+  a.name.compare(b.name)
+}
+
+///|
+fn namespace_count(res : IrPackage) -> Int {
+  let mut n = 0
+  for i in res.ifaces {
+    if i.kind is Namespace {
+      n += 1
+    }
+  }
+  n
+}
+
+///|
+fn namespace_fn_prefix(iface : IrIface, ns_count : Int) -> String {
+  if ns_count > 1 {
+    to_snake_case(iface.name) + "_"
+  } else {
+    ""
+  }
+}
+
+///|
+pub fn emit_package_sources(res : IrPackage) -> String {
+  let buf = StringBuilder()
+  buf.write_string("// Generated by JsTools. Do not edit.\n\n")
+  let cfg = read_config(res.name)
+  emit_is_traits(buf, res)
+  let ns_count = namespace_count(res)
+  let sorted = res.ifaces.copy()
+  sorted.sort_by(iface_cmp)
+  for iface in sorted {
+    match iface.kind {
+      Namespace => {
+        let pub_seen : Map[String, Int] = Map([])
+        let npre = namespace_fn_prefix(iface, ns_count)
+        for mem in iface.members {
+          if config_skips(cfg, mem.name) || member_skipped(mem) {
+            emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
+          } else if mem.kind is StaticMethod || mem.kind is Method {
+            let suf = next_name_suffix(pub_seen, npre + renamed_snake(iface.pkg, mem.name))
+            emit_namespace_fn(buf, iface, mem, suf, npre)
+          } else if mem.kind is Getter || mem.kind is Constant {
+            emit_namespace_getter(buf, iface, mem, npre)
+          }
+        }
+      }
+      Interface => {
+        emit_iface_type(buf, iface)
+        let pub_seen : Map[String, Int] = Map([])
+        for mem in iface.members {
+          if config_skips(cfg, mem.name) || member_skipped(mem) {
+            emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
+            continue
+          }
+          match mem.kind {
+            Constructor => {
+              let suf = next_name_suffix(pub_seen, iface_mbt(iface))
+              emit_constructor(buf, iface, mem, suf)
+            }
+            Method | StaticMethod => {
+              let suf = next_name_suffix(pub_seen, renamed_snake(iface.pkg, mem.name))
+              emit_method(buf, iface, mem, suf)
+            }
+            Getter => emit_getter(buf, iface, mem)
+            Setter => emit_setter(buf, iface, mem)
+            Constant => emit_constant(buf, iface, mem)
+            Attribute => ()
+          }
+        }
+      }
+      Mixin => ()
+      Global => {
+        for mem in iface.members {
+          if config_skips(cfg, mem.name) || member_skipped(mem) {
+            emit_skip_comment(buf, iface.name, mem.name, mem.skip_reason)
+          } else if mem.kind is StaticMethod || mem.kind is Method {
+            emit_global_fn(buf, iface, mem)
+          }
+        }
+      }
+    }
+  }
+  emit_host_accessors(buf, res)
+  buf.to_string()
+}
+
+///|
+pub fn emit_moon_pkg(
+  mod_name : String,
+  _pkg : String,
+  extra_imports : Array[String],
+  uses_runtime : Bool,
+) -> String {
+  let buf = StringBuilder()
+  buf.write_string("// Generated by JsTools. Do not edit.\n\n")
+  let has_imp = uses_runtime || extra_imports.length() > 0
+  if has_imp {
+    buf.write_string("import {\n")
+    if uses_runtime {
+      buf.write_string("  \"\{mod_name}/JsRuntime\",\n")
+    }
+    for imp in extra_imports {
+      buf.write_string("  \"\{mod_name}/\{imp}\",\n")
+    }
+    buf.write_string("}\n\n")
+  }
+  buf.write_string("supported_targets = \"js\"\n")
+  buf.to_string()
+}
+
+///|
+fn collect_at_packages(s : String, imports : Map[String, Bool]) -> Unit {
+  for part in s.split("@") {
+    match part.split_once(".") {
+      Some((dep, _)) =>
+        if dep != "" {
+          imports.set(dep.to_owned(), true)
+        }
+      None => ()
+    }
+  }
+}
+
+///|
+pub fn collect_cross_imports(res : IrPackage) -> Array[String] {
+  let imports : Map[String, Bool] = Map([])
+  for iface in res.ifaces {
+    for mem in iface.members {
+      fn scan_ty(ty : IrType) -> Unit {
+        collect_at_packages(ty.mbt, imports)
+      }
+      scan_ty(mem.ret)
+      for p in mem.params {
+        scan_ty(p.ty)
+      }
+    }
+  }
+  let out : Array[String] = []
+  for k, _ in imports {
+    if k != res.name && k != "JsRuntime" {
+      out.push(k)
+    }
+  }
+  out.sort()
+  out
+}

@@ -1,0 +1,14 @@
+// Hand-written JavaScript host runtime: Any, Nullable/Nullish, Promise,
+// JsError. Generated packages sit on top of it.
+// This is the only hand-written package that may contain `extern "js"`.
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/async/js_async",
+}
+
+import {
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

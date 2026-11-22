@@ -1,0 +1,328 @@
+{
+  "package": "Temporal",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "Now",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "instant",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "timeZoneId",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Instant",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Instant",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "fromEpochMilliseconds",
+          "args": [
+            {
+              "name": "epochMilliseconds",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "Instant",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "epochMilliseconds",
+          "ret": "long long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toString",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "equals",
+          "args": [
+            {
+              "name": "other",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "add",
+          "args": [
+            {
+              "name": "duration",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Instant",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PlainDate",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "PlainDate",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "year",
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "month",
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "day",
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toString",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Duration",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Duration",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "seconds",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "hours",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "minutes",
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toString",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PlainDateTime",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "PlainDateTime",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "hour",
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PlainTime",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "PlainTime",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "hour",
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ZonedDateTime",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "ZonedDateTime",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "timeZoneId",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PlainYearMonth",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "PlainYearMonth",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "year",
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PlainMonthDay",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "from",
+          "args": [
+            {
+              "name": "item",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "PlainMonthDay",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "attribute",
+          "name": "month",
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

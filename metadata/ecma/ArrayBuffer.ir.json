@@ -1,0 +1,119 @@
+{
+  "package": "ArrayBuffer",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "ArrayBuffer",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-arraybuffer-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "length", "ty": "unsigned long", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "byteLength",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "slice",
+          "args": [
+            { "name": "begin", "ty": "long", "optional": false },
+            { "name": "end", "ty": "long", "optional": true }
+          ],
+          "ret": "ArrayBuffer",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "DataView",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-dataview-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "buffer", "ty": "ArrayBuffer", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "byteLength",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "buffer",
+          "ret": "ArrayBuffer",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getUint8",
+          "args": [{ "name": "byteOffset", "ty": "unsigned long", "optional": false }],
+          "ret": "octet",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "setUint8",
+          "args": [
+            { "name": "byteOffset", "ty": "unsigned long", "optional": false },
+            { "name": "value", "ty": "octet", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "SharedArrayBuffer",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-sharedarraybuffer-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "length", "ty": "unsigned long", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "byteLength",
+          "ret": "unsigned long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Int32Array",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-typedarray-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "length", "ty": "unsigned long", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "length",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "byteLength",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "buffer",
+          "ret": "ArrayBuffer",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

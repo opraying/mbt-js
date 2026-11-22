@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeEvents"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn once(@JsRuntime.Any, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type EventEmitter
+pub fn EventEmitter::EventEmitter() -> Self raise @JsRuntime.JsError
+pub fn EventEmitter::as_any(Self) -> @JsRuntime.Any
+pub fn EventEmitter::emit(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn EventEmitter::event_names(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::listener_count(Self, String) -> Int32 raise @JsRuntime.JsError
+pub fn EventEmitter::off(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::once(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::remove_all_listeners(Self, event? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

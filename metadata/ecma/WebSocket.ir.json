@@ -1,0 +1,94 @@
+{
+  "package": "WebSocket",
+  "source": "phase2",
+  "interfaces": [
+    {
+      "name": "WebSocket",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "url",
+              "ty": "string",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "send",
+          "args": [
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "readyState",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "url",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "bufferedAmount",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "protocol",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "const",
+          "name": "CONNECTING",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "const",
+          "name": "OPEN",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "const",
+          "name": "CLOSING",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "const",
+          "name": "CLOSED",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [
+            { "name": "code", "ty": "long", "optional": true },
+            { "name": "reason", "ty": "string", "optional": true }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

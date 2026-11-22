@@ -1,0 +1,23 @@
+///|
+test "abs floor max and pi" {
+  assert_eq(@Math.abs(-2.0), 2.0)
+  assert_eq(@Math.floor(2.9), 2.0)
+  assert_eq(@Math.ceil(2.1), 3.0)
+  assert_eq(@Math.round(2.5), 3.0)
+  assert_eq(@Math.max(1.0, 2.0), 2.0)
+  assert_eq(@Math.min(1.0, 2.0), 1.0)
+  assert_eq(@Math.sqrt(9.0), 3.0)
+  inspect(@Math.pi() > 3.0, content="true")
+  inspect(@Math.e() > 2.0, content="true")
+  let r = @Math.random()
+  inspect(r >= 0.0, content="true")
+  inspect(r < 1.0, content="true")
+  assert_eq(@Math.trunc(2.9), 2.0)
+  assert_eq(@Math.sign(-2.0), -1.0)
+  assert_eq(@Math.hypot(3.0, 4.0), 5.0)
+  assert_eq(@Math.pow(2.0, 3.0), 8.0)
+  assert_eq(@Math.log(1.0), 0.0)
+  assert_eq(@Math.exp(0.0), 1.0)
+  assert_eq(@Math.sin(0.0), 0.0)
+  assert_eq(@Math.cos(0.0), 1.0)
+}

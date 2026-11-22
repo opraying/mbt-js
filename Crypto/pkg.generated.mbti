@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Crypto"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn crypto() -> Crypto
+
+// Errors
+
+// Types and methods
+#external
+pub type Crypto
+pub fn Crypto::as_any(Self) -> @JsRuntime.Any
+pub fn Crypto::get_random_values(Self, Bytes) -> Bytes raise @JsRuntime.JsError
+pub fn Crypto::random_uuid(Self) -> String raise @JsRuntime.JsError
+pub fn Crypto::subtle(Self) -> SubtleCrypto
+
+#external
+pub type CryptoKey
+pub fn CryptoKey::algorithm(Self) -> @JsRuntime.Any
+pub fn CryptoKey::as_any(Self) -> @JsRuntime.Any
+pub fn CryptoKey::extractable(Self) -> Bool
+pub fn CryptoKey::type_(Self) -> String
+pub fn CryptoKey::usages(Self) -> @JsRuntime.Any
+
+#external
+pub type SubtleCrypto
+pub fn SubtleCrypto::as_any(Self) -> @JsRuntime.Any
+pub async fn SubtleCrypto::decrypt(Self, @JsRuntime.Any, CryptoKey, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn SubtleCrypto::derive_bits(Self, @JsRuntime.Any, CryptoKey, length? : Int32) -> Bytes raise @JsRuntime.JsError
+pub async fn SubtleCrypto::derive_key(Self, @JsRuntime.Any, CryptoKey, @JsRuntime.Any, Bool, Array[String]) -> CryptoKey raise @JsRuntime.JsError
+pub async fn SubtleCrypto::digest(Self, @JsRuntime.Any, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn SubtleCrypto::encrypt(Self, @JsRuntime.Any, CryptoKey, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn SubtleCrypto::export_key(Self, String, CryptoKey) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn SubtleCrypto::generate_key(Self, @JsRuntime.Any, Bool, Array[String]) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn SubtleCrypto::import_key(Self, String, @JsRuntime.Any, @JsRuntime.Any, Bool, Array[String]) -> CryptoKey raise @JsRuntime.JsError
+pub async fn SubtleCrypto::sign(Self, @JsRuntime.Any, CryptoKey, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn SubtleCrypto::unwrap_key(Self, String, Bytes, CryptoKey, @JsRuntime.Any, @JsRuntime.Any, Bool, Array[String]) -> CryptoKey raise @JsRuntime.JsError
+pub async fn SubtleCrypto::verify(Self, @JsRuntime.Any, CryptoKey, Bytes, Bytes) -> Bool raise @JsRuntime.JsError
+pub async fn SubtleCrypto::wrap_key(Self, String, CryptoKey, CryptoKey, @JsRuntime.Any) -> Bytes raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

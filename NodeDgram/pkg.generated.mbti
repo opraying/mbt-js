@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeDgram"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn create_socket(String) -> DgramSocket raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type DgramSocket
+pub fn DgramSocket::address(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DgramSocket::as_any(Self) -> @JsRuntime.Any
+pub fn DgramSocket::bind(Self, port? : Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DgramSocket::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn DgramSocket::ref_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DgramSocket::send(Self, Bytes, Int32, String) -> Int32 raise @JsRuntime.JsError
+pub fn DgramSocket::unref(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

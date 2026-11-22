@@ -1,0 +1,95 @@
+{
+  "package": "WebAssembly",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "WebAssembly",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "compileStreaming",
+          "args": [
+            {
+              "name": "source",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<Module>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "instantiateStreaming",
+          "args": [
+            {
+              "name": "source",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "importObject",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "CompileError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LinkError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RuntimeError",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "message",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

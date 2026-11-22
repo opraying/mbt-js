@@ -1,0 +1,331 @@
+{
+  "package": "Intl",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "DateTimeFormat",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "locale",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [
+            {
+              "name": "value",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "formatToParts",
+          "args": [
+            {
+              "name": "value",
+              "ty": "double",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "NumberFormat",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "locale",
+              "ty": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [
+            {
+              "name": "value",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "formatToParts",
+          "args": [
+            {
+              "name": "value",
+              "ty": "double",
+              "optional": true
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Collator",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "locale",
+              "ty": "string",
+              "optional": true
+            },
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "compare",
+          "args": [
+            {
+              "name": "a",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolvedOptions",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "PluralRules",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "locale",
+              "ty": "string",
+              "optional": true
+            },
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "select",
+          "args": [
+            {
+              "name": "n",
+              "ty": "double",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "RelativeTimeFormat",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "locale",
+              "ty": "string",
+              "optional": true
+            },
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [
+            {
+              "name": "value",
+              "ty": "double",
+              "optional": false
+            },
+            {
+              "name": "unit",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ListFormat",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "locale", "ty": "string", "optional": true },
+            { "name": "options", "ty": "ListFormatOptions", "optional": true }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [{ "name": "list", "ty": "any", "optional": false }],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "formatToParts",
+          "args": [{ "name": "list", "ty": "any", "optional": false }],
+          "ret": "any[]",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "DisplayNames",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "locale", "ty": "string", "optional": true },
+            { "name": "options", "ty": "DisplayNamesOptions", "optional": true }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "of",
+          "args": [{ "name": "code", "ty": "string", "optional": false }],
+          "ret": "string",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "Segmenter",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "locale", "ty": "string", "optional": true },
+            { "name": "options", "ty": "SegmenterOptions", "optional": true }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "segment",
+          "args": [{ "name": "input", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Locale",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "tag", "ty": "string", "optional": false },
+            { "name": "options", "ty": "LocaleOptions", "optional": true }
+          ]
+        },
+        {
+          "kind": "attribute",
+          "name": "baseName",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "language",
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "DurationFormat",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "locale", "ty": "string", "optional": true },
+            { "name": "options", "ty": "DurationFormatOptions", "optional": true }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [{ "name": "duration", "ty": "any", "optional": false }],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

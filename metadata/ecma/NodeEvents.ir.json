@@ -1,0 +1,142 @@
+{
+  "package": "NodeEvents",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "EventEmitter",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": []
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "emit",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "once",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "off",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "listenerCount",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "removeAllListeners",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "eventNames",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "once",
+          "args": [
+            {
+              "name": "emitter",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "package": "NodeTty",
+  "source": "phase13",
+  "interfaces": [
+    {
+      "name": "tty",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "isatty",
+          "args": [
+            { "name": "fd", "ty": "long", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "WriteStream",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "fd", "ty": "long", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "isTTY",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "hasColors",
+          "args": [],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getColorDepth",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ReadStream",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "fd", "ty": "long", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "isTTY",
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+/Users/kee/Workspace/github/mbt-js/generated/Object/object.generated.mbt

@@ -1,0 +1,23 @@
+.direnv/
+.DS_Store
+target/
+_build/
+_cache/
+_release/
+.mooncakes/
+**/.moon/
+*.o
+*.a
+*.dSYM/
+.build/
+scratchpad/**
+!scratchpad/.gitkeep
+
+# TypeScript / Web IDL snapshots (scripts/fetch-metadata.sh).
+# Keep metadata/ecma/*.ir.json seeds tracked.
+/metadata/ecma/*.d.ts
+/metadata/idl/
+/metadata/node/
+
+# Translator output. `moon run JsTools` rewrites it (generated/ ships via .moonignore).
+/generated/

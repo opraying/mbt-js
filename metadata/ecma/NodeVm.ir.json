@@ -1,0 +1,83 @@
+{
+  "package": "NodeVm",
+  "source": "phase13",
+  "interfaces": [
+    {
+      "name": "vm",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "runInNewContext",
+          "args": [
+            { "name": "code", "ty": "string", "optional": false },
+            { "name": "contextifiedObject", "ty": "any", "optional": true }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "runInThisContext",
+          "args": [{ "name": "code", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "compileFunction",
+          "args": [{ "name": "code", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createContext",
+          "args": [{ "name": "contextObject", "ty": "any", "optional": true }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isContext",
+          "args": [{ "name": "object", "ty": "any", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Script",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "code", "ty": "string", "optional": false }]
+        },
+        {
+          "kind": "operation",
+          "name": "runInThisContext",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "runInNewContext",
+          "args": [{ "name": "contextObject", "ty": "any", "optional": true }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "runInContext",
+          "args": [{ "name": "contextifiedObject", "ty": "any", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Event"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Message",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type CustomEvent
+pub fn CustomEvent::CustomEvent(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, detail? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn CustomEvent::as_any(Self) -> @JsRuntime.Any
+pub fn CustomEvent::as_event(Self) -> Event
+pub fn CustomEvent::detail(Self) -> @JsRuntime.Any
+pub fn CustomEvent::init_custom_event(Self, String, bubbles? : Bool, cancelable? : Bool, detail? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl IsEvent for CustomEvent
+
+#external
+pub type ErrorEvent
+pub fn ErrorEvent::ErrorEvent(String) -> Self raise @JsRuntime.JsError
+pub fn ErrorEvent::as_any(Self) -> @JsRuntime.Any
+pub fn ErrorEvent::as_event(Self) -> Event
+pub fn ErrorEvent::colno(Self) -> Int32
+pub fn ErrorEvent::error(Self) -> @JsRuntime.Any
+pub fn ErrorEvent::filename(Self) -> String
+pub fn ErrorEvent::lineno(Self) -> Int32
+pub fn ErrorEvent::message(Self) -> String
+pub impl IsEvent for ErrorEvent
+
+#external
+pub type Event
+pub fn Event::Event(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Event::as_any(Self) -> @JsRuntime.Any
+pub fn Event::as_event(Self) -> Self
+pub fn Event::at_target() -> Int32
+pub fn Event::bubbles(Self) -> Bool
+pub fn Event::bubbling_phase() -> Int32
+pub fn Event::cancel_bubble(Self) -> Bool
+pub fn Event::cancelable(Self) -> Bool
+pub fn Event::capturing_phase() -> Int32
+pub fn Event::composed(Self) -> Bool
+pub fn Event::composed_path(Self) -> Array[EventTarget] raise @JsRuntime.JsError
+pub fn Event::current_target(Self) -> EventTarget?
+pub fn Event::default_prevented(Self) -> Bool
+pub fn Event::event_phase(Self) -> Int32
+pub fn Event::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Event::is_trusted(Self) -> Bool
+pub fn Event::none() -> Int32
+pub fn Event::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn Event::return_value(Self) -> Bool
+pub fn Event::set_cancel_bubble(Self, Bool) -> Unit
+pub fn Event::set_return_value(Self, Bool) -> Unit
+pub fn Event::source_element(Self) -> EventTarget?
+pub fn Event::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn Event::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn Event::target(Self) -> EventTarget?
+pub fn Event::time_stamp(Self) -> Double
+pub fn Event::type_(Self) -> String
+pub impl IsEvent for Event
+
+#external
+pub type EventTarget
+pub fn EventTarget::EventTarget() -> Self raise @JsRuntime.JsError
+pub fn EventTarget::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn EventTarget::as_any(Self) -> @JsRuntime.Any
+pub fn EventTarget::dispatch_event(Self, Event) -> Bool raise @JsRuntime.JsError
+pub fn EventTarget::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+
+#external
+pub type MessageEvent
+pub fn MessageEvent::MessageEvent(String) -> Self raise @JsRuntime.JsError
+pub fn MessageEvent::as_any(Self) -> @JsRuntime.Any
+pub fn MessageEvent::as_event(Self) -> Event
+pub fn MessageEvent::data(Self) -> @JsRuntime.Any
+pub fn MessageEvent::init_message_event(Self, String, bubbles? : Bool, cancelable? : Bool, data? : @JsRuntime.Any, origin? : String, lastEventId? : String, source? : @JsRuntime.Any, ports? : Array[@Message.MessagePort]) -> Unit raise @JsRuntime.JsError
+pub fn MessageEvent::last_event_id(Self) -> String
+pub fn MessageEvent::origin(Self) -> String
+pub fn MessageEvent::ports(Self) -> Array[@Message.MessagePort]
+pub fn MessageEvent::source(Self) -> @JsRuntime.Any?
+pub impl IsEvent for MessageEvent
+
+#external
+pub type PromiseRejectionEvent
+pub fn PromiseRejectionEvent::PromiseRejectionEvent(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, promise~ : @JsRuntime.Any, reason? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn PromiseRejectionEvent::as_any(Self) -> @JsRuntime.Any
+pub fn PromiseRejectionEvent::as_event(Self) -> Event
+pub fn PromiseRejectionEvent::promise(Self) -> @JsRuntime.Any
+pub fn PromiseRejectionEvent::reason(Self) -> @JsRuntime.Any
+pub impl IsEvent for PromiseRejectionEvent
+
+// Type aliases
+
+// Traits
+pub(open) trait IsEvent {
+  fn as_event(Self) -> Event
+}

@@ -1,0 +1,238 @@
+{
+  "package": "NodeHttp2",
+  "source": "phase14",
+  "interfaces": [
+    {
+      "name": "http2",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "createServer",
+          "args": [
+            {
+              "name": "onRequestHandler",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "Http2Server",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createSecureServer",
+          "args": [
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "Http2Server",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "connect",
+          "args": [
+            {
+              "name": "authority",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Http2Session",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "constants",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getDefaultSettings",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Http2Server",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "listen",
+          "args": [
+            {
+              "name": "port",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "host",
+              "ty": "string",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "address",
+          "args": [],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Http2Session",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "destroy",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "request",
+          "args": [
+            {
+              "name": "headers",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "Http2Stream",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Http2Stream",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "end",
+          "args": [
+            {
+              "name": "chunk",
+              "ty": "any",
+              "optional": true
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "respond",
+          "args": [
+            {
+              "name": "headers",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "on",
+          "args": [
+            {
+              "name": "event",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "listener",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "id",
+          "ret": "any",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

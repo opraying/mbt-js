@@ -1,0 +1,65 @@
+{
+  "package": "Performance",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "Performance",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "mark",
+          "args": [{ "name": "markName", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "measure",
+          "args": [
+            { "name": "measureName", "ty": "string", "optional": false },
+            { "name": "startOrMeasureOptions", "ty": "string", "optional": true }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getEntriesByName",
+          "args": [{ "name": "name", "ty": "string", "optional": false }],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getEntriesByType",
+          "args": [{ "name": "type", "ty": "string", "optional": false }],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getEntries",
+          "args": [],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "clearMarks",
+          "args": [{ "name": "markName", "ty": "string", "optional": true }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "clearMeasures",
+          "args": [{ "name": "measureName", "ty": "string", "optional": true }],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+///|
+fn ascii_lower_char(ch : Char) -> Char {
+  let c = ch.to_int()
+  if c >= 65 && c <= 90 {
+    Int::unsafe_to_char(c + 32)
+  } else {
+    ch
+  }
+}
+
+///|
+fn ascii_lower_string(s : String) -> String {
+  let out = StringBuilder()
+  for ch in s {
+    out.write_char(ascii_lower_char(ch))
+  }
+  out.to_string()
+}
+
+///|
+/// `NONE`, `CAPTURING_PHASE`, `INDEX_SIZE_ERR` — lowercase the whole token
+/// instead of inserting an underscore before every capital.
+fn is_screaming_snake(raw : String) -> Bool {
+  let mut has_letter = false
+  for ch in raw {
+    let c = ch.to_int()
+    if c >= 65 && c <= 90 {
+      has_letter = true
+    } else if c == 95 || (c >= 48 && c <= 57) {
+      ()
+    } else {
+      return false
+    }
+  }
+  has_letter
+}
+
+///|
+pub fn to_snake_case(raw : String) -> String {
+  if is_screaming_snake(raw) {
+    return fix_known_snake(escape_mbt_ident(ascii_lower_string(raw)))
+  }
+  let out = StringBuilder()
+  let mut prev_underscore = true
+  for ch in raw {
+    if ch == '-' || ch == '_' || ch == ' ' || ch == '.' {
+      if !prev_underscore {
+        out.write_char('_')
+        prev_underscore = true
+      }
+    } else {
+      let c = ch.to_int()
+      if c >= 65 && c <= 90 {
+        if !prev_underscore {
+          out.write_char('_')
+        }
+        out.write_char(ascii_lower_char(ch))
+        prev_underscore = false
+      } else {
+        out.write_char(ch)
+        prev_underscore = false
+      }
+    }
+  }
+  let mut s = out.to_string()
+  while s.has_suffix("_") && s.length() > 1 {
+    s = s[:s.length() - 1].to_owned()
+  }
+  let out = if s.is_empty() { "arg" } else { s }
+  fix_known_snake(escape_mbt_ident(out))
+}
+
+///|
+fn fix_known_snake(s : String) -> String {
+  if s == "to_j_s_o_n" {
+    "to_json"
+  } else if s == "j_s_o_n" {
+    "json"
+  } else if s == "random_u_u_i_d" {
+    "random_uuid"
+  } else if s == "to_i_s_o_string" {
+    "to_iso_string"
+  } else if s == "to_u_t_c_string" {
+    "to_utc_string"
+  } else if s == "p_i" {
+    "pi"
+  } else if s == "m_e_t_h_o_d_s" {
+    "methods"
+  } else if s == "is_i_p" {
+    "is_ip"
+  } else if s == "create_object_u_r_l" {
+    "create_object_url"
+  } else if s == "revoke_object_u_r_l" {
+    "revoke_object_url"
+  } else if s == "script_u_r_l" {
+    "script_url"
+  } else if s == "j_s_tag" {
+    "js_tag"
+  } else if s == "is_t_t_y" {
+    "is_tty"
+  } else if s == "is_i_pv4" {
+    "is_ipv4"
+  } else if s == "is_i_pv6" {
+    "is_ipv6"
+  } else {
+    s
+  }
+}
+
+///|
+pub fn escape_mbt_ident(raw : String) -> String {
+  match raw {
+    "type" | "ref" | "fn" | "priv" | "pub" | "async" | "await" | "raise" | "trait"
+    | "assert" | "test" | "match" | "if" | "else" | "loop" | "break" | "continue"
+    | "return" | "try" | "catch" | "struct" | "enum" | "let" | "mut" | "guard"
+    |     "method" | "impl" | "with" | "as" | "is" | "not" | "and" | "or" | "for"
+    | "defer" | "use" | "move" | "module" | "resume" | "constructor" =>
+      raw + "_"
+    "delete" => "delete_"
+    _ => raw
+  }
+}
+
+///|
+/// MoonBit type names must start with an uppercase letter. IDL namespaces
+/// such as `console` become `Console`.
+pub fn mbt_type_name(raw : String) -> String {
+  if raw.is_empty() {
+    return "T"
+  }
+  let c = raw[0].to_int()
+  let name = if c >= 97 && c <= 122 {
+    let up = Int::unsafe_to_char(c - 32)
+    up.to_string() + raw[1:].to_owned()
+  } else {
+    raw
+  }
+  match name {
+    "Error" => "ErrorObject"
+    _ => name
+  }
+}

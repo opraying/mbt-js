@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Unpack a packed SDK tarball into a temporary workspace and run a minimal
+# consumer app via moon.work (without JsTools or metadata).
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+ROOT="$(pwd)"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/js-sdk-consumer.XXXXXX")"
+trap 'rm -rf "${WORK}"' EXIT
+
+mkdir -p _release
+TARBALL="$(ls -1 "${ROOT}"/_release/js-*.tar.gz 2>/dev/null | tail -1 || true)"
+
+if [[ "${JS_SDK_REUSE:-0}" != 1 || -z "${TARBALL}" || ! -f "${TARBALL}" ]]; then
+  echo "==> packing SDK"
+  ./scripts/pack-sdk.sh
+  TARBALL="$(ls -1 "${ROOT}"/_release/js-*.tar.gz | tail -1)"
+fi
+
+SDK="$(basename "${TARBALL}" .tar.gz)"
+tar -xzf "${TARBALL}" -C "${WORK}"
+for d in JsTools examples metadata; do
+  if [[ -e "${WORK}/${SDK}/${d}" ]]; then
+    echo "error: packed SDK contains ${d}/ (see .moonignore / pack-sdk.sh)" >&2
+    exit 1
+  fi
+done
+
+DEMO="${WORK}/hello-app"
+mkdir -p "${DEMO}"
+
+cat > "${WORK}/moon.work" <<EOF
+members = [
+  "${SDK}",
+  "hello-app",
+]
+EOF
+
+cat > "${DEMO}/moon.mod" <<EOF
+name = "demo/hello-app"
+version = "0.1.0"
+import {
+  "opraying/js@0.1.0",
+}
+preferred_target = "js"
+supported_targets = "js"
+EOF
+
+cat > "${DEMO}/moon.pkg" <<'EOF'
+import {
+  "opraying/js/JsRuntime",
+}
+pkgtype(kind: "executable")
+supported_targets = "js"
+EOF
+
+cat > "${DEMO}/main.mbt" <<'EOF'
+fn main {
+  let obj = @JsRuntime.from_entries([("ok", @JsRuntime.any(true))])
+  println(@JsRuntime.json_stringify(obj))
+}
+EOF
+
+echo "==> tarball $(ls -lh "${TARBALL}" | awk '{print $5,$9}')"
+du -sh "${WORK}/${SDK}"
+
+echo "==> moon run consumer via workspace"
+(
+  cd "${DEMO}"
+  moon check . --target js --deny-warn
+  moon run . --target js
+)

@@ -1,0 +1,145 @@
+{
+  "package": "NodeProcess",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "process",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "cwd",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "version",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "pid",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "argv",
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "env",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "exit",
+          "args": [
+            {
+              "name": "code",
+              "ty": "long",
+              "optional": true
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "nextTick",
+          "args": [
+            {
+              "name": "cb",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "stdout",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "stderr",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "stdin",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "platform",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "arch",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "hrtime",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "memoryUsage",
+          "args": [],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "uptime",
+          "args": [],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "execPath",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "ppid",
+          "ret": "unsigned long",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "exitCode",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "versions",
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

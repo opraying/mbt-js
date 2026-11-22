@@ -1,0 +1,108 @@
+{
+  "package": "Storage",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "localStorage",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "getItem",
+          "args": [
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "setItem",
+          "args": [
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "removeItem",
+          "args": [
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "sessionStorage",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "getItem",
+          "args": [
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "string",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "setItem",
+          "args": [
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "removeItem",
+          "args": [
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

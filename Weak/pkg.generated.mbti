@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Weak"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type FinalizationRegistry
+pub fn FinalizationRegistry::FinalizationRegistry(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn FinalizationRegistry::as_any(Self) -> @JsRuntime.Any
+pub fn FinalizationRegistry::register(Self, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn FinalizationRegistry::unregister(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+#external
+pub type WeakMap
+pub fn WeakMap::WeakMap() -> Self raise @JsRuntime.JsError
+pub fn WeakMap::as_any(Self) -> @JsRuntime.Any
+pub fn WeakMap::delete_(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn WeakMap::get(Self, @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn WeakMap::has(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn WeakMap::set(Self, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+#external
+pub type WeakRef
+pub fn WeakRef::WeakRef(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn WeakRef::as_any(Self) -> @JsRuntime.Any
+pub fn WeakRef::deref(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+#external
+pub type WeakSet
+pub fn WeakSet::WeakSet() -> Self raise @JsRuntime.JsError
+pub fn WeakSet::add(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WeakSet::as_any(Self) -> @JsRuntime.Any
+pub fn WeakSet::delete_(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn WeakSet::has(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+// Type aliases
+
+// Traits

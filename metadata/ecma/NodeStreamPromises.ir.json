@@ -1,0 +1,30 @@
+{
+  "package": "NodeStreamPromises",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "streamPromises",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "finished",
+          "args": [{ "name": "stream", "ty": "any", "optional": false }],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pipeline",
+          "args": [
+            { "name": "source", "ty": "any", "optional": false },
+            { "name": "destination", "ty": "any", "optional": false }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

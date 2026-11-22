@@ -1,0 +1,948 @@
+///|
+/// Walk w3c/webref `idlparsed` JSON into `IrWorld`.
+
+///|
+fn iface_pkg_map() -> Map[String, String] {
+  allowlist_iface_pkg()
+}
+
+///|
+fn resolve_iface_type(
+  idl_name : String,
+  nullable : Bool,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> IrType {
+  if is_forbidden(idl_name) {
+    return ir_skip("forbidden type \{idl_name}")
+  }
+  let prim = match idl_name {
+    "undefined" | "void" => "Unit"
+    "boolean" => "Bool"
+    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" => "Int"
+    "long long" | "unsigned long long" => "Int"
+    "float" | "double" | "unrestricted float" | "unrestricted double" => "Double"
+    "DOMString" | "ByteString" | "USVString" | "string" => "String"
+    "any" => "@JsRuntime.Any"
+    "object" => "@JsRuntime.Any"
+    "AddressValue" => "Int"
+    "TableKind" | "AddressType" | "ValueType" => "String"
+    "ArrayBuffer" =>
+      if cur_pkg == "WebAssembly" {
+        "@ArrayBuffer.ArrayBuffer"
+      } else {
+        "Bytes"
+      }
+    "Uint8Array" => "Bytes"
+    "BufferSource" | "AllowSharedBufferSource" | "ArrayBufferView" => "Bytes"
+    "DOMHighResTimeStamp" | "EpochTimeStamp" => "Double"
+    _ => ""
+  }
+  if prim != "" {
+    if nullable && prim != "Unit" {
+      return ir_ok("\{prim}?", true)
+    }
+    return ir_ok(prim, false)
+  }
+  let mapped = match idl_name {
+    "RequestInfo" | "URLPatternInput" | "CompressionFormat" | "KeyUsage" | "KeyType"
+    | "KeyFormat" | "RequestMode" | "RequestCredentials" | "RequestCache"
+    | "RequestRedirect" | "ReferrerPolicy" | "ResponseType" | "RequestDestination"
+    | "ReadableStreamType" | "WorkerType" | "EndingType" | "IDBTransactionMode"
+    | "LockMode" | "RequestDuplex" | "RequestPriority" | "PermissionName"
+    | "PermissionState" | "WebTransportCongestionControl" =>
+      "String"
+    "BodyInit" | "BlobPart" | "HeadersInit" | "XMLHttpRequestBodyInit"
+    | "AlgorithmIdentifier" | "JsonWebKey" | "URLPatternResult" | "URLPatternInit"
+    | "WebAssemblyInstantiatedSource" | "EventListener" | "EventListenerObject"
+    | "EventHandler" | "OnErrorEventHandler" | "OnBeforeUnloadEventHandler"
+    | "CryptoKeyPair" | "ReadableStreamReadResult" | "TextEncoderEncodeIntoResult"
+    | "ModuleExportDescriptor" | "ModuleImportDescriptor" | "FormDataEntryValue"
+    | "IDBValidKey" | "IDBValue" | "MessageEventSource" | "QueuingStrategySize"
+    | "Function" | "VoidFunction" | "PermissionDescriptor" | "CookieListItem"
+    | "CookieInit" | "CookieStoreGetOptions" =>
+      "@JsRuntime.Any"
+    "ReadableStreamReader" => "ReadableStreamDefaultReader"
+    _ => ""
+  }
+  if mapped != "" {
+    if nullable {
+      return ir_ok("\{mapped}?", true)
+    }
+    return ir_ok(mapped, false)
+  }
+  let tn = mbt_type_name(idl_name)
+  match pkg_map.get(idl_name) {
+    Some(p) =>
+      if p == cur_pkg {
+        ir_ok(tn, nullable)
+      } else {
+        ir_ok("@\{p}.\{tn}", nullable)
+      }
+    None => ir_skip("unknown interface \{idl_name}")
+  }
+}
+
+///|
+fn parse_union_type(
+  obj : Map[String, Json],
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> IrType {
+  let nullable = opt_bool(obj, "nullable")
+  let arms : Array[IrType] = []
+  let mut skipped = false
+  match obj.get("idlType") {
+    Some(j) =>
+      match json_array(j) {
+        Ok(arr) =>
+          for item in arr {
+            let t = parse_type_node(item, cur_pkg, pkg_map)
+            if t.ir_skipped() {
+              skipped = true
+            } else {
+              arms.push(t)
+            }
+          }
+        Err(_) => ()
+      }
+    None => ()
+  }
+  if arms.is_empty() {
+    return ir_skip("union type")
+  }
+  let mut has_unit = false
+  let mapped : Array[String] = []
+  for a in arms {
+    if a.mbt == "Unit" {
+      has_unit = true
+    } else {
+      let mut seen = false
+      for m in mapped {
+        if m == a.mbt {
+          seen = true
+        }
+      }
+      if !seen {
+        mapped.push(a.mbt)
+      }
+    }
+  }
+  if mapped.is_empty() {
+    return ir_skip("union type")
+  }
+  let t0 = mapped[0]
+  let core = if mapped.length() == 1 {
+    if skipped {
+      match t0 {
+        "String" | "Int" | "Double" | "Bytes" | "BigInt" => t0
+        _ => "@JsRuntime.Any"
+      }
+    } else {
+      t0
+    }
+  } else {
+    "@JsRuntime.Any"
+  }
+  if has_unit && core != "@JsRuntime.Any" {
+    ir_ok("\{core}?", true)
+  } else if nullable && core != "Unit" {
+    ir_ok("\{core}?", true)
+  } else {
+    ir_ok(core, false)
+  }
+}
+
+///|
+fn generic_args(obj : Map[String, Json]) -> Array[Json]? {
+  match obj.get("idlType") {
+    Some(j) =>
+      match json_array(j) {
+        Ok(a) => Some(a)
+        Err(_) => None
+      }
+    None => None
+  }
+}
+
+///|
+fn legacy_generic_args(obj : Map[String, Json]) -> Array[Json]? {
+  match obj.get("generic") {
+    Some(j) =>
+      match json_array(j) {
+        Ok(a) => Some(a)
+        Err(_) => None
+      }
+    None => None
+  }
+}
+
+///|
+fn parse_type_node(
+  node : Json,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> IrType {
+  match json_object(node) {
+    Err(_) => ir_skip("bad idlType")
+    Ok(obj) => {
+      if opt_bool(obj, "union") {
+        return parse_union_type(obj, cur_pkg, pkg_map)
+      }
+      let nullable = opt_bool(obj, "nullable")
+      let generic = opt_string(obj, "generic")
+      let idl_ty = opt_string(obj, "idlType")
+      let is_seq = generic == "sequence" || generic == "FrozenArray" ||
+        idl_ty == "sequence" || idl_ty == "FrozenArray"
+      let is_prom = generic == "Promise" || idl_ty == "Promise"
+      if is_seq || is_prom {
+        let gts = match generic_args(obj) {
+          Some(a) => a
+          None =>
+            match legacy_generic_args(obj) {
+              Some(a) => a
+              None => return ir_skip("generic without args")
+            }
+        }
+        if gts.length() != 1 {
+          return ir_skip("generic arity")
+        }
+        let inner = parse_type_node(gts[0], cur_pkg, pkg_map)
+        if inner.ir_skipped() {
+          return inner
+        }
+        if is_prom {
+          ir_ok("@JsRuntime.Promise[\{inner.mbt}]", nullable)
+        } else {
+          ir_ok("FixedArray[\{inner.mbt}]", nullable)
+        }
+      } else if generic == "async_sequence" || generic == "observable" {
+        ir_ok("@JsRuntime.Any", nullable)
+      } else if generic != "" {
+        ir_skip("generic \{generic}")
+      } else {
+        resolve_iface_type(idl_ty, nullable, cur_pkg, pkg_map)
+      }
+    }
+  }
+}
+
+///|
+fn parse_param(arg : Json, cur_pkg : String, pkg_map : Map[String, String]) -> IrParam? {
+  match json_object(arg) {
+    Err(_) => None
+    Ok(obj) => {
+      let pname = escape_mbt_ident(opt_string(obj, "name"))
+      if pname == "" {
+        return None
+      }
+      let optional = opt_bool(obj, "optional")
+      match obj.get("idlType") {
+        Some(tj) => {
+          let ty = parse_type_node(tj, cur_pkg, pkg_map)
+          Some(ir_param(pname, ty, optional))
+        }
+        None => None
+      }
+    }
+  }
+}
+
+///|
+fn filter_params(ps : Array[IrParam]) -> Array[IrParam] {
+  let out : Array[IrParam] = []
+  for p in ps {
+    if p.name != "" {
+      out.push(p)
+    }
+  }
+  out
+}
+
+///|
+/// URLPattern has two constructors: `(input, baseURL, options?)` and
+/// `(input?, options?)`. Keep both. Make `baseURL` optional so the string
+/// ctor can omit it; the no-baseURL overload maps as `from_init`.
+fn urlpattern_ctor_params(iface : String, ps : Array[IrParam]) -> Array[IrParam]? {
+  if iface != "URLPattern" {
+    return Some(ps)
+  }
+  let out : Array[IrParam] = []
+  for p in ps {
+    if p.name == "baseURL" {
+      out.push({ name: p.name, ty: p.ty, optional: true, js_prop: p.js_prop, dict_group: p.dict_group })
+    } else {
+      out.push(p)
+    }
+  }
+  Some(out)
+}
+
+///|
+fn event_init_fields() -> Array[IrParam] {
+  [
+    ir_dict_param("bubbles", ir_ok("Bool", false)),
+    ir_dict_param("cancelable", ir_ok("Bool", false)),
+    ir_dict_param("composed", ir_ok("Bool", false)),
+  ]
+}
+
+///|
+fn dict_fields(idl_name : String) -> Array[IrParam] {
+  match idl_name {
+    "EventInit" => event_init_fields()
+    "CustomEventInit" => {
+      let out = event_init_fields()
+      out.push(ir_dict_param("detail", ir_ok("@JsRuntime.Any", false)))
+      out
+    }
+    "RequestInit" => [
+      ir_dict_param("method", ir_ok("String", false)),
+      ir_dict_param("headers", ir_ok("@JsRuntime.Any", false)),
+      ir_dict_param("body", ir_ok("@JsRuntime.Any", false)),
+      ir_dict_param("signal", ir_ok("@Abort.AbortSignal", false)),
+      ir_dict_param("mode", ir_ok("String", false)),
+      ir_dict_param("credentials", ir_ok("String", false)),
+      ir_dict_param("cache", ir_ok("String", false)),
+      ir_dict_param("redirect", ir_ok("String", false)),
+      ir_dict_param("referrerPolicy", ir_ok("String", false)),
+    ]
+    "ReadableWritablePair" => [
+      ir_dict_param("readable", ir_ok("ReadableStream", false)),
+      ir_dict_param("writable", ir_ok("WritableStream", false)),
+    ]
+    "ReadableStreamGetReaderOptions" => [
+      ir_dict_param("mode", ir_ok("String", false)),
+    ]
+    "WorkerOptions" => [
+      ir_dict_param("type", ir_ok("String", false)),
+      ir_dict_param("name", ir_ok("String", false)),
+    ]
+    "StructuredSerializeOptions" => [
+      ir_dict_param("transfer", ir_ok("@JsRuntime.Any", false)),
+    ]
+    "LockOptions" => [
+      ir_dict_param("mode", ir_ok("String", false)),
+      ir_dict_param("ifAvailable", ir_ok("Bool", false)),
+      ir_dict_param("steal", ir_ok("Bool", false)),
+    ]
+    "RelativeTimeFormatOptions" | "CollatorOptions" | "PluralRulesOptions"
+    | "DateTimeFormatOptions" | "NumberFormatOptions" => [
+      ir_dict_param("localeMatcher", ir_ok("String", false)),
+    ]
+    "StreamPipeOptions" => [
+      ir_dict_param("preventClose", ir_ok("Bool", false)),
+      ir_dict_param("preventAbort", ir_ok("Bool", false)),
+      ir_dict_param("preventCancel", ir_ok("Bool", false)),
+      ir_dict_param("signal", ir_ok("@Abort.AbortSignal", false)),
+    ]
+    "MemoryDescriptor" => [
+      ir_dict_param("initial", ir_ok("Int", false)),
+      ir_dict_param("maximum", ir_ok("Int", false)),
+      ir_dict_param("address", ir_ok("String", false)),
+    ]
+    "TableDescriptor" => [
+      ir_dict_param("element", ir_ok("String", false)),
+      ir_dict_param("initial", ir_ok("Int", false)),
+      ir_dict_param("maximum", ir_ok("Int", false)),
+      ir_dict_param("address", ir_ok("String", false)),
+    ]
+    "GlobalDescriptor" => [
+      ir_dict_param("value", ir_ok("String", false)),
+      ir_dict_param("mutable", ir_ok("Bool", false)),
+    ]
+    "TagType" => [ir_dict_param("parameters", ir_ok("FixedArray[String]", false))]
+    "ExceptionOptions" => [ir_dict_param("traceStack", ir_ok("Bool", false))]
+    "EventListenerOptions" => [ir_dict_param("capture", ir_ok("Bool", false))]
+    "AddEventListenerOptions" => [
+      ir_dict_param("capture", ir_ok("Bool", false)),
+      ir_dict_param("once", ir_ok("Bool", false)),
+      ir_dict_param("passive", ir_ok("Bool", false)),
+      ir_dict_param("signal", ir_ok("@JsRuntime.Any", false)),
+    ]
+    "QueuingStrategyInit" => [ir_req_dict_param("highWaterMark", ir_ok("Double", false))]
+    "QueuingStrategy" => [
+      ir_dict_param("highWaterMark", ir_ok("Double", false)),
+      ir_dict_param("size", ir_ok("@JsRuntime.Any", false)),
+    ]
+    "PromiseRejectionEventInit" => {
+      let out = event_init_fields()
+      out.push(ir_req_dict_param("promise", ir_ok("@JsRuntime.Any", false)))
+      out.push(ir_dict_param("reason", ir_ok("@JsRuntime.Any", false)))
+      out
+    }
+    "ListFormatOptions" | "DisplayNamesOptions" | "SegmenterOptions"
+    | "DurationFormatOptions" | "LocaleOptions" => [
+      ir_dict_param("localeMatcher", ir_ok("String", false)),
+      ir_dict_param("type", ir_ok("String", false)),
+      ir_dict_param("style", ir_ok("String", false)),
+      ir_dict_param("granularity", ir_ok("String", false)),
+    ]
+    "FileSystemGetFileOptions" | "FileSystemGetDirectoryOptions" => [
+      ir_dict_param("create", ir_ok("Bool", false)),
+    ]
+    "FileSystemRemoveOptions" | "FileSystemHandleRemoveOptions" => [
+      ir_dict_param("recursive", ir_ok("Bool", false)),
+    ]
+    "PermissionDescriptor" => [ir_req_dict_param("name", ir_ok("String", false))]
+    "URLPatternOptions" => [ir_dict_param("ignoreCase", ir_ok("Bool", false))]
+    _ => []
+  }
+}
+
+///|
+fn dict_name_from_type_node(node : Json) -> String {
+  match json_object(node) {
+    Err(_) => ""
+    Ok(obj) =>
+      if opt_bool(obj, "union") {
+        match obj.get("idlType") {
+          Some(j) =>
+            match json_array(j) {
+              Ok(arr) => {
+                for item in arr {
+                  let n = dict_name_from_type_node(item)
+                  if dict_fields(n).length() > 0 {
+                    return n
+                  }
+                }
+                ""
+              }
+              Err(_) => ""
+            }
+          None => ""
+        }
+      } else {
+        let n = opt_string(obj, "idlType")
+        if dict_fields(n).length() > 0 {
+          n
+        } else {
+          ""
+        }
+      }
+  }
+}
+
+///|
+fn dict_name_from_arg(arg : Json) -> String {
+  match json_object(arg) {
+    Err(_) => ""
+    Ok(obj) =>
+      match obj.get("idlType") {
+        None => ""
+        Some(tj) => dict_name_from_type_node(tj)
+      }
+  }
+}
+
+///|
+fn append_parsed_params(
+  out : Array[IrParam],
+  args : Array[Json],
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> Unit {
+  let mut group = 0
+  for a in args {
+    let dname = dict_name_from_arg(a)
+    let fields = if dname != "" { dict_fields(dname) } else { [] }
+    if fields.length() > 0 {
+      group += 1
+      for f in fields {
+        out.push(
+          {
+            name: f.name,
+            ty: f.ty,
+            optional: f.optional,
+            js_prop: f.js_prop,
+            dict_group: group,
+          },
+        )
+      }
+    } else {
+      match parse_param(a, cur_pkg, pkg_map) {
+        Some(p) => out.push(p)
+        None => ()
+      }
+    }
+  }
+}
+
+///|
+fn keep_mapped_params(ps : Array[IrParam]) -> Array[IrParam]? {
+  let out : Array[IrParam] = []
+  for p in ps {
+    if p.ty.ir_skipped() {
+      if p.optional {
+        continue
+      } else {
+        return None
+      }
+    }
+    out.push(p)
+  }
+  Some(uniquify_param_names(out))
+}
+
+///|
+fn parse_member(
+  mem : Json,
+  iface_name : String,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> IrMember? {
+  match json_object(mem) {
+    Err(_) => None
+    Ok(obj) => {
+      let kind_s = opt_string(obj, "type")
+      let special = opt_string(obj, "special")
+      match kind_s {
+        "constructor" => {
+          let ps : Array[IrParam] = []
+          match obj.get("arguments") {
+            Some(aj) =>
+              match json_array(aj) {
+                Ok(args) => append_parsed_params(ps, args, cur_pkg, pkg_map)
+                Err(_) => ()
+              }
+            None => ()
+          }
+          match keep_mapped_params(filter_params(ps)) {
+            None =>
+              Some({
+                kind: Constructor,
+                name: iface_name,
+                params: [],
+                ret: ir_ok(mbt_type_name(iface_name), false),
+                read_only: false,
+                skip_reason: "unmapped required param",
+              })
+            Some(ps2) =>
+              match urlpattern_ctor_params(iface_name, ps2) {
+                None =>
+                  Some({
+                    kind: Constructor,
+                    name: iface_name,
+                    params: [],
+                    ret: ir_ok(mbt_type_name(iface_name), false),
+                    read_only: false,
+                    skip_reason: "skipped URLPattern overload",
+                  })
+                Some(ps3) =>
+                  Some({
+                    kind: Constructor,
+                    name: iface_name,
+                    params: ps3,
+                    ret: ir_ok(mbt_type_name(iface_name), false),
+                    read_only: false,
+                    skip_reason: "",
+                  })
+              }
+          }
+        }
+        "operation" => {
+          let op_name = opt_string(obj, "name")
+          if op_name == "" {
+            return None
+          }
+          let ps : Array[IrParam] = []
+          match obj.get("arguments") {
+            Some(aj) =>
+              match json_array(aj) {
+                Ok(args) => append_parsed_params(ps, args, cur_pkg, pkg_map)
+                Err(_) => ()
+              }
+            None => ()
+          }
+          let ps2 = match keep_mapped_params(filter_params(ps)) {
+            None =>
+              return Some({
+                kind: Method,
+                name: op_name,
+                params: [],
+                ret: ir_ok("Unit", false),
+                read_only: false,
+                skip_reason: "unmapped required param",
+              })
+            Some(kept) => kept
+          }
+          let ret = match obj.get("idlType") {
+            Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
+            None => ir_ok("Unit", false)
+          }
+          if special == "static" || opt_string(obj, "special") == "static" {
+            Some({
+              kind: StaticMethod,
+              name: op_name,
+              params: ps2,
+              ret,
+              read_only: false,
+              skip_reason: "",
+            })
+          } else {
+            Some({
+              kind: Method,
+              name: op_name,
+              params: ps2,
+              ret,
+              read_only: false,
+              skip_reason: "",
+            })
+          }
+        }
+        "attribute" => {
+          let aname = opt_string(obj, "name")
+          let ro = opt_bool(obj, "readonly")
+          let ty = match obj.get("idlType") {
+            Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
+            None => ir_skip("attribute without type")
+          }
+          let getter = {
+            kind: Getter,
+            name: aname,
+            params: [],
+            ret: ty,
+            read_only: ro,
+            skip_reason: "",
+          }
+          Some(getter)
+        }
+        "const" => {
+          let cname = opt_string(obj, "name")
+          if cname == "" {
+            return None
+          }
+          let ty = match obj.get("idlType") {
+            Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
+            None => ir_skip("const without type")
+          }
+          Some({
+            kind: Constant,
+            name: cname,
+            params: [],
+            ret: ty,
+            read_only: true,
+            skip_reason: "",
+          })
+        }
+        _ => None
+      }
+    }
+  }
+}
+
+///|
+fn parse_iface(
+  name : String,
+  json : Json,
+  cur_pkg : String,
+  docs_url : String,
+) -> IrIface? {
+  if is_forbidden(name) {
+    return None
+  }
+  match json_object(json) {
+    Err(_) => None
+    Ok(obj) => {
+      let idl_kind = opt_string(obj, "type")
+      let pkg_map = iface_pkg_map()
+      let is_mixin = idl_kind == "interface mixin"
+      let pkg = match pkg_map.get(name) {
+        Some(p) => p
+        None =>
+          if is_mixin {
+            ""
+          } else {
+            return None
+          }
+      }
+      ignore(cur_pkg)
+      let inheritance = opt_string(obj, "inheritance")
+      let members : Array[IrMember] = []
+      match obj.get("members") {
+        Some(mj) =>
+          match json_array(mj) {
+            Ok(ms) =>
+              for m in ms {
+                match parse_member(m, name, pkg, pkg_map) {
+                  Some(mem) => {
+                    members.push(mem)
+                    if !member_skipped(mem) &&
+                      mem.kind is Getter &&
+                      !mem.read_only &&
+                      mem.ret.mbt != "" {
+                      members.push({
+                        kind: Setter,
+                        name: mem.name,
+                        params: [ir_param("value", mem.ret, false)],
+                        ret: ir_ok("Unit", false),
+                        read_only: false,
+                        skip_reason: "",
+                      })
+                    }
+                  }
+                  None =>
+                    match json_object(m) {
+                      Err(_) => ()
+                      Ok(mo) => {
+                        let n = opt_string(mo, "name")
+                        if n != "" {
+                          members.push({
+                            kind: Method,
+                            name: n,
+                            params: [],
+                            ret: ir_ok("Unit", false),
+                            read_only: false,
+                            skip_reason: "unmapped",
+                          })
+                        }
+                      }
+                    }
+                }
+              }
+            Err(_) => ()
+          }
+        None => ()
+      }
+      let kind = if is_mixin {
+        Mixin
+      } else if idl_kind == "namespace" {
+        Namespace
+      } else {
+        Interface
+      }
+      Some({
+        name,
+        kind,
+        pkg,
+        inheritance,
+        members,
+        docs_url,
+      })
+    }
+  }
+}
+
+fn strip_pkg_qual(s : String, pkg : String) -> String {
+  if pkg == "" {
+    return s
+  }
+  let needle = "@\{pkg}."
+  s.split(needle).to_array().join("")
+}
+
+///|
+fn localize_member(mem : IrMember, pkg : String) -> IrMember {
+  let params : Array[IrParam] = []
+  for p in mem.params {
+    params.push({
+      name: p.name,
+      ty: {
+        mbt: strip_pkg_qual(p.ty.mbt, pkg),
+        nullable: p.ty.nullable,
+        skip_reason: p.ty.skip_reason,
+      },
+      optional: p.optional,
+      js_prop: p.js_prop,
+      dict_group: p.dict_group,
+    })
+  }
+  {
+    kind: mem.kind,
+    name: mem.name,
+    params,
+    ret: {
+      mbt: strip_pkg_qual(mem.ret.mbt, pkg),
+      nullable: mem.ret.nullable,
+      skip_reason: mem.ret.skip_reason,
+    },
+    read_only: mem.read_only,
+    skip_reason: mem.skip_reason,
+  }
+}
+
+///|
+fn copy_mixin_members(world : IrWorld, target : String, mix_name : String) -> Unit {
+  match world.ifaces.get(target) {
+    None => ()
+    Some(tgt) =>
+      match world.ifaces.get(mix_name) {
+        None => ()
+        Some(src) => {
+          let members = tgt.members
+          for m in src.members {
+            members.push(localize_member(m, tgt.pkg))
+          }
+          world.ifaces.set(target, {
+            name: tgt.name,
+            kind: tgt.kind,
+            pkg: tgt.pkg,
+            inheritance: tgt.inheritance,
+            members,
+            docs_url: tgt.docs_url,
+          })
+        }
+      }
+  }
+}
+
+///|
+fn pkg_for_global(gname : String) -> String {
+  for api in wintercg_globals() {
+    if name(api) == gname {
+      return pkg(api)
+    }
+  }
+  ""
+}
+
+///|
+fn ingest_global_ops(world : IrWorld, mix : IrIface) -> Unit {
+  for mem in mix.members {
+    let p = pkg_for_global(mem.name)
+    if p == "" || p == "JsRuntime" {
+      continue
+    }
+    let loc = localize_member(mem, p)
+    match world.ifaces.get(mem.name) {
+      Some(g) => {
+        g.members.push(loc)
+        world.ifaces.set(mem.name, g)
+      }
+      None =>
+        world.ifaces.set(
+          mem.name,
+          {
+            name: mem.name,
+            kind: Global,
+            pkg: p,
+            inheritance: "",
+            members: [loc],
+            docs_url: mix.docs_url,
+          },
+        )
+    }
+  }
+}
+
+///|
+fn apply_extended(world : IrWorld, ext : Map[String, Json], docs_url : String) -> Unit {
+  for _, items_j in ext {
+    match json_array(items_j) {
+      Err(_) => ()
+      Ok(items) =>
+        for item in items {
+          match json_object(item) {
+            Err(_) => ()
+            Ok(obj) => {
+              let t = opt_string(obj, "type")
+              if t == "includes" {
+                copy_mixin_members(
+                  world,
+                  opt_string(obj, "target"),
+                  opt_string(obj, "includes"),
+                )
+              } else if t == "interface mixin" {
+                let mx_name = opt_string(obj, "name")
+                match parse_iface(mx_name, item, "", docs_url) {
+                  Some(mx) => {
+                    world.ifaces.set(mx.name, mx)
+                    ingest_global_ops(world, mx)
+                  }
+                  None => ()
+                }
+              }
+            }
+          }
+        }
+    }
+  }
+}
+
+///|
+fn load_idl_file(path : String, world : IrWorld) -> IrWorld {
+  if !file_exists(path) {
+    return world
+  }
+  match read_utf8_file(path) {
+    Err(_) => world
+    Ok(text) =>
+      match parse_json_text(text) {
+        Err(_) => world
+        Ok(root) =>
+          match json_object(root) {
+            Err(_) => world
+            Ok(doc) => {
+              let docs_url = match doc.get("spec") {
+                Some(sj) =>
+                  match json_object(sj) {
+                    Ok(so) => opt_string(so, "url")
+                    Err(_) => ""
+                  }
+                None => ""
+              }
+              match doc.get("idlparsed") {
+                Some(idl_j) =>
+                  match json_object(idl_j) {
+                    Err(_) => world
+                    Ok(idl) =>
+                      match idl.get("idlNames") {
+                        Some(names_j) =>
+                          match json_object(names_j) {
+                            Err(_) => world
+                            Ok(names) => {
+                              let w = world
+                              for n, iface_j in names {
+                                if is_forbidden(n) {
+                                  continue
+                                }
+                                match parse_iface(n, iface_j, "", docs_url) {
+                                  Some(i) => w.ifaces.set(n, i)
+                                  None => ()
+                                }
+                              }
+                              match idl.get("idlExtendedNames") {
+                                Some(ext_j) =>
+                                  match json_object(ext_j) {
+                                    Ok(ext) => apply_extended(w, ext, docs_url)
+                                    Err(_) => ()
+                                  }
+                                None => ()
+                              }
+                              w
+                            }
+                          }
+                        None => world
+                      }
+                  }
+                None => world
+              }
+            }
+          }
+      }
+  }
+}
+
+///|
+pub fn build_ir_world() -> IrWorld {
+  let w : IrWorld = { ifaces: Map([]) }
+  let specs : Map[String, Bool] = Map([])
+  for api in phase1() {
+    specs.set(spec(api), true)
+  }
+  let mut w1 = w
+  for s, _ in specs {
+    let path = spec_json_path(s)
+    if path != "" {
+      w1 = load_idl_file(path, w1)
+    }
+  }
+  let mut w2 = w1
+  for p in phase1_packages() {
+    w2 = load_ecma_ir(w2, p)
+  }
+  for p in phase2_packages() {
+    w2 = load_ecma_ir(w2, p)
+  }
+  w2
+}

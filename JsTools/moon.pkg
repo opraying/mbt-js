@@ -1,0 +1,16 @@
+// Web IDL / TypeScript lib.es* → MoonBit translator + CLI.
+//   moon run JsTools --target js -- generate [Pkg ...] [--with-deps] [--force]
+//   moon run JsTools --target js -- --readmes
+//   moon run JsTools --target js -- --print-allowlist
+//
+// File I/O for generate lands with the emitter (Node `fs` via extern "js").
+// The package is js-only because opraying/js publishes supported_targets=js.
+
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

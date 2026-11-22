@@ -1,0 +1,3 @@
+# WebAssembly overload names. Secondary instantiate(Module) is a factory.
+[overload]
+instantiate = "from_module"

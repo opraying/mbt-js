@@ -1,0 +1,246 @@
+{
+  "package": "NodeFsPromises",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "fsPromises",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "readFile",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<string>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "writeFile",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "mkdir",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "readdir",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<string[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "stat",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "rm",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "rename",
+          "args": [
+            {
+              "name": "from",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "to",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "copyFile",
+          "args": [
+            {
+              "name": "src",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "dest",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unlink",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "access",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "appendFile",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "chmod",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "mode",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "realpath",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<string>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "lstat",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "mkdtemp",
+          "args": [
+            {
+              "name": "prefix",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<string>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "rmdir",
+          "args": [
+            {
+              "name": "path",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

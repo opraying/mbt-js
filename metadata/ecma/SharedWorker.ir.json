@@ -1,0 +1,23 @@
+{
+  "package": "SharedWorker",
+  "source": "phase5",
+  "interfaces": [
+    {
+      "name": "SharedWorker",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [{ "name": "scriptURL", "ty": "string", "optional": false }]
+        },
+        {
+          "kind": "attribute",
+          "name": "port",
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

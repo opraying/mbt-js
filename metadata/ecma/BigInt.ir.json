@@ -1,0 +1,33 @@
+{
+  "package": "BigInt",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "BigInt",
+      "kind": "namespace",
+      "docs": "https://tc39.es/ecma262/#sec-bigint-objects",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "asIntN",
+          "args": [
+            { "name": "bits", "ty": "unsigned long", "optional": false },
+            { "name": "value", "ty": "bigint", "optional": false }
+          ],
+          "ret": "bigint",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "asUintN",
+          "args": [
+            { "name": "bits", "ty": "unsigned long", "optional": false },
+            { "name": "value", "ty": "bigint", "optional": false }
+          ],
+          "ret": "bigint",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

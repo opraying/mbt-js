@@ -1,0 +1,86 @@
+{
+  "package": "NodeWorkerThreads",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "worker_threads",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "isMainThread",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "parentPort",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "workerData",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "threadId",
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ThreadWorker",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "filename",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "postMessage",
+          "args": [
+            {
+              "name": "message",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "terminate",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unref",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

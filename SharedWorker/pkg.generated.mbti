@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/SharedWorker"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Message",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type SharedWorker
+pub fn SharedWorker::SharedWorker(String, options? : String) -> Self raise @JsRuntime.JsError
+pub fn SharedWorker::as_any(Self) -> @JsRuntime.Any
+pub fn SharedWorker::onerror(Self) -> @JsRuntime.Any
+pub fn SharedWorker::port(Self) -> @Message.MessagePort
+pub fn SharedWorker::set_onerror(Self, @JsRuntime.Any) -> Unit
+
+// Type aliases
+
+// Traits

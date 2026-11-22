@@ -1,0 +1,91 @@
+{
+  "package": "NodeZlib",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "zlib",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "gzipSync",
+          "args": [
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "gunzipSync",
+          "args": [
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "deflateSync",
+          "args": [
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "inflateSync",
+          "args": [
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "brotliCompressSync",
+          "args": [
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "brotliDecompressSync",
+          "args": [
+            {
+              "name": "data",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

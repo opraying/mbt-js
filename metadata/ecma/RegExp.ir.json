@@ -1,0 +1,58 @@
+{
+  "package": "RegExp",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "RegExp",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-regexp-regular-expression-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "pattern", "ty": "string", "optional": false },
+            { "name": "flags", "ty": "string", "optional": true }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "test",
+          "args": [{ "name": "value", "ty": "string", "optional": false }],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "exec",
+          "args": [{ "name": "value", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "source",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "flags",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "global",
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "ignoreCase",
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

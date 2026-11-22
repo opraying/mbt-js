@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeFsPromises"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn access(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn append_file(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn chmod(String, Int32) -> Unit raise @JsRuntime.JsError
+
+pub async fn copy_file(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn lstat(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn mkdir(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn mkdtemp(String) -> String raise @JsRuntime.JsError
+
+pub async fn read_file(String) -> String raise @JsRuntime.JsError
+
+pub async fn readdir(String) -> Array[String] raise @JsRuntime.JsError
+
+pub async fn realpath(String) -> String raise @JsRuntime.JsError
+
+pub async fn rename(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn rm(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn rmdir(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn stat(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn unlink(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn write_file(String, String) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,101 @@
+///|
+/// `obj[key]`. Runtime and generated code only — app packages go through
+/// typed methods.
+#alias("_[_]")
+pub extern "js" fn Any::get(self : Any, key : String) -> Any =
+  #| (obj, key) => obj[key]
+
+///|
+/// `obj[index]`.
+pub extern "js" fn Any::get_index(self : Any, index : Int) -> Any =
+  #| (obj, index) => obj[index]
+
+///|
+/// `obj[key] = value`.
+#alias("_[_]=_")
+pub extern "js" fn Any::set(self : Any, key : String, value : Any) -> Unit =
+  #| (obj, key, value) => { obj[key] = value }
+
+///|
+/// `obj[key](...args)`. `args` is `FixedArray` because `Array[T]` is
+/// deprecated in `extern "js"` signatures (warning 0020).
+pub extern "js" fn Any::call(
+  self : Any,
+  key : String,
+  args : FixedArray[Any],
+) -> Any =
+  #| (obj, key, args) => obj[key](...args)
+
+///|
+/// `func(...args)`.
+pub extern "js" fn Any::invoke(self : Any, args : FixedArray[Any]) -> Any =
+  #| (func, args) => func(...args)
+
+///|
+/// `new cls(...args)`.
+pub extern "js" fn js_new(cls : Any, args : FixedArray[Any]) -> Any =
+  #| (cls, args) => new cls(...args)
+
+///|
+pub extern "js" fn global_this() -> Any =
+  #| () => globalThis
+
+///|
+pub extern "js" fn undefined() -> Any =
+  #| () => undefined
+
+///|
+pub extern "js" fn null() -> Any =
+  #| () => null
+
+///|
+pub extern "js" fn is_object(v : Any) -> Bool =
+  #| (v) => typeof v === "object" && v !== null
+
+///|
+pub extern "js" fn is_nullish(v : Any) -> Bool =
+  #| (v) => v == null
+
+///|
+pub extern "js" fn is_null(v : Any) -> Bool =
+  #| (v) => v === null
+
+///|
+pub extern "js" fn is_undefined(v : Any) -> Bool =
+  #| (v) => v === undefined
+
+///|
+pub extern "js" fn is_array(v : Any) -> Bool =
+  #| (v) => Array.isArray(v)
+
+///|
+pub extern "js" fn js_typeof(v : Any) -> String =
+  #| (v) => typeof v
+
+///|
+pub extern "js" fn js_instanceof(v : Any, cls : Any) -> Bool =
+  #| (v, cls) => v instanceof cls
+
+///|
+pub extern "js" fn js_equal(a : Any, b : Any) -> Bool =
+  #| (a, b) => a === b
+
+///|
+pub impl Eq for Any with equal(self, other) {
+  js_equal(self, other)
+}
+
+///|
+pub extend Any with Eq::{equal, not_equal}
+
+///|
+/// Type-safe `instanceof`.
+pub fn[T] TypeOf::is_instance(self : TypeOf[T], v : Any) -> Bool {
+  js_instanceof(v, identity(self))
+}
+
+///|
+/// `new cls(...args)` returning a typed handle.
+pub fn[T] new_instance(cls : TypeOf[T], args : FixedArray[Any]) -> T {
+  identity(js_new(identity(cls), args))
+}

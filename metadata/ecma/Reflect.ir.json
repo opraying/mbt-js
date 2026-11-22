@@ -1,0 +1,188 @@
+{
+  "package": "Reflect",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Reflect",
+      "kind": "namespace",
+      "docs": "https://tc39.es/ecma262/#sec-reflect-object",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "propertyKey",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "set",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "propertyKey",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "has",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "propertyKey",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "ownKeys",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "apply",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "thisArgument",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "argumentsList",
+              "ty": "any[]",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "construct",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "argumentsList",
+              "ty": "any[]",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "deleteProperty",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "propertyKey",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getPrototypeOf",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "setPrototypeOf",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            },
+            {
+              "name": "proto",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "isExtensible",
+          "args": [
+            {
+              "name": "target",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "package": "Navigator",
+  "source": "phase2",
+  "interfaces": [
+    {
+      "name": "navigator",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "userAgent",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "language",
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "hardwareConcurrency",
+          "ret": "unsigned long",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Proxy"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Proxy
+pub fn Proxy::Proxy(@JsRuntime.Any, @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Proxy::as_any(Self) -> @JsRuntime.Any
+
+// Type aliases
+
+// Traits

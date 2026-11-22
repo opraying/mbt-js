@@ -1,0 +1,93 @@
+{
+  "package": "ServiceWorker",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "ServiceWorkerContainer",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "register",
+          "args": [
+            {
+              "name": "scriptURL",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "controller",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "ready",
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getRegistration",
+          "args": [
+            { "name": "clientURL", "ty": "string", "optional": true }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getRegistrations",
+          "args": [],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ServiceWorkerRegistration",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "unregister",
+          "args": [],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "update",
+          "args": [],
+          "ret": "Promise<undefined>",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "active",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "installing",
+          "ret": "any",
+          "nullable": true
+        },
+        {
+          "kind": "attribute",
+          "name": "waiting",
+          "ret": "any",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

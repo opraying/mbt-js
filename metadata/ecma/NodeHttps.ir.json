@@ -1,0 +1,46 @@
+{
+  "package": "NodeHttps",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "https",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "attribute",
+          "name": "globalAgent",
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "request",
+          "args": [
+            {
+              "name": "url",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "get",
+          "args": [{ "name": "url", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createServer",
+          "args": [{ "name": "options", "ty": "any", "optional": true }],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

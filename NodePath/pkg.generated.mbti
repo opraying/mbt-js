@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodePath"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn basename(String) -> String raise @JsRuntime.JsError
+
+pub fn delimiter() -> String
+
+pub fn dirname(String) -> String raise @JsRuntime.JsError
+
+pub fn extname(String) -> String raise @JsRuntime.JsError
+
+pub fn format(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+
+pub fn is_absolute(String) -> Bool raise @JsRuntime.JsError
+
+pub fn join(String, String) -> String raise @JsRuntime.JsError
+
+pub fn normalize(String) -> String raise @JsRuntime.JsError
+
+pub fn parse(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn relative(String, String) -> String raise @JsRuntime.JsError
+
+pub fn resolve(String, String) -> String raise @JsRuntime.JsError
+
+pub fn sep() -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

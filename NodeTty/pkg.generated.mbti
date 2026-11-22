@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeTty"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn isatty(Int32) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type ReadStream
+pub fn ReadStream::ReadStream(Int32) -> Self raise @JsRuntime.JsError
+pub fn ReadStream::as_any(Self) -> @JsRuntime.Any
+pub fn ReadStream::is_tty(Self) -> Bool
+
+#external
+pub type WriteStream
+pub fn WriteStream::WriteStream(Int32) -> Self raise @JsRuntime.JsError
+pub fn WriteStream::as_any(Self) -> @JsRuntime.Any
+pub fn WriteStream::get_color_depth(Self) -> Int32 raise @JsRuntime.JsError
+pub fn WriteStream::has_colors(Self) -> Bool raise @JsRuntime.JsError
+pub fn WriteStream::is_tty(Self) -> Bool
+
+// Type aliases
+
+// Traits

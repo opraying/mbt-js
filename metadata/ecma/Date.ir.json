@@ -1,0 +1,116 @@
+{
+  "package": "Date",
+  "source": "ecma262",
+  "interfaces": [
+    {
+      "name": "Date",
+      "kind": "interface",
+      "docs": "https://tc39.es/ecma262/#sec-date-objects",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": []
+        },
+        {
+          "kind": "operation",
+          "name": "now",
+          "static": true,
+          "args": [],
+          "ret": "long long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getTime",
+          "args": [],
+          "ret": "long long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toISOString",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toUTCString",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "parse",
+          "args": [
+            {
+              "name": "dateString",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "double",
+          "nullable": false,
+          "static": true
+        },
+        {
+          "kind": "operation",
+          "name": "getFullYear",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getMonth",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getDate",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toJSON",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toString",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getHours",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getMinutes",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getSeconds",
+          "args": [],
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

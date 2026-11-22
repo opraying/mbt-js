@@ -1,0 +1,205 @@
+{
+  "package": "NodeCrypto",
+  "source": "phase3",
+  "interfaces": [
+    {
+      "name": "nodeCrypto",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "randomUUID",
+          "args": [],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "randomBytes",
+          "args": [
+            {
+              "name": "size",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createHash",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Hash",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pbkdf2Sync",
+          "args": [
+            {
+              "name": "password",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "salt",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "iterations",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "keylen",
+              "ty": "long",
+              "optional": false
+            },
+            {
+              "name": "digest",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "timingSafeEqual",
+          "args": [
+            {
+              "name": "a",
+              "ty": "bytes",
+              "optional": false
+            },
+            {
+              "name": "b",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "scryptSync",
+          "args": [
+            {
+              "name": "password",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "salt",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "keylen",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "randomInt",
+          "args": [
+            {
+              "name": "max",
+              "ty": "long",
+              "optional": false
+            }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getHashes",
+          "args": [],
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createHmac",
+          "args": [
+            {
+              "name": "algorithm",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Hash",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getCiphers",
+          "args": [],
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "randomFillSync",
+          "args": [
+            {
+              "name": "buffer",
+              "ty": "bytes",
+              "optional": false
+            }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Hash",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "update",
+          "args": [
+            {
+              "name": "data",
+              "ty": "string",
+              "optional": false
+            }
+          ],
+          "ret": "Hash",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "digest",
+          "args": [],
+          "ret": "bytes",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

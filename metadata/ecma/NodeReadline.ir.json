@@ -1,0 +1,60 @@
+{
+  "package": "NodeReadline",
+  "source": "phase14",
+  "interfaces": [
+    {
+      "name": "readline",
+      "kind": "namespace",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "createInterface",
+          "args": [
+            {
+              "name": "options",
+              "ty": "any",
+              "optional": false
+            }
+          ],
+          "ret": "ReadlineInterface",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ReadlineInterface",
+      "kind": "interface",
+      "docs": "",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "pause",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resume",
+          "args": [],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "attribute",
+          "name": "line",
+          "ret": "string",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

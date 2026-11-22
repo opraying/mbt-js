@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/EventSource"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type EventSource
+pub fn EventSource::EventSource(String) -> Self raise @JsRuntime.JsError
+pub fn EventSource::as_any(Self) -> @JsRuntime.Any
+pub fn EventSource::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn EventSource::closed() -> Int32
+pub fn EventSource::connecting() -> Int32
+pub fn EventSource::onerror(Self) -> @JsRuntime.Any
+pub fn EventSource::onmessage(Self) -> @JsRuntime.Any
+pub fn EventSource::onopen(Self) -> @JsRuntime.Any
+pub fn EventSource::open() -> Int32
+pub fn EventSource::ready_state(Self) -> Int32
+pub fn EventSource::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn EventSource::set_onmessage(Self, @JsRuntime.Any) -> Unit
+pub fn EventSource::set_onopen(Self, @JsRuntime.Any) -> Unit
+pub fn EventSource::url(Self) -> String
+pub fn EventSource::with_credentials(Self) -> Bool
+
+// Type aliases
+
+// Traits

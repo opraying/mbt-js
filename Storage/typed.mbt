@@ -29,25 +29,63 @@ pub fn session_storage_keys() -> Array[String] raise @JsRuntime.JsError {
 }
 
 ///|
-let fallback_storage : Map[String, String] = Map([])
+extern "js" fn ffi_real_local_storage() -> @JsRuntime.Any =
+  #| () => {
+  #|   try {
+  #|     const ls = globalThis.localStorage;
+  #|     if (ls != null && typeof ls === "object" &&
+  #|         typeof ls.getItem === "function" &&
+  #|         typeof ls.setItem === "function" &&
+  #|         typeof ls.removeItem === "function" &&
+  #|         typeof ls.clear === "function") {
+  #|       return ls;
+  #|     }
+  #|   } catch (_) {}
+  #|   return null;
+  #| }
 
 ///|
-fn try_real_local_storage() -> Storage? {
-  let raw = @JsRuntime.try_sync(fn() {
-    @JsRuntime.global_this()["localStorage"]
-  }) catch {
-    _ => return None
-  }
-  if @JsRuntime.is_object(raw) &&
-    @JsRuntime.js_typeof(raw["getItem"]) == "function" &&
-    @JsRuntime.js_typeof(raw["setItem"]) == "function" &&
-    @JsRuntime.js_typeof(raw["removeItem"]) == "function" &&
-    @JsRuntime.js_typeof(raw["clear"]) == "function" {
-    Some(@JsRuntime.from_any(raw))
-  } else {
-    None
-  }
-}
+extern "js" fn ffi_safe_storage_get(ls : @JsRuntime.Any, key : String) -> @JsRuntime.Any =
+  #| (ls, key) => {
+  #|   if (ls !== null) {
+  #|     try {
+  #|       const v = ls.getItem(key);
+  #|       if (v != null) return v;
+  #|     } catch (_) {}
+  #|   }
+  #|   return globalThis.__mbt_fallback_storage?.get(key);
+  #| }
+
+///|
+extern "js" fn ffi_safe_storage_set(ls : @JsRuntime.Any, key : String, value : String) -> Unit =
+  #| (ls, key, value) => {
+  #|   if (ls !== null) {
+  #|     try {
+  #|       ls.setItem(key, value);
+  #|       globalThis.__mbt_fallback_storage?.delete(key);
+  #|       return;
+  #|     } catch (_) {}
+  #|   }
+  #|   (globalThis.__mbt_fallback_storage ||= new Map()).set(key, value);
+  #| }
+
+///|
+extern "js" fn ffi_safe_storage_remove(ls : @JsRuntime.Any, key : String) -> Unit =
+  #| (ls, key) => {
+  #|   globalThis.__mbt_fallback_storage?.delete(key);
+  #|   if (ls !== null) {
+  #|     try { ls.removeItem(key); } catch (_) {}
+  #|   }
+  #| }
+
+///|
+extern "js" fn ffi_safe_storage_clear(ls : @JsRuntime.Any) -> Unit =
+  #| (ls) => {
+  #|   globalThis.__mbt_fallback_storage?.clear();
+  #|   if (ls !== null) {
+  #|     try { ls.clear(); } catch (_) {}
+  #|   }
+  #| }
 
 ///|
 /// Read `key` from `localStorage`, transparently falling back to an in-memory
@@ -55,16 +93,7 @@ fn try_real_local_storage() -> Storage? {
 /// inside ADR-5 `about:blank` / sandboxed iframes).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
 pub fn safe_storage_get(key : String) -> String? {
-  match try_real_local_storage() {
-    Some(s) =>
-      try s.get_item(key) catch {
-        _ => fallback_storage.get(key)
-      } noraise {
-        Some(v) => Some(v)
-        None => fallback_storage.get(key)
-      }
-    None => fallback_storage.get(key)
-  }
+  @JsRuntime.identity_option(ffi_safe_storage_get(ffi_real_local_storage(), key))
 }
 
 ///|
@@ -73,16 +102,7 @@ pub fn safe_storage_get(key : String) -> String? {
 /// `SecurityError` (e.g. inside ADR-5 `about:blank` / sandboxed iframes).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem
 pub fn safe_storage_set(key : String, value : String) -> Unit {
-  match try_real_local_storage() {
-    Some(s) =>
-      try {
-        s.set_item(key, value)
-        fallback_storage.remove(key)
-      } catch {
-        _ => fallback_storage[key] = value
-      }
-    None => fallback_storage[key] = value
-  }
+  ffi_safe_storage_set(ffi_real_local_storage(), key, value)
 }
 
 ///|
@@ -90,11 +110,7 @@ pub fn safe_storage_set(key : String, value : String) -> Unit {
 /// ignoring `SecurityError` when `localStorage` is restricted.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem
 pub fn safe_storage_remove(key : String) -> Unit {
-  fallback_storage.remove(key)
-  match try_real_local_storage() {
-    Some(s) => s.remove_item(key) catch { _ => () }
-    None => ()
-  }
+  ffi_safe_storage_remove(ffi_real_local_storage(), key)
 }
 
 ///|
@@ -102,9 +118,5 @@ pub fn safe_storage_remove(key : String) -> Unit {
 /// `SecurityError` when `localStorage` is restricted.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/clear
 pub fn safe_storage_clear() -> Unit {
-  fallback_storage.clear()
-  match try_real_local_storage() {
-    Some(s) => s.clear() catch { _ => () }
-    None => ()
-  }
+  ffi_safe_storage_clear(ffi_real_local_storage())
 }

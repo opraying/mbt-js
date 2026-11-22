@@ -18,7 +18,7 @@ test "zero-arg constructor uses a block body" {
 
 ///|
 test "console namespace emits free functions, not a lowercase type" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   match w.ifaces.get("console") {
     Some(i) =>
       match i.kind {
@@ -56,7 +56,7 @@ test "mbt_type_name capitalizes lowercase IDL names" {
 
 ///|
 test "Request.method is escaped and FormData overloads are unique" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let pkg = resolve_package(w, "Fetch")
   let src = emit_package_sources(pkg)
   if src.contains("pub fn Request::method(") {
@@ -81,7 +81,7 @@ test "Request.method is escaped and FormData overloads are unique" {
 
 ///|
 test "Body mixin and global fetch are emitted" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Fetch"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Fetch"))
   if !src.contains("pub async fn Response::text(") {
     fail("expected Response::text from Body mixin")
   }
@@ -101,7 +101,7 @@ test "Body mixin and global fetch are emitted" {
 
 ///|
 test "EventTarget listeners are emitted" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Event"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Event"))
   if !src.contains("pub fn EventTarget::add_event_listener(") {
     fail("expected EventTarget.add_event_listener")
   }
@@ -112,7 +112,7 @@ test "EventTarget listeners are emitted" {
 
 ///|
 test "URL constructor raises JsError" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Url"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Url"))
   if !src.contains("pub fn URL::new(") {
     fail("expected URL constructor")
   }
@@ -123,7 +123,7 @@ test "URL constructor raises JsError" {
 
 ///|
 test "Symbol factory is a call, not new" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Symbol"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Symbol"))
   if src.contains("new Symbol") {
     fail("Symbol() throws if constructed with new")
   }
@@ -134,7 +134,7 @@ test "Symbol factory is a call, not new" {
 
 ///|
 test "Array.from public return is Array" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Array"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Array"))
   if src.contains("pub fn from(items : @JsRuntime.Any) -> FixedArray") {
     fail("Array.from must return Array, not FixedArray")
   }
@@ -145,7 +145,7 @@ test "Array.from public return is Array" {
 
 ///|
 test "Object.keys returns Array[String]" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Object"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Object"))
   if !src.contains("pub fn Object::keys(value : @JsRuntime.Any) -> Array[String]") {
     fail("Object.keys should convert string[] to Array[String]")
   }
@@ -153,7 +153,7 @@ test "Object.keys returns Array[String]" {
 
 ///|
 test "public APIs wrap FixedArray as Array" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Abort"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Abort"))
   if src.contains("pub fn AbortSignal::any(signals : FixedArray[AbortSignal])") {
     fail("public AbortSignal.any must take Array, not FixedArray")
   }
@@ -167,7 +167,7 @@ test "public APIs wrap FixedArray as Array" {
 
 ///|
 test "ArrayBuffer-shaped returns coerce to Uint8Array" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Crypto"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Crypto"))
   if !src.contains("new Uint8Array") {
     fail("digest must coerce ArrayBuffer to Uint8Array for Bytes")
   }
@@ -175,7 +175,7 @@ test "ArrayBuffer-shaped returns coerce to Uint8Array" {
 
 ///|
 test "URLPattern constructor takes a String input" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Url"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Url"))
   if !src.contains("pub fn URLPattern::new(input : String") {
     fail("expected URLPattern(input : String, baseURL?)")
   }
@@ -195,7 +195,7 @@ test "URLPattern constructor takes a String input" {
 
 ///|
 test "WebAssembly compile unwraps Promise and Module is nested" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "WebAssembly"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "WebAssembly"))
   if !src.contains("pub async fn compile(bytes : Bytes") {
     fail("expected async compile(bytes : Bytes)")
   }
@@ -260,7 +260,7 @@ test "WebAssembly compile unwraps Promise and Module is nested" {
 
 ///|
 test "phase 3 host surfaces emit" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let storage = emit_package_sources(resolve_package(w, "Storage"))
   if !storage.contains("pub fn local_storage_get_item(") {
     fail("expected localStorage prefix on get_item")
@@ -357,17 +357,17 @@ test "phase 3 host surfaces emit" {
 
 ///|
 test "constructors and sync methods raise JsError" {
-  let ev = emit_package_sources(resolve_package(build_ir_world(), "Event"))
+  let ev = emit_package_sources(resolve_package(wb_build_ir_world(), "Event"))
   if !ev.contains(
     "pub fn EventTarget::dispatch_event(self : EventTarget, event : Event) -> Bool raise @JsRuntime.JsError",
   ) {
     fail("sync methods must raise JsError")
   }
-  let arr = emit_package_sources(resolve_package(build_ir_world(), "Array"))
+  let arr = emit_package_sources(resolve_package(wb_build_ir_world(), "Array"))
   if !arr.contains("raise @JsRuntime.JsError") {
     fail("namespace functions must raise JsError")
   }
-  let json = emit_package_sources(resolve_package(build_ir_world(), "Json"))
+  let json = emit_package_sources(resolve_package(wb_build_ir_world(), "Json"))
   if !json.contains(
     "pub fn parse(text : String) -> @JsRuntime.Any raise @JsRuntime.JsError",
   ) {
@@ -377,7 +377,7 @@ test "constructors and sync methods raise JsError" {
 
 ///|
 test "Int32Array is a distinct typed array, not Bytes" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "ArrayBuffer"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "ArrayBuffer"))
   if !src.contains("pub type Int32Array") {
     fail("expected Int32Array type")
   }
@@ -397,7 +397,7 @@ test "Int32Array is a distinct typed array, not Bytes" {
 
 ///|
 test "AsyncDisposableStack is generated" {
-  let src = emit_package_sources(resolve_package(build_ir_world(), "Disposable"))
+  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Disposable"))
   if !src.contains("pub type AsyncDisposableStack") {
     fail("expected AsyncDisposableStack type")
   }
@@ -411,7 +411,7 @@ test "AsyncDisposableStack is generated" {
 
 ///|
 test "Event and Blob constructors survive optional unmapped args" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let ev = emit_package_sources(resolve_package(w, "Event"))
   if !ev.contains("pub fn Event::new(type_ : String") {
     fail("expected Event(type, labelled EventInit fields)")
@@ -439,7 +439,7 @@ test "Event and Blob constructors survive optional unmapped args" {
 
 ///|
 test "phase 4 generator unskips WinterTC holes" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let worker = emit_package_sources(resolve_package(w, "Worker"))
   if !worker.contains("pub fn Worker::new(script_url : String") {
     fail("expected Worker constructor")
@@ -516,7 +516,7 @@ test "phase 4 generator unskips WinterTC holes" {
 
 ///|
 test "phase 5 generator constants optional-null and unskips" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let ev = emit_package_sources(resolve_package(w, "Event"))
   if !ev.contains("pub fn Event::none()") {
     fail("expected Event.NONE constant")
@@ -606,7 +606,7 @@ test "phase 5 generator constants optional-null and unskips" {
 
 ///|
 test "phase 6 promise attributes wait and array holes" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let sw = emit_package_sources(resolve_package(w, "ServiceWorker"))
   if !sw.contains("pub async fn ready()") {
     fail("ServiceWorker.ready must be async + wait")
@@ -639,7 +639,7 @@ test "phase 6 promise attributes wait and array holes" {
 
 ///|
 test "phase 12 node leftovers urlpattern and cheap ecma" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let cluster = emit_package_sources(resolve_package(w, "NodeCluster"))
   if !cluster.contains("require(\"node:cluster\")") {
     fail("expected node:cluster require")
@@ -707,7 +707,7 @@ test "phase 12 node leftovers urlpattern and cheap ecma" {
 
 ///|
 test "phase 13 complete surfaces" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let cluster = emit_package_sources(resolve_package(w, "NodeCluster"))
   if !cluster.contains("pub fn setup_primary(") {
     fail("expected cluster.setupPrimary")
@@ -759,7 +759,7 @@ test "phase 13 complete surfaces" {
 
 ///|
 test "phase 14 remaining production surfaces" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let http2 = emit_package_sources(resolve_package(w, "NodeHttp2"))
   if !http2.contains("pub type Http2Stream") {
     fail("expected Http2Stream type")
@@ -801,7 +801,7 @@ test "phase 14 remaining production surfaces" {
 }
 ///|
 test "S4 docs: summary and Docs line on every pub item" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let src = emit_package_sources(resolve_package(w, "Fetch"))
   if !src.contains(
       "/// Calls `Headers.prototype.append()`.\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/append\npub fn Headers::append(",
@@ -828,7 +828,7 @@ test "S4 docs: summary and Docs line on every pub item" {
 
 ///|
 test "S7 feature guards on non-baseline packages only" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let idb = emit_package_sources(resolve_package(w, "IndexedDB"))
   if !idb.contains("pub fn is_available() -> Bool") ||
     !idb.contains("raise @JsRuntime.JsError {\n  require_available()\n") ||
@@ -849,7 +849,7 @@ test "S7 feature guards on non-baseline packages only" {
 
 ///|
 test "S10 cast and cross-package upcast; S6 iterables" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let abort = emit_package_sources(resolve_package(w, "Abort"))
   if !abort.contains("pub fn AbortSignal::as_event_target(self : AbortSignal) -> @Event.EventTarget") {
     fail("expected cross-package upcast")
@@ -889,7 +889,7 @@ test "to_snake_case collapses acronym runs" {
 
 ///|
 test "WEB-01: no extern js returns T? directly" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let pkgs = [
     "Fetch", "Url", "Streams", "Event", "Symbol", "Intl", "Storage", "NodeHttp",
     "NodeChildProcess", "NodeReadline", "WebAssembly",
@@ -910,7 +910,7 @@ test "WEB-01: no extern js returns T? directly" {
 
 ///|
 test "WEB-03: skip comments, parsed dictionaries/enums, and union widening" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let streams = emit_package_sources(resolve_package(w, "Streams"))
   assert_true(streams.contains("// skip ReadableStream.async_iterable:"))
   let url = emit_package_sources(resolve_package(w, "Url"))
@@ -936,7 +936,7 @@ test "WEB-03: skip comments, parsed dictionaries/enums, and union widening" {
 
 ///|
 test "WEB-03: node module cache emits single require and new surfaces" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let fs = emit_package_sources(resolve_package(w, "NodeFs"))
   assert_eq(fs.split("require(\"node:fs\")").to_array().length(), 2)
   assert_true(fs.contains("pub type Stats"))
@@ -980,7 +980,7 @@ test "browser DOM emits Is<Type>, as_<anc>, T::cast, nullable identity_option, a
 
 ///|
 test "browser DOM mutable byte buffers use FixedArray[Byte]" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let canvas_src = emit_package_sources(resolve_package(w, "Canvas"))
   assert_true(canvas_src.contains("pub fn ImageData::data(self : ImageData) -> FixedArray[Byte]"))
   let gl_src = emit_package_sources(resolve_package(w, "WebGL"))
@@ -994,7 +994,7 @@ test "browser DOM mutable byte buffers use FixedArray[Byte]" {
 
 ///|
 test "browser DOM indexables emit #alias(\"_[_]\") and iterables emit iter" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   let dom_src = emit_package_sources(resolve_package(w, "Dom"))
   assert_true(dom_src.contains("#alias(\"_[_]\")"))
   assert_true(dom_src.contains("pub fn NodeList::iter(self : NodeList) -> Iter[Node]"))

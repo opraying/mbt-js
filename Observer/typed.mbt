@@ -1,25 +1,56 @@
 ///|
-fn iter_observer_entries(
-  alive : Ref[Bool],
-  entries : @JsRuntime.Any,
-  f : (@JsRuntime.Any) -> Unit,
-) -> Unit {
-  if !alive.val || !@JsRuntime.is_object(entries) {
-    return
-  }
-  let len_val = entries["length"]
-  if @JsRuntime.js_typeof(len_val) != "number" {
-    return
-  }
-  let len : Int = len_val.cast()
-  for i in 0..<len {
-    if !alive.val {
-      return
-    }
-    let raw_entry = entries.get_index(i)
-    if @JsRuntime.is_object(raw_entry) {
-      f(raw_entry)
-    }
+extern "js" fn ffi_observe_element(
+  ctor_name : String,
+  target : @Dom.Element,
+  options : @JsRuntime.Any,
+  on_entry : (@JsRuntime.Any) -> Unit,
+) -> @JsRuntime.Any =
+  #| (ctorName, target, options, onEntry) => {
+  #|   const Ctor = globalThis[ctorName];
+  #|   if (typeof Ctor !== "function") return null;
+  #|   let alive = true;
+  #|   let obs;
+  #|   const cb = (entries) => {
+  #|     if (!alive || entries == null || typeof entries !== "object") return;
+  #|     const len = entries.length;
+  #|     if (typeof len !== "number") return;
+  #|     for (let i = 0; i < len; i++) {
+  #|       if (!alive) return;
+  #|       const e = entries[i];
+  #|       if (e != null && typeof e === "object") onEntry(e);
+  #|     }
+  #|   };
+  #|   try {
+  #|     obs = options === undefined ? new Ctor(cb) : new Ctor(cb, options);
+  #|     obs.observe(target);
+  #|   } catch (_) {
+  #|     if (obs) try { obs.disconnect(); } catch (_) {}
+  #|     return null;
+  #|   }
+  #|   return () => {
+  #|     if (!alive) return;
+  #|     alive = false;
+  #|     try { obs.unobserve(target); } catch (_) {}
+  #|     try { obs.disconnect(); } catch (_) {}
+  #|   };
+  #| }
+
+///|
+extern "js" fn ffi_threshold_opt(threshold : Double) -> @JsRuntime.Any =
+  #| (threshold) => ({ threshold })
+
+///|
+fn observe_element(
+  ctor_name : String,
+  target : @Dom.Element,
+  options : @JsRuntime.Any,
+  on_entry : (@JsRuntime.Any) -> Unit,
+) -> @JsRuntime.Subscription {
+  let cancel = ffi_observe_element(ctor_name, target, options, on_entry)
+  if @JsRuntime.is_nullish(cancel) {
+    @JsRuntime.Subscription::empty()
+  } else {
+    @JsRuntime.Subscription::new(fn() { ignore(cancel.invoke([])) })
   }
 }
 
@@ -33,45 +64,13 @@ pub fn ResizeObserver::observe_box(
   target : @Dom.Element,
   handler : (Double, Double) -> Unit,
 ) -> @JsRuntime.Subscription {
-  if @JsRuntime.js_typeof(@JsRuntime.global_this()["ResizeObserver"]) !=
-    "function" {
-    return @JsRuntime.Subscription::empty()
-  }
-  let alive : Ref[Bool] = { val: true }
-  let cb = @JsRuntime.from_fn1(fn(entries : @JsRuntime.Any) {
-    iter_observer_entries(alive, entries, fn(raw_entry) {
-      if @JsRuntime.is_object(raw_entry["contentRect"]) {
-        let entry : ResizeObserverEntry = @JsRuntime.from_any(raw_entry)
-        let rect = entry.content_rect()
-        handler(rect.width(), rect.height())
-      }
-    })
-  })
-  let ro = ResizeObserver::new(cb) catch {
-    _ => return @JsRuntime.Subscription::empty()
-  }
-  ro.observe(target) catch {
-    _ => {
-      ro.disconnect() catch {
-        _ => ()
-      }
-      return @JsRuntime.Subscription::empty()
+  observe_element("ResizeObserver", target, @JsRuntime.undefined(), fn(raw_entry) {
+    if @JsRuntime.is_object(raw_entry["contentRect"]) {
+      let entry : ResizeObserverEntry = @JsRuntime.from_any(raw_entry)
+      let rect = entry.content_rect()
+      handler(rect.width(), rect.height())
     }
-  }
-  @JsRuntime.Subscription::new(
-    fn() {
-      if alive.val {
-        alive.val = false
-        ro.unobserve(target) catch {
-          _ => ()
-        }
-        ro.disconnect() catch {
-          _ => ()
-        }
-      }
-    },
-    is_active=fn() { alive.val },
-  )
+  })
 }
 
 ///|
@@ -85,40 +84,13 @@ pub fn IntersectionObserver::observe_ratio(
   handler : (Bool, Double) -> Unit,
   threshold? : Double = 0.0,
 ) -> @JsRuntime.Subscription {
-  if @JsRuntime.js_typeof(@JsRuntime.global_this()["IntersectionObserver"]) !=
-    "function" {
-    return @JsRuntime.Subscription::empty()
-  }
-  let alive : Ref[Bool] = { val: true }
-  let cb = @JsRuntime.from_fn1(fn(entries : @JsRuntime.Any) {
-    iter_observer_entries(alive, entries, fn(raw_entry) {
+  observe_element(
+    "IntersectionObserver",
+    target,
+    ffi_threshold_opt(threshold),
+    fn(raw_entry) {
       let entry : IntersectionObserverEntry = @JsRuntime.from_any(raw_entry)
       handler(entry.is_intersecting(), entry.intersection_ratio())
-    })
-  })
-  let io = IntersectionObserver::new(cb, threshold=@JsRuntime.any(threshold)) catch {
-    _ => return @JsRuntime.Subscription::empty()
-  }
-  io.observe(target) catch {
-    _ => {
-      io.disconnect() catch {
-        _ => ()
-      }
-      return @JsRuntime.Subscription::empty()
-    }
-  }
-  @JsRuntime.Subscription::new(
-    fn() {
-      if alive.val {
-        alive.val = false
-        io.unobserve(target) catch {
-          _ => ()
-        }
-        io.disconnect() catch {
-          _ => ()
-        }
-      }
     },
-    is_active=fn() { alive.val },
   )
 }

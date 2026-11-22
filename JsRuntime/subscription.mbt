@@ -47,7 +47,7 @@ pub fn Subscription::empty() -> Subscription {
 /// child subscription (idempotently) and whose `is_active()` is `true` while
 /// any child subscription remains active.
 pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
-  let items = subs.copy()
+  let items = FixedArray::makei(subs.length(), fn(i) { subs[i] })
   Subscription::new(
     fn() {
       for s in items {

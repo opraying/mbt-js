@@ -94,23 +94,23 @@ async test "http loopback listen request close" {
   )
   ignore(server.listen(0))
   let ac = @Abort.AbortController::new()
-  ignore(
-    @JsRuntime.set_timeout(
-      fn() {
-        try {
-          ac.abort()
-        } catch {
-          _ => ()
-        }
-      },
-      3000,
-    ),
+  let timeout_id = @JsRuntime.set_timeout(
+    fn() {
+      try {
+        ac.abort()
+      } catch {
+        _ => ()
+      }
+    },
+    3000,
   )
   let p : @JsRuntime.Promise[Int] = bag.get("promise").cast()
   try {
     ignore(p.wait(abort_controller=ac.as_any()))
+    @JsRuntime.clear_timeout(timeout_id)
   } catch {
     _ => {
+      @JsRuntime.clear_timeout(timeout_id)
       server.close()
       assert_true(false)
     }

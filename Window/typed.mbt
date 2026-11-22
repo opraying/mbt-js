@@ -86,6 +86,36 @@ pub fn Window::from_iframe(iframe : @Html.HTMLIFrameElement) -> Window? {
 }
 
 ///|
+extern "js" fn ffi_create_hidden_realm(doc : @Dom.Document) -> FixedArray[@JsRuntime.Any] =
+  #| (doc) => {
+  #|   const invalid = (msg) => { const e = new Error(msg); e.name = "InvalidStateError"; throw e; };
+  #|   const el = doc.createElement("iframe");
+  #|   const IFrame = globalThis.HTMLIFrameElement;
+  #|   if (typeof IFrame !== "function" || !(el instanceof IFrame)) {
+  #|     invalid("createElement(\"iframe\") did not produce an HTMLIFrameElement");
+  #|   }
+  #|   el.src = "about:blank";
+  #|   if (el.style != null && typeof el.style === "object") {
+  #|     el.style.cssText = "display:none !important;width:0;height:0;border:0;position:absolute";
+  #|   }
+  #|   el.setAttribute("aria-hidden", "true");
+  #|   el.tabIndex = -1;
+  #|   const parent = (doc.body != null && typeof doc.body === "object") ? doc.body : doc.documentElement;
+  #|   if (parent == null) invalid("Document has neither body nor documentElement");
+  #|   parent.appendChild(el);
+  #|   const cw = el.contentWindow;
+  #|   if (cw == null || typeof cw !== "object" || typeof cw.document !== "object" || cw.document === null || typeof cw.eval !== "function") {
+  #|     try { el.remove(); } catch (_) {}
+  #|     invalid("Failed to obtain contentWindow from hidden iframe realm");
+  #|   }
+  #|   return [cw, el];
+  #| }
+
+///|
+extern "js" fn ffi_safe_remove(el : @JsRuntime.Any) -> Unit =
+  #| (el) => { try { el.remove(); } catch (_) {} }
+
+///|
 /// Create a hidden `about:blank` iframe appended to `doc` (defaults to
 /// `document()`), extract its Realm `Window`, and return
 /// `(realm_window, iframe, subscription)` where `subscription.cancel()`
@@ -97,67 +127,13 @@ pub fn create_hidden_realm(
     Some(d) => d
     None => document()
   }
-  let el = target_doc.create_element("iframe")
-  let iframe = match @Html.HTMLIFrameElement::cast(el.as_any()) {
-    Some(f) => f
-    None =>
-      raise @JsRuntime.JsError::new(
-        "InvalidStateError",
-        "createElement(\"iframe\") did not produce an HTMLIFrameElement",
-      )
-  }
-  iframe.set_src("about:blank")
-  let raw_style = iframe.as_any()["style"]
-  if @JsRuntime.is_object(raw_style) {
-    let style : @Css.CSSStyleDeclaration = @JsRuntime.from_any(raw_style)
-    style.set_css_text(
-      "display:none !important;width:0;height:0;border:0;position:absolute",
-    )
-  }
-  iframe.as_element().set_attribute("aria-hidden", "true")
-  iframe.as_html_element().set_tab_index(-1)
-  let parent_node : @Dom.Node = match target_doc.body() {
-    Some(b) =>
-      if @JsRuntime.is_object(b) {
-        @JsRuntime.from_any(b)
-      } else {
-        match target_doc.document_element() {
-          Some(de) => de.as_node()
-          None =>
-            raise @JsRuntime.JsError::new(
-              "InvalidStateError",
-              "Document has neither body nor documentElement",
-            )
-        }
-      }
-    None =>
-      match target_doc.document_element() {
-        Some(de) => de.as_node()
-        None =>
-          raise @JsRuntime.JsError::new(
-            "InvalidStateError",
-            "Document has neither body nor documentElement",
-          )
-      }
-  }
-  ignore(parent_node.append_child(iframe.as_node()))
-  let realm_win = match Window::from_iframe(iframe) {
-    Some(w) => w
-    None => {
-      iframe.as_element().remove() catch {
-        _ => ()
-      }
-      raise @JsRuntime.JsError::new(
-        "InvalidStateError",
-        "Failed to obtain contentWindow from hidden iframe realm",
-      )
-    }
-  }
-  let sub = @JsRuntime.Subscription::new(fn() {
-    iframe.as_element().remove() catch {
-      _ => ()
-    }
+  let pair = @JsRuntime.try_sync(fn() {
+    @JsRuntime.as_any(ffi_create_hidden_realm(target_doc))
   })
+  let realm_win : Window = @JsRuntime.from_any(pair.get_index(0))
+  let iframe_any = pair.get_index(1)
+  let iframe : @Html.HTMLIFrameElement = @JsRuntime.from_any(iframe_any)
+  let sub = @JsRuntime.Subscription::new(fn() { ffi_safe_remove(iframe_any) })
   (realm_win, iframe, sub)
 }
 
@@ -197,16 +173,28 @@ pub fn Window::install_virtual_clock(
 }
 
 ///|
-fn Window::match_media_matches(self : Window, query : String) -> Bool {
+fn Window::try_match_media(
+  self : Window,
+  query : String,
+) -> @Css.MediaQueryList? {
   if !@JsRuntime.is_object(self.as_any()) ||
     @JsRuntime.js_typeof(self.as_any()["matchMedia"]) != "function" {
-    return false
+    return None
   }
-  let mql = self.match_media(query) catch { _ => return false }
-  if !@JsRuntime.is_object(mql.as_any()) {
-    return false
+  let mql = self.match_media(query) catch { _ => return None }
+  if @JsRuntime.is_object(mql.as_any()) {
+    Some(mql)
+  } else {
+    None
   }
-  mql.matches()
+}
+
+///|
+fn Window::match_media_matches(self : Window, query : String) -> Bool {
+  match self.try_match_media(query) {
+    Some(mql) => mql.matches()
+    None => false
+  }
 }
 
 ///|
@@ -230,23 +218,22 @@ pub fn Window::on_color_scheme_change(
   self : Window,
   handler : (Bool) -> Unit,
 ) -> @JsRuntime.Subscription {
-  if !@JsRuntime.is_object(self.as_any()) ||
-    @JsRuntime.js_typeof(self.as_any()["matchMedia"]) != "function" {
-    return @JsRuntime.Subscription::empty()
+  match self.try_match_media("(prefers-color-scheme: dark)") {
+    None => @JsRuntime.Subscription::empty()
+    Some(mql) =>
+      if @JsRuntime.js_typeof(mql.as_any()["addEventListener"]) != "function" {
+        @JsRuntime.Subscription::empty()
+      } else {
+        mql.as_event_target().on("change", fn(ev) {
+          let m = ev.as_any().get_prop("matches")
+          if @JsRuntime.js_typeof(m) == "boolean" {
+            handler(m.cast())
+          } else {
+            handler(mql.matches())
+          }
+        })
+      }
   }
-  let mql = self.match_media("(prefers-color-scheme: dark)") catch {
-    _ => return @JsRuntime.Subscription::empty()
-  }
-  if !@JsRuntime.is_object(mql.as_any()) ||
-    @JsRuntime.js_typeof(mql.as_any()["addEventListener"]) != "function" {
-    return @JsRuntime.Subscription::empty()
-  }
-  mql.as_event_target().on("change", fn(ev) {
-    match @Css.MediaQueryListEvent::cast(ev) {
-      Some(mql_ev) => handler(mql_ev.matches())
-      None => handler(mql.matches())
-    }
-  })
 }
 
 ///|
@@ -296,21 +283,30 @@ pub fn Window::on_resize(
 }
 
 ///|
+fn[E] Window::on_cast_event(
+  self : Window,
+  type_ : String,
+  cast_fn : (@Event.Event) -> E?,
+  handler : (E) -> Unit,
+) -> @JsRuntime.Subscription {
+  match window_event_target(self) {
+    None => @JsRuntime.Subscription::empty()
+    Some(et) =>
+      et.on(type_, fn(ev) {
+        if cast_fn(ev) is Some(typed_ev) {
+          handler(typed_ev)
+        }
+      })
+  }
+}
+
+///|
 /// Listen for `popstate` events on this `Window`.
 pub fn Window::on_popstate(
   self : Window,
   handler : (PopStateEvent) -> Unit,
 ) -> @JsRuntime.Subscription {
-  match window_event_target(self) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) =>
-      et.on("popstate", fn(ev) {
-        match PopStateEvent::cast(ev) {
-          Some(pe) => handler(pe)
-          None => ()
-        }
-      })
-  }
+  self.on_cast_event("popstate", fn(ev) { PopStateEvent::cast(ev) }, handler)
 }
 
 ///|
@@ -319,16 +315,7 @@ pub fn Window::on_hashchange(
   self : Window,
   handler : (HashChangeEvent) -> Unit,
 ) -> @JsRuntime.Subscription {
-  match window_event_target(self) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) =>
-      et.on("hashchange", fn(ev) {
-        match HashChangeEvent::cast(ev) {
-          Some(he) => handler(he)
-          None => ()
-        }
-      })
-  }
+  self.on_cast_event("hashchange", fn(ev) { HashChangeEvent::cast(ev) }, handler)
 }
 
 ///|
@@ -337,16 +324,11 @@ pub fn Window::on_keydown(
   self : Window,
   handler : (@UiEvent.KeyboardEvent) -> Unit,
 ) -> @JsRuntime.Subscription {
-  match window_event_target(self) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) =>
-      et.on("keydown", fn(ev) {
-        match @UiEvent.KeyboardEvent::cast(ev) {
-          Some(ke) => handler(ke)
-          None => ()
-        }
-      })
-  }
+  self.on_cast_event(
+    "keydown",
+    fn(ev) { @UiEvent.KeyboardEvent::cast(ev) },
+    handler,
+  )
 }
 
 ///|
@@ -355,16 +337,11 @@ pub fn Window::on_keyup(
   self : Window,
   handler : (@UiEvent.KeyboardEvent) -> Unit,
 ) -> @JsRuntime.Subscription {
-  match window_event_target(self) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) =>
-      et.on("keyup", fn(ev) {
-        match @UiEvent.KeyboardEvent::cast(ev) {
-          Some(ke) => handler(ke)
-          None => ()
-        }
-      })
-  }
+  self.on_cast_event(
+    "keyup",
+    fn(ev) { @UiEvent.KeyboardEvent::cast(ev) },
+    handler,
+  )
 }
 
 ///|
@@ -378,6 +355,18 @@ pub fn on_animation_frame(
 }
 
 ///|
+extern "js" fn ffi_win_on_raf(
+  win : Window,
+  cb : @JsRuntime.Any,
+) -> @JsRuntime.Any =
+  #| (win, cb) => {
+  #|   if (win == null || typeof win !== "object" || typeof win.requestAnimationFrame !== "function") return null;
+  #|   let id;
+  #|   try { id = win.requestAnimationFrame(cb); } catch (_) { return null; }
+  #|   return () => { try { win.cancelAnimationFrame?.(id); } catch (_) {} };
+  #| }
+
+///|
 /// Schedule `handler(timestamp_ms)` on the next animation frame of this `Window`
 /// (binds `self.requestAnimationFrame` / `self.cancelAnimationFrame` so it
 /// works inside hidden `iframe` `VirtualClock` realms too).
@@ -385,10 +374,6 @@ pub fn Window::on_animation_frame(
   self : Window,
   handler : (Double) -> Unit,
 ) -> @JsRuntime.Subscription {
-  if !@JsRuntime.is_object(self.as_any()) ||
-    @JsRuntime.js_typeof(self.as_any()["requestAnimationFrame"]) != "function" {
-    return @JsRuntime.Subscription::empty()
-  }
   let alive : Ref[Bool] = { val: true }
   let cb = @JsRuntime.from_fn1(fn(ts : Double) {
     if alive.val {
@@ -396,16 +381,15 @@ pub fn Window::on_animation_frame(
       handler(ts)
     }
   })
-  let id = self.request_animation_frame(cb) catch {
-    _ => return @JsRuntime.Subscription::empty()
+  let cancel = ffi_win_on_raf(self, cb)
+  if @JsRuntime.is_nullish(cancel) {
+    return @JsRuntime.Subscription::empty()
   }
   @JsRuntime.Subscription::new(
     fn() {
       if alive.val {
         alive.val = false
-        self.cancel_animation_frame(id) catch {
-          _ => ()
-        }
+        ignore(cancel.invoke([]))
       }
     },
     is_active=fn() { alive.val },

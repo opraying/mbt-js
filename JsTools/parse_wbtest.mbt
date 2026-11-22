@@ -1,4 +1,19 @@
 ///|
+let wb_cached_world : Ref[IrWorld?] = { val: None }
+
+///|
+fn wb_build_ir_world() -> IrWorld {
+  match wb_cached_world.val {
+    Some(w) => w
+    None => {
+      let w = build_ir_world()
+      wb_cached_world.val = Some(w)
+      w
+    }
+  }
+}
+
+///|
 fn wb_world_from_file(path : String) -> IrWorld {
   let w : IrWorld = { ifaces: Map([]) }
   load_idl_file(path, w)
@@ -39,7 +54,7 @@ test "fixture merges partial interface and includes mixin into Element" {
 
 ///|
 test "build_ir_world merges CanvasPath into CanvasRenderingContext2D and Path2D" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   for target in ["CanvasRenderingContext2D", "Path2D"] {
     match w.ifaces.get(target) {
       None => fail("\{target} missing")
@@ -56,7 +71,7 @@ test "build_ir_world merges CanvasPath into CanvasRenderingContext2D and Path2D"
 
 ///|
 test "build_ir_world merges partial interfaces and mixins into Document, Element, Window" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   match w.ifaces.get("Document") {
     None => fail("Document missing")
     Some(doc) => {
@@ -88,7 +103,7 @@ test "build_ir_world merges partial interfaces and mixins into Document, Element
 
 ///|
 test "build_ir_world enforces topological ranking with zero backward imports" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   for p in browser_dom_packages() {
     let res = resolve_package(w, p)
     let imps = collect_cross_imports(res)
@@ -100,7 +115,7 @@ test "build_ir_world enforces topological ranking with zero backward imports" {
 
 ///|
 test "URLSearchParams append has two params" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   match w.ifaces.get("URLSearchParams") {
     Some(iface) =>
       for mem in iface.members {
@@ -116,7 +131,7 @@ test "URLSearchParams append has two params" {
 
 ///|
 test "build_ir_world includes URL from vendored idl" {
-  let w = build_ir_world()
+  let w = wb_build_ir_world()
   match w.ifaces.get("URL") {
     Some(i) => assert_eq(i.pkg, "Url")
     None => fail("URL missing (metadata/idl/url.json)")

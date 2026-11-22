@@ -37,3 +37,20 @@ test "indexedDB skipped when missing" {
     let _c : @IndexedDB.IDBCursor? = None
   }
 }
+///|
+test "feature detection: IndexedDB absent on Node raises is_unavailable" {
+  if @IndexedDB.is_available() {
+    // Browser / Deno host: the guard lets calls through.
+    ignore(@IndexedDB.IDBKeyRange::only(@JsRuntime.any(1)))
+  } else {
+    let e = try {
+      ignore(@IndexedDB.open("mbt-js-feature-detection"))
+      panic()
+    } catch {
+      e => e
+    }
+    assert_true(e.is_unavailable())
+    assert_eq(e.domain(), "NotSupportedError")
+    assert_eq(e.code(), 9)
+  }
+}

@@ -1,6 +1,9 @@
 # ArrayBuffer
 
 Generated MoonBit bindings for JavaScript host `ArrayBuffer` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 Spec: [documentation](https://tc39.es/ecma262/#sec-arraybuffer-objects).
 
 ## Types

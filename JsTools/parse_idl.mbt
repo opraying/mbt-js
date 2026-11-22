@@ -520,6 +520,36 @@ fn parse_member(
       let kind_s = opt_string(obj, "type")
       let special = opt_string(obj, "special")
       match kind_s {
+        "iterable" | "maplike" | "setlike" if !opt_bool(obj, "async") => {
+          let tys : Array[IrType] = []
+          match obj.get("idlType") {
+            Some(tj) =>
+              match json_array(tj) {
+                Ok(arr) =>
+                  for t in arr {
+                    tys.push(parse_type_node(t, cur_pkg, pkg_map))
+                  }
+                Err(_) => ()
+              }
+            None => ()
+          }
+          if tys.is_empty() || tys.length() > 2 {
+            return None
+          }
+          let params = if tys.length() == 2 {
+            [ir_param("key", tys[0], false)]
+          } else {
+            []
+          }
+          Some({
+            kind: Iterable,
+            name: kind_s,
+            params,
+            ret: tys[tys.length() - 1],
+            read_only: true,
+            skip_reason: "",
+          })
+        }
         "constructor" => {
           let ps : Array[IrParam] = []
           match obj.get("arguments") {

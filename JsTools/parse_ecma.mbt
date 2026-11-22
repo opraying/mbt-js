@@ -241,6 +241,26 @@ fn iface_from_ecma(json : Json, pkg : String) -> Result[IrIface, String] {
           }
         None => ()
       }
+      let any_ty = ir_ok("@JsRuntime.Any", false)
+      if iname == "Map" {
+        members.push({
+          kind: Iterable,
+          name: "maplike",
+          params: [ir_param("key", any_ty, false)],
+          ret: any_ty,
+          read_only: true,
+          skip_reason: "",
+        })
+      } else if iname == "Set" {
+        members.push({
+          kind: Iterable,
+          name: "setlike",
+          params: [],
+          ret: any_ty,
+          read_only: true,
+          skip_reason: "",
+        })
+      }
       let kind = if kind_s == "namespace" {
         Namespace
       } else {

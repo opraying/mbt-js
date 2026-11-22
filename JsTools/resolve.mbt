@@ -98,7 +98,26 @@ fn stamp_input_paths(target_pkg : String) -> Array[String] {
 }
 
 ///|
+/// Interface -> parent, for every interface the metadata knows (filled by
+/// `resolve_package`; used for transitive upcasts across packages).
+let iface_parent : Map[String, String] = Map([])
+
+///|
+let resolve_world : Ref[IrWorld?] = { val: None }
+
+///|
 pub fn resolve_package(world : IrWorld, target_pkg : String) -> IrPackage {
+  let fresh = match resolve_world.val {
+    Some(w) => !physical_equal(w, world)
+    None => true
+  }
+  if fresh {
+    iface_parent.clear()
+    for n, i in world.ifaces {
+      iface_parent.set(n, i.inheritance)
+    }
+    resolve_world.val = Some(world)
+  }
   let names = iface_names_for_package(target_pkg)
   let ifaces : Array[IrIface] = []
   for n in names {

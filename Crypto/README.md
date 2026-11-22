@@ -1,6 +1,9 @@
 # Crypto
 
 Generated MoonBit bindings for JavaScript host `Crypto` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 Spec: [documentation](https://w3c.github.io/webcrypto/).
 
 ## Types

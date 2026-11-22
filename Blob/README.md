@@ -1,6 +1,9 @@
 # Blob
 
 Generated MoonBit bindings for JavaScript host `Blob` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 Spec: [documentation](https://w3c.github.io/FileAPI/).
 
 ## Types

@@ -416,60 +416,6 @@ fn ffi_args_list(ps : Array[IrParam], prefix : String) -> String {
 }
 
 ///|
-fn emit_is_traits(buf : StringBuilder, res : IrPackage) -> Unit {
-  let ancestors : Map[String, Bool] = Map([])
-  for iface in res.ifaces {
-    if iface.inheritance != "" {
-      for i in res.ifaces {
-        if i.name == iface.inheritance {
-          ancestors.set(iface.inheritance, true)
-        }
-      }
-    }
-  }
-  for anc, _ in ancestors {
-    let tn = mbt_type_name(anc)
-    let snake = to_snake_case(tn)
-    buf.write_string(
-      "///|\npub(open) trait Is\{tn} {\n  as_\{snake}(Self) -> \{tn}\n}\n\n",
-    )
-    buf.write_string(
-      "///|\npub fn \{tn}::as_\{snake}(self : \{tn}) -> \{tn} {\n  self\n}\n\n",
-    )
-    buf.write_string(
-      "///|\npub impl Is\{tn} for \{tn} with as_\{snake}(self : \{tn}) {\n  self\n}\n\n",
-    )
-  }
-}
-
-///|
-fn ancestor_is_local(name : String, cur_pkg : String) -> Bool {
-  match allowlist_iface_pkg().get(name) {
-    Some(p) => p == cur_pkg
-    None => false
-  }
-}
-
-///|
-fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
-  let tn = iface_mbt(iface)
-  buf.write_string("///|\n#external\npub type \{tn}\n\n")
-  buf.write_string(
-    "///|\npub fn \{tn}::as_any(self : \{tn}) -> @JsRuntime.Any = \"%identity\"\n\n",
-  )
-  if iface.inheritance != "" && ancestor_is_local(iface.inheritance, iface.pkg) {
-    let anc = mbt_type_name(iface.inheritance)
-    let snake = to_snake_case(anc)
-    buf.write_string(
-      "///|\npub fn \{tn}::as_\{snake}(self : \{tn}) -> \{anc} = \"%identity\"\n\n",
-    )
-    buf.write_string(
-      "///|\npub impl Is\{anc} for \{tn} with as_\{snake}(self : \{tn}) {\n  @JsRuntime.from_any(self.as_any())\n}\n\n",
-    )
-  }
-}
-
-///|
 /// The word naming a parameter's type in an overload suffix
 /// (`@Blob.Blob` -> `blob`, `String` -> `string`); `""` for `Any`/generics.
 fn type_word(p : IrParam) -> String {
@@ -577,7 +523,7 @@ fn member_raises(iface : IrIface, mem : IrMember) -> Bool {
   ignore(iface)
   match mem.kind {
     Method | StaticMethod => true
-    Constructor | Getter | Setter | Attribute | Constant => false
+    Constructor | Getter | Setter | Attribute | Constant | Iterable => false
   }
 }
 
@@ -657,7 +603,7 @@ fn emit_namespace_fn(
   if iface.name == "JSON" && mem.name == "parse" && mem.params.length() >= 1 {
     let pn = mem.params[0].name
     buf.write_string(
-      "///|\npub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
+      "\{method_doc(iface, mem)}pub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
     )
     buf.write_string("  @JsRuntime.try_sync(fn() { @JsRuntime.json_parse(\{pn}) })\n}\n\n")
     return
@@ -665,7 +611,7 @@ fn emit_namespace_fn(
   if iface.name == "JSON" && mem.name == "stringify" && mem.params.length() >= 1 {
     let pn = mem.params[0].name
     buf.write_string(
-      "///|\npub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
+      "\{method_doc(iface, mem)}pub fn \{fname}(\{args}) -> \{ret} raise @JsRuntime.JsError {\n",
     )
     buf.write_string(
       "  @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.any(@JsRuntime.json_stringify(\{pn})) }))\n}\n\n",
@@ -749,7 +695,7 @@ fn emit_namespace_fn(
   let sync_raise = inner is None
   let raise_s = raise_jserror_s(inner is Some(_), sync_raise)
   buf.write_string(
-    "///|\npub \{async_s}fn \{fname}(\{moon_args_list(ps, "")}) -> \{pub_ret}\{raise_s}",
+    "\{method_doc(iface, mem)}pub \{async_s}fn \{fname}(\{moon_args_list(ps, "")}) -> \{pub_ret}\{raise_s}",
   )
   let call = "\{sym}(\{dict_call_args(ps)})"
   let waited = match inner {
@@ -802,7 +748,7 @@ fn emit_namespace_getter(
     None => "\{sym}()"
   }
   buf.write_string(
-    "///|\npub \{async_s}fn \{fname}() -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
+    "\{getter_doc(iface, mem)}pub \{async_s}fn \{fname}() -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
   )
 }
 
@@ -830,12 +776,12 @@ fn emit_global_fn(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit 
   match inner {
     Some(inn) => {
       buf.write_string(
-        "///|\npub async fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(inn)} raise @JsRuntime.JsError {\n  \{from_ffi_expr("\{sym}(\{ffi_args_list(ps, "")}).wait()", inn)}\n}\n\n",
+        "\{method_doc(iface, mem)}pub async fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(inn)} raise @JsRuntime.JsError {\n  \{from_ffi_expr("\{sym}(\{ffi_args_list(ps, "")}).wait()", inn)}\n}\n\n",
       )
     }
     None => {
       buf.write_string(
-        "///|\npub fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(ret)} raise @JsRuntime.JsError {\n",
+        "\{method_doc(iface, mem)}pub fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(ret)} raise @JsRuntime.JsError {\n",
       )
       emit_sync_raise_stmt(buf, "\{sym}(\{ffi_args_list(ps, "")})", ret)
       buf.write_string("}\n\n")
@@ -850,7 +796,7 @@ fn emit_fetch_global(buf : StringBuilder, mem : IrMember) -> Unit {
     "///|\nextern \"js\" fn fetch_fetch_fetch(input : String, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (input, method_, headers, body, signal) => {\n  #|   const _i = { signal: signal };\n  #|   if (method_ != null) _i.method = method_;\n  #|   if (headers != null) _i.headers = headers;\n  #|   if (body != null) _i.body = body;\n  #|   return fetch(input, _i);\n  #| }\n\n",
   )
   buf.write_string(
-    "///|\npub async fn fetch(input : String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input, @JsRuntime.from_option(method_), @JsRuntime.from_option(headers), @JsRuntime.from_option(body), combined)\n  })\n}\n\n",
+    "///|\n/// Calls the global `fetch()`. The request is aborted when the MoonBit task is\n/// cancelled (or `signal` aborts).\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch\npub async fn fetch(input : String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input, @JsRuntime.from_option(method_), @JsRuntime.from_option(headers), @JsRuntime.from_option(body), combined)\n  })\n}\n\n",
   )
 }
 
@@ -878,7 +824,9 @@ fn emit_host_accessors(buf : StringBuilder, res : IrPackage) -> Unit {
     buf.write_string(
       "///|\nextern \"js\" fn \{sym}() -> \{tn} =\n  #| () => \{g}\n\n",
     )
-    buf.write_string("///|\npub fn \{g}() -> \{tn} {\n  \{sym}()\n}\n\n")
+    buf.write_string(
+      "///|\n/// The global `\{g}` object.\n/// Docs: \{MDN_WEB}Window/\{g}\npub fn \{g}() -> \{tn} {\n  \{sym}()\n}\n\n",
+    )
   }
 }
 
@@ -956,11 +904,11 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
     )
     if raises {
       buf.write_string(
-        "///|\npub fn \{tn}::\{ctor_name}() -> \{tn}\{raise_s} {\n  \{try_sync_wrap("\{sym}()")}\n}\n\n",
+        "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}() -> \{tn}\{raise_s} {\n  \{try_sync_wrap("\{sym}()")}\n}\n\n",
       )
     } else {
       buf.write_string(
-        "///|\npub fn \{tn}::\{ctor_name}() -> \{tn} {\n  \{sym}()\n}\n\n",
+        "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}() -> \{tn} {\n  \{sym}()\n}\n\n",
       )
     }
   } else {
@@ -1009,7 +957,7 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
     }
     let moon_args = moon_args_list(ps, "")
     buf.write_string(
-      "///|\npub fn \{tn}::\{ctor_name}(\{moon_args}) -> \{tn}\{raise_s}",
+      "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}(\{moon_args}) -> \{tn}\{raise_s}",
     )
     let call = "\{sym}(\{dict_call_args(ps)})"
     if raises {
@@ -1099,7 +1047,7 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     "\{self_prefix}, \{moon_args_list(ps, "")}"
   }
   buf.write_string(
-    "///|\npub \{async_s}fn \{tn}::\{snake}(\{moon_args}) -> \{pub_ret}\{raise_s} {\n",
+    "\{method_doc(iface, mem)}pub \{async_s}fn \{tn}::\{snake}(\{moon_args}) -> \{pub_ret}\{raise_s} {\n",
   )
   let sync_raise = raises && inner is None
   let args = dict_call_args(ps)
@@ -1133,7 +1081,7 @@ fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
     "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js}.\{mem.name}\n\n",
   )
   buf.write_string(
-    "///|\npub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
+    "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
   )
 }
 
@@ -1159,7 +1107,7 @@ fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
     None => "\{sym}(self)"
   }
   buf.write_string(
-    "///|\npub \{async_s}fn \{tn}::\{snake}(self : \{tn}) -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
+    "\{getter_doc(iface, mem)}pub \{async_s}fn \{tn}::\{snake}(self : \{tn}) -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
   )
 }
 
@@ -1174,7 +1122,7 @@ fn emit_setter(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit {
     "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : \{ty}) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
   )
   buf.write_string(
-    "///|\npub fn \{tn}::set_\{snake}(self : \{tn}, value : \{as_pub_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty)})\n}\n\n",
+    "\{setter_doc(iface, mem)}pub fn \{tn}::set_\{snake}(self : \{tn}, value : \{as_pub_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty)})\n}\n\n",
   )
 }
 
@@ -1267,6 +1215,7 @@ pub fn emit_package_sources(res : IrPackage) -> String {
             Getter => emit_getter(buf, iface, mem)
             Setter => emit_setter(buf, iface, mem)
             Constant => emit_constant(buf, iface, mem)
+            Iterable => emit_iterable(buf, iface, mem)
             Attribute => ()
           }
         }
@@ -1284,7 +1233,15 @@ pub fn emit_package_sources(res : IrPackage) -> String {
     }
   }
   emit_host_accessors(buf, res)
-  buf.to_string()
+  if is_guarded_pkg(res.name) {
+    let (guarded, n) = apply_feature_guards(buf.to_string())
+    let out = StringBuilder()
+    out.write_string(guarded)
+    emit_feature_detection(out, res.name, n)
+    out.to_string()
+  } else {
+    buf.to_string()
+  }
 }
 
 ///|
@@ -1326,6 +1283,19 @@ fn collect_at_packages(s : String, imports : Map[String, Bool]) -> Unit {
 
 ///|
 pub fn collect_cross_imports(res : IrPackage) -> Array[String] {
+  let out = type_imports(res)
+  for p in upcast_imports(res) {
+    if !has_pkg(out, p) {
+      out.push(p)
+    }
+  }
+  out.sort()
+  out
+}
+
+///|
+/// Packages referenced by member types (`@Pkg.T`).
+pub fn type_imports(res : IrPackage) -> Array[String] {
   let imports : Map[String, Bool] = Map([])
   for iface in res.ifaces {
     for mem in iface.members {

@@ -799,3 +799,84 @@ test "phase 14 remaining production surfaces" {
     fail("expected Object.is")
   }
 }
+///|
+test "S4 docs: summary and Docs line on every pub item" {
+  let w = build_ir_world()
+  let src = emit_package_sources(resolve_package(w, "Fetch"))
+  if !src.contains(
+      "/// Calls `Headers.prototype.append()`.\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/append\npub fn Headers::append(",
+    ) {
+    fail("expected MDN member doc on Headers::append")
+  }
+  if !src.contains("/Web/API/Response/json_static\npub fn Response::from_json(") {
+    fail("static members link the MDN _static page")
+  }
+  let lines = src.split("\n").to_array()
+  for i, l in lines {
+    if l.has_prefix("pub ") {
+      let prev = if lines[i - 1] == "#external" { lines[i - 2] } else { lines[i - 1] }
+      if !prev.has_prefix("/// ") {
+        fail("undocumented: \{l}")
+      }
+    }
+  }
+  let fs = emit_package_sources(resolve_package(w, "NodeFs"))
+  if !fs.contains("/// Docs: https://nodejs.org/api/fs.html\n") {
+    fail("Node packages link nodejs.org/api/<module>.html")
+  }
+}
+
+///|
+test "S7 feature guards on non-baseline packages only" {
+  let w = build_ir_world()
+  let idb = emit_package_sources(resolve_package(w, "IndexedDB"))
+  if !idb.contains("pub fn is_available() -> Bool") ||
+    !idb.contains("raise @JsRuntime.JsError {\n  require_available()\n") ||
+    !idb.contains("/// \{SINCE_LINE}\n/// Docs:") {
+    fail("IndexedDB must get is_available, guards and the Since line")
+  }
+  let fetch = emit_package_sources(resolve_package(w, "Fetch"))
+  if fetch.contains("is_available") || fetch.contains("require_available") {
+    fail("WinterTC baseline packages are not guarded")
+  }
+  let (out, n) = apply_feature_guards(
+    "///|\n/// Docs: x\npub fn f() -> Int {\n  1\n}\npub fn T::m(self : T) -> Int {\n  1\n}\npub fn T::cast(value : @JsRuntime.Any) -> T? {\n  None\n}",
+  )
+  assert_eq(n, 1)
+  assert_true(out.contains("pub fn f() -> Int raise @JsRuntime.JsError {\n  require_available()"))
+  assert_true(out.contains("/// \{SINCE_LINE}\n/// Docs: x"))
+}
+
+///|
+test "S10 cast and cross-package upcast; S6 iterables" {
+  let w = build_ir_world()
+  let abort = emit_package_sources(resolve_package(w, "Abort"))
+  if !abort.contains("pub fn AbortSignal::as_event_target(self : AbortSignal) -> @Event.EventTarget") {
+    fail("expected cross-package upcast")
+  }
+  if !abort.contains("pub fn AbortSignal::cast(value : @JsRuntime.Any) -> AbortSignal?") {
+    fail("expected AbortSignal::cast")
+  }
+  if !collect_cross_imports(resolve_package(w, "Abort")).contains("Event") {
+    fail("upcast target package must be imported")
+  }
+  let msg = emit_package_sources(resolve_package(w, "Message"))
+  if msg.contains("as_event_target") {
+    fail("Event imports Message: the upcast would be an import cycle")
+  }
+  let fetch = emit_package_sources(resolve_package(w, "Fetch"))
+  if !fetch.contains("pub fn Headers::iter2(self : Headers) -> Iter2[String, String]") {
+    fail("expected Headers::iter2")
+  }
+}
+
+///|
+test "to_snake_case collapses acronym runs" {
+  assert_eq(to_snake_case("ignoreBOM"), "ignore_bom")
+  assert_eq(to_snake_case("baseURL"), "base_url")
+  assert_eq(to_snake_case("toISOString"), "to_iso_string")
+  assert_eq(to_snake_case("createObjectURL"), "create_object_url")
+  assert_eq(to_snake_case("Float32Array"), "float32_array")
+  assert_eq(to_snake_case("isIPv4"), "is_ipv4")
+  assert_eq(to_snake_case("highWaterMark"), "high_water_mark")
+}

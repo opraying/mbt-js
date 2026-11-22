@@ -92,6 +92,9 @@ pub(all) enum IrMemberKind {
   Setter
   Attribute
   Constant
+  /// `iterable<V>` / `setlike<V>` (no params) or `iterable<K, V>` /
+  /// `maplike<K, V>` (`params[0]` carries K); `ret` carries V.
+  Iterable
 }
 
 ///|
@@ -111,7 +114,8 @@ pub fn member_skipped(m : IrMember) -> Bool {
   }
   match m.kind {
     Getter | Setter | Attribute | Constant => m.ret.ir_skipped()
-    Method | StaticMethod | Constructor => m.ret.ir_skipped() || has_skipped_param(m.params)
+    Method | StaticMethod | Constructor | Iterable =>
+      m.ret.ir_skipped() || has_skipped_param(m.params)
   }
 }
 

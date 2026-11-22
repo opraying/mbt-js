@@ -1,6 +1,9 @@
 # Intl
 
 Generated MoonBit bindings for JavaScript host `Intl` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 Spec: [documentation](https://tc39.es/ecma402/).
 
 ## Types

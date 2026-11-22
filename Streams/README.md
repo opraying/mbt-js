@@ -1,6 +1,9 @@
 # Streams
 
 Generated MoonBit bindings for JavaScript host `Streams` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 Spec: [documentation](https://streams.spec.whatwg.org/).
 
 ## Types

@@ -83,3 +83,12 @@ test "handle identity returns URL" {
   let url = example_url()
   assert_eq(url.href(), "https://example.com/path?x=1")
 }
+///|
+test "URLSearchParams iter2" {
+  let p = @Url.URLSearchParams::new(init=@JsRuntime.any("x=1&y=2"))
+  let mut s = ""
+  for k, v in p.iter2() {
+    s = s + k + "=" + v + ";"
+  }
+  assert_eq(s, "x=1;y=2;")
+}

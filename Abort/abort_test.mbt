@@ -45,3 +45,10 @@ test "throw_if_aborted on aborted signal" {
   }
   assert_true(threw)
 }
+///|
+test "AbortSignal upcasts to EventTarget across packages" {
+  let c = @Abort.AbortController::new()
+  let t : @Event.EventTarget = c.signal().as_event_target()
+  assert_true(@Event.EventTarget::cast(t.as_any()) is Some(_))
+  assert_true(@Abort.AbortSignal::cast(t.as_any()) is Some(_))
+}

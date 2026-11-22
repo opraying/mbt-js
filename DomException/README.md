@@ -1,6 +1,9 @@
 # DomException
 
 Generated MoonBit bindings for JavaScript host `DomException` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 Spec: [documentation](https://webidl.spec.whatwg.org/#idl-DOMException).
 
 ## Types

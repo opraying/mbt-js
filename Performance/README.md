@@ -1,6 +1,9 @@
 # Performance
 
 Generated MoonBit bindings for JavaScript host `Performance` APIs.
+
+Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host.
+
 ## Types
 
 - `Performance`

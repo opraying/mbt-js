@@ -80,3 +80,8 @@ test "openSync readSync writeSync constants" {
   ignore(@NodeFs.chmod_sync(tmp, 0o755))
   @NodeFs.rmdir_sync(tmp)
 }
+///|
+test "feature detection: Node built-ins present under Node" {
+  assert_true(@NodeFs.is_available())
+  assert_true(@NodeFs.exists_sync("."))
+}

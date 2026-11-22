@@ -96,3 +96,26 @@ test "Request.duplex is a string" {
   let req = @Fetch.Request::new("https://example.com/x")
   ignore(req.duplex())
 }
+///|
+test "Headers iter2 and Headers::cast" {
+  let h = @Fetch.Headers::new()
+  h.append("b", "2")
+  h.append("a", "1")
+  let pairs = h.iter2().to_array()
+  assert_eq(pairs, [("a", "1"), ("b", "2")])
+  assert_true(@Fetch.Headers::cast(h.as_any()) is Some(_))
+  assert_true(@Fetch.Headers::cast(@JsRuntime.any(1)) is None)
+  assert_true(@Fetch.Request::cast(h.as_any()) is None)
+}
+
+///|
+test "FormData iter2 and append_blob" {
+  let fd = @Fetch.FormData::new()
+  fd.append("k", "v")
+  fd.append_blob("f", @Blob.Blob::new(blob_parts=[@JsRuntime.any("x")]), filename="x.txt")
+  let keys : Array[String] = []
+  for k, _ in fd.iter2() {
+    keys.push(k)
+  }
+  assert_eq(keys, ["k", "f"])
+}

@@ -35,6 +35,7 @@ extern "js" fn install_fake_ui_events() -> @JsRuntime.Any =
   #|     MouseEvent: globalThis.MouseEvent,
   #|     KeyboardEvent: globalThis.KeyboardEvent,
   #|     InputEvent: globalThis.InputEvent,
+  #|     CompositionEvent: globalThis.CompositionEvent,
   #|   };
   #|   class MouseEvent extends Event {
   #|     constructor(type, init = {}) { super(type, init); this.clientX = init.clientX || 0; this.clientY = init.clientY || 0; }
@@ -45,28 +46,35 @@ extern "js" fn install_fake_ui_events() -> @JsRuntime.Any =
   #|   class InputEvent extends Event {
   #|     constructor(type, init = {}) { super(type, init); this.data = init.data ?? null; }
   #|   }
+  #|   class CompositionEvent extends Event {
+  #|     constructor(type, init = {}) { super(type, init); this.data = init.data ?? ""; }
+  #|   }
   #|   globalThis.MouseEvent = MouseEvent;
   #|   globalThis.KeyboardEvent = KeyboardEvent;
   #|   globalThis.InputEvent = InputEvent;
+  #|   globalThis.CompositionEvent = CompositionEvent;
   #|   class FakeEl extends EventTarget {
   #|     constructor() { super(); this.value = ""; }
   #|   }
   #|   return {
+  #|     div: new FakeEl(),
   #|     btn: new FakeEl(),
   #|     input: new FakeEl(),
+  #|     textarea: new FakeEl(),
   #|     form: new FakeEl(),
   #|     makeClick: (x, y) => new MouseEvent("click", { clientX: x, clientY: y }),
   #|     makeKeyDown: (k) => new KeyboardEvent("keydown", { key: k }),
   #|     makeInput: (d) => new InputEvent("input", { data: d }),
+  #|     makeComp: (t, d) => new CompositionEvent(t, { data: d }),
   #|   };
   #| }
-
+  #|
 ///|
 extern "js" fn uninstall_fake_ui_events() -> Unit =
   #| () => {
   #|   const o = globalThis.__orig_ui_ev;
   #|   if (!o) return;
-  #|   for (const k of ["MouseEvent", "KeyboardEvent", "InputEvent"]) {
+  #|   for (const k of ["MouseEvent", "KeyboardEvent", "InputEvent", "CompositionEvent"]) {
   #|     if (o[k] === undefined) delete globalThis[k];
   #|     else globalThis[k] = o[k];
   #|   }
@@ -118,5 +126,62 @@ test "Html typed UI event helpers (on_click, on_keydown, on_input, on_change, on
   assert_true(combined.is_active())
   combined.cancel()
   assert_false(combined.is_active())
+  uninstall_fake_ui_events()
+}
+
+///|
+test "Html typed IME composition helpers (on_composition_start, on_composition_update, on_composition_end)" {
+  let bag = install_fake_ui_events()
+  let el : @Html.HTMLElement = @JsRuntime.from_any(bag["div"])
+  let input : @Html.HTMLInputElement = @JsRuntime.from_any(bag["input"])
+  let textarea : @Html.HTMLTextAreaElement = @JsRuntime.from_any(bag["textarea"])
+
+  let el_log : Array[String] = []
+  let input_log : Array[String] = []
+  let ta_log : Array[String] = []
+
+  let subs = [
+    el.on_composition_start(fn(ce) { el_log.push("start:" + ce.data()) }),
+    el.on_composition_update(fn(ce) { el_log.push("update:" + ce.data()) }),
+    el.on_composition_end(fn(ce) { el_log.push("end:" + ce.data()) }),
+    input.on_composition_start(fn(ce) { input_log.push("start:" + ce.data()) }),
+    input.on_composition_update(fn(ce) { input_log.push("update:" + ce.data()) }),
+    input.on_composition_end(fn(ce) { input_log.push("end:" + ce.data()) }),
+    textarea.on_composition_start(fn(ce) { ta_log.push("start:" + ce.data()) }),
+    textarea.on_composition_update(fn(ce) { ta_log.push("update:" + ce.data()) }),
+    textarea.on_composition_end(fn(ce) { ta_log.push("end:" + ce.data()) }),
+  ]
+
+  let send = fn(target : @Html.HTMLElement, kind : String, data : String) raise {
+    let ev : @Event.Event = @JsRuntime.from_any(
+      bag.call("makeComp", [@JsRuntime.any(kind), @JsRuntime.any(data)]),
+    )
+    ignore(target.dispatch_event(ev))
+  }
+
+  send(el, "compositionstart", "")
+  send(el, "compositionupdate", "ni")
+  send(el, "compositionend", "你")
+  // Plain Event (not CompositionEvent) is ignored by cast
+  ignore(el.dispatch_event(@Event.Event::new("compositionstart")))
+
+  send(input.as_html_element(), "compositionstart", "")
+  send(input.as_html_element(), "compositionupdate", "nihao")
+  send(input.as_html_element(), "compositionend", "你好")
+
+  send(textarea.as_html_element(), "compositionstart", "")
+  send(textarea.as_html_element(), "compositionupdate", "shijie")
+  send(textarea.as_html_element(), "compositionend", "世界")
+
+  assert_eq(el_log, ["start:", "update:ni", "end:你"])
+  assert_eq(input_log, ["start:", "update:nihao", "end:你好"])
+  assert_eq(ta_log, ["start:", "update:shijie", "end:世界"])
+
+  let combined = @JsRuntime.Subscription::combine(subs)
+  assert_true(combined.is_active())
+  combined.cancel()
+  assert_false(combined.is_active())
+  send(el, "compositionend", "ignored")
+  assert_eq(el_log.length(), 3)
   uninstall_fake_ui_events()
 }

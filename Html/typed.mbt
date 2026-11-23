@@ -197,6 +197,47 @@ pub fn HTMLElement::on_blur(
 }
 
 ///|
+fn on_composition_event(
+  el : HTMLElement,
+  type_ : String,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  on_ui_event(
+    el,
+    type_,
+    fn(ev) { @UiEvent.CompositionEvent::cast(ev) },
+    handler,
+  )
+}
+
+///|
+/// Listen for `compositionstart` events on this `HTMLElement`.
+pub fn HTMLElement::on_composition_start(
+  self : HTMLElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  on_composition_event(self, "compositionstart", handler)
+}
+
+///|
+/// Listen for `compositionupdate` events on this `HTMLElement`.
+pub fn HTMLElement::on_composition_update(
+  self : HTMLElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  on_composition_event(self, "compositionupdate", handler)
+}
+
+///|
+/// Listen for `compositionend` events on this `HTMLElement`.
+pub fn HTMLElement::on_composition_end(
+  self : HTMLElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  on_composition_event(self, "compositionend", handler)
+}
+
+///|
 pub fn HTMLButtonElement::on_click(
   self : HTMLButtonElement,
   handler : (@UiEvent.MouseEvent) -> Unit,
@@ -380,6 +421,33 @@ pub fn HTMLInputElement::on_change(
 }
 
 ///|
+/// Listen for `compositionstart` events on this `HTMLInputElement`.
+pub fn HTMLInputElement::on_composition_start(
+  self : HTMLInputElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  self.as_html_element().on_composition_start(handler)
+}
+
+///|
+/// Listen for `compositionupdate` events on this `HTMLInputElement`.
+pub fn HTMLInputElement::on_composition_update(
+  self : HTMLInputElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  self.as_html_element().on_composition_update(handler)
+}
+
+///|
+/// Listen for `compositionend` events on this `HTMLInputElement`.
+pub fn HTMLInputElement::on_composition_end(
+  self : HTMLInputElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  self.as_html_element().on_composition_end(handler)
+}
+
+///|
 pub fn HTMLTextAreaElement::on_click(
   self : HTMLTextAreaElement,
   handler : (@UiEvent.MouseEvent) -> Unit,
@@ -480,6 +548,33 @@ pub fn HTMLTextAreaElement::on_change(
   handler : (@Event.Event) -> Unit,
 ) -> @JsRuntime.Subscription {
   on_raw_event(self.as_html_element(), "change", handler)
+}
+
+///|
+/// Listen for `compositionstart` events on this `HTMLTextAreaElement`.
+pub fn HTMLTextAreaElement::on_composition_start(
+  self : HTMLTextAreaElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  self.as_html_element().on_composition_start(handler)
+}
+
+///|
+/// Listen for `compositionupdate` events on this `HTMLTextAreaElement`.
+pub fn HTMLTextAreaElement::on_composition_update(
+  self : HTMLTextAreaElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  self.as_html_element().on_composition_update(handler)
+}
+
+///|
+/// Listen for `compositionend` events on this `HTMLTextAreaElement`.
+pub fn HTMLTextAreaElement::on_composition_end(
+  self : HTMLTextAreaElement,
+  handler : (@UiEvent.CompositionEvent) -> Unit,
+) -> @JsRuntime.Subscription {
+  self.as_html_element().on_composition_end(handler)
 }
 
 ///|

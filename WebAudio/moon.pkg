@@ -5,6 +5,11 @@ import {
   "opraying/js/Html",
   "opraying/js/Event",
   "opraying/js/Media",
+  "opraying/js/ArrayBuffer",
 }
 
 supported_targets = "js"
+
+import {
+  "moonbitlang/async",
+} for "test"

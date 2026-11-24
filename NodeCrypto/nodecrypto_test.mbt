@@ -80,3 +80,15 @@ test "Ed25519 generate_key_pair_sync, sign_one_shot, verify_one_shot" {
   assert_true(@NodeCrypto.verify_one_shot(msg, pub_key, sig))
   assert_false(@NodeCrypto.verify_one_shot(b"tampered", pub_key, sig))
 }
+
+///|
+test "Ed25519 PEM helpers generate_ed25519_key_pair_pem, sign_pem, verify_pem" {
+  let kp = @NodeCrypto.generate_ed25519_key_pair_pem()
+  assert_true(kp.public_key.contains("BEGIN PUBLIC KEY"))
+  assert_true(kp.private_key.contains("BEGIN PRIVATE KEY"))
+  let msg = b"holt-runtime-release-v3"
+  let sig = @NodeCrypto.sign_pem(msg, kp.private_key)
+  assert_eq(sig.length(), 64)
+  assert_true(@NodeCrypto.verify_pem(msg, kp.public_key, sig))
+  assert_false(@NodeCrypto.verify_pem(b"tampered", kp.public_key, sig))
+}

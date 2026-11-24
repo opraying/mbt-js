@@ -169,3 +169,25 @@ async test "http loopback POST read_body_bytes and write_bytes/end_bytes" {
   assert_eq(resp.bytes(), b"pre:payload")
   server.close()
 }
+
+///|
+async test "create_typed_server, listen_port, header, and close_async" {
+  let server = @NodeHttp.create_typed_server(fn(req, res) {
+    try {
+      let tag = req.header("X-Client-Tag").unwrap_or("none")
+      ignore(res.set_header("content-type", "text/plain"))
+      res.set_status_code(200)
+      ignore(res.end(chunk=@JsRuntime.any("tag=\{tag}")))
+    } catch {
+      _ => ()
+    }
+  })
+  let port = server.listen_port(0, host="127.0.0.1")
+  assert_true(port > 0)
+  let body = @Fetch.fetch_text(
+    "http://127.0.0.1:\{port}/check",
+    headers=@Fetch.HeadersInit::Pairs([("X-Client-Tag", "holt")]),
+  )
+  assert_eq(body, "tag=holt")
+  server.close_async()
+}

@@ -2,6 +2,7 @@
 
 import {
   "opraying/js/JsRuntime",
+  "opraying/js/NodeNet",
 }
 
 supported_targets = "js"

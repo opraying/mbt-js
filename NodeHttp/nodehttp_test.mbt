@@ -191,3 +191,53 @@ async test "create_typed_server, listen_port, header, and close_async" {
   assert_eq(body, "tag=holt")
   server.close_async()
 }
+
+///|
+async test "NodeHttp set_header_unit, on_close, and on_upgrade with NodeNet Socket" {
+  let upgraded : Ref[String] = { val: "" }
+  let closed : Ref[Bool] = { val: false }
+  let server = @NodeHttp.create_typed_server(fn(_req, res) {
+    try {
+      res.set_header_unit("x-typed", "ok")
+      let _sub = res.on_close(fn() { closed.val = true })
+      res.set_status_code(200)
+      ignore(res.end_bytes(b"done"))
+    } catch {
+      _ => ()
+    }
+  })
+  let up_sub = server.on_upgrade(fn(req, sock, _head) {
+    upgraded.val = req.url().unwrap_or("")
+    try {
+      ignore(
+        sock.write_bytes(
+          b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n",
+        ),
+      )
+      sock.end()
+    } catch {
+      _ => ()
+    }
+  })
+  let port = server.listen_port(0, host="127.0.0.1")
+  let txt = @Fetch.fetch_text("http://127.0.0.1:\{port}/ping")
+  assert_eq(txt, "done")
+  let sock = @NodeNet.connect(port, host="127.0.0.1")
+  let bag = @JsRuntime.Promise::with_resolvers()
+  let dsub = sock.on_data(fn(chunk) {
+    ignore(bag["resolve"].invoke([@JsRuntime.any(chunk)]))
+  })
+  ignore(
+    sock.write_bytes(
+      b"GET /devtools/page/1 HTTP/1.1\r\nHost: 127.0.0.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n",
+    ),
+  )
+  let resp_p : @JsRuntime.Promise[Bytes] = bag["promise"].cast()
+  let resp_bytes = resp_p.wait()
+  assert_true(resp_bytes.length() > 12)
+  assert_eq(upgraded.val, "/devtools/page/1")
+  dsub.cancel()
+  sock.destroy()
+  up_sub.cancel()
+  server.close_async()
+}

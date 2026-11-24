@@ -4,4 +4,8 @@ import {
   "opraying/js/JsRuntime",
 }
 
+import {
+  "moonbitlang/async",
+} for "test"
+
 supported_targets = "js"

@@ -100,6 +100,93 @@ extern "js" fn nodehttp_server_close_async(
   #| })
 
 ///|
+/// Set a response HTTP header without returning raw `Any`.
+/// Docs: https://nodejs.org/api/http.html#responsesetheadername-value
+pub fn ServerResponse::set_header_unit(
+  self : ServerResponse,
+  name : String,
+  value : String,
+) -> Unit raise @JsRuntime.JsError {
+  ignore(self.set_header(name, value))
+}
+
+///|
+/// Subscribe to `"close"` on this `ServerResponse` (ideal for SSE client cleanup).
+/// Docs: https://nodejs.org/api/http.html#event-close_2
+pub fn ServerResponse::on_close(
+  self : ServerResponse,
+  handler : () -> Unit,
+) -> @JsRuntime.Subscription {
+  let listener = @JsRuntime.from_fn0(handler)
+  let raw = self.as_any()
+  ignore(raw.call("on", [@JsRuntime.any("close"), listener]))
+  let active : Ref[Bool] = { val: true }
+  @JsRuntime.Subscription::new(
+    fn() {
+      active.val = false
+      ignore(raw.call("off", [@JsRuntime.any("close"), listener]))
+    },
+    is_active=fn() { active.val },
+  )
+}
+
+///|
+/// Subscribe to `"close"` on this `IncomingMessage`.
+/// Docs: https://nodejs.org/api/http.html#event-close
+pub fn IncomingMessage::on_close(
+  self : IncomingMessage,
+  handler : () -> Unit,
+) -> @JsRuntime.Subscription {
+  let listener = @JsRuntime.from_fn0(handler)
+  let raw = self.as_any()
+  ignore(raw.call("on", [@JsRuntime.any("close"), listener]))
+  let active : Ref[Bool] = { val: true }
+  @JsRuntime.Subscription::new(
+    fn() {
+      active.val = false
+      ignore(raw.call("off", [@JsRuntime.any("close"), listener]))
+    },
+    is_active=fn() { active.val },
+  )
+}
+
+///|
+extern "js" fn nodehttp_server_on_upgrade(
+  srv : Server,
+  handler : (IncomingMessage, @NodeNet.Socket, Bytes) -> Unit,
+) -> @JsRuntime.Any =
+  #| (srv, handler) => {
+  #|   const fn_ = (req, socket, head) => {
+  #|     const bytes = head instanceof Uint8Array
+  #|       ? new Uint8Array(head.buffer, head.byteOffset, head.byteLength)
+  #|       : new Uint8Array(0);
+  #|     handler(req, socket, bytes);
+  #|   };
+  #|   srv.on("upgrade", fn_);
+  #|   return fn_;
+  #| }
+
+///|
+/// Subscribe to HTTP `"upgrade"` events (e.g. RFC 6455 WebSocket handshakes)
+/// with a strongly-typed `(IncomingMessage, NodeNet.Socket, head: Bytes) -> Unit` handler.
+/// Docs: https://nodejs.org/api/http.html#event-upgrade
+pub fn Server::on_upgrade(
+  self : Server,
+  handler : (IncomingMessage, @NodeNet.Socket, Bytes) -> Unit,
+) -> @JsRuntime.Subscription {
+  let listener = nodehttp_server_on_upgrade(self, handler)
+  let raw = self.as_any()
+  let active : Ref[Bool] = { val: true }
+  @JsRuntime.Subscription::new(
+    fn() {
+      active.val = false
+      ignore(raw.call("off", [@JsRuntime.any("upgrade"), listener]))
+    },
+    is_active=fn() { active.val },
+  )
+}
+
+///|
 /// Close this `http.Server` and await completion of its close callback.
 /// Docs: https://nodejs.org/api/http.html#serverclosecallback
 pub async fn Server::close_async(self : Server) -> Unit raise @JsRuntime.JsError {

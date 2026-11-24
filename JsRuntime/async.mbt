@@ -32,17 +32,13 @@ fn report_uncaught(e : JsError) -> Unit {
 /// Suspend the current task for `ms` milliseconds (a host timer). A
 /// cancelled task resumes early.
 pub async fn sleep_ms(ms : Int) -> Unit noraise {
-  @async.sleep(ms) catch {
-    _ => ()
-  }
+  @async.sleep(ms)
 }
 
 ///|
 /// Let other ready tasks run before continuing.
 pub async fn yield_now() -> Unit noraise {
-  @async.pause() catch {
-    _ => ()
-  }
+  @async.pause()
 }
 
 ///|
@@ -220,13 +216,13 @@ pub fn AsyncScope::spawn_bg(
 ///|
 pub fn AsyncScope::add_defer(
   self : AsyncScope,
-  f : async () -> Unit,
+  f : async () -> Unit nocancel,
 ) -> Unit {
   self.inner.add_defer(f)
 }
 
 ///|
-pub fn AsyncScope::return_immediately(self : AsyncScope) -> Unit raise {
+pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit {
   self.inner.return_immediately(())
 }
 

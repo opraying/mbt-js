@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/async",
   "moonbitlang/core/env",
   "opraying/js/JsRuntime",
   "opraying/js/Canvas",

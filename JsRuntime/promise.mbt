@@ -113,12 +113,7 @@ fn[T] unwrap_settled(r : Any) -> T raise JsError {
 pub fn JsError::from_error(err : Error) -> JsError {
   match err {
     Thrown(..) as e => e
-    e =>
-      if @async.is_cancellation_error(e) {
-        JsError::new("AbortError", "the MoonBit task was cancelled")
-      } else {
-        JsError::new("Error", e.to_string())
-      }
+    e => JsError::new("Error", e.to_string())
   }
 }
 

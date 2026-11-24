@@ -11,7 +11,7 @@ extern "js" fn ffi_iter_step(iterator : Any) -> Any =
 /// `iter()` on setlike / `iterable<V>` interfaces.
 pub fn[T] iter_of(iterable : Any) -> Iter[T] {
   let it = ffi_iterator(iterable)
-  Iter::new(fn() {
+  Iter(fn() {
     let r = ffi_iter_step(it)
     if is_undefined(r) {
       None

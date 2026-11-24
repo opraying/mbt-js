@@ -6,7 +6,7 @@
 
 name = "opraying/js"
 
-version = "0.1.2"
+version = "0.1.3"
 
 repository = "https://github.com/opraying/mbt-js"
 
@@ -23,5 +23,5 @@ supported_targets = "js"
 description = "JavaScript host bindings for MoonBit (ECMAScript + Minimum Common Web API)"
 
 import {
-  "moonbitlang/async@0.20.5",
+  "moonbitlang/async@0.22.10",
 }

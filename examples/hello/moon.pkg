@@ -1,7 +1,6 @@
 import {
   "opraying/js/JsRuntime",
   "opraying/js/Fetch",
-  "moonbitlang/async",
 }
 
 pkgtype(kind: "executable")

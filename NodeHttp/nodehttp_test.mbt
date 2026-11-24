@@ -163,7 +163,7 @@ async test "http loopback POST read_body_bytes and write_bytes/end_bytes" {
   let resp = @Fetch.fetch(
     "http://127.0.0.1:\{port}/echo",
     method_="POST",
-    body=@JsRuntime.bytes_to_uint8_array(b"payload"),
+    body=@Fetch.BodyInit::Bytes(b"payload"),
   )
   assert_eq(resp.headers().get("x-echo"), Some("yes"))
   assert_eq(resp.bytes(), b"pre:payload")

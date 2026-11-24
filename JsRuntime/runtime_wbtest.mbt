@@ -234,3 +234,104 @@ test "Bytes <-> Uint8Array / ArrayBuffer conversions do not alias Bytes" {
   assert_eq(from_fa[0].to_int(), 122)
 }
 
+///|
+extern "js" fn wb_is_strict_bigint_eq(v : Any, expected_str : String) -> Bool =
+  #| (v, s) => typeof v === "bigint" && v === BigInt(s)
+
+///|
+extern "js" fn wb_is_strict_number_eq(v : Any, expected : Double) -> Bool =
+  #| (v, n) => typeof v === "number" && v === n
+
+///|
+extern "js" fn wb_nan() -> Any =
+  #| () => NaN
+
+///|
+extern "js" fn wb_inf() -> Any =
+  #| () => Infinity
+
+///|
+extern "js" fn wb_proto_polluted_check() -> Bool =
+  #| () => Object.prototype.polluted !== undefined
+
+///|
+test "from_entries accepts ArrayView slice and guards __proto__" {
+  let pairs : Array[(String, Any)] = [
+    ("skip", any(0)),
+    ("a", any(1)),
+    ("__proto__", from_entries([("polluted", any(true))])),
+    ("b", any("ok")),
+  ]
+  let obj = from_entries(pairs[1:])
+  assert_false(object_has_own(obj, "skip"))
+  assert_true(object_has_own(obj, "a"))
+  assert_true(object_has_own(obj, "__proto__"))
+  assert_eq((obj.get_prop("a").cast() : Int), 1)
+  assert_eq((obj.get_prop("b").cast() : String), "ok")
+  assert_eq((obj.get_prop("__proto__").get_prop("polluted").cast() : Bool), true)
+  assert_false(wb_proto_polluted_check())
+
+  let obj2 = new_object()
+  set_prop_safe(obj2, "__proto__", any(99))
+  assert_true(object_has_own(obj2, "__proto__"))
+  assert_eq((obj2.get_prop("__proto__").cast() : Int), 99)
+
+  let obj3 = new_object()
+  obj3.set_prop("__proto__", from_entries([("polluted", any(true))]))
+  assert_true(object_has_own(obj3, "__proto__"))
+  assert_false(wb_proto_polluted_check())
+}
+
+///|
+test "from_option_undef maps None to undefined for sentinel and boxed options" {
+  let b_none : Bool? = None
+  let b_some : Bool? = Some(false)
+  assert_true(is_undefined(from_option_undef(b_none)))
+  assert_eq((from_option_undef(b_some).cast() : Bool), false)
+
+  let d_none : Double? = None
+  let d_some : Double? = Some(2.5)
+  assert_true(is_undefined(from_option_undef(d_none)))
+  assert_eq((from_option_undef(d_some).cast() : Double), 2.5)
+
+  let a_none : Any? = None
+  let a_some : Any? = Some(any("v"))
+  assert_true(is_undefined(from_option_undef(a_none)))
+  assert_eq((from_option_undef(a_some).cast() : String), "v")
+}
+
+///|
+test "ABI normalizers i64_to_js, u32_to_js, to_int32, to_u32, to_bool, num_to_i64_trunc" {
+  assert_true(wb_is_strict_bigint_eq(i64_to_js(0L), "0"))
+  assert_true(wb_is_strict_bigint_eq(i64_to_js(-1L), "-1"))
+  assert_true(wb_is_strict_bigint_eq(i64_to_js(9223372036854775807L), "9223372036854775807"))
+  assert_true(wb_is_strict_bigint_eq(i64_to_js(-9223372036854775808L), "-9223372036854775808"))
+
+  assert_true(wb_is_strict_number_eq(u32_to_js(0U), 0.0))
+  assert_true(wb_is_strict_number_eq(u32_to_js(2147483648U), 2147483648.0))
+  assert_true(wb_is_strict_number_eq(u32_to_js(4294967295U), 4294967295.0))
+
+  assert_eq(to_int32(any(1.9)), 1)
+  assert_eq(to_int32(any(-1.9)), -1)
+  assert_eq(to_int32(any(4294967295.0)), -1)
+  assert_eq(to_u32(any(4294967295.0)), 4294967295U)
+  assert_eq(to_u32(any(-1.0)), 4294967295U)
+  assert_eq(to_u32(any(2147483648.0)), 2147483648U)
+
+  assert_false(to_bool(any(0)))
+  assert_false(to_bool(any("")))
+  assert_false(to_bool(null()))
+  assert_false(to_bool(undefined()))
+  assert_true(to_bool(any(1)))
+  assert_true(to_bool(any("x")))
+
+  assert_eq(num_to_i64_trunc(any(1700000000123.9)), 1700000000123L)
+  assert_eq(num_to_i64_trunc(any(-42.9)), -42L)
+  assert_eq(num_to_i64_trunc(any(-1.0)), -1L)
+  assert_eq(num_to_i64_trunc(i64_to_js(-9223372036854775808L)), -9223372036854775808L)
+  assert_eq(num_to_i64_trunc(i64_to_js(9223372036854775807L)), 9223372036854775807L)
+  assert_eq(num_to_i64_trunc(wb_nan()), 0L)
+  assert_eq(num_to_i64_trunc(wb_inf()), 0L)
+  assert_eq(num_to_i64_trunc(undefined()), 0L)
+}
+

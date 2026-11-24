@@ -12,6 +12,7 @@ Spec: [documentation](https://drafts.fxtf.org/geometry/).
 - `DOMRect`
 - `DOMPoint`
 - `DOMMatrix`
+- `DOMRectList`
 - `DOMRectReadOnly`
 - `DOMPointReadOnly`
 - `DOMMatrixReadOnly`

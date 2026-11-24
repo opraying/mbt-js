@@ -33,12 +33,38 @@ pub extern "js" fn object_has_own(obj : Any, key : String) -> Bool =
   #| (obj, key) => Object.hasOwn(obj, key)
 
 ///|
-extern "js" fn ffi_from_entries(entries : FixedArray[(String, Any)]) -> Any =
-  #| (entries) => Object.fromEntries(entries.map(e => [e._0, e._1]))
+/// Set an own enumerable property on `obj`, guarding `"__proto__"` via
+/// `Object.defineProperty` so prototype pollution cannot occur.
+/// No-op when `obj` is `null` or `undefined`.
+pub extern "js" fn set_prop_safe(
+  obj : Any,
+  key : String,
+  value : Any,
+) -> Unit =
+  #| (obj, key, value) => {
+  #|   if (obj == null) return;
+  #|   if (key === "__proto__") {
+  #|     Object.defineProperty(obj, key, { value, writable: true, enumerable: true, configurable: true });
+  #|   } else {
+  #|     obj[key] = value;
+  #|   }
+  #| }
 
 ///|
-pub fn from_entries(entries : Array[(String, Any)]) -> Any {
-  ffi_from_entries(FixedArray::from_array(entries[:]))
+/// Method alias for `set_prop_safe`.
+pub fn Any::set_prop_safe(self : Any, key : String, value : Any) -> Unit {
+  set_prop_safe(self, key, value)
+}
+
+///|
+/// Build a plain JS object from `(key, value)` pairs without intermediate
+/// tuple-array copies and guarding `"__proto__"` via `set_prop_safe`.
+pub fn from_entries(entries : ArrayView[(String, Any)]) -> Any {
+  let obj = new_object()
+  for pair in entries {
+    set_prop_safe(obj, pair.0, pair.1)
+  }
+  obj
 }
 
 ///|
@@ -112,17 +138,15 @@ pub extern "js" fn Any::get_prop(self : Any, key : String) -> Any =
   #| (self, key) => (self == null ? undefined : self[key])
 
 ///|
-/// Safe property write (no-op when `self` is `null` or `undefined`).
-pub extern "js" fn Any::set_prop(
+/// Safe property write (no-op when `self` is `null` or `undefined`; guards
+/// `"__proto__"` via `Object.defineProperty`).
+pub fn Any::set_prop(
   self : Any,
   key : String,
   value : Any,
-) -> Unit =
-  #| (self, key, value) => {
-  #|   if (self != null) {
-  #|     self[key] = value;
-  #|   }
-  #| }
+) -> Unit {
+  set_prop_safe(self, key, value)
+}
 
 ///|
 /// Property existence check (`key in self`), returning `false` for primitives

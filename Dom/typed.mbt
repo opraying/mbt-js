@@ -83,50 +83,71 @@ fn read_number_prop(obj : @JsRuntime.Any, key : String) -> Double? {
 }
 
 ///|
-extern "js" fn ffi_drop_coords(el : Element, ev : @JsRuntime.Any) -> FixedArray[Double] =
-  #| (el, ev) => {
-  #|   const num = (o, k) => { const v = o == null ? undefined : o[k]; return typeof v === "number" && v === v ? v : undefined; };
-  #|   const cx = num(ev, "clientX");
-  #|   const cy = num(ev, "clientY");
-  #|   if (cx !== undefined && cy !== undefined) {
-  #|     if (el != null && typeof el === "object" && typeof el.getBoundingClientRect === "function") {
-  #|       try {
-  #|         const r = el.getBoundingClientRect();
-  #|         if (r != null && typeof r === "object") {
-  #|           return [cx - (num(r, "left") ?? num(r, "x") ?? 0), cy - (num(r, "top") ?? num(r, "y") ?? 0)];
-  #|         }
-  #|       } catch (_) {}
-  #|     }
-  #|     return [cx, cy];
-  #|   }
-  #|   return [num(ev, "offsetX") ?? 0, num(ev, "offsetY") ?? 0];
-  #| }
-
-///|
 fn read_drop_coords(el : Element, raw_ev : @JsRuntime.Any) -> (Double, Double) {
-  let xy = ffi_drop_coords(el, raw_ev)
-  (xy[0], xy[1])
+  if read_number_prop(raw_ev, "clientX") is Some(cx) &&
+    read_number_prop(raw_ev, "clientY") is Some(cy) {
+    let raw_el = el.as_any()
+    if @JsRuntime.is_object(raw_el) &&
+      @JsRuntime.js_typeof(raw_el.get_prop("getBoundingClientRect")) ==
+      "function" {
+      let rect = el.get_bounding_client_rect().as_any() catch {
+        _ => @JsRuntime.undefined()
+      }
+      if @JsRuntime.is_object(rect) {
+        let left = match read_number_prop(rect, "left") {
+          Some(v) => v
+          None => read_number_prop(rect, "x").unwrap_or(0.0)
+        }
+        let top = match read_number_prop(rect, "top") {
+          Some(v) => v
+          None => read_number_prop(rect, "y").unwrap_or(0.0)
+        }
+        return (cx - left, cy - top)
+      }
+    }
+    return (cx, cy)
+  }
+  (
+    read_number_prop(raw_ev, "offsetX").unwrap_or(0.0),
+    read_number_prop(raw_ev, "offsetY").unwrap_or(0.0),
+  )
 }
 
 ///|
-extern "js" fn ffi_set_style_prop(
+fn set_style_prop(
   el : Element,
   name : String,
   value : String,
   remove_empty : Bool,
-) -> Unit =
-  #| (el, name, value, removeEmpty) => {
-  #|   if (el == null || typeof el !== "object") return;
-  #|   const style = el.style;
-  #|   if (style == null || typeof style !== "object") return;
-  #|   try {
-  #|     if (removeEmpty && value === "" && typeof style.removeProperty === "function") {
-  #|       style.removeProperty(name);
-  #|     } else if (typeof style.setProperty === "function") {
-  #|       style.setProperty(name, value);
-  #|     }
-  #|   } catch (_) {}
-  #| }
+) -> Unit {
+  let raw_el = el.as_any()
+  if !@JsRuntime.is_object(raw_el) {
+    return
+  }
+  let style = raw_el.get_prop("style")
+  if !@JsRuntime.is_object(style) {
+    return
+  }
+  if remove_empty &&
+    value == "" &&
+    @JsRuntime.js_typeof(style.get_prop("removeProperty")) == "function" {
+    ignore(
+      @JsRuntime.try_sync(fn() {
+        style.call("removeProperty", [@JsRuntime.any(name)])
+      }) catch {
+        _ => @JsRuntime.undefined()
+      },
+    )
+  } else if @JsRuntime.js_typeof(style.get_prop("setProperty")) == "function" {
+    ignore(
+      @JsRuntime.try_sync(fn() {
+        style.call("setProperty", [@JsRuntime.any(name), @JsRuntime.any(value)])
+      }) catch {
+        _ => @JsRuntime.undefined()
+      },
+    )
+  }
+}
 
 ///|
 /// Set an inline CSS style property on this `Element` (`el.style.setProperty`),
@@ -138,26 +159,15 @@ pub fn Element::set_style_property(
   name : String,
   value : String,
 ) -> Unit {
-  ffi_set_style_prop(self, name, value, true)
+  set_style_prop(self, name, value, true)
 }
 
 ///|
 /// Set the inline CSS `cursor` style property (`style.setProperty("cursor", cursor)`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/CSS/cursor
 pub fn Element::set_cursor(self : Element, cursor : String) -> Unit {
-  ffi_set_style_prop(self, "cursor", cursor, false)
+  set_style_prop(self, "cursor", cursor, false)
 }
-
-///|
-extern "js" fn ffi_bounding_rect_xywh(el : Element) -> FixedArray[Double] =
-  #| (el) => {
-  #|   if (el == null || typeof el !== "object" || typeof el.getBoundingClientRect !== "function") return [0, 0, 0, 0];
-  #|   let r;
-  #|   try { r = el.getBoundingClientRect(); } catch (_) { return [0, 0, 0, 0]; }
-  #|   if (r == null || typeof r !== "object") return [0, 0, 0, 0];
-  #|   const num = (k) => { const v = r[k]; return typeof v === "number" && v === v ? v : undefined; };
-  #|   return [num("x") ?? num("left") ?? 0, num("y") ?? num("top") ?? 0, num("width") ?? 0, num("height") ?? 0];
-  #| }
 
 ///|
 /// Return `(x, y, width, height)` from `getBoundingClientRect()`, defaulting to
@@ -166,8 +176,29 @@ extern "js" fn ffi_bounding_rect_xywh(el : Element) -> FixedArray[Double] =
 pub fn Element::bounding_rect_xywh(
   self : Element,
 ) -> (Double, Double, Double, Double) {
-  let r = ffi_bounding_rect_xywh(self)
-  (r[0], r[1], r[2], r[3])
+  let raw_el = self.as_any()
+  if !@JsRuntime.is_object(raw_el) ||
+    @JsRuntime.js_typeof(raw_el.get_prop("getBoundingClientRect")) !=
+    "function" {
+    return (0.0, 0.0, 0.0, 0.0)
+  }
+  let rect = self.get_bounding_client_rect().as_any() catch {
+    _ => return (0.0, 0.0, 0.0, 0.0)
+  }
+  if !@JsRuntime.is_object(rect) {
+    return (0.0, 0.0, 0.0, 0.0)
+  }
+  let x = match read_number_prop(rect, "x") {
+    Some(v) => v
+    None => read_number_prop(rect, "left").unwrap_or(0.0)
+  }
+  let y = match read_number_prop(rect, "y") {
+    Some(v) => v
+    None => read_number_prop(rect, "top").unwrap_or(0.0)
+  }
+  let w = read_number_prop(rect, "width").unwrap_or(0.0)
+  let h = read_number_prop(rect, "height").unwrap_or(0.0)
+  (x, y, w, h)
 }
 
 ///|
@@ -186,35 +217,40 @@ pub fn Element::scroll_by_xy(
 }
 
 ///|
-extern "js" fn ffi_safe_prevent_default(ev : @Event.Event) -> Unit =
-  #| (ev) => { try { if (ev != null && typeof ev.preventDefault === "function") ev.preventDefault(); } catch (_) {} }
-
-///|
 fn safe_prevent_default(ev : @Event.Event) -> Unit {
-  ffi_safe_prevent_default(ev)
+  let raw = ev.as_any()
+  if @JsRuntime.is_object(raw) &&
+    @JsRuntime.js_typeof(raw.get_prop("preventDefault")) == "function" {
+    ev.prevent_default() catch {
+      _ => ()
+    }
+  }
 }
 
 ///|
-extern "js" fn ffi_read_drop_files(raw_ev : @JsRuntime.Any) -> FixedArray[@Blob.File] =
-  #| (ev) => {
-  #|   const out = [];
-  #|   const fl = ev?.dataTransfer?.files;
-  #|   if (fl != null && typeof fl === "object") {
-  #|     const len = typeof fl.length === "number" && fl.length === fl.length ? (fl.length | 0) : 0;
-  #|     for (let i = 0; i < len; i++) {
-  #|       let f = fl[i];
-  #|       if ((f == null || typeof f !== "object") && typeof fl.item === "function") {
-  #|         try { f = fl.item(i); } catch (_) { f = undefined; }
-  #|       }
-  #|       if (f != null && typeof f === "object") out.push(f);
-  #|     }
-  #|   }
-  #|   return out;
-  #| }
-
-///|
 fn read_drop_files(raw_ev : @JsRuntime.Any) -> Array[@Blob.File] {
-  Array::from_fixed_array(ffi_read_drop_files(raw_ev))
+  let out : Array[@Blob.File] = []
+  let fl = raw_ev.get_prop("dataTransfer").get_prop("files")
+  if !@JsRuntime.is_object(fl) {
+    return out
+  }
+  let len = match read_number_prop(fl, "length") {
+    Some(d) => if d > 0.0 { d.to_int() } else { 0 }
+    None => 0
+  }
+  let has_item = @JsRuntime.js_typeof(fl.get_prop("item")) == "function"
+  for i in 0..<len {
+    let mut f = fl.get_index(i)
+    if !@JsRuntime.is_object(f) && has_item {
+      f = @JsRuntime.try_sync(fn() { fl.call("item", [@JsRuntime.any(i)]) }) catch {
+        _ => @JsRuntime.undefined()
+      }
+    }
+    if @JsRuntime.is_object(f) {
+      out.push(@JsRuntime.from_any(f))
+    }
+  }
+  out
 }
 
 ///|

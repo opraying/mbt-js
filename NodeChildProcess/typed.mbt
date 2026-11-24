@@ -1,24 +1,28 @@
 ///|
-/// Spawn a child process with explicit `args : Array[String]` and optional
-/// `cwd` / `env`.
+/// Spawn a child process with explicit `args : ArrayView[String]` and optional
+/// `cwd` / `env` (`ArrayView[(String, String)]`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/child_process.html
 pub fn spawn_args(
   command : String,
-  args : Array[String],
+  args : ArrayView[String],
   cwd? : String,
-  env? : @JsRuntime.Any,
+  env? : ArrayView[(String, String)],
 ) -> ChildProcess raise @JsRuntime.JsError {
   let opts = @JsRuntime.new_object()
   if cwd is Some(dir) {
     opts["cwd"] = @JsRuntime.any(dir)
   }
-  if env is Some(e) {
-    opts["env"] = e
+  if env is Some(pairs) {
+    let env_obj = @JsRuntime.new_object()
+    for kv in pairs {
+      env_obj.set_prop_safe(kv.0, @JsRuntime.any(kv.1))
+    }
+    opts["env"] = env_obj
   }
   spawn(
     command,
-    args=@JsRuntime.any(FixedArray::from_array(args[:])),
+    args=@JsRuntime.any(FixedArray::from_array(args)),
     options=opts,
   )
 }

@@ -56,7 +56,7 @@ pub fn CanvasRenderingContext2D::set_fill_pattern(
 pub fn OffscreenCanvas::get_context_2d(
   self : OffscreenCanvas,
 ) -> OffscreenCanvasRenderingContext2D? raise @JsRuntime.JsError {
-  match self.get_context("2d") {
+  match self.get_context(OffscreenRenderingContextId::V2d) {
     Some(ctx) => OffscreenCanvasRenderingContext2D::cast(ctx)
     None => None
   }
@@ -739,7 +739,7 @@ pub fn DrawBatch::set_miter_limit(self : DrawBatch, limit : Double) -> Unit {
 ///|
 pub fn DrawBatch::set_line_dash(
   self : DrawBatch,
-  segments : Array[Double],
+  segments : ArrayView[Double],
 ) -> Unit {
   self.ops.push(OP_SET_LINE_DASH)
   self.nums.push(segments.length().to_double())
@@ -1071,7 +1071,7 @@ priv trait Draw2DTarget {
   put_line_cap(Self, String) -> Unit
   put_line_join(Self, String) -> Unit
   put_miter_limit(Self, Double) -> Unit
-  put_line_dash(Self, Array[Double]) -> Unit raise @JsRuntime.JsError
+  put_line_dash(Self, ArrayView[Double]) -> Unit raise @JsRuntime.JsError
   put_line_dash_offset(Self, Double) -> Unit
   put_shadow_color(Self, String) -> Unit
   put_shadow_blur(Self, Double) -> Unit
@@ -1183,12 +1183,16 @@ impl Draw2DTarget for CanvasRenderingContext2D with put_line_width(self, w) {
 
 ///|
 impl Draw2DTarget for CanvasRenderingContext2D with put_line_cap(self, c) {
-  self.set_line_cap(c)
+  if CanvasLineCap::from_string(c) is Some(cap) {
+    self.set_line_cap(cap)
+  }
 }
 
 ///|
 impl Draw2DTarget for CanvasRenderingContext2D with put_line_join(self, j) {
-  self.set_line_join(j)
+  if CanvasLineJoin::from_string(j) is Some(join) {
+    self.set_line_join(join)
+  }
 }
 
 ///|
@@ -1236,12 +1240,16 @@ impl Draw2DTarget for CanvasRenderingContext2D with put_font(self, f) {
 
 ///|
 impl Draw2DTarget for CanvasRenderingContext2D with put_text_align(self, a) {
-  self.set_text_align(a)
+  if CanvasTextAlign::from_string(a) is Some(align) {
+    self.set_text_align(align)
+  }
 }
 
 ///|
 impl Draw2DTarget for CanvasRenderingContext2D with put_text_baseline(self, b) {
-  self.set_text_baseline(b)
+  if CanvasTextBaseline::from_string(b) is Some(base) {
+    self.set_text_baseline(base)
+  }
 }
 
 ///|
@@ -1368,7 +1376,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with round_rect_seg(
 
 ///|
 impl Draw2DTarget for CanvasRenderingContext2D with fill_path(self, fill_rule?) {
-  self.fill(fill_rule?)
+  self.fill(fill_rule?=fill_rule.bind(CanvasFillRule::from_string))
 }
 
 ///|
@@ -1378,7 +1386,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with stroke_path(self) {
 
 ///|
 impl Draw2DTarget for CanvasRenderingContext2D with clip_path(self, fill_rule?) {
-  self.clip(fill_rule?)
+  self.clip(fill_rule?=fill_rule.bind(CanvasFillRule::from_string))
 }
 
 ///|
@@ -1508,7 +1516,9 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_cap(
   self,
   c,
 ) {
-  self.set_line_cap(c)
+  if CanvasLineCap::from_string(c) is Some(cap) {
+    self.set_line_cap(cap)
+  }
 }
 
 ///|
@@ -1516,7 +1526,9 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_join(
   self,
   j,
 ) {
-  self.set_line_join(j)
+  if CanvasLineJoin::from_string(j) is Some(join) {
+    self.set_line_join(join)
+  }
 }
 
 ///|
@@ -1585,7 +1597,9 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_text_align(
   self,
   a,
 ) {
-  self.set_text_align(a)
+  if CanvasTextAlign::from_string(a) is Some(align) {
+    self.set_text_align(align)
+  }
 }
 
 ///|
@@ -1593,7 +1607,9 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_text_baseline(
   self,
   b,
 ) {
-  self.set_text_baseline(b)
+  if CanvasTextBaseline::from_string(b) is Some(base) {
+    self.set_text_baseline(base)
+  }
 }
 
 ///|
@@ -1737,7 +1753,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_path(
   self,
   fill_rule?,
 ) {
-  self.fill(fill_rule?)
+  self.fill(fill_rule?=fill_rule.bind(CanvasFillRule::from_string))
 }
 
 ///|
@@ -1750,7 +1766,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with clip_path(
   self,
   fill_rule?,
 ) {
-  self.clip(fill_rule?)
+  self.clip(fill_rule?=fill_rule.bind(CanvasFillRule::from_string))
 }
 
 ///|

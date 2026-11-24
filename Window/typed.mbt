@@ -86,34 +86,13 @@ pub fn Window::from_iframe(iframe : @Html.HTMLIFrameElement) -> Window? {
 }
 
 ///|
-extern "js" fn ffi_create_hidden_realm(doc : @Dom.Document) -> FixedArray[@JsRuntime.Any] =
-  #| (doc) => {
-  #|   const invalid = (msg) => { const e = new Error(msg); e.name = "InvalidStateError"; throw e; };
-  #|   const el = doc.createElement("iframe");
-  #|   const IFrame = globalThis.HTMLIFrameElement;
-  #|   if (typeof IFrame !== "function" || !(el instanceof IFrame)) {
-  #|     invalid("createElement(\"iframe\") did not produce an HTMLIFrameElement");
-  #|   }
-  #|   el.src = "about:blank";
-  #|   if (el.style != null && typeof el.style === "object") {
-  #|     el.style.cssText = "display:none !important;width:0;height:0;border:0;position:absolute";
-  #|   }
-  #|   el.setAttribute("aria-hidden", "true");
-  #|   el.tabIndex = -1;
-  #|   const parent = (doc.body != null && typeof doc.body === "object") ? doc.body : doc.documentElement;
-  #|   if (parent == null) invalid("Document has neither body nor documentElement");
-  #|   parent.appendChild(el);
-  #|   const cw = el.contentWindow;
-  #|   if (cw == null || typeof cw !== "object" || typeof cw.document !== "object" || cw.document === null || typeof cw.eval !== "function") {
-  #|     try { el.remove(); } catch (_) {}
-  #|     invalid("Failed to obtain contentWindow from hidden iframe realm");
-  #|   }
-  #|   return [cw, el];
-  #| }
-
-///|
-extern "js" fn ffi_safe_remove(el : @JsRuntime.Any) -> Unit =
-  #| (el) => { try { el.remove(); } catch (_) {} }
+fn safe_remove_el(el : @JsRuntime.Any) -> Unit {
+  ignore(
+    @JsRuntime.try_sync(fn() { el.call("remove", []) }) catch {
+      _ => @JsRuntime.undefined()
+    },
+  )
+}
 
 ///|
 /// Create a hidden `about:blank` iframe appended to `doc` (defaults to
@@ -127,13 +106,51 @@ pub fn create_hidden_realm(
     Some(d) => d
     None => document()
   }
-  let pair = @JsRuntime.try_sync(fn() {
-    @JsRuntime.as_any(ffi_create_hidden_realm(target_doc))
-  })
-  let realm_win : Window = @JsRuntime.from_any(pair.get_index(0))
-  let iframe_any = pair.get_index(1)
-  let iframe : @Html.HTMLIFrameElement = @JsRuntime.from_any(iframe_any)
-  let sub = @JsRuntime.Subscription::new(fn() { ffi_safe_remove(iframe_any) })
+  let el = target_doc.create_element("iframe")
+  let iframe = match @Html.HTMLIFrameElement::cast(el) {
+    Some(f) => f
+    None =>
+      raise @JsRuntime.JsError::new(
+        "InvalidStateError",
+        "createElement(\"iframe\") did not produce an HTMLIFrameElement",
+      )
+  }
+  let raw_el = el.as_any()
+  raw_el.set_prop_safe("src", @JsRuntime.any("about:blank"))
+  let style = raw_el.get_prop("style")
+  if @JsRuntime.is_object(style) {
+    style.set_prop_safe(
+      "cssText",
+      @JsRuntime.any(
+        "display:none !important;width:0;height:0;border:0;position:absolute",
+      ),
+    )
+  }
+  el.set_attribute("aria-hidden", "true")
+  raw_el.set_prop_safe("tabIndex", @JsRuntime.any(-1))
+  let parent = match target_doc.body() {
+    Some(b) => b
+    None =>
+      match target_doc.document_element() {
+        Some(de) => de.as_any()
+        None =>
+          raise @JsRuntime.JsError::new(
+            "InvalidStateError",
+            "Document has neither body nor documentElement",
+          )
+      }
+  }
+  ignore(@JsRuntime.try_sync(fn() { parent.call("appendChild", [raw_el]) }))
+  let cw_opt = raw_el.get_prop("contentWindow")
+  if !@JsRuntime.is_window_like(cw_opt) {
+    safe_remove_el(raw_el)
+    raise @JsRuntime.JsError::new(
+      "InvalidStateError",
+      "Failed to obtain contentWindow from hidden iframe realm",
+    )
+  }
+  let realm_win : Window = @JsRuntime.from_any(cw_opt)
+  let sub = @JsRuntime.Subscription::new(fn() { safe_remove_el(raw_el) })
   (realm_win, iframe, sub)
 }
 
@@ -355,18 +372,6 @@ pub fn on_animation_frame(
 }
 
 ///|
-extern "js" fn ffi_win_on_raf(
-  win : Window,
-  cb : @JsRuntime.Any,
-) -> @JsRuntime.Any =
-  #| (win, cb) => {
-  #|   if (win == null || typeof win !== "object" || typeof win.requestAnimationFrame !== "function") return null;
-  #|   let id;
-  #|   try { id = win.requestAnimationFrame(cb); } catch (_) { return null; }
-  #|   return () => { try { win.cancelAnimationFrame?.(id); } catch (_) {} };
-  #| }
-
-///|
 /// Schedule `handler(timestamp_ms)` on the next animation frame of this `Window`
 /// (binds `self.requestAnimationFrame` / `self.cancelAnimationFrame` so it
 /// works inside hidden `iframe` `VirtualClock` realms too).
@@ -374,6 +379,12 @@ pub fn Window::on_animation_frame(
   self : Window,
   handler : (Double) -> Unit,
 ) -> @JsRuntime.Subscription {
+  let raw_win = self.as_any()
+  if !@JsRuntime.is_object(raw_win) ||
+    @JsRuntime.js_typeof(raw_win.get_prop("requestAnimationFrame")) !=
+    "function" {
+    return @JsRuntime.Subscription::empty()
+  }
   let alive : Ref[Bool] = { val: true }
   let cb = @JsRuntime.from_fn1(fn(ts : Double) {
     if alive.val {
@@ -381,15 +392,25 @@ pub fn Window::on_animation_frame(
       handler(ts)
     }
   })
-  let cancel = ffi_win_on_raf(self, cb)
-  if @JsRuntime.is_nullish(cancel) {
-    return @JsRuntime.Subscription::empty()
+  let id = @JsRuntime.try_sync(fn() {
+    raw_win.call("requestAnimationFrame", [cb])
+  }) catch {
+    _ => return @JsRuntime.Subscription::empty()
   }
   @JsRuntime.Subscription::new(
     fn() {
       if alive.val {
         alive.val = false
-        ignore(cancel.invoke([]))
+        if @JsRuntime.js_typeof(raw_win.get_prop("cancelAnimationFrame")) ==
+          "function" {
+          ignore(
+            @JsRuntime.try_sync(fn() {
+              raw_win.call("cancelAnimationFrame", [id])
+            }) catch {
+              _ => @JsRuntime.undefined()
+            },
+          )
+        }
       }
     },
     is_active=fn() { alive.val },

@@ -212,7 +212,14 @@ fn generate_one(
       Ok(ts) => ts.contains("@JsRuntime")
       Err(_) => false
     }))
-  let moon_pkg_txt = emit_moon_pkg(mod_name, res.name, imports, uses_runtime) + extra_tests
+  let uses_debug = mbt_src.contains("@debug.Debug") ||
+    mbt_src.contains("#derive(Eq, Debug)") ||
+    (file_exists(typed_path) &&
+    (match read_utf8_file(typed_path) {
+      Ok(ts) => ts.contains("@debug.Debug") || ts.contains("Debug)")
+      Err(_) => false
+    }))
+  let moon_pkg_txt = emit_moon_pkg(mod_name, res.name, imports, uses_runtime, uses_debug~) + extra_tests
   ignore(write_if_changed(pkg_file, moon_pkg_txt))
   write_package_readme(cfg, type_names(res))
   write_stamp(res.name, stamp)

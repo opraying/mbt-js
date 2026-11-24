@@ -43,7 +43,7 @@ async test "MessagePort on_message and transfer" {
   let port2 = channel.port2()
   let bag = @JsRuntime.Promise::with_resolvers()
   let sub_msg = port1.on_message(fn(ev) {
-    ignore(bag["resolve"].invoke([ev["data"]]))
+    ignore(bag["resolve"].invoke([ev.data()]))
   })
   let sub_err = port1.on_error(fn(_ev) { () })
   port2.post_message_with_options(@JsRuntime.any("ping"), transfer=[])

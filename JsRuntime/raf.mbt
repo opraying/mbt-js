@@ -24,7 +24,7 @@ fn require_animation_frame() -> Unit raise JsError {
 
 ///|
 extern "js" fn ffi_request_animation_frame(cb : Any) -> Int =
-  #| (cb) => requestAnimationFrame(cb)
+  #| (cb) => requestAnimationFrame(cb) | 0
 
 ///|
 /// Schedule `cb(timestamp_ms)` for the next animation frame. Returns the
@@ -65,7 +65,7 @@ pub fn on_animation_frame(cb : (Double) -> Unit) -> Subscription raise JsError {
 extern "js" fn ffi_next_animation_frame(on_id : Any) -> Promise[Double] =
   #| (on_id) => new Promise((resolve) => {
   #|   const id = requestAnimationFrame((ts) => resolve(ts));
-  #|   on_id(id);
+  #|   on_id(id | 0);
   #| })
 
 ///|

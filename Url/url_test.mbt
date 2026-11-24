@@ -65,8 +65,8 @@ test "URLPattern construct and test_" {
   match pattern {
     None => ()
     Some(p) => {
-      assert_eq(p.test_(input="https://example.com/x"), true)
-      assert_eq(p.test_(input="https://other.example/x"), false)
+      assert_eq(p.test_(input=@Url.URLPatternInput::Pattern("https://example.com/x")), true)
+      assert_eq(p.test_(input=@Url.URLPatternInput::Pattern("https://other.example/x")), false)
     }
   }
 }

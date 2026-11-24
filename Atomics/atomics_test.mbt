@@ -6,14 +6,9 @@ test "is_lock_free for 4-byte cells" {
 ///|
 test "store load add on int32 shared buffer" {
   let sab = try {
-    Some(
-      @JsRuntime.try_sync(fn() {
-        let cls = @JsRuntime.global_this().get("SharedArrayBuffer")
-        @JsRuntime.js_new(cls, FixedArray::from_array([@JsRuntime.any(4)][:]))
-      }),
-    )
+    Some(@ArrayBuffer.SharedArrayBuffer::new(4))
   } catch {
-    _ => None
+    @JsRuntime.JsError::Thrown(..) => None
   }
   match sab {
     None => ()

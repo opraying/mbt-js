@@ -36,7 +36,7 @@ pub fn EventEmitter::on_event(
 pub fn EventEmitter::emit_args(
   self : EventEmitter,
   event : String,
-  args : Array[@JsRuntime.Any],
+  args : ArrayView[@JsRuntime.Any],
 ) -> Bool raise @JsRuntime.JsError {
   let call_args : Array[@JsRuntime.Any] = [@JsRuntime.any(event)]
   for a in args {

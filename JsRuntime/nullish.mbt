@@ -57,3 +57,14 @@ pub fn[A] from_option(opt : A?) -> Any {
     None => null()
   }
 }
+
+///|
+/// `Some(v)` → `v`, `None` → JavaScript `undefined`.
+/// Safe for all option types (including sentinel `Bool?` and boxed `Double?` /
+/// `#external?`) because the `match` runs in MoonBit before crossing FFI.
+pub fn[A] from_option_undef(opt : A?) -> Any {
+  match opt {
+    Some(v) => identity(v)
+    None => undefined()
+  }
+}

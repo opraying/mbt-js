@@ -372,6 +372,35 @@ pub fn promote_inherited_members(world : IrWorld) -> Unit {
       m.set(mbt_type_name(iface.name), true)
     }
   }
+  for p in all_pkgs {
+    let m = match pkg_types.get(p) {
+      Some(existing) => existing
+      None => {
+        let fresh : Map[String, Bool] = Map([])
+        pkg_types.set(p, fresh)
+        fresh
+      }
+    }
+    for en in enum_names_for_pkg(p) {
+      m.set(en, true)
+    }
+    match p {
+      "Dom" => m.set("DomNodeArg", true)
+      "Fetch" => {
+        m.set("HeadersInit", true)
+        m.set("BodyInit", true)
+        m.set("RequestInfo", true)
+        m.set("FormDataEntry", true)
+      }
+      "Blob" => m.set("BlobPart", true)
+      "Url" => m.set("URLPatternInput", true)
+      "Crypto" => {
+        m.set("GeneratedKey", true)
+        m.set("AlgorithmIdentifier", true)
+      }
+      _ => ()
+    }
+  }
   all_pkgs.sort()
 
   let pkg_deps : Map[String, Array[String]] = Map([])
@@ -452,6 +481,46 @@ pub fn promote_inherited_members(world : IrWorld) -> Unit {
             continue
           }
           let qm = qualify_member_for_pkg(m, anc.pkg, iface.pkg, src_types)
+          let qm = if anc.pkg == "Event" && m.name == "addEventListener" {
+            let sig_ty = if iface.pkg == "Abort" {
+              Some("AbortSignal")
+            } else if iface.pkg != "Event" &&
+              can_import_dep_acyclic(pkg_deps, iface.pkg, "Abort") {
+              Some("@Abort.AbortSignal")
+            } else {
+              None
+            }
+            match sig_ty {
+              Some(sty) => {
+                let ps : Array[IrParam] = []
+                for p in qm.params {
+                  if p.js_prop == "signal" {
+                    ps.push({
+                      name: p.name,
+                      ty: ir_ok(sty, false),
+                      optional: p.optional,
+                      variadic: p.variadic,
+                      js_prop: p.js_prop,
+                      dict_group: p.dict_group,
+                    })
+                  } else {
+                    ps.push(p)
+                  }
+                }
+                {
+                  kind: qm.kind,
+                  name: qm.name,
+                  params: ps,
+                  ret: qm.ret,
+                  read_only: qm.read_only,
+                  skip_reason: qm.skip_reason,
+                }
+              }
+              None => qm
+            }
+          } else {
+            qm
+          }
           let deps = member_referenced_pkgs(qm)
           let mut dep_ok = true
           for dep in deps {

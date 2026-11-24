@@ -136,7 +136,7 @@
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "Stats",
           "nullable": false
         },
         {
@@ -421,7 +421,7 @@
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "Stats",
           "nullable": false
         },
         {

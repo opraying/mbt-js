@@ -296,6 +296,9 @@ pub fn apply_feature_guards(src : String) -> (String, Int) {
     if is_pub_fn &&
       !line.contains("self : ") &&
       !line.contains("::cast(") &&
+      !line.contains("::from_string(") &&
+      !line.contains("::from_js(") &&
+      !line.contains("::from(") &&
       line.has_suffix(" {") {
       let sig = if line.contains(" raise ") {
         line

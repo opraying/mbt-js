@@ -11,7 +11,7 @@
           "kind": "operation",
           "name": "instant",
           "args": [],
-          "ret": "any",
+          "ret": "Instant",
           "nullable": false
         },
         {
@@ -48,7 +48,7 @@
           "args": [
             {
               "name": "epochMilliseconds",
-              "ty": "long",
+              "ty": "double",
               "optional": false
             }
           ],

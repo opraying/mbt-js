@@ -48,17 +48,19 @@ async test "subtle digest sha-256" {
   let data = b"hi"
   let hash = global_crypto()
     .subtle()
-    .digest(@JsRuntime.any("SHA-256"), data)
+    .digest("SHA-256", data)
   assert_eq(hash.length(), 32)
 }
 
 ///|
 async test "generate_key import_key export_key" {
-  let algo = @JsRuntime.json_parse("{\"name\":\"AES-GCM\",\"length\":256}")
-  let key_any = global_crypto()
+  let algo = @Crypto.AlgorithmIdentifier::Raw(
+    @JsRuntime.json_parse("{\"name\":\"AES-GCM\",\"length\":256}"),
+  )
+  let gen = global_crypto()
     .subtle()
     .generate_key(algo, true, ["encrypt", "decrypt"])
-  let key : @Crypto.CryptoKey = @JsRuntime.from_any(key_any)
+  let key = gen.as_key().unwrap()
   let raw = global_crypto().subtle().export_key("raw", key)
   ignore(
     global_crypto()
@@ -69,11 +71,13 @@ async test "generate_key import_key export_key" {
 
 ///|
 async test "hmac sign verify" {
-  let algo = @JsRuntime.json_parse("{\"name\":\"HMAC\",\"hash\":\"SHA-256\"}")
-  let key_any = global_crypto()
+  let algo = @Crypto.AlgorithmIdentifier::Raw(
+    @JsRuntime.json_parse("{\"name\":\"HMAC\",\"hash\":\"SHA-256\"}"),
+  )
+  let gen = global_crypto()
     .subtle()
     .generate_key(algo, true, ["sign", "verify"])
-  let key : @Crypto.CryptoKey = @JsRuntime.from_any(key_any)
+  let key = gen.as_key().unwrap()
   let data = b"mbt-js"
   let sig = global_crypto().subtle().sign(algo, key, data)
   assert_true(sig.length() > 0)
@@ -82,14 +86,17 @@ async test "hmac sign verify" {
 
 ///|
 async test "aes-gcm encrypt decrypt" {
-  let algo = @JsRuntime.json_parse("{\"name\":\"AES-GCM\",\"length\":256}")
-  let key_any = global_crypto()
+  let algo = @Crypto.AlgorithmIdentifier::Raw(
+    @JsRuntime.json_parse("{\"name\":\"AES-GCM\",\"length\":256}"),
+  )
+  let gen = global_crypto()
     .subtle()
     .generate_key(algo, true, ["encrypt", "decrypt"])
-  let key : @Crypto.CryptoKey = @JsRuntime.from_any(key_any)
+  let key = gen.as_key().unwrap()
   let iv = global_crypto().random_bytes(12)
-  let params = @JsRuntime.json_parse("{\"name\":\"AES-GCM\"}")
-  params.set("iv", @JsRuntime.any(iv))
+  let raw_params = @JsRuntime.json_parse("{\"name\":\"AES-GCM\"}")
+  raw_params.set("iv", @JsRuntime.any(iv))
+  let params = @Crypto.AlgorithmIdentifier::Raw(raw_params)
   let data = b"mbt-js"
   let ct = global_crypto().subtle().encrypt(params, key, data)
   assert_true(ct.length() > 0)

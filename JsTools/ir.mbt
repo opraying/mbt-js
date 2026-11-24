@@ -163,6 +163,29 @@ pub(all) struct IrPackage {
 }
 
 ///|
+pub(all) struct IdlEnumDef {
+  name : String
+  values : Array[String]
+  owner_pkg : String
+}
+
+///|
+pub(all) struct TypedBagField {
+  js_name : String
+  mbt_name : String
+  mbt_ty : String
+  optional : Bool
+}
+
+///|
+pub(all) struct TypedBagDef {
+  name : String
+  pkg : String
+  docs_url : String
+  fields : Array[TypedBagField]
+}
+
+///|
 pub(all) struct IrWorld {
   ifaces : Map[String, IrIface]
 }

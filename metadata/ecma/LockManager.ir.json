@@ -52,7 +52,7 @@
           "kind": "operation",
           "name": "query",
           "args": [],
-          "ret": "Promise<any>",
+          "ret": "Promise<LockManagerSnapshot>",
           "nullable": false
         }
       ]

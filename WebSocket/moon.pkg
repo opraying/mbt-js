@@ -3,6 +3,7 @@
 import {
   "opraying/js/JsRuntime",
   "opraying/js/Blob",
+  "opraying/js/Abort",
   "opraying/js/Event",
 }
 

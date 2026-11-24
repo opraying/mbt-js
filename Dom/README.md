@@ -18,6 +18,7 @@ Spec: [documentation](https://dom.spec.whatwg.org/).
 - `FileList`
 - `NodeList`
 - `DOMParser`
+- `NodeRange`
 - `Selection`
 - `NodeFilter`
 - `ShadowRoot`
@@ -29,6 +30,7 @@ Spec: [documentation](https://dom.spec.whatwg.org/).
 - `NodeIterator`
 - `AbstractRange`
 - `CharacterData`
+- `DOMStringList`
 - `HTMLCollection`
 - `MutationRecord`
 - `DocumentFragment`

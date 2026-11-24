@@ -99,3 +99,42 @@ pub fn[T] TypeOf::is_instance(self : TypeOf[T], v : Any) -> Bool {
 pub fn[T] new_instance(cls : TypeOf[T], args : FixedArray[Any]) -> T {
   identity(js_new(identity(cls), args))
 }
+
+///|
+/// Normalize a MoonBit `Int64` to a signed 64-bit JS `BigInt`.
+/// MoonBit `--target js` passes negative `Int64` values in unsigned
+/// two's-complement BigInt form; `BigInt.asIntN(64, x)` restores the sign.
+pub extern "js" fn i64_to_js(x : Int64) -> Any =
+  #| (x) => BigInt.asIntN(64, x)
+
+///|
+/// Normalize a MoonBit `UInt` to an unsigned 32-bit JS number (`>>> 0`).
+/// MoonBit `--target js` stores `UInt` values >= 2^31 in signed int32 form.
+pub extern "js" fn u32_to_js(x : UInt) -> Any =
+  #| (x) => x >>> 0
+
+///|
+/// Truncate a JS numeric value to a canonical 32-bit signed integer (`v | 0`).
+pub extern "js" fn to_int32(v : Any) -> Int =
+  #| (v) => v | 0
+
+///|
+/// Normalize a JS unsigned 32-bit number to MoonBit's internal `UInt`
+/// representation (`v | 0`).
+pub extern "js" fn to_u32(v : Any) -> UInt =
+  #| (v) => v | 0
+
+///|
+/// Coerce a JS value to a canonical JS boolean (`Boolean(v)`).
+pub extern "js" fn to_bool(v : Any) -> Bool =
+  #| (v) => Boolean(v)
+
+///|
+/// Truncate a JS number (or BigInt) to a MoonBit `Int64`.
+/// Non-finite / non-numeric inputs return `0L`.
+pub extern "js" fn num_to_i64_trunc(v : Any) -> Int64 =
+  #| (v) => {
+  #|   if (typeof v === "bigint") return BigInt.asUintN(64, v);
+  #|   const n = typeof v === "number" ? Math.trunc(v) : Math.trunc(Number(v));
+  #|   return Number.isFinite(n) ? BigInt.asUintN(64, BigInt(n)) : 0n;
+  #| }

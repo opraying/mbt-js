@@ -2,29 +2,24 @@
 /// Storage quota and usage returned by `StorageManager::estimate_typed()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate
 #derive(Eq)
-pub(all) struct StorageEstimate {
+pub(all) struct StorageEstimateSnapshot {
   usage : Double
   quota : Double
 }
 
 ///|
-pub extend StorageEstimate with Eq::{equal, not_equal}
+pub extend StorageEstimateSnapshot with Eq::{equal, not_equal}
 
 ///|
 /// Calls `navigator.storage.estimate()` and extracts `usage` and `quota`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate
-pub async fn estimate_typed() -> StorageEstimate raise @JsRuntime.JsError {
+pub async fn estimate_typed() -> StorageEstimateSnapshot raise @JsRuntime.JsError {
   let raw = estimate()
-  let usage : Double = match @JsRuntime.identity_option(raw["usage"]) {
-    Some(u) => u
-    None => 0.0
+  {
+    usage: raw.usage().unwrap_or(0.0),
+    quota: raw.quota().unwrap_or(0.0),
   }
-  let quota : Double = match @JsRuntime.identity_option(raw["quota"]) {
-    Some(q) => q
-    None => 0.0
-  }
-  { usage, quota }
 }
 
 ///|

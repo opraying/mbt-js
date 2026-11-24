@@ -177,7 +177,7 @@ pub extern "js" fn VirtualClock::now(self : VirtualClock) -> Double =
 ///|
 /// Number of frames stepped so far (starts at `0`).
 pub extern "js" fn VirtualClock::frame(self : VirtualClock) -> Int =
-  #| (state) => state.frame
+  #| (state) => state.frame | 0
 
 ///|
 /// Configured duration of one frame in milliseconds.
@@ -187,7 +187,7 @@ pub extern "js" fn VirtualClock::frame_ms(self : VirtualClock) -> Double =
 ///|
 /// Number of currently queued `requestAnimationFrame` callbacks.
 pub extern "js" fn VirtualClock::pending_count(self : VirtualClock) -> Int =
-  #| (state) => state.queue.size
+  #| (state) => state.queue.size | 0
 
 ///|
 /// Override the current virtual timestamp in milliseconds; subsequent

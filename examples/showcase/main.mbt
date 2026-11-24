@@ -45,7 +45,7 @@ async fn tour() -> Unit raise @JsRuntime.JsError {
 
   // Web Crypto
   let data = @Encoding.TextEncoder::new().encode(input="abc")
-  let digest = @Crypto.crypto().subtle().digest(@JsRuntime.any("SHA-256"), data)
+  let digest = @Crypto.crypto().subtle().digest("SHA-256", data)
   println("sha256(abc): \{hex(digest)}")
 
   // with_timeout_ms: None and the slow operation is cancelled

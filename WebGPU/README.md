@@ -16,6 +16,7 @@ Spec: [documentation](https://gpuweb.github.io/gpuweb/).
 - `GPUAdapter`
 - `GPUSampler`
 - `GPUTexture`
+- `GPUQuerySet`
 - `GPUBindGroup`
 - `GPUAdapterInfo`
 - `GPUTextureView`
@@ -24,11 +25,13 @@ Spec: [documentation](https://gpuweb.github.io/gpuweb/).
 - `GPUCommandBuffer`
 - `GPUInternalError`
 - `GPUCommandEncoder`
+- `GPUDeviceLostInfo`
 - `GPUPipelineLayout`
 - `GPURenderPipeline`
 - `GPUBindGroupLayout`
 - `GPUCompilationInfo`
 - `GPUComputePipeline`
+- `GPUExternalTexture`
 - `GPUSupportedLimits`
 - `GPUValidationError`
 - `GPUOutOfMemoryError`
@@ -36,6 +39,7 @@ Spec: [documentation](https://gpuweb.github.io/gpuweb/).
 - `GPUSupportedFeatures`
 - `GPUCompilationMessage`
 - `GPUComputePassEncoder`
+- `GPURenderBundleEncoder`
 - `GPUUncapturedErrorEvent`
 
 Part of [opraying/js](../README.md). Do not edit `*.generated.mbt` or this README by hand.

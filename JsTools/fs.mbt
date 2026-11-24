@@ -34,8 +34,8 @@ extern "js" fn ffi_readdir(path : String) -> FixedArray[String] =
   #| (path) => { try { return require("node:fs").readdirSync(path); } catch(e) { return []; } }
 
 ///|
-extern "js" fn ffi_now_us() -> Int64 =
-  #| () => BigInt(Date.now() * 1000)
+extern "js" fn ffi_now_us() -> Double =
+  #| () => Date.now() * 1000.0
 
 ///|
 pub fn file_exists(path : String) -> Bool {
@@ -96,12 +96,12 @@ pub fn list_dir(path : String) -> Array[String] {
 }
 
 ///|
-pub fn now_us() -> Int64 {
+pub fn now_us() -> Double {
   ffi_now_us()
 }
 
 ///|
-pub fn fmt_ms(us : Int64) -> String {
-  let ms = us / 1000L
+pub fn fmt_ms(us : Double) -> String {
+  let ms = (us / 1000.0).to_int()
   "\{ms}ms"
 }

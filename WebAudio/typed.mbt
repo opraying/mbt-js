@@ -119,43 +119,6 @@ fn read_f32_as_floats(raw : @JsRuntime.Any) -> FixedArray[Float] {
 }
 
 ///|
-/// Playback state of an `AudioContext` / `BaseAudioContext` / `OfflineAudioContext`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/state
-#derive(Eq)
-pub(all) enum AudioContextState {
-  Suspended
-  Running
-  Closed
-  Interrupted
-  Unknown(String)
-}
-
-///|
-pub extend AudioContextState with Eq::{equal, not_equal}
-
-///|
-pub fn AudioContextState::from_string(state : String) -> AudioContextState {
-  match state {
-    "suspended" => Suspended
-    "running" => Running
-    "closed" => Closed
-    "interrupted" => Interrupted
-    other => Unknown(other)
-  }
-}
-
-///|
-pub fn AudioContextState::to_string(self : AudioContextState) -> String {
-  match self {
-    Suspended => "suspended"
-    Running => "running"
-    Closed => "closed"
-    Interrupted => "interrupted"
-    Unknown(s) => s
-  }
-}
-
-///|
 /// Latency category or custom seconds hint for `AudioContextOptions`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/AudioContext
 #derive(Eq)
@@ -240,120 +203,6 @@ pub(all) struct AudioTimestamp {
 pub extend AudioTimestamp with Eq::{equal, not_equal}
 
 ///|
-/// Waveform type of an `OscillatorNode`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/type
-#derive(Eq)
-pub(all) enum OscillatorType {
-  Sine
-  Square
-  Sawtooth
-  Triangle
-  Custom
-}
-
-///|
-pub extend OscillatorType with Eq::{equal, not_equal}
-
-///|
-pub fn OscillatorType::from_string(kind : String) -> OscillatorType? {
-  match kind {
-    "sine" => Some(Sine)
-    "square" => Some(Square)
-    "sawtooth" => Some(Sawtooth)
-    "triangle" => Some(Triangle)
-    "custom" => Some(Custom)
-    _ => None
-  }
-}
-
-///|
-pub fn OscillatorType::to_string(self : OscillatorType) -> String {
-  match self {
-    Sine => "sine"
-    Square => "square"
-    Sawtooth => "sawtooth"
-    Triangle => "triangle"
-    Custom => "custom"
-  }
-}
-
-///|
-/// Filter algorithm of a `BiquadFilterNode`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/type
-#derive(Eq)
-pub(all) enum BiquadFilterType {
-  Lowpass
-  Highpass
-  Bandpass
-  Lowshelf
-  Highshelf
-  Peaking
-  Notch
-  Allpass
-}
-
-///|
-pub extend BiquadFilterType with Eq::{equal, not_equal}
-
-///|
-pub fn BiquadFilterType::from_string(kind : String) -> BiquadFilterType? {
-  match kind {
-    "lowpass" => Some(Lowpass)
-    "highpass" => Some(Highpass)
-    "bandpass" => Some(Bandpass)
-    "lowshelf" => Some(Lowshelf)
-    "highshelf" => Some(Highshelf)
-    "peaking" => Some(Peaking)
-    "notch" => Some(Notch)
-    "allpass" => Some(Allpass)
-    _ => None
-  }
-}
-
-///|
-pub fn BiquadFilterType::to_string(self : BiquadFilterType) -> String {
-  match self {
-    Lowpass => "lowpass"
-    Highpass => "highpass"
-    Bandpass => "bandpass"
-    Lowshelf => "lowshelf"
-    Highshelf => "highshelf"
-    Peaking => "peaking"
-    Notch => "notch"
-    Allpass => "allpass"
-  }
-}
-
-///|
-/// Automation rate of an `AudioParam`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/automationRate
-#derive(Eq)
-pub(all) enum AutomationRate {
-  ARate
-  KRate
-}
-
-///|
-pub extend AutomationRate with Eq::{equal, not_equal}
-
-///|
-pub fn AutomationRate::from_string(rate : String) -> AutomationRate? {
-  match rate {
-    "a-rate" => Some(ARate)
-    "k-rate" => Some(KRate)
-    _ => None
-  }
-}
-
-///|
-pub fn AutomationRate::to_string(self : AutomationRate) -> String {
-  match self {
-    ARate => "a-rate"
-    KRate => "k-rate"
-  }
-}
-
-///|
 /// Create an `AudioContext` from a typed `AudioContextOptions` dictionary.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/AudioContext
@@ -387,14 +236,14 @@ pub fn AudioContext::new_with_options(
 pub fn BaseAudioContext::state_enum(
   self : BaseAudioContext,
 ) -> AudioContextState {
-  AudioContextState::from_string(self.state())
+  self.state()
 }
 
 ///|
 /// Read `state` as a typed `AudioContextState`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/state
 pub fn AudioContext::state_enum(self : AudioContext) -> AudioContextState {
-  AudioContextState::from_string(self.state())
+  self.state()
 }
 
 ///|
@@ -403,7 +252,7 @@ pub fn AudioContext::state_enum(self : AudioContext) -> AudioContextState {
 pub fn OfflineAudioContext::state_enum(
   self : OfflineAudioContext,
 ) -> AudioContextState {
-  AudioContextState::from_string(self.state())
+  self.state()
 }
 
 ///|
@@ -730,7 +579,7 @@ pub fn[T : IsAudioNode] AudioNode::disconnect_from(
 pub fn OscillatorNode::oscillator_type(
   self : OscillatorNode,
 ) -> OscillatorType? {
-  OscillatorType::from_string(self.type_())
+  Some(self.type_())
 }
 
 ///|
@@ -740,7 +589,7 @@ pub fn OscillatorNode::set_oscillator_type(
   self : OscillatorNode,
   kind : OscillatorType,
 ) -> Unit {
-  self.set_type_(kind.to_string())
+  self.set_type_(kind)
 }
 
 ///|
@@ -749,7 +598,7 @@ pub fn OscillatorNode::set_oscillator_type(
 pub fn BiquadFilterNode::filter_type(
   self : BiquadFilterNode,
 ) -> BiquadFilterType? {
-  BiquadFilterType::from_string(self.type_())
+  Some(self.type_())
 }
 
 ///|
@@ -759,7 +608,7 @@ pub fn BiquadFilterNode::set_filter_type(
   self : BiquadFilterNode,
   kind : BiquadFilterType,
 ) -> Unit {
-  self.set_type_(kind.to_string())
+  self.set_type_(kind)
 }
 
 ///|
@@ -771,11 +620,7 @@ pub fn BiquadFilterNode::get_frequency_response_f32(
   mag_response : @ArrayBuffer.Float32Array,
   phase_response : @ArrayBuffer.Float32Array,
 ) -> Unit raise @JsRuntime.JsError {
-  self.get_frequency_response(
-    frequency_hz.as_any(),
-    mag_response.as_any(),
-    phase_response.as_any(),
-  )
+  self.get_frequency_response(frequency_hz, mag_response, phase_response)
 }
 
 ///|
@@ -807,7 +652,7 @@ pub fn BiquadFilterNode::get_frequency_response_doubles(
 /// Read `automationRate` as `AutomationRate?`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioParam/automationRate
 pub fn AudioParam::automation_rate_enum(self : AudioParam) -> AutomationRate? {
-  AutomationRate::from_string(self.automation_rate())
+  Some(self.automation_rate())
 }
 
 ///|
@@ -817,7 +662,7 @@ pub fn AudioParam::set_automation_rate_enum(
   self : AudioParam,
   rate : AutomationRate,
 ) -> Unit {
-  self.set_automation_rate(rate.to_string())
+  self.set_automation_rate(rate)
 }
 
 ///|
@@ -925,11 +770,7 @@ pub fn AudioBuffer::copy_from_channel_float32(
   channel_number : Int,
   buffer_offset? : Int,
 ) -> Unit raise @JsRuntime.JsError {
-  self.copy_from_channel(
-    destination.as_any(),
-    channel_number,
-    buffer_offset?,
-  )
+  self.copy_from_channel(destination, channel_number, buffer_offset?)
 }
 
 ///|
@@ -941,7 +782,7 @@ pub fn AudioBuffer::copy_to_channel_float32(
   channel_number : Int,
   buffer_offset? : Int,
 ) -> Unit raise @JsRuntime.JsError {
-  self.copy_to_channel(source.as_any(), channel_number, buffer_offset?)
+  self.copy_to_channel(source, channel_number, buffer_offset?)
 }
 
 ///|
@@ -951,7 +792,7 @@ pub fn AudioBuffer::get_channel_doubles(
   self : AudioBuffer,
   channel : Int,
 ) -> FixedArray[Double] raise @JsRuntime.JsError {
-  read_f32_as_doubles(self.get_channel_data(channel))
+  read_f32_as_doubles(self.get_channel_data(channel).as_any())
 }
 
 ///|
@@ -988,7 +829,7 @@ pub fn AudioBuffer::get_channel_floats(
   self : AudioBuffer,
   channel : Int,
 ) -> FixedArray[Float] raise @JsRuntime.JsError {
-  read_f32_as_floats(self.get_channel_data(channel))
+  read_f32_as_floats(self.get_channel_data(channel).as_any())
 }
 
 ///|
@@ -1025,7 +866,7 @@ pub fn AnalyserNode::get_float_frequency_data_f32(
   self : AnalyserNode,
   array : @ArrayBuffer.Float32Array,
 ) -> Unit raise @JsRuntime.JsError {
-  self.get_float_frequency_data(array.as_any())
+  self.get_float_frequency_data(array)
 }
 
 ///|
@@ -1035,7 +876,7 @@ pub fn AnalyserNode::get_float_time_domain_data_f32(
   self : AnalyserNode,
   array : @ArrayBuffer.Float32Array,
 ) -> Unit raise @JsRuntime.JsError {
-  self.get_float_time_domain_data(array.as_any())
+  self.get_float_time_domain_data(array)
 }
 
 ///|
@@ -1538,63 +1379,6 @@ pub fn PannerNode::set_orientation(
 }
 
 ///|
-/// Opaque handle to a JavaScript `PeriodicWave`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PeriodicWave
-#external
-pub type PeriodicWave
-
-///|
-pub fn PeriodicWave::as_any(self : PeriodicWave) -> @JsRuntime.Any = "%identity"
-
-///|
-pub impl @JsRuntime.JsValue for PeriodicWave with as_any(self : PeriodicWave) {
-  self.as_any()
-}
-
-///|
-pub fn[S : @JsRuntime.JsValue] PeriodicWave::cast(value : S) -> PeriodicWave? {
-  let raw = value.as_any()
-  if cast_global_instance("PeriodicWave", raw) {
-    Some(@JsRuntime.from_any(raw))
-  } else {
-    None
-  }
-}
-
-///|
-/// Create a `PeriodicWave` (`new PeriodicWave(context, options?)`).
-/// Since: outside the WinterTC baseline; check is_available().
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PeriodicWave/PeriodicWave
-pub fn PeriodicWave::new(
-  context : BaseAudioContext,
-  real? : FixedArray[Double],
-  imag? : FixedArray[Double],
-  disable_normalization? : Bool,
-) -> PeriodicWave raise @JsRuntime.JsError {
-  require_available()
-  let opts = @JsRuntime.new_object()
-  let mut has_opts = false
-  if real is Some(r) {
-    opts.set_prop("real", float32_array_from_doubles(r).as_any())
-    has_opts = true
-  }
-  if imag is Some(im) {
-    opts.set_prop("imag", float32_array_from_doubles(im).as_any())
-    has_opts = true
-  }
-  if disable_normalization is Some(dn) {
-    opts.set_prop("disableNormalization", @JsRuntime.any(dn))
-    has_opts = true
-  }
-  let raw = if has_opts {
-    construct_global("PeriodicWave", [context.as_any(), opts])
-  } else {
-    construct_global("PeriodicWave", [context.as_any()])
-  }
-  @JsRuntime.from_any(raw)
-}
-
-///|
 /// Create a `PeriodicWave` from `Float32Array` Fourier coefficients.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/PeriodicWave/PeriodicWave
@@ -1648,40 +1432,6 @@ pub fn BaseAudioContext::create_periodic_wave_f32(
 }
 
 ///|
-/// Calls `BaseAudioContext.prototype.createPeriodicWave(real, imag, constraints?)`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createPeriodicWave
-pub fn BaseAudioContext::create_periodic_wave(
-  self : BaseAudioContext,
-  real : FixedArray[Double],
-  imag : FixedArray[Double],
-  disable_normalization? : Bool,
-) -> PeriodicWave raise @JsRuntime.JsError {
-  let real_f32 = float32_array_from_doubles(real)
-  let imag_f32 = float32_array_from_doubles(imag)
-  self.create_periodic_wave_f32(
-    real_f32,
-    imag_f32,
-    disable_normalization?=disable_normalization,
-  )
-}
-
-///|
-/// Calls `AudioContext.prototype.createPeriodicWave(real, imag, constraints?)`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createPeriodicWave
-pub fn AudioContext::create_periodic_wave(
-  self : AudioContext,
-  real : FixedArray[Double],
-  imag : FixedArray[Double],
-  disable_normalization? : Bool,
-) -> PeriodicWave raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_periodic_wave(
-    real,
-    imag,
-    disable_normalization?=disable_normalization,
-  )
-}
-
-///|
 /// Calls `AudioContext.prototype.createPeriodicWave(real, imag, constraints?)`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createPeriodicWave
 pub fn AudioContext::create_periodic_wave_f32(
@@ -1691,22 +1441,6 @@ pub fn AudioContext::create_periodic_wave_f32(
   disable_normalization? : Bool,
 ) -> PeriodicWave raise @JsRuntime.JsError {
   self.as_base_audio_context().create_periodic_wave_f32(
-    real,
-    imag,
-    disable_normalization?=disable_normalization,
-  )
-}
-
-///|
-/// Calls `OfflineAudioContext.prototype.createPeriodicWave(real, imag, constraints?)`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createPeriodicWave
-pub fn OfflineAudioContext::create_periodic_wave(
-  self : OfflineAudioContext,
-  real : FixedArray[Double],
-  imag : FixedArray[Double],
-  disable_normalization? : Bool,
-) -> PeriodicWave raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_periodic_wave(
     real,
     imag,
     disable_normalization?=disable_normalization,
@@ -1726,18 +1460,6 @@ pub fn OfflineAudioContext::create_periodic_wave_f32(
     real,
     imag,
     disable_normalization?=disable_normalization,
-  )
-}
-
-///|
-/// Calls `OscillatorNode.prototype.setPeriodicWave(periodicWave)`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/setPeriodicWave
-pub fn OscillatorNode::set_periodic_wave(
-  self : OscillatorNode,
-  periodic_wave : PeriodicWave,
-) -> Unit raise @JsRuntime.JsError {
-  ignore(
-    self.as_any().call_method("setPeriodicWave", [periodic_wave.as_any()]),
   )
 }
 
@@ -2334,8 +2056,8 @@ pub fn AudioWorkletNodeOptions::as_any(
 pub fn AudioWorkletNodeOptions::new(
   number_of_inputs? : Int,
   number_of_outputs? : Int,
-  output_channel_count? : Array[Int],
-  parameter_data? : Array[(String, Double)],
+  output_channel_count? : ArrayView[Int],
+  parameter_data? : ArrayView[(String, Double)],
   processor_options? : @JsRuntime.Any,
   channel_count? : Int,
   channel_count_mode? : String,
@@ -2351,7 +2073,7 @@ pub fn AudioWorkletNodeOptions::new(
   if output_channel_count is Some(counts) {
     obj.set_prop(
       "outputChannelCount",
-      @JsRuntime.any(FixedArray::from_array(counts[:])),
+      @JsRuntime.any(FixedArray::from_array(counts)),
     )
   }
   if parameter_data is Some(pairs) {
@@ -2428,8 +2150,8 @@ pub fn AudioWorkletNode::new(
   name : String,
   number_of_inputs? : Int,
   number_of_outputs? : Int,
-  output_channel_count? : Array[Int],
-  parameter_data? : Array[(String, Double)],
+  output_channel_count? : ArrayView[Int],
+  parameter_data? : ArrayView[(String, Double)],
   processor_options? : @JsRuntime.Any,
 ) -> AudioWorkletNode raise @JsRuntime.JsError {
   require_available()

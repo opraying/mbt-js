@@ -409,6 +409,7 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("geometry-1", "DOMMatrixReadOnly", "Geometry", 2),
     api("geometry-1", "DOMMatrix", "Geometry", 2),
     api("geometry-1", "DOMQuad", "Geometry", 2),
+    api("geometry-1", "DOMRectList", "Geometry", 2),
 
     // 2. Dom (EventTarget/Event/CustomEvent stay in Event; Abort* in Abort; Blob/File in Blob)
     api("dom", "Node", "Dom", 2),
@@ -427,6 +428,7 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("dom", "NodeList", "Dom", 2),
     api("dom", "Document", "Dom", 2),
     api("dom", "AbstractRange", "Dom", 2),
+    api("dom", "NodeRange", "Dom", 2),
     api("dom", "StaticRange", "Dom", 2),
     api("dom", "Range", "Dom", 2),
     api("selection-api", "Selection", "Dom", 2),
@@ -436,6 +438,7 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("dom", "NodeIterator", "Dom", 2),
     api("dom", "NodeFilter", "Dom", 2),
     api("html", "DOMParser", "Dom", 2),
+    api("html", "DOMStringList", "Dom", 2),
     api("FileAPI", "FileList", "Dom", 2),
 
     // 3. Css
@@ -503,6 +506,10 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("SVG2", "SVGLength", "Svg", 2),
     api("SVG2", "SVGAnimatedLength", "Svg", 2),
     api("SVG2", "SVGAnimatedRect", "Svg", 2),
+    api("SVG2", "SVGNumber", "Svg", 2),
+    api("SVG2", "SVGAnimatedNumber", "Svg", 2),
+    api("SVG2", "SVGAnimatedString", "Svg", 2),
+    api("SVG2", "SVGAngle", "Svg", 2),
 
     // 8. Html (FormData stays in Fetch)
     api("html", "HTMLElement", "Html", 2),
@@ -621,9 +628,14 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("webgpu", "GPUShaderStage", "WebGPU", 2),
     api("webgpu", "GPUMapMode", "WebGPU", 2),
     api("webgpu", "GPUColorWrite", "WebGPU", 2),
+    api("webgpu", "GPUQuerySet", "WebGPU", 2),
+    api("webgpu", "GPURenderBundleEncoder", "WebGPU", 2),
+    api("webgpu", "GPUExternalTexture", "WebGPU", 2),
+    api("webgpu", "GPUDeviceLostInfo", "WebGPU", 2),
 
     // 13. Media
     api("mediacapture-streams", "MediaDevices", "Media", 2),
+    api("mediacapture-streams", "MediaDeviceInfo", "Media", 2),
     api("mediacapture-streams", "MediaStream", "Media", 2),
     api("mediacapture-streams", "MediaStreamTrack", "Media", 2),
     api("mediastream-recording", "MediaRecorder", "Media", 2),
@@ -635,6 +647,9 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("webrtc", "RTCDataChannel", "Media", 2),
     api("webrtc", "RTCSessionDescription", "Media", 2),
     api("webrtc", "RTCIceCandidate", "Media", 2),
+    api("webrtc", "RTCRtpSender", "Media", 2),
+    api("webrtc", "RTCRtpReceiver", "Media", 2),
+    api("webrtc", "RTCRtpTransceiver", "Media", 2),
 
     // 14. WebAudio
     api("webaudio-1.1", "BaseAudioContext", "WebAudio", 2),
@@ -657,6 +672,7 @@ pub fn browser_dom_apis() -> Array[HostApi] {
     api("webaudio-1.1", "AudioListener", "WebAudio", 2),
     api("webaudio-1.1", "MediaStreamAudioSourceNode", "WebAudio", 2),
     api("webaudio-1.1", "MediaElementAudioSourceNode", "WebAudio", 2),
+    api("webaudio-1.1", "PeriodicWave", "WebAudio", 2),
 
     // 15. Gamepad
     api("gamepad", "Gamepad", "Gamepad", 2),

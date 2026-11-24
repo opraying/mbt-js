@@ -185,3 +185,32 @@ test "Html typed IME composition helpers (on_composition_start, on_composition_u
   assert_eq(el_log.length(), 3)
   uninstall_fake_ui_events()
 }
+
+///|
+test "Html generated .on(...) Subscription and AddEventListenerOptions.signal" {
+  let bag = install_fake_ui_events()
+  let btn : @Html.HTMLButtonElement = @JsRuntime.from_any(bag["btn"])
+  let pings : Ref[Int] = { val: 0 }
+  let sub = btn.on("ping", fn(_ev) { pings.val += 1 })
+  assert_true(sub.is_active())
+  ignore(btn.dispatch_event(@Event.Event::new("ping")))
+  assert_eq(pings.val, 1)
+  sub.cancel()
+  assert_false(sub.is_active())
+  ignore(btn.dispatch_event(@Event.Event::new("ping")))
+  assert_eq(pings.val, 1)
+
+  let ctrl = @Abort.AbortController::new()
+  let pongs : Ref[Int] = { val: 0 }
+  btn.add_event_listener(
+    "pong",
+    @JsRuntime.from_fn1(fn(_ev : @Event.Event) { pongs.val += 1 }),
+    signal=ctrl.signal(),
+  )
+  ignore(btn.dispatch_event(@Event.Event::new("pong")))
+  assert_eq(pongs.val, 1)
+  ctrl.abort()
+  ignore(btn.dispatch_event(@Event.Event::new("pong")))
+  assert_eq(pongs.val, 1)
+  uninstall_fake_ui_events()
+}

@@ -90,7 +90,7 @@ async test "ReadableStreamBYOBReader reads into FixedArray[Byte] and view is nul
                 Some(v) => assert_true(v.length() >= 2)
                 None => assert_true(false)
               }
-              req.respond(2)
+              req.respond(2.0)
               // After respond(), req.view() is null -> None
               assert_true(req.view() is None)
             }
@@ -107,8 +107,7 @@ async test "ReadableStreamBYOBReader reads into FixedArray[Byte] and view is nul
   let reader = @Streams.ReadableStreamBYOBReader::new(stream)
   let buf = FixedArray::make(4, b'\x00')
   let res = reader.read(buf)
-  let done : Bool = res["done"].cast()
-  assert_false(done)
+  assert_false(res.done())
   reader.release_lock()
 }
 

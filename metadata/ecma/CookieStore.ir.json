@@ -11,14 +11,14 @@
           "kind": "operation",
           "name": "get",
           "args": [{ "name": "name", "ty": "string", "optional": false }],
-          "ret": "Promise<any>",
+          "ret": "Promise<CookieListItem?>",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "getAll",
           "args": [],
-          "ret": "Promise<any>",
+          "ret": "Promise<CookieListItem[]>",
           "nullable": false
         },
         {

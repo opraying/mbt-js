@@ -12,13 +12,17 @@ Spec: [documentation](https://w3c.github.io/mediacapture-main/).
 - `MediaSource`
 - `MediaStream`
 - `MediaDevices`
+- `RTCRtpSender`
 - `SourceBuffer`
 - `MediaRecorder`
 - `RTCDataChannel`
+- `RTCRtpReceiver`
+- `MediaDeviceInfo`
 - `RTCIceCandidate`
 - `MediaStreamTrack`
 - `SourceBufferList`
 - `RTCPeerConnection`
+- `RTCRtpTransceiver`
 - `RTCSessionDescription`
 
 Part of [opraying/js](../README.md). Do not edit `*.generated.mbt` or this README by hand.

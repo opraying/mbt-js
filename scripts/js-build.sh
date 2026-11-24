@@ -8,6 +8,7 @@
 #   ./scripts/js-build.sh build <pkg_or_example>
 #   ./scripts/js-build.sh run <pkg_or_example> [-- args...]
 #   ./scripts/js-build.sh publish-check [Pkg ...]
+#   ./scripts/js-build.sh extern-abi [path ...]
 #   ./scripts/js-build.sh pack [--generate] [--check]
 set -euo pipefail
 
@@ -29,7 +30,8 @@ Commands:
   test [Pkg ...]           Run `moon test --target js` on packages (default: JsRuntime JsTools + test pkgs).
   build <path>             Run `moon build <path> --target js`.
   run <path> [-- args...]  Run `moon run <path> --target js`.
-  publish-check [Pkg ...]  Verify tree + 0-warning check.
+  publish-check [Pkg ...]  Verify tree + 0-warning check + extern ABI lint.
+  extern-abi [path ...]    Run `node scripts/check-extern-abi.mjs` on repo or paths.
   pack [--generate] [--check] [-j N]
                            Stage consumer SDK tarball under _release/.
 EOF
@@ -139,6 +141,7 @@ case "${CMD}" in
     ;;
   publish-check)
     ./scripts/check-tree.sh
+    node scripts/check-extern-abi.mjs
     "$0" check "$@"
     n_stubs="$(find generated -name '*.generated.mbt' 2>/dev/null | wc -l | tr -d ' ')"
     if [[ "${n_stubs}" -eq 0 ]]; then
@@ -159,6 +162,9 @@ case "${CMD}" in
       exit 1
     fi
     echo "publish-check: ok (${n_stubs} stubs, $(awk '/^[A-Za-z_.\/-]+$/{n++} END{print n+0}' <<<"${list}") files in the archive)"
+    ;;
+  extern-abi)
+    node scripts/check-extern-abi.mjs "$@"
     ;;
   pack)
     ./scripts/pack-sdk.sh "$@"

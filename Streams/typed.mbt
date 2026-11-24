@@ -27,11 +27,10 @@ pub async fn ReadableStreamDefaultReader::next(
   self : ReadableStreamDefaultReader,
 ) -> @JsRuntime.Any? raise @JsRuntime.JsError {
   let r = self.read()
-  let done : Bool = r["done"].cast()
-  if done {
+  if r.done() {
     None
   } else {
-    Some(r["value"])
+    Some(r.as_any()["value"])
   }
 }
 

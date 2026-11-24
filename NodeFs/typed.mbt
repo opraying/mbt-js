@@ -1,8 +1,8 @@
 ///|
 /// Cast a raw `fs.Stats` object (`stat_sync`, `lstat_sync`) to `Stats`.
 /// Docs: https://nodejs.org/api/fs.html
-pub fn Stats::from_any(value : @JsRuntime.Any) -> Stats {
-  @JsRuntime.from_any(value)
+pub fn[S : @JsRuntime.JsValue] Stats::from_any(value : S) -> Stats {
+  @JsRuntime.from_any(value.as_any())
 }
 
 ///|
@@ -10,7 +10,7 @@ pub fn Stats::from_any(value : @JsRuntime.Any) -> Stats {
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/fs.html
 pub fn stat_sync_typed(path : String) -> Stats raise @JsRuntime.JsError {
-  Stats::from_any(stat_sync(path))
+  stat_sync(path)
 }
 
 ///|
@@ -18,7 +18,7 @@ pub fn stat_sync_typed(path : String) -> Stats raise @JsRuntime.JsError {
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/fs.html
 pub fn lstat_sync_typed(path : String) -> Stats raise @JsRuntime.JsError {
-  Stats::from_any(lstat_sync(path))
+  lstat_sync(path)
 }
 
 ///|

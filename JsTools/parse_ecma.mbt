@@ -42,7 +42,7 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     "string" => "String"
     "boolean" => "Bool"
     "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" => "Int"
-    "long long" | "unsigned long long" => "Int64"
+    "long long" | "unsigned long long" => "Double"
     "float" | "double" => "Double"
     "undefined" | "void" => "Unit"
     "any" | "object" => "@JsRuntime.Any"
@@ -71,6 +71,9 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     | "BigInt64Array" | "BigUint64Array" => ty
     "Module" => "Module"
     "AsyncDisposableStack" => "AsyncDisposableStack"
+    "StorageEstimate" => "StorageEstimate"
+    "CookieListItem" => "CookieListItem"
+    "LockManagerSnapshot" => "LockManagerSnapshot"
     _ =>
       if ty.length() > 0 {
         let c = ty[0].to_int()
@@ -308,7 +311,7 @@ fn seed_typed_array(name : String) -> IrIface {
   let ty = ir_ok(name, false)
   let int_ty = ir_ok("Int", false)
   let buf_ty = ir_ok("ArrayBuffer", false)
-  let any_ty = ir_ok("@JsRuntime.Any", false)
+  let buf_src_ty = ir_ok("BufferSource", false)
   {
     name,
     kind: Interface,
@@ -326,7 +329,7 @@ fn seed_typed_array(name : String) -> IrIface {
       {
         kind: Constructor,
         name,
-        params: [ir_param("buffer", any_ty, false)],
+        params: [ir_param("buffer", buf_src_ty, false)],
         ret: ty,
         read_only: false,
         skip_reason: "",

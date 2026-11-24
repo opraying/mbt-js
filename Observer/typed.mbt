@@ -1,43 +1,17 @@
 ///|
-extern "js" fn ffi_observe_element(
-  ctor_name : String,
-  target : @Dom.Element,
-  options : @JsRuntime.Any,
-  on_entry : (@JsRuntime.Any) -> Unit,
-) -> @JsRuntime.Any =
-  #| (ctorName, target, options, onEntry) => {
-  #|   const Ctor = globalThis[ctorName];
-  #|   if (typeof Ctor !== "function") return null;
-  #|   let alive = true;
-  #|   let obs;
-  #|   const cb = (entries) => {
-  #|     if (!alive || entries == null || typeof entries !== "object") return;
-  #|     const len = entries.length;
-  #|     if (typeof len !== "number") return;
-  #|     for (let i = 0; i < len; i++) {
-  #|       if (!alive) return;
-  #|       const e = entries[i];
-  #|       if (e != null && typeof e === "object") onEntry(e);
-  #|     }
-  #|   };
-  #|   try {
-  #|     obs = options === undefined ? new Ctor(cb) : new Ctor(cb, options);
-  #|     obs.observe(target);
-  #|   } catch (_) {
-  #|     if (obs) try { obs.disconnect(); } catch (_) {}
-  #|     return null;
-  #|   }
-  #|   return () => {
-  #|     if (!alive) return;
-  #|     alive = false;
-  #|     try { obs.unobserve(target); } catch (_) {}
-  #|     try { obs.disconnect(); } catch (_) {}
-  #|   };
-  #| }
-
-///|
-extern "js" fn ffi_threshold_opt(threshold : Double) -> @JsRuntime.Any =
-  #| (threshold) => ({ threshold })
+fn read_entries_length(entries : @JsRuntime.Any) -> Int? {
+  let len_val = entries.get_prop("length")
+  if @JsRuntime.js_typeof(len_val) == "number" {
+    let d : Double = len_val.cast()
+    if d == d && d >= 0.0 {
+      Some(d.to_int())
+    } else {
+      None
+    }
+  } else {
+    None
+  }
+}
 
 ///|
 fn observe_element(
@@ -46,12 +20,69 @@ fn observe_element(
   options : @JsRuntime.Any,
   on_entry : (@JsRuntime.Any) -> Unit,
 ) -> @JsRuntime.Subscription {
-  let cancel = ffi_observe_element(ctor_name, target, options, on_entry)
-  if @JsRuntime.is_nullish(cancel) {
-    @JsRuntime.Subscription::empty()
-  } else {
-    @JsRuntime.Subscription::new(fn() { ignore(cancel.invoke([])) })
+  let ctor = @JsRuntime.global_this().get_prop(ctor_name)
+  if @JsRuntime.js_typeof(ctor) != "function" {
+    return @JsRuntime.Subscription::empty()
   }
+  let alive : Ref[Bool] = { val: true }
+  let cb = @JsRuntime.from_fn1(fn(entries : @JsRuntime.Any) {
+    if !alive.val || !@JsRuntime.is_object(entries) {
+      return
+    }
+    if read_entries_length(entries) is Some(len) {
+      for i in 0..<len {
+        if !alive.val {
+          return
+        }
+        let e = entries.get_index(i)
+        if @JsRuntime.is_object(e) {
+          on_entry(e)
+        }
+      }
+    }
+  })
+  let obs = @JsRuntime.try_sync(fn() {
+    if @JsRuntime.is_undefined(options) {
+      @JsRuntime.js_new(ctor, [cb])
+    } else {
+      @JsRuntime.js_new(ctor, [cb, options])
+    }
+  }) catch {
+    _ => return @JsRuntime.Subscription::empty()
+  }
+  let started = try {
+    ignore(@JsRuntime.try_sync(fn() { obs.call("observe", [target.as_any()]) }))
+    true
+  } catch {
+    _ => false
+  }
+  if !started {
+    ignore(
+      @JsRuntime.try_sync(fn() { obs.call("disconnect", []) }) catch {
+        _ => @JsRuntime.undefined()
+      },
+    )
+    return @JsRuntime.Subscription::empty()
+  }
+  @JsRuntime.Subscription::new(
+    fn() {
+      if !alive.val {
+        return
+      }
+      alive.val = false
+      ignore(
+        @JsRuntime.try_sync(fn() { obs.call("unobserve", [target.as_any()]) }) catch {
+          _ => @JsRuntime.undefined()
+        },
+      )
+      ignore(
+        @JsRuntime.try_sync(fn() { obs.call("disconnect", []) }) catch {
+          _ => @JsRuntime.undefined()
+        },
+      )
+    },
+    is_active=fn() { alive.val },
+  )
 }
 
 ///|
@@ -87,7 +118,7 @@ pub fn IntersectionObserver::observe_ratio(
   observe_element(
     "IntersectionObserver",
     target,
-    ffi_threshold_opt(threshold),
+    @JsRuntime.from_entries([("threshold", @JsRuntime.any(threshold))]),
     fn(raw_entry) {
       let entry : IntersectionObserverEntry = @JsRuntime.from_any(raw_entry)
       handler(entry.is_intersecting(), entry.intersection_ratio())

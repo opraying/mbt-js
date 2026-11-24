@@ -8,7 +8,9 @@ Spec: [documentation](https://svgwg.org/svg2-draft/).
 
 ## Types
 
+- `SVGAngle`
 - `SVGLength`
+- `SVGNumber`
 - `SVGElement`
 - `SVGGElement`
 - `SVGSVGElement`
@@ -17,6 +19,8 @@ Spec: [documentation](https://svgwg.org/svg2-draft/).
 - `SVGAnimatedRect`
 - `SVGCircleElement`
 - `SVGAnimatedLength`
+- `SVGAnimatedNumber`
+- `SVGAnimatedString`
 - `SVGGeometryElement`
 - `SVGGraphicsElement`
 

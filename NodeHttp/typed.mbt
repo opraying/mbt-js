@@ -14,8 +14,8 @@ pub fn ServerResponse::write_bytes(
 pub fn ServerResponse::end_bytes(
   self : ServerResponse,
   data : Bytes,
-) -> @JsRuntime.Any raise @JsRuntime.JsError {
-  self.end(chunk=@JsRuntime.bytes_to_uint8_array(data))
+) -> ServerResponse raise @JsRuntime.JsError {
+  @JsRuntime.from_any(self.end(chunk=@JsRuntime.bytes_to_uint8_array(data)))
 }
 
 ///|

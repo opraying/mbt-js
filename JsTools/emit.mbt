@@ -61,16 +61,182 @@ fn js_call_args_list(ps : Array[IrParam]) -> String {
 }
 
 ///|
-fn ffi_decl_args(ps : Array[IrParam], prefix : String) -> String {
+fn is_enum_mbt(mbt : String) -> IdlEnumDef? {
+  let core = strip_qmark(mbt)
+  let bare = match core.rev_find(".") {
+    Some(i) => core[i + 1:].to_owned()
+    None => core
+  }
+  enum_def_by_name(bare)
+}
+
+///|
+fn wrapper_trait_method(mbt : String) -> String? {
+  match strip_qmark(mbt) {
+    "HeadersInit" | "@Fetch.HeadersInit" => Some("to_headers_init")
+    "BodyInit" | "@Fetch.BodyInit" => Some("to_body_init")
+    "BlobPart" | "@Blob.BlobPart" => Some("to_blob_part")
+    "URLPatternInput" => Some("to_url_pattern_input")
+    "DomNodeArg" | "@Dom.DomNodeArg" => Some("to_dom_node")
+    "AlgorithmIdentifier" => Some("to_algorithm_identifier")
+    _ => None
+  }
+}
+
+///|
+fn witness_raw_type(mbt : String, cur_pkg : String) -> String? {
+  match strip_qmark(mbt) {
+    "RequestInfo" | "@Fetch.RequestInfo" =>
+      Some(if cur_pkg == "Fetch" { "RawRequestInfo" } else { "@Fetch.RawRequestInfo" })
+    "HeadersInit" | "@Fetch.HeadersInit" =>
+      Some(if cur_pkg == "Fetch" { "RawHeadersInit" } else { "@Fetch.RawHeadersInit" })
+    "BodyInit" | "@Fetch.BodyInit" =>
+      Some(if cur_pkg == "Fetch" { "RawBodyInit" } else { "@Fetch.RawBodyInit" })
+    "BlobPart" | "@Blob.BlobPart" =>
+      Some(if cur_pkg == "Blob" { "RawBlobPart" } else { "@Blob.RawBlobPart" })
+    "AlgorithmIdentifier" | "@Crypto.AlgorithmIdentifier" =>
+      Some(
+        if cur_pkg == "Crypto" {
+          "RawAlgorithmIdentifier"
+        } else {
+          "@Crypto.RawAlgorithmIdentifier"
+        },
+      )
+    "BufferSource" | "@ArrayBuffer.BufferSource" =>
+      Some(
+        if cur_pkg == "ArrayBuffer" {
+          "RawBufferSource"
+        } else {
+          "@ArrayBuffer.RawBufferSource"
+        },
+      )
+    "URLPatternInput" | "@Url.URLPatternInput" =>
+      Some(
+        if cur_pkg == "Url" {
+          "RawURLPatternInput"
+        } else {
+          "@Url.RawURLPatternInput"
+        },
+      )
+    "DomNodeArg" | "@Dom.DomNodeArg" =>
+      Some(if cur_pkg == "Dom" { "RawDomNode" } else { "@Dom.RawDomNode" })
+    _ => None
+  }
+}
+
+///|
+fn trait_param_info(mbt : String, cur_pkg : String) -> (String, String, String)? {
+  match strip_qmark(mbt) {
+    "RequestInfo" | "@Fetch.RequestInfo" =>
+      Some((
+        "R",
+        if cur_pkg == "Fetch" { "ToRequestInfo" } else { "@Fetch.ToRequestInfo" },
+        "to_request_info()",
+      ))
+    "AlgorithmIdentifier" =>
+      if cur_pkg == "Crypto" {
+        Some(("A", "ToAlgorithmIdentifier", "to_algorithm_identifier()"))
+      } else {
+        None
+      }
+    "BufferSource" =>
+      if cur_pkg == "ArrayBuffer" {
+        Some(("B", "ToBufferSource", "to_buffer_source()"))
+      } else {
+        None
+      }
+    "URLPatternInput" =>
+      if cur_pkg == "Url" {
+        Some(("U", "ToURLPatternInput", "to_url_pattern_input()"))
+      } else {
+        None
+      }
+    _ => None
+  }
+}
+
+///|
+fn collect_fn_generics(
+  ps : Array[IrParam],
+  cur_pkg : String,
+) -> (String, Map[String, String]) {
+  let bounds : Array[String] = []
+  let param_tvar : Map[String, String] = Map([])
+  let used_tvar : Map[String, Bool] = Map([])
+  for p in ps {
+    if p.optional {
+      continue
+    }
+    let ty = mbt_type_for_param(p.ty)
+    match trait_param_info(ty, cur_pkg) {
+      Some((base_tv, tr_name, _)) => {
+        let mut tv = base_tv
+        if used_tvar.get(tv) is Some(_) {
+          let mut k = 2
+          while used_tvar.get("\{base_tv}\{k}") is Some(_) {
+            k += 1
+          }
+          tv = "\{base_tv}\{k}"
+        }
+        used_tvar.set(tv, true)
+        bounds.push("\{tv} : \{tr_name}")
+        param_tvar.set(p.name, tv)
+      }
+      None => ()
+    }
+  }
+  let gen = if bounds.is_empty() { "" } else { "[\{bounds.join(", ")}]" }
+  (gen, param_tvar)
+}
+
+///|
+fn is_int32_ty(mbt : String) -> Bool {
+  match strip_qmark(mbt) {
+    "Int" | "Int32" | "UInt" | "UInt32" => true
+    _ => false
+  }
+}
+
+///|
+fn seq_inner(mbt : String) -> String {
+  let core = strip_qmark(mbt)
+  if core.has_prefix("FixedArray[") && core.has_suffix("]") {
+    core[11:core.length() - 1].to_owned()
+  } else {
+    ""
+  }
+}
+
+///|
+fn ffi_decl_args(ps : Array[IrParam], prefix : String, cur_pkg : String) -> String {
   let chunks : Array[String] = []
   if prefix != "" {
     chunks.push(prefix)
   }
   for p in ps {
+    let ty = mbt_type_for_param(p.ty)
     if p.js_prop != "" || p.optional {
       chunks.push("\{p.name} : @JsRuntime.Any")
+    } else if is_enum_mbt(ty) is Some(_) {
+      chunks.push("\{p.name} : String")
+    } else if witness_raw_type(ty, cur_pkg) is Some(raw_ty) {
+      chunks.push("\{p.name} : \{raw_ty}")
+    } else if ty == "Int64" || ty == "UInt" {
+      chunks.push("\{p.name} : @JsRuntime.Any")
+    } else if is_fixed_array_seq_ty(ty) {
+      let inn = seq_inner(ty)
+      if is_enum_mbt(inn) is Some(_) {
+        if inn.has_suffix("?") {
+          chunks.push("\{p.name} : FixedArray[@JsRuntime.Any]")
+        } else {
+          chunks.push("\{p.name} : FixedArray[String]")
+        }
+      } else if witness_raw_type(inn, cur_pkg) is Some(raw_inn) {
+        chunks.push("\{p.name} : FixedArray[\{raw_inn}]")
+      } else {
+        chunks.push("\{p.name} : \{ty}")
+      }
     } else {
-      let ty = mbt_type_for_param(p.ty)
       chunks.push("\{p.name} : \{ty}")
     }
   }
@@ -78,25 +244,33 @@ fn ffi_decl_args(ps : Array[IrParam], prefix : String) -> String {
 }
 
 ///|
-fn dict_call_args(ps : Array[IrParam]) -> String {
+fn dict_call_args(ps : Array[IrParam], cur_pkg : String) -> String {
   let chunks : Array[String] = []
   for p in ps {
     if p.optional {
       let ty = mbt_type_for_param(p.ty)
-      if is_fixed_array_seq_ty(ty) {
-        chunks.push("@JsRuntime.from_option(\{to_ffi_expr(p)})")
+      if is_enum_mbt(ty) is Some(_) {
+        chunks.push("@JsRuntime.from_option_undef(\{p.name}.map(fn(v) { v.to_string() }))")
+      } else if wrapper_trait_method(ty) is Some(m) {
+        chunks.push("@JsRuntime.from_option_undef(\{p.name}.map(fn(v) { v.\{m}() }))")
+      } else if is_fixed_array_seq_ty(ty) {
+        chunks.push("@JsRuntime.from_option_undef(\{to_ffi_expr(p, cur_pkg)})")
+      } else if ty == "Int64" {
+        chunks.push("@JsRuntime.from_option_undef(\{p.name}.map(@JsRuntime.i64_to_js))")
+      } else if ty == "UInt" {
+        chunks.push("@JsRuntime.from_option_undef(\{p.name}.map(@JsRuntime.u32_to_js))")
       } else {
-        chunks.push("@JsRuntime.from_option(\{p.name})")
+        chunks.push("@JsRuntime.from_option_undef(\{p.name})")
       }
     } else if p.js_prop != "" {
       let ty = mbt_type_for_param(p.ty)
       if ty == "@JsRuntime.Any" {
         chunks.push(p.name)
       } else {
-        chunks.push("@JsRuntime.any(\{to_ffi_expr(p)})")
+        chunks.push("@JsRuntime.any(\{to_ffi_expr(p, cur_pkg)})")
       }
     } else {
-      chunks.push(to_ffi_expr(p))
+      chunks.push(to_ffi_expr(p, cur_pkg))
     }
   }
   chunks.join(", ")
@@ -116,12 +290,11 @@ fn is_fixed_array_seq_ty(mbt : String) -> Bool {
 }
 
 ///|
-fn as_pub_ty(mbt : String) -> String {
+fn as_pub_ret_ty(mbt : String) -> String {
   let q = mbt.has_suffix("?")
   let core = strip_qmark(mbt)
   if is_fixed_array_seq_ty(core) {
-    let prefix = "FixedArray["
-    let inner = core[prefix.length():core.length() - 1].to_owned()
+    let inner = seq_inner(core)
     let p = "Array[\{inner}]"
     if q {
       p + "?"
@@ -134,21 +307,70 @@ fn as_pub_ty(mbt : String) -> String {
 }
 
 ///|
-fn to_ffi_val(name : String, ty : String) -> String {
-  if is_fixed_array_seq_ty(ty) {
-    "FixedArray::from_array(\{name}[:])"
+fn as_pub_input_ty(mbt : String) -> String {
+  let q = mbt.has_suffix("?")
+  let core = strip_qmark(mbt)
+  if is_fixed_array_seq_ty(core) {
+    let inner = seq_inner(core)
+    let p = "ArrayView[\{inner}]"
+    if q {
+      p + "?"
+    } else {
+      p
+    }
+  } else {
+    mbt
+  }
+}
+
+///|
+fn to_ffi_val(name : String, ty : String, cur_pkg : String) -> String {
+  if is_enum_mbt(ty) is Some(_) {
+    "\{name}.to_string()"
+  } else if trait_param_info(ty, cur_pkg) is Some((_, _, m)) {
+    "\{name}.\{m}"
+  } else if wrapper_trait_method(ty) is Some(m) {
+    "\{name}.\{m}()"
+  } else if ty == "Int64" {
+    "@JsRuntime.i64_to_js(\{name})"
+  } else if ty == "UInt" {
+    "@JsRuntime.u32_to_js(\{name})"
+  } else if is_fixed_array_seq_ty(ty) {
+    let inner = seq_inner(ty)
+    if is_enum_mbt(inner) is Some(_) {
+      if inner.has_suffix("?") {
+        "FixedArray::makei(\{name}.length(), fn(i) { @JsRuntime.from_option_undef(\{name}[i].map(fn(v) { v.to_string() })) })"
+      } else {
+        "FixedArray::makei(\{name}.length(), fn(i) { \{name}[i].to_string() })"
+      }
+    } else if wrapper_trait_method(inner) is Some(m) {
+      "FixedArray::makei(\{name}.length(), fn(i) { \{name}[i].\{m}() })"
+    } else {
+      "FixedArray::from_array(\{name})"
+    }
   } else {
     name
   }
 }
 
 ///|
-fn to_ffi_expr(p : IrParam) -> String {
+fn to_ffi_expr(p : IrParam, cur_pkg : String) -> String {
   let ty = mbt_type_for_param(p.ty)
   if is_fixed_array_seq_ty(ty) && p.optional {
-    "(match \{p.name} { None => None; Some(a) => Some(FixedArray::from_array(a[:])) })"
+    let inner = seq_inner(ty)
+    if is_enum_mbt(inner) is Some(_) {
+      if inner.has_suffix("?") {
+        "(match \{p.name} { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { @JsRuntime.from_option_undef(a[i].map(fn(v) { v.to_string() })) })) })"
+      } else {
+        "(match \{p.name} { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { a[i].to_string() })) })"
+      }
+    } else if wrapper_trait_method(inner) is Some(m) {
+      "(match \{p.name} { None => None; Some(a) => Some(FixedArray::makei(a.length(), fn(i) { a[i].\{m}() })) })"
+    } else {
+      "(match \{p.name} { None => None; Some(a) => Some(FixedArray::from_array(a)) })"
+    }
   } else {
-    to_ffi_val(p.name, ty)
+    to_ffi_val(p.name, ty, cur_pkg)
   }
 }
 
@@ -156,52 +378,85 @@ fn to_ffi_expr(p : IrParam) -> String {
 fn from_ffi_expr(expr : String, ty : String) -> String {
   if ty.has_suffix("?") {
     let core = strip_qmark(ty)
-    if is_fixed_array_seq_ty(core) {
-      "(match (@JsRuntime.identity_option(\{expr}) : \{core}?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })"
+    if is_int32_ty(core) {
+      let conv = if core == "UInt" || core == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
+      "(match (@JsRuntime.identity_option(\{expr}) : @JsRuntime.Any?) { None => None; Some(v) => Some(\{conv}(v)) })"
+    } else if is_enum_mbt(core) is Some(_) {
+      "(match (@JsRuntime.identity_option(\{expr}) : String?) { None => None; Some(s) => \{core}::from_string(s) })"
+    } else if is_fixed_array_seq_ty(core) {
+      let inn = seq_inner(core)
+      if is_int32_ty(inn) {
+        let conv = if inn == "UInt" || inn == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
+        "(match (@JsRuntime.identity_option(\{expr}) : FixedArray[@JsRuntime.Any]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa).map(\{conv})) })"
+      } else if is_enum_mbt(inn) is Some(_) {
+        if inn.has_suffix("?") {
+          let e_base = strip_qmark(inn)
+          "(match (@JsRuntime.identity_option(\{expr}) : FixedArray[@JsRuntime.Any]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa).map(fn(v) { match (@JsRuntime.identity_option(v) : String?) { None => None; Some(s) => \{e_base}::from_string(s) } })) })"
+        } else {
+          "(match (@JsRuntime.identity_option(\{expr}) : FixedArray[String]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa).filter_map(\{inn}::from_string)) })"
+        }
+      } else {
+        "(match (@JsRuntime.identity_option(\{expr}) : \{core}?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa)) })"
+      }
     } else {
       "@JsRuntime.identity_option(\{expr})"
     }
+  } else if is_int32_ty(ty) {
+    let conv = if ty == "UInt" || ty == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
+    "\{conv}(\{expr})"
+  } else if is_enum_mbt(ty) is Some(_) {
+    "(match \{ty}::from_string(\{expr}) { Some(v) => v; None => abort(\"unexpected \{ty}\") })"
   } else if is_fixed_array_seq_ty(ty) {
-    "Array::from_fixed_array(\{expr})"
+    let inn = seq_inner(ty)
+    if is_int32_ty(inn) {
+      let conv = if inn == "UInt" || inn == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
+      "Array::from_fixed_array(\{expr}).map(\{conv})"
+    } else if is_enum_mbt(inn) is Some(_) {
+      if inn.has_suffix("?") {
+        let e_base = strip_qmark(inn)
+        "Array::from_fixed_array(\{expr}).map(fn(v) { match (@JsRuntime.identity_option(v) : String?) { None => None; Some(s) => \{e_base}::from_string(s) } })"
+      } else {
+        "Array::from_fixed_array(\{expr}).filter_map(\{inn}::from_string)"
+      }
+    } else {
+      "Array::from_fixed_array(\{expr})"
+    }
   } else {
     expr
   }
 }
 
 ///|
-fn ffi_ret_ty(mbt : String) -> String {
-  match promise_inner(mbt) {
-    Some(inn) =>
+fn ffi_scalar_ret_ty(mbt : String) -> String {
+  if mbt.has_suffix("?") {
+    "@JsRuntime.Any"
+  } else if is_int32_ty(mbt) {
+    "@JsRuntime.Any"
+  } else if is_enum_mbt(mbt) is Some(_) {
+    "String"
+  } else if is_fixed_array_seq_ty(mbt) {
+    let inn = seq_inner(mbt)
+    if is_int32_ty(inn) {
+      "FixedArray[@JsRuntime.Any]"
+    } else if is_enum_mbt(inn) is Some(_) {
       if inn.has_suffix("?") {
-        "@JsRuntime.Promise[@JsRuntime.Any]"
+        "FixedArray[@JsRuntime.Any]"
       } else {
-        mbt
+        "FixedArray[String]"
       }
-    None =>
-      if mbt.has_suffix("?") {
-        "@JsRuntime.Any"
-      } else {
-        mbt
-      }
+    } else {
+      mbt
+    }
+  } else {
+    mbt
   }
 }
 
 ///|
-fn omit_last_optional_js(recv : String, mem_name : String, ps : Array[IrParam]) -> String {
-  if ps.is_empty() {
-    "\{recv}.\{mem_name}()"
-  } else if ps.length() == 1 && ps[0].optional {
-    "(\{ps[0].name} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{ps[0].name}))"
-  } else if ps.length() >= 2 && ps[ps.length() - 1].optional {
-    let last = ps[ps.length() - 1].name
-    let head = js_call_args_list(positional_head(ps))
-    if head == "" {
-      "(\{last} == null ? \{recv}.\{mem_name}() : \{recv}.\{mem_name}(\{last}))"
-    } else {
-      "(\{last} == null ? \{recv}.\{mem_name}(\{head}) : \{recv}.\{mem_name}(\{head}, \{last}))"
-    }
-  } else {
-    "\{recv}.\{mem_name}(\{js_call_args_list(ps)})"
+fn ffi_ret_ty(mbt : String) -> String {
+  match promise_inner(mbt) {
+    Some(inn) => "@JsRuntime.Promise[\{ffi_scalar_ret_ty(inn)}]"
+    None => ffi_scalar_ret_ty(mbt)
   }
 }
 
@@ -312,44 +567,12 @@ fn dict_params(ps : Array[IrParam]) -> Array[IrParam] {
 }
 
 ///|
-fn positional_head(ps : Array[IrParam]) -> Array[IrParam] {
-  if ps.length() <= 1 {
-    return []
-  }
-  let out : Array[IrParam] = []
-  let last = ps.length() - 1
-  let mut i = 0
-  while i < last {
-    out.push(ps[i])
-    i += 1
-  }
-  out
-}
-
-///|
 fn dict_var(group : Int) -> String {
   if group <= 1 {
     "_i"
   } else {
     "_i\{group}"
   }
-}
-
-///|
-fn js_args_with_dict(ps : Array[IrParam]) -> String {
-  let chunks : Array[String] = []
-  let mut last_group = 0
-  for p in ps {
-    if p.js_prop == "" {
-      chunks.push(p.name)
-      last_group = 0
-    } else if p.dict_group != last_group {
-      let v = dict_var(p.dict_group)
-      chunks.push("Object.keys(\{v}).length ? \{v} : null")
-      last_group = p.dict_group
-    }
-  }
-  chunks.join(", ")
 }
 
 ///|
@@ -376,49 +599,126 @@ fn js_ctor_head(js_name : String) -> String {
 }
 
 ///|
-/// Drop trailing JS `null` from `from_option(None)` so hosts that reject
-/// `null` (DOMException message, ReadableStream source) see an omitted arg.
-fn emit_js_omit_tail(buf : StringBuilder, arg_list : String, invoke_spread : String) -> Unit {
-  buf.write_string("  #|   const __a = [\{arg_list}];\n")
-  buf.write_string(
-    "  #|   while (__a.length && __a[__a.length - 1] == null) __a.pop();\n",
-  )
-  buf.write_string(
-    "  #|   for (let i = 0; i < __a.length; i++) if (__a[i] == null) __a[i] = undefined;\n",
-  )
-  buf.write_string("  #|   return \{invoke_spread};\n")
+fn dict_group_has_required(dict : Array[IrParam], group : Int) -> Bool {
+  for p in dict {
+    if p.dict_group == group && !p.optional {
+      return true
+    }
+  }
+  false
+}
+
+///|
+fn js_call_args_entries(ps : Array[IrParam]) -> Array[(String, Bool)] {
+  let dict = dict_params(ps)
+  let out : Array[(String, Bool)] = []
+  let mut last_group = 0
+  for p in ps {
+    if p.js_prop == "" {
+      let expr = if p.variadic { "...\{p.name}" } else { p.name }
+      out.push((expr, p.optional && !p.variadic))
+      last_group = 0
+    } else if p.dict_group != last_group {
+      out.push((dict_var(p.dict_group), !dict_group_has_required(dict, p.dict_group)))
+      last_group = p.dict_group
+    }
+  }
+  out
+}
+
+///|
+fn js_entries_call(call_head : String, entries : Array[(String, Bool)], count : Int) -> String {
+  let args : Array[String] = []
+  for i = 0; i < count; i = i + 1 {
+    args.push(entries[i].0)
+  }
+  let s = args.join(", ")
+  if s == "" { "\{call_head}()" } else { "\{call_head}(\{s})" }
+}
+
+///|
+fn js_omit_trailing_undef_entries(
+  call_head : String,
+  entries : Array[(String, Bool)],
+) -> String {
+  let n = entries.length()
+  let mut trailing_opt = 0
+  let mut i = n - 1
+  while i >= 0 && entries[i].1 {
+    trailing_opt += 1
+    i -= 1
+  }
+  if trailing_opt == 0 || trailing_opt > 2 {
+    return js_entries_call(call_head, entries, n)
+  }
+  if trailing_opt == 1 {
+    let last = entries[n - 1].0
+    let c0 = js_entries_call(call_head, entries, n - 1)
+    let c1 = js_entries_call(call_head, entries, n)
+    "(\{last} === undefined ? \{c0} : \{c1})"
+  } else {
+    let p_last = entries[n - 1].0
+    let p_prev = entries[n - 2].0
+    let c0 = js_entries_call(call_head, entries, n - 2)
+    let c1 = js_entries_call(call_head, entries, n - 1)
+    let c2 = js_entries_call(call_head, entries, n)
+    "(\{p_last} === undefined ? (\{p_prev} === undefined ? \{c0} : \{c1}) : \{c2})"
+  }
+}
+
+///|
+fn js_omit_trailing_undef(
+  call_head : String,
+  ps : Array[IrParam],
+) -> String {
+  js_omit_trailing_undef_entries(call_head, js_call_args_entries(ps))
 }
 
 ///|
 fn emit_js_dict_return(
   buf : StringBuilder,
   ps : Array[IrParam],
-  invoke_spread : String,
+  invoke_call : String,
 ) -> Unit {
   let dict = dict_params(ps)
   buf.write_string(" {\n")
   let mut last_group = 0
   for p in dict {
+    let v = dict_var(p.dict_group)
     if p.dict_group != last_group {
-      buf.write_string("  #|   const \{dict_var(p.dict_group)} = {};\n")
+      if dict_group_has_required(dict, p.dict_group) {
+        buf.write_string("  #|   const \{v} = {};\n")
+      } else {
+        buf.write_string("  #|   let \{v};\n")
+      }
       last_group = p.dict_group
     }
     if p.optional {
-      buf.write_string(
-        "  #|   if (\{p.name} != null) \{dict_var(p.dict_group)}.\{p.js_prop} = \{p.name};\n",
-      )
+      if dict_group_has_required(dict, p.dict_group) {
+        buf.write_string(
+          "  #|   if (\{p.name} !== undefined) \{v}.\{p.js_prop} = \{p.name};\n",
+        )
+      } else {
+        buf.write_string(
+          "  #|   if (\{p.name} !== undefined) (\{v} || (\{v} = {})).\{p.js_prop} = \{p.name};\n",
+        )
+      }
     } else {
       buf.write_string(
-        "  #|   \{dict_var(p.dict_group)}.\{p.js_prop} = \{p.name};\n",
+        "  #|   \{v}.\{p.js_prop} = \{p.name};\n",
       )
     }
   }
-  emit_js_omit_tail(buf, js_args_with_dict(ps), invoke_spread)
+  buf.write_string("  #|   return \{invoke_call};\n")
   buf.write_string("  #| }\n\n")
 }
 
 ///|
-fn moon_args_list(ps : Array[IrParam], prefix : String) -> String {
+fn moon_args_list(
+  ps : Array[IrParam],
+  prefix : String,
+  param_tvar : Map[String, String],
+) -> String {
   let chunks : Array[String] = []
   if prefix != "" {
     chunks.push(prefix)
@@ -431,21 +731,23 @@ fn moon_args_list(ps : Array[IrParam], prefix : String) -> String {
     } else {
       ""
     }
-    chunks.push(
-      "\{p.name}\{suffix} : \{as_pub_ty(mbt_type_for_param(p.ty))}",
-    )
+    let ty_s = match param_tvar.get(p.name) {
+      Some(tv) => tv
+      None => as_pub_input_ty(mbt_type_for_param(p.ty))
+    }
+    chunks.push("\{p.name}\{suffix} : \{ty_s}")
   }
   chunks.join(", ")
 }
 
 ///|
-fn ffi_args_list(ps : Array[IrParam], prefix : String) -> String {
+fn ffi_args_list(ps : Array[IrParam], prefix : String, cur_pkg : String) -> String {
   let chunks : Array[String] = []
   if prefix != "" {
     chunks.push(prefix)
   }
   for p in ps {
-    chunks.push(to_ffi_expr(p))
+    chunks.push(to_ffi_expr(p, cur_pkg))
   }
   chunks.join(", ")
 }
@@ -633,22 +935,44 @@ fn js_as_bytes(expr : String) -> String {
 ///|
 fn js_coerce(expr : String, ret : String) -> String {
   let inner = promise_inner(ret)
-  let core = match inner {
-    Some(t) => strip_qmark(t)
-    None => strip_qmark(ret)
+  let raw_inner = match inner {
+    Some(t) => t
+    None => ret
   }
+  let q = raw_inner.has_suffix("?")
+  let core = strip_qmark(raw_inner)
   match inner {
     Some(_) =>
       if core == "Bytes" || core == "FixedArray[Byte]" {
         "\{expr}.then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))"
-      } else if core == "Int64" {
-        "\{expr}.then((x) => (x == null ? x : BigInt(x)))"
+      } else if is_int32_ty(core) {
+        if q {
+          "\{expr}.then((x) => (x == null ? undefined : (x | 0)))"
+        } else {
+          "\{expr}.then((x) => (x | 0))"
+        }
+      } else if is_fixed_array_seq_ty(core) && is_int32_ty(seq_inner(core)) {
+        if q {
+          "\{expr}.then((x) => (x == null ? undefined : x.map((v) => v | 0)))"
+        } else {
+          "\{expr}.then((x) => (x == null ? [] : x.map((v) => v | 0)))"
+        }
       } else {
         expr
       }
     None =>
-      if core == "Int64" {
-        "((x) => (x == null ? x : BigInt(x)))(\{expr})"
+      if is_int32_ty(core) {
+        if q {
+          "((x) => (x == null ? undefined : (x | 0)))(\{expr})"
+        } else {
+          "((\{expr}) | 0)"
+        }
+      } else if is_fixed_array_seq_ty(core) && is_int32_ty(seq_inner(core)) {
+        if q {
+          "((x) => (x == null ? undefined : x.map((v) => v | 0)))(\{expr})"
+        } else {
+          "((x) => (x == null ? [] : x.map((v) => v | 0)))(\{expr})"
+        }
       } else if core == "Bytes" || core == "FixedArray[Byte]" {
         js_as_bytes(expr)
       } else {
@@ -666,7 +990,9 @@ fn emit_namespace_fn(
   name_prefix : String,
 ) -> Unit {
   let fname = name_prefix + method_pub_name(iface, mem, suffix)
-  let args = moon_args_list(mem.params, "")
+  let ps = mem.params
+  let (generics, param_tvar) = collect_fn_generics(ps, iface.pkg)
+  let args = moon_args_list(ps, "", param_tvar)
   let ret = mbt_return_type(mem.ret)
   if iface.name == "JSON" && mem.name == "parse" && mem.params.length() >= 1 {
     let pn = mem.params[0].name
@@ -684,7 +1010,6 @@ fn emit_namespace_fn(
     buf.write_string("  @JsRuntime.json_stringify(\{pn})\n}\n\n")
     return
   }
-  let ps = mem.params
   let dict = dict_params(ps)
   let js_ns = js_host_name(iface)
   let js_mod = read_config(iface.pkg).js_module
@@ -700,7 +1025,7 @@ fn emit_namespace_fn(
   } else {
     ""
   }
-  let decl = ffi_decl_args(ps, decl_prefix)
+  let decl = ffi_decl_args(ps, decl_prefix, iface.pkg)
   buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{ffi_ret_ty(ret)} =\n")
   let js_params = if is_cp_promisify {
     if ps.is_empty() { "(__m, __u)" } else { "(__m, __u, \{js_args_list(ps)})" }
@@ -721,18 +1046,18 @@ fn emit_namespace_fn(
     js_ns
   }
   if dict.length() > 0 {
-    let js_call = "\{js_ns_recv}.\{mem.name}(...__a)"
+    let js_call = js_omit_trailing_undef("\{js_ns_recv}.\{mem.name}", ps)
     buf.write_string("  #| \{js_params} =>")
-    emit_js_dict_return(buf, ps, js_coerce(js_call, mem.ret.mbt))
+    emit_js_dict_return(buf, ps, js_coerce(js_call, ret))
   } else {
     if iface.name == "Array" && mem.name == "of" && ps.length() == 1 {
       buf.write_string(
-        "  #| \{js_params} => \{js_coerce("Array.from(\{ps[0].name})", mem.ret.mbt)}\n\n",
+        "  #| \{js_params} => \{js_coerce("Array.from(\{ps[0].name})", ret)}\n\n",
       )
     } else if iface.name == "Array" && mem.name != "isArray" && mem.name != "from" &&
       mem.name != "of" && ps.length() >= 1 {
       buf.write_string(
-        "  #| \{js_params} => \{js_coerce(array_instance_js(ps[0].name, mem.name, ps), mem.ret.mbt)}\n\n",
+        "  #| \{js_params} => \{js_coerce(array_instance_js(ps[0].name, mem.name, ps), ret)}\n\n",
       )
     } else if iface.pkg == "NodeFs" && mem.name == "readFileSync" && ret == "String" && ps.length() == 1 {
       buf.write_string(
@@ -740,7 +1065,7 @@ fn emit_namespace_fn(
       )
     } else if iface.pkg == "NodeFs" && mem.name == "readFileSyncBytes" && ps.length() == 1 {
       buf.write_string(
-        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFileSync(\{ps[0].name})", mem.ret.mbt)}\n\n",
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFileSync(\{ps[0].name})", ret)}\n\n",
       )
     } else if iface.pkg == "NodeFs" && mem.name == "writeFileSyncBytes" && ps.length() == 2 {
       buf.write_string(
@@ -760,7 +1085,7 @@ fn emit_namespace_fn(
       )
     } else if iface.pkg == "NodeFsPromises" && mem.name == "readFileBytes" && ps.length() == 1 {
       buf.write_string(
-        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFile(\{ps[0].name})", mem.ret.mbt)}\n\n",
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.readFile(\{ps[0].name})", ret)}\n\n",
       )
     } else if iface.pkg == "NodeFsPromises" && mem.name == "writeFileBytes" && ps.length() == 2 {
       buf.write_string(
@@ -779,16 +1104,15 @@ fn emit_namespace_fn(
         "  #| \{js_params} => \{js_ns_recv}.from(\{ps[0].name})\n\n",
       )
     } else if iface.pkg == "NodeBuffer" && mem.name == "fromString" {
-      buf.write_string("  #| \{js_params} => {\n")
-      emit_js_omit_tail(buf, js_args_list(ps), "\{js_ns_recv}.from(...__a)")
-      buf.write_string("  #| }\n\n")
+      let js_call = js_omit_trailing_undef("\{js_ns_recv}.from", ps)
+      buf.write_string("  #| \{js_params} => \{js_call}\n\n")
     } else if iface.pkg == "NodeCrypto" && mem.name == "createHmacBytes" && ps.length() == 2 {
       buf.write_string(
         "  #| \{js_params} => \{js_ns_recv}.createHmac(\{ps[0].name}, \{ps[1].name})\n\n",
       )
     } else if iface.pkg == "NodeCrypto" && mem.name == "signOneShot" && ps.length() == 3 {
       buf.write_string(
-        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.sign(\{ps[0].name} == null ? undefined : \{ps[0].name}, \{ps[1].name}, \{ps[2].name})", mem.ret.mbt)}\n\n",
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.sign(\{ps[0].name} == null ? undefined : \{ps[0].name}, \{ps[1].name}, \{ps[2].name})", ret)}\n\n",
       )
     } else if iface.pkg == "NodeCrypto" && mem.name == "verifyOneShot" && ps.length() == 4 {
       buf.write_string(
@@ -800,44 +1124,28 @@ fn emit_namespace_fn(
       )
     } else if iface.pkg == "NodeChildProcess" && mem.name == "execSyncBytes" && ps.length() == 1 {
       buf.write_string(
-        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.execSync(\{ps[0].name})", mem.ret.mbt)}\n\n",
+        "  #| \{js_params} => \{js_coerce("\{js_ns_recv}.execSync(\{ps[0].name})", ret)}\n\n",
       )
     } else if iface.pkg == "NodeChildProcess" && mem.name == "execFileSync" && ret == "String" && ps.length() == 2 {
       buf.write_string(
         "  #| \{js_params} => \{js_ns_recv}.execFileSync(\{ps[0].name}, \{ps[1].name} == null ? undefined : \{ps[1].name}, { encoding: \"utf8\" })\n\n",
       )
     } else if iface.pkg == "NodeChildProcess" && mem.name == "execFileSyncBytes" && ps.length() == 2 {
-      buf.write_string("  #| \{js_params} => {\n")
-      emit_js_omit_tail(
-        buf,
-        js_args_list(ps),
-        js_coerce("\{js_ns_recv}.execFileSync(...__a)", mem.ret.mbt),
-      )
-      buf.write_string("  #| }\n\n")
+      let js_call = js_omit_trailing_undef("\{js_ns_recv}.execFileSync", ps)
+      buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
     } else if is_cp_promisify {
-      buf.write_string("  #| \{js_params} => {\n")
-      emit_js_omit_tail(
-        buf,
-        js_args_list(ps),
-        js_coerce(
-          "__u.promisify(__m.\{mem.name})(...__a)",
-          mem.ret.mbt,
-        ),
-      )
-      buf.write_string("  #| }\n\n")
-    } else if has_optional_param(ps) {
-      buf.write_string("  #| \{js_params} => {\n")
-      emit_js_omit_tail(
-        buf,
-        js_call_args_list(ps),
-        js_coerce("\{js_ns_recv}.\{mem.name}(...__a)", mem.ret.mbt),
-      )
-      buf.write_string("  #| }\n\n")
+      let js_call = js_omit_trailing_undef("__u.promisify(__m.\{mem.name})", ps)
+      buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
+    } else if use_mod && has_optional_param(ps) {
+      let js_call = js_omit_trailing_undef("\{js_ns_recv}.\{mem.name}", ps)
+      buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
     } else {
-      let js_call = omit_last_optional_js(js_ns_recv, mem.name, ps)
-      buf.write_string(
-        "  #| \{js_params} => \{js_coerce(js_call, mem.ret.mbt)}\n\n",
-      )
+      let js_call = if ps.is_empty() {
+        "\{js_ns_recv}.\{mem.name}()"
+      } else {
+        "\{js_ns_recv}.\{mem.name}(\{js_call_args_list(ps)})"
+      }
+      buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
     }
   }
   let inner = promise_inner(mem.ret.mbt)
@@ -846,13 +1154,13 @@ fn emit_namespace_fn(
     Some(inn) => inn
     None => ret
   }
-  let pub_ret = as_pub_ty(ffi_core)
+  let pub_ret = as_pub_ret_ty(ffi_core)
   let sync_raise = inner is None
   let raise_s = raise_jserror_s(inner is Some(_), sync_raise)
   buf.write_string(
-    "\{method_doc(iface, mem)}pub \{async_s}fn \{fname}(\{moon_args_list(ps, "")}) -> \{pub_ret}\{raise_s}",
+    "\{method_doc(iface, mem)}pub \{async_s}fn\{generics} \{fname}(\{args}) -> \{pub_ret}\{raise_s}",
   )
-  let call_args = dict_call_args(ps)
+  let call_args = dict_call_args(ps, iface.pkg)
   let call = if is_cp_promisify {
     if call_args == "" {
       "\{sym}(node_module(), node_util_module())"
@@ -907,11 +1215,11 @@ fn emit_namespace_getter(
   }
   if use_mod {
     buf.write_string(
-      "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{ffi_ret_ty(ret)} =\n  #| (__m) => \{js_coerce(host, mem.ret.mbt)}\n\n",
+      "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{ffi_ret_ty(ret)} =\n  #| (__m) => \{js_coerce(host, ret)}\n\n",
     )
   } else {
     buf.write_string(
-      "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js_coerce(host, mem.ret.mbt)}\n\n",
+      "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js_coerce(host, ret)}\n\n",
     )
   }
   let inner = promise_inner(mem.ret.mbt)
@@ -927,7 +1235,7 @@ fn emit_namespace_getter(
     None => raw_call
   }
   buf.write_string(
-    "\{getter_doc(iface, mem)}pub \{async_s}fn \{fname}() -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
+    "\{getter_doc(iface, mem)}pub \{async_s}fn \{fname}() -> \{as_pub_ret_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
   )
 }
 
@@ -940,30 +1248,33 @@ fn emit_global_fn(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit 
   }
   let ret = mbt_return_type(mem.ret)
   let ps = mem.params
+  let (generics, param_tvar) = collect_fn_generics(ps, iface.pkg)
   let js_name = mem.name
   let inner = promise_inner(mem.ret.mbt)
   let ffi_ret = ret
   let ns_sym_iface = if iface.name == "navigator" { "ns_" + iface.name } else { iface.name }
   let sym = ffi_sym(iface.pkg, ns_sym_iface, fname)
-  let decl = ffi_decl_args(ps, "")
+  let decl = ffi_decl_args(ps, "", iface.pkg)
   buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{ffi_ret_ty(ffi_ret)} =\n  #| ")
   let call = if ps.is_empty() { "\{js_name}()" } else { "\{js_name}(\{js_args_list(ps)})" }
   if ps.is_empty() {
-    buf.write_string("() => \{js_coerce(call, mem.ret.mbt)}\n\n")
+    buf.write_string("() => \{js_coerce(call, ret)}\n\n")
   } else {
-    buf.write_string("(\{js_args_list(ps)}) => \{js_coerce(call, mem.ret.mbt)}\n\n")
+    buf.write_string("(\{js_args_list(ps)}) => \{js_coerce(call, ret)}\n\n")
   }
+  let moon_args = moon_args_list(ps, "", param_tvar)
+  let call_args = ffi_args_list(ps, "", iface.pkg)
   match inner {
     Some(inn) => {
       buf.write_string(
-        "\{method_doc(iface, mem)}pub async fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(inn)} raise @JsRuntime.JsError {\n  \{from_ffi_expr("\{sym}(\{ffi_args_list(ps, "")}).wait()", inn)}\n}\n\n",
+        "\{method_doc(iface, mem)}pub async fn\{generics} \{fname}(\{moon_args}) -> \{as_pub_ret_ty(inn)} raise @JsRuntime.JsError {\n  \{from_ffi_expr("\{sym}(\{call_args}).wait()", inn)}\n}\n\n",
       )
     }
     None => {
       buf.write_string(
-        "\{method_doc(iface, mem)}pub fn \{fname}(\{moon_args_list(ps, "")}) -> \{as_pub_ty(ret)} raise @JsRuntime.JsError {\n",
+        "\{method_doc(iface, mem)}pub fn\{generics} \{fname}(\{moon_args}) -> \{as_pub_ret_ty(ret)} raise @JsRuntime.JsError {\n",
       )
-      emit_sync_raise_stmt(buf, "\{sym}(\{ffi_args_list(ps, "")})", ret)
+      emit_sync_raise_stmt(buf, "\{sym}(\{call_args})", ret)
       buf.write_string("}\n\n")
     }
   }
@@ -973,10 +1284,10 @@ fn emit_global_fn(buf : StringBuilder, iface : IrIface, mem : IrMember) -> Unit 
 fn emit_fetch_global(buf : StringBuilder, mem : IrMember) -> Unit {
   ignore(mem)
   buf.write_string(
-    "///|\nextern \"js\" fn fetch_fetch_fetch(input : String, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, mode : @JsRuntime.Any, credentials : @JsRuntime.Any, cache : @JsRuntime.Any, redirect : @JsRuntime.Any, referrer : @JsRuntime.Any, referrer_policy : @JsRuntime.Any, integrity : @JsRuntime.Any, keepalive : @JsRuntime.Any, duplex : @JsRuntime.Any, priority : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (input, method_, headers, body, mode, credentials, cache, redirect, referrer, referrer_policy, integrity, keepalive, duplex, priority, signal) => {\n  #|   const _i = { signal: signal };\n  #|   if (method_ != null) _i.method = method_;\n  #|   if (headers != null) _i.headers = headers;\n  #|   if (body != null) _i.body = body;\n  #|   if (mode != null) _i.mode = mode;\n  #|   if (credentials != null) _i.credentials = credentials;\n  #|   if (cache != null) _i.cache = cache;\n  #|   if (redirect != null) _i.redirect = redirect;\n  #|   if (referrer != null) _i.referrer = referrer;\n  #|   if (referrer_policy != null) _i.referrerPolicy = referrer_policy;\n  #|   if (integrity != null) _i.integrity = integrity;\n  #|   if (keepalive != null) _i.keepalive = keepalive;\n  #|   if (duplex != null) _i.duplex = duplex;\n  #|   if (priority != null) _i.priority = priority;\n  #|   return fetch(input, _i);\n  #| }\n\n",
+    "///|\nextern \"js\" fn fetch_fetch_fetch(input : RawRequestInfo, method_ : @JsRuntime.Any, headers : @JsRuntime.Any, body : @JsRuntime.Any, mode : @JsRuntime.Any, credentials : @JsRuntime.Any, cache : @JsRuntime.Any, redirect : @JsRuntime.Any, referrer : @JsRuntime.Any, referrer_policy : @JsRuntime.Any, integrity : @JsRuntime.Any, keepalive : @JsRuntime.Any, duplex : @JsRuntime.Any, priority : @JsRuntime.Any, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (input, method_, headers, body, mode, credentials, cache, redirect, referrer, referrer_policy, integrity, keepalive, duplex, priority, signal) => {\n  #|   const _i = { signal: signal };\n  #|   if (method_ !== undefined) _i.method = method_;\n  #|   if (headers !== undefined) _i.headers = headers;\n  #|   if (body !== undefined) _i.body = body;\n  #|   if (mode !== undefined) _i.mode = mode;\n  #|   if (credentials !== undefined) _i.credentials = credentials;\n  #|   if (cache !== undefined) _i.cache = cache;\n  #|   if (redirect !== undefined) _i.redirect = redirect;\n  #|   if (referrer !== undefined) _i.referrer = referrer;\n  #|   if (referrer_policy !== undefined) _i.referrerPolicy = referrer_policy;\n  #|   if (integrity !== undefined) _i.integrity = integrity;\n  #|   if (keepalive !== undefined) _i.keepalive = keepalive;\n  #|   if (duplex !== undefined) _i.duplex = duplex;\n  #|   if (priority !== undefined) _i.priority = priority;\n  #|   return fetch(input, _i);\n  #| }\n\n",
   )
   buf.write_string(
-    "///|\n/// Calls the global `fetch()`. The request is aborted when the MoonBit task is\n/// cancelled (or `signal` aborts).\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch\npub async fn fetch(input : String, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, mode? : String, credentials? : String, cache? : String, redirect? : String, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : String, priority? : String, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input, @JsRuntime.from_option(method_), @JsRuntime.from_option(headers), @JsRuntime.from_option(body), @JsRuntime.from_option(mode), @JsRuntime.from_option(credentials), @JsRuntime.from_option(cache), @JsRuntime.from_option(redirect), @JsRuntime.from_option(referrer), @JsRuntime.from_option(referrer_policy), @JsRuntime.from_option(integrity), @JsRuntime.from_option(keepalive), @JsRuntime.from_option(duplex), @JsRuntime.from_option(priority), combined)\n  })\n}\n\n",
+    "///|\n/// Calls the global `fetch()`. The request is aborted when the MoonBit task is\n/// cancelled (or `signal` aborts).\n/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch\npub async fn[T : ToRequestInfo] fetch(input : T, method_? : String, headers? : HeadersInit, body? : BodyInit, mode? : RequestMode, credentials? : RequestCredentials, cache? : RequestCache, redirect? : RequestRedirect, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : RequestDuplex, priority? : RequestPriority, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError {\n  @JsRuntime.run_js_promise(fn(auto_sig) {\n    let combined = match signal {\n      None => auto_sig\n      Some(user) => {\n        let auto : @Abort.AbortSignal = @JsRuntime.from_any(auto_sig)\n        try {\n          @Abort.AbortSignal::any([user, auto]).as_any()\n        } catch {\n          _ => auto_sig\n        }\n      }\n    }\n    fetch_fetch_fetch(input.to_request_info(), @JsRuntime.from_option_undef(method_), @JsRuntime.from_option_undef(headers.map(fn(h) { h.to_headers_init() })), @JsRuntime.from_option_undef(body.map(fn(b) { b.to_body_init() })), @JsRuntime.from_option_undef(mode.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(credentials.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(cache.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(redirect.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(referrer), @JsRuntime.from_option_undef(referrer_policy), @JsRuntime.from_option_undef(integrity), @JsRuntime.from_option_undef(keepalive), @JsRuntime.from_option_undef(duplex.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(priority.map(fn(v) { v.to_string() })), combined)\n  })\n}\n\n",
   )
   buf.write_string(
     "///|\nextern \"js\" fn fetch_fetch_request(req : Request, signal : @JsRuntime.Any) -> @JsRuntime.Promise[Response] =\n  #| (req, signal) => fetch(req, { signal: signal })\n\n",
@@ -1083,6 +1394,7 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
   let ctor_name = ctor_pub_name(iface, suffix)
   let sym = ffi_sym(iface.pkg, iface.name, "new" + suffix)
   let ps = mem.params
+  let (generics, param_tvar) = collect_fn_generics(ps, iface.pkg)
   let raises = ctor_raises(iface)
   let raise_s = raise_jserror_s(false, raises)
   let dict = dict_params(ps)
@@ -1109,51 +1421,32 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
   } else {
     let js_args = js_args_list(ps)
     let js_params = if use_mod { "__m, \{js_args}" } else { js_args }
-    let decl = ffi_decl_args(ps, if use_mod { "__m : @JsRuntime.Any" } else { "" })
+    let decl = ffi_decl_args(ps, if use_mod { "__m : @JsRuntime.Any" } else { "" }, iface.pkg)
     buf.write_string("///|\nextern \"js\" fn \{sym}(\{decl}) -> \{tn} =\n")
     if dict.length() > 0 {
       buf.write_string("  #| (\{js_params}) =>")
-      emit_js_dict_return(
-        buf,
-        ps,
-        "\{js_ctor_head(js_name)}(...__a)",
-      )
-    } else if has_optional_param(ps) {
-      buf.write_string("  #| (\{js_params}) => {\n")
-      emit_js_omit_tail(
-        buf,
-        js_call_args_list(ps),
-        "\{js_ctor_head(js_name)}(...__a)",
-      )
-      buf.write_string("  #| }\n\n")
-    } else if ps.length() == 1 {
-      let a0 = ps[0].name
-      if ps[0].optional {
-        buf.write_string(
-          "  #| (\{js_params}) => (\{a0} == null ? \{js_ctor_call(js_name, "")} : \{js_ctor_call(js_name, a0)})\n\n",
-        )
+      let head = js_ctor_head(js_name)
+      let invoke_call = if iface.name == "URLPattern" &&
+        ps.length() >= 2 &&
+        ps[1].name == "base_url" {
+        let a0 = ps[0].name
+        let a1 = ps[1].name
+        "(\{a1} === undefined ? (_i === undefined ? \{head}(\{a0}) : \{head}(\{a0}, _i)) : (_i === undefined ? \{head}(\{a0}, \{a1}) : \{head}(\{a0}, \{a1}, _i)))"
       } else {
-        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_call_args_list(ps))}\n\n")
+        js_omit_trailing_undef(head, ps)
       }
-    } else if ps.length() == 2 {
-      let a0 = ps[0].name
-      let a1 = ps[1].name
-      let opt1 = ps[1].optional
-      if opt1 {
-        buf.write_string(
-          "  #| (\{js_params}) => (\{a1} == null ? \{js_ctor_call(js_name, a0)} : \{js_ctor_call(js_name, "\{a0}, \{a1}")})\n\n",
-        )
-      } else {
-        buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_call_args_list(ps))}\n\n")
-      }
+      emit_js_dict_return(buf, ps, invoke_call)
+    } else if (use_mod || iface.name == "Symbol") && has_optional_param(ps) {
+      let js_call = js_omit_trailing_undef(js_ctor_head(js_name), ps)
+      buf.write_string("  #| (\{js_params}) => \{js_call}\n\n")
     } else {
       buf.write_string("  #| (\{js_params}) => \{js_ctor_call(js_name, js_call_args_list(ps))}\n\n")
     }
-    let moon_args = moon_args_list(ps, "")
+    let moon_args = moon_args_list(ps, "", param_tvar)
     buf.write_string(
-      "\{ctor_doc(iface)}pub fn \{tn}::\{ctor_name}(\{moon_args}) -> \{tn}\{raise_s}",
+      "\{ctor_doc(iface)}pub fn\{generics} \{tn}::\{ctor_name}(\{moon_args}) -> \{tn}\{raise_s}",
     )
-    let call_args = dict_call_args(ps)
+    let call_args = dict_call_args(ps, iface.pkg)
     let call = if use_mod {
       "\{sym}(node_module(), \{call_args})"
     } else {
@@ -1177,13 +1470,14 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
   let sym = ffi_sym(iface.pkg, iface.name, snake)
   let ret = mbt_return_type(mem.ret)
   let ps = mem.params
+  let (generics, param_tvar) = collect_fn_generics(ps, iface.pkg)
   let recv = "\{iface.name.to_lower()}_self"
   let ffi_params = if use_mod {
-    ffi_decl_args(ps, "__m : @JsRuntime.Any")
+    ffi_decl_args(ps, "__m : @JsRuntime.Any", iface.pkg)
   } else if static_m {
-    ffi_decl_args(ps, "")
+    ffi_decl_args(ps, "", iface.pkg)
   } else {
-    ffi_decl_args(ps, "\{recv} : \{tn}")
+    ffi_decl_args(ps, "\{recv} : \{tn}", iface.pkg)
   }
   let js_target = if use_mod {
     "__m.\{js_host_name(iface)}"
@@ -1202,23 +1496,6 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     "(\{recv}, \{js_args_list(ps)})"
   }
   let dict = dict_params(ps)
-  let js_call = if dict.length() > 0 {
-    "\{js_target}.\{mem.name}(\{js_args_with_dict(ps)})"
-  } else if ps.length() == 1 && ps[0].optional {
-    "(\{ps[0].name} == null ? \{js_target}.\{mem.name}() : \{js_target}.\{mem.name}(\{ps[0].name}))"
-  } else if ps.length() >= 2 && ps[ps.length() - 1].optional {
-    let last = ps[ps.length() - 1].name
-    let head = js_call_args_list(positional_head(ps))
-    if head == "" {
-      "(\{last} == null ? \{js_target}.\{mem.name}() : \{js_target}.\{mem.name}(\{last}))"
-    } else {
-      "(\{last} == null ? \{js_target}.\{mem.name}(\{head}) : \{js_target}.\{mem.name}(\{head}, \{last}))"
-    }
-  } else if ps.is_empty() {
-    "\{js_target}.\{mem.name}()"
-  } else {
-    "\{js_target}.\{mem.name}(\{js_call_args_list(ps)})"
-  }
   buf.write_string(
     "///|\nextern \"js\" fn \{sym}(\{ffi_params}) -> \{ffi_ret_ty(ret)} =\n",
   )
@@ -1227,18 +1504,18 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     emit_js_dict_return(
       buf,
       ps,
-      js_coerce("\{js_target}.\{mem.name}(...__a)", mem.ret.mbt),
+      js_coerce(js_omit_trailing_undef("\{js_target}.\{mem.name}", ps), ret),
     )
-  } else if has_optional_param(ps) {
-    buf.write_string("  #| \{js_params} => {\n")
-    emit_js_omit_tail(
-      buf,
-      js_call_args_list(ps),
-      js_coerce("\{js_target}.\{mem.name}(...__a)", mem.ret.mbt),
-    )
-    buf.write_string("  #| }\n\n")
+  } else if js_mod != "" && has_optional_param(ps) {
+    let js_call = js_omit_trailing_undef("\{js_target}.\{mem.name}", ps)
+    buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
   } else {
-    buf.write_string("  #| \{js_params} => \{js_coerce(js_call, mem.ret.mbt)}\n\n")
+    let js_call = if ps.is_empty() {
+      "\{js_target}.\{mem.name}()"
+    } else {
+      "\{js_target}.\{mem.name}(\{js_call_args_list(ps)})"
+    }
+    buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
   }
   let inner = promise_inner(mem.ret.mbt)
   let raises = member_raises(iface, mem)
@@ -1248,20 +1525,20 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     Some(inn) => inn
     None => ret
   }
-  let pub_ret = as_pub_ty(ffi_core)
+  let pub_ret = as_pub_ret_ty(ffi_core)
   let self_prefix = if static_m { "" } else { "self : \{tn}" }
   let moon_args = if static_m {
-    moon_args_list(ps, "")
+    moon_args_list(ps, "", param_tvar)
   } else if ps.is_empty() {
     self_prefix
   } else {
-    "\{self_prefix}, \{moon_args_list(ps, "")}"
+    "\{self_prefix}, \{moon_args_list(ps, "", param_tvar)}"
   }
   buf.write_string(
-    "\{method_doc(iface, mem)}pub \{async_s}fn \{tn}::\{snake}(\{moon_args}) -> \{pub_ret}\{raise_s} {\n",
+    "\{method_doc(iface, mem)}pub \{async_s}fn\{generics} \{tn}::\{snake}(\{moon_args}) -> \{pub_ret}\{raise_s} {\n",
   )
   let sync_raise = raises && inner is None
-  let args = dict_call_args(ps)
+  let args = dict_call_args(ps, iface.pkg)
   let call = if use_mod {
     if args == "" {
       "\{sym}(node_module())"
@@ -1301,9 +1578,9 @@ fn emit_indexed_getter(
   let recv = "\{iface.name.to_lower()}_self"
   let p0 = mem.params[0]
   let js_body = if mem.name == "" {
-    "(\{recv}, \{p0.name}) => \{js_coerce("\{recv}[\{p0.name}]", mem.ret.mbt)}"
+    "(\{recv}, \{p0.name}) => \{js_coerce("\{recv}[\{p0.name}]", ret)}"
   } else {
-    "(\{recv}, \{p0.name}) => \{js_coerce("\{recv}.\{mem.name}(\{p0.name})", mem.ret.mbt)}"
+    "(\{recv}, \{p0.name}) => \{js_coerce("\{recv}.\{mem.name}(\{p0.name})", ret)}"
   }
   buf.write_string(
     "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, \{p0.name} : Int) -> \{ffi_ret_ty(ret)} =\n  #| \{js_body}\n\n",
@@ -1318,7 +1595,7 @@ fn emit_indexed_getter(
     buf.write_string("#alias(\"_[_]\")\n")
   }
   buf.write_string(
-    "pub fn \{tn}::\{fname}(self : \{tn}, \{p0.name} : Int) -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}(self, \{p0.name})", ret)}\n}\n\n",
+    "pub fn \{tn}::\{fname}(self : \{tn}, \{p0.name} : Int) -> \{as_pub_ret_ty(ret)} {\n  \{from_ffi_expr("\{sym}(self, \{p0.name})", ret)}\n}\n\n",
   )
 }
 
@@ -1332,17 +1609,17 @@ fn emit_constant(buf : StringBuilder, iface : IrIface, mem : IrMember, snake : S
   let sym = ffi_sym(iface.pkg, iface.name, "const_" + snake)
   if use_mod {
     buf.write_string(
-      "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{ffi_ret_ty(ret)} =\n  #| (__m) => __m.\{js}.\{mem.name}\n\n",
+      "///|\nextern \"js\" fn \{sym}(__m : @JsRuntime.Any) -> \{ffi_ret_ty(ret)} =\n  #| (__m) => \{js_coerce("__m.\{js}.\{mem.name}", ret)}\n\n",
     )
     buf.write_string(
-      "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}(node_module())", ret)}\n}\n\n",
+      "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ret_ty(ret)} {\n  \{from_ffi_expr("\{sym}(node_module())", ret)}\n}\n\n",
     )
   } else {
     buf.write_string(
-      "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js}.\{mem.name}\n\n",
+      "///|\nextern \"js\" fn \{sym}() -> \{ffi_ret_ty(ret)} =\n  #| () => \{js_coerce("\{js}.\{mem.name}", ret)}\n\n",
     )
     buf.write_string(
-      "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
+      "\{constant_doc(iface, mem)}pub fn \{tn}::\{snake}() -> \{as_pub_ret_ty(ret)} {\n  \{from_ffi_expr("\{sym}()", ret)}\n}\n\n",
     )
   }
 }
@@ -1368,7 +1645,7 @@ fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember, snake : Str
     None => "\{sym}(self)"
   }
   buf.write_string(
-    "\{getter_doc(iface, mem)}pub \{async_s}fn \{tn}::\{snake}(self : \{tn}) -> \{as_pub_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
+    "\{getter_doc(iface, mem)}pub \{async_s}fn \{tn}::\{snake}(self : \{tn}) -> \{as_pub_ret_ty(ffi_core)}\{raise_s} {\n  \{from_ffi_expr(call, ffi_core)}\n}\n\n",
   )
 }
 
@@ -1378,11 +1655,38 @@ fn emit_setter(buf : StringBuilder, iface : IrIface, mem : IrMember, fn_name : S
   let sym = ffi_sym(iface.pkg, iface.name, fn_name)
   let ty = mbt_type_for_param(mem.params[0].ty)
   let recv = "\{iface.name.to_lower()}_self"
+  if ty.contains("->") {
+    buf.write_string(
+      "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : @JsRuntime.Any) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
+    )
+    buf.write_string(
+      "\{setter_doc(iface, mem)}pub fn \{tn}::\{fn_name}(self : \{tn}, value : \{ty}) -> Unit {\n  \{sym}(self, @JsRuntime.from_fn1(value))\n}\n\n",
+    )
+    return
+  }
+  let ffi_ty = if is_enum_mbt(ty) is Some(_) {
+    "String"
+  } else if witness_raw_type(ty, iface.pkg) is Some(raw_ty) {
+    raw_ty
+  } else if ty == "Int64" || ty == "UInt" {
+    "@JsRuntime.Any"
+  } else if is_fixed_array_seq_ty(ty) {
+    let inn = seq_inner(ty)
+    if is_enum_mbt(inn) is Some(_) {
+      "FixedArray[String]"
+    } else if witness_raw_type(inn, iface.pkg) is Some(raw_inn) {
+      "FixedArray[\{raw_inn}]"
+    } else {
+      ty
+    }
+  } else {
+    ty
+  }
   buf.write_string(
-    "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : \{ty}) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
+    "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : \{ffi_ty}) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
   )
   buf.write_string(
-    "\{setter_doc(iface, mem)}pub fn \{tn}::\{fn_name}(self : \{tn}, value : \{as_pub_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty)})\n}\n\n",
+    "\{setter_doc(iface, mem)}pub fn \{tn}::\{fn_name}(self : \{tn}, value : \{as_pub_input_ty(ty)}) -> Unit {\n  \{sym}(self, \{to_ffi_val("value", ty, iface.pkg)})\n}\n\n",
   )
 }
 
@@ -1456,6 +1760,10 @@ pub fn emit_package_sources(res : IrPackage) -> String {
   buf.write_string("// Generated by JsTools. Do not edit.\n\n")
   let cfg = read_config(res.name)
   let is_dom = pkg_rank(res.name) > 0
+  let typed_mbt_src = read_utf8_file("\{res.name}/typed.mbt").unwrap_or("")
+  emit_idl_enums(buf, res)
+  emit_typed_bags(buf, res)
+  emit_package_unions_and_traits(buf, res)
   emit_is_traits(buf, res)
   let ns_count = namespace_count(res)
   let sorted = res.ifaces.copy()
@@ -1483,9 +1791,14 @@ pub fn emit_package_sources(res : IrPackage) -> String {
         }
       }
       Interface => {
-        emit_iface_type(buf, iface)
+        emit_iface_type(buf, iface, typed_mbt_src)
         let pub_seen : Map[String, Array[IrParam]] = Map([])
         let pub_used : Map[String, Bool] = Map([])
+        if is_event_target_subclass(iface) &&
+          !has_member_named(iface, "on") &&
+          !typed_mbt_src.contains("pub fn \{iface_mbt(iface)}::on(") {
+          pub_used.set("on", true)
+        }
         if is_dom {
           pub_used.set("as_any", true)
           if cast_ctor_expr(iface) != "" && !has_member_named(iface, "cast") {
@@ -1612,12 +1925,16 @@ pub fn emit_moon_pkg(
   _pkg : String,
   extra_imports : Array[String],
   uses_runtime : Bool,
+  uses_debug? : Bool = false,
 ) -> String {
   let buf = StringBuilder()
   buf.write_string("// Generated by JsTools. Do not edit.\n\n")
-  let has_imp = uses_runtime || extra_imports.length() > 0
+  let has_imp = uses_runtime || uses_debug || extra_imports.length() > 0
   if has_imp {
     buf.write_string("import {\n")
+    if uses_debug {
+      buf.write_string("  \"moonbitlang/core/debug\",\n")
+    }
     if uses_runtime {
       buf.write_string("  \"\{mod_name}/JsRuntime\",\n")
     }
@@ -1659,6 +1976,11 @@ pub fn collect_cross_imports(res : IrPackage) -> Array[String] {
 /// Packages referenced by member types (`@Pkg.T`).
 pub fn type_imports(res : IrPackage) -> Array[String] {
   let imports : Map[String, Bool] = Map([])
+  if res.name == "Fetch" {
+    imports.set("Blob", true)
+    imports.set("Url", true)
+    imports.set("Streams", true)
+  }
   for iface in res.ifaces {
     for mem in iface.members {
       fn scan_ty(ty : IrType) -> Unit {

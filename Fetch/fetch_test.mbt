@@ -14,7 +14,7 @@ test "Request/Response nullable body and ResponseInit" {
   let empty_res = @Fetch.Response::new()
   assert_true(empty_res.body() is None)
   let res = @Fetch.Response::new(
-    body=@JsRuntime.any("hello"),
+    body=@Fetch.BodyInit::Text("hello"),
     status=201,
     status_text="Created",
   )
@@ -129,7 +129,7 @@ test "Headers iter2 and Headers::cast" {
 test "FormData iter2 and append_blob" {
   let fd = @Fetch.FormData::new()
   fd.append("k", "v")
-  fd.append_blob("f", @Blob.Blob::new(blob_parts=[@JsRuntime.any("x")]), filename="x.txt")
+  fd.append_blob("f", @Blob.Blob::new(blob_parts=[@Blob.BlobPart::Text("x")]), filename="x.txt")
   let keys : Array[String] = []
   for k, _ in fd.iter2() {
     keys.push(k)
@@ -153,10 +153,10 @@ async test "fetch_text, fetch_bytes, fetch_request, and extended options" {
   assert_eq(resp.text(), "req-ok")
   let resp2 = @Fetch.fetch(
     "data:text/plain,opts",
-    mode="cors",
-    credentials="same-origin",
-    cache="no-store",
-    redirect="follow",
+    mode=@Fetch.RequestMode::Cors,
+    credentials=@Fetch.RequestCredentials::SameOrigin,
+    cache=@Fetch.RequestCache::NoStore,
+    redirect=@Fetch.RequestRedirect::Follow,
     referrer="about:client",
     referrer_policy="no-referrer",
     keepalive=false,
@@ -187,7 +187,7 @@ async test "Response::read_body_chunks streams incremental chunks and empty body
       ),
     ]),
   )
-  let resp = @Fetch.Response::new(body=stream.as_any())
+  let resp = @Fetch.Response::new(body=@Fetch.BodyInit::Stream(stream))
   let chunks : Array[Bytes] = []
   resp.read_body_chunks(fn(c) { chunks.push(c) })
   assert_eq(chunks, [b"data: 1\n\n", b"data: 2\n\n"])
@@ -215,7 +215,7 @@ async test "Response::read_body_chunks cancels reader when signal aborts" {
       ),
     ]),
   )
-  let resp = @Fetch.Response::new(body=stream.as_any())
+  let resp = @Fetch.Response::new(body=@Fetch.BodyInit::Stream(stream))
   let chunks : Array[Bytes] = []
   let threw = try {
     resp.read_body_chunks(
@@ -246,7 +246,7 @@ async test "Response::read_body_chunks cancels reader when signal aborts" {
       ("cancel", @JsRuntime.from_fn0(fn() { pending_cancelled.val = true })),
     ]),
   )
-  let pending_resp = @Fetch.Response::new(body=pending_stream.as_any())
+  let pending_resp = @Fetch.Response::new(body=@Fetch.BodyInit::Stream(pending_stream))
   let timer_sub = @JsRuntime.on_timeout(10, fn() {
     pending_ctrl.abort() catch {
       _ => ()

@@ -169,3 +169,45 @@ pub fn mbt_type_name(raw : String) -> String {
     _ => name
   }
 }
+
+///|
+fn ascii_upper_char(ch : Char) -> Char {
+  let c = ch.to_int()
+  if c >= 97 && c <= 122 {
+    Int::unsafe_to_char(c - 32)
+  } else {
+    ch
+  }
+}
+
+///|
+/// Convert a WebIDL enum string value (e.g. `"same-origin"`, `""`, `"2d"`)
+/// into a valid PascalCase MoonBit enum variant identifier.
+pub fn enum_variant_name(raw : String) -> String {
+  if raw == "" {
+    return "Empty"
+  }
+  let out = StringBuilder()
+  let mut cap_next = true
+  for ch in raw {
+    if is_ascii_upper(ch) || is_ascii_lower(ch) || is_ascii_digit(ch) {
+      if cap_next {
+        out.write_char(ascii_upper_char(ch))
+        cap_next = false
+      } else {
+        out.write_char(ch)
+      }
+    } else {
+      cap_next = true
+    }
+  }
+  let s = out.to_string()
+  if s == "" {
+    return "Empty"
+  }
+  if is_ascii_digit(s[0].to_int().unsafe_to_char()) {
+    "V" + s
+  } else {
+    s
+  }
+}

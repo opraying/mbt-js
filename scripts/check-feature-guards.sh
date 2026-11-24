@@ -24,7 +24,7 @@ for pkg in sys.argv[1:]:
     for i, line in enumerate(lines):
         if not re.match(r"pub (async )?fn ", line) or "self : " in line:
             continue
-        if "::cast(" in line or line.startswith("pub fn is_available("):
+        if "::cast(" in line or "::from_string(" in line or line.startswith("pub fn is_available("):
             continue
         if i + 1 >= len(lines) or lines[i + 1].strip() != "require_available()":
             errors.append(f"{pkg}: unguarded {line.strip()[:90]}")

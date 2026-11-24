@@ -4,9 +4,11 @@ import {
   "opraying/js/JsRuntime",
   "opraying/js/Css",
   "opraying/js/Dom",
+  "opraying/js/Abort",
   "opraying/js/Event",
   "opraying/js/Streams",
   "opraying/js/Geometry",
+  "opraying/js/Animation",
 }
 
 supported_targets = "js"

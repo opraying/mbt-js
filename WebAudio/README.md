@@ -15,6 +15,7 @@ Spec: [documentation](https://webaudio.github.io/web-audio-api/).
 - `AudioBuffer`
 - `AnalyserNode`
 - `AudioContext`
+- `PeriodicWave`
 - `AudioListener`
 - `ConvolverNode`
 - `OscillatorNode`

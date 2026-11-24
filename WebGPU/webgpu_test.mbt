@@ -370,7 +370,7 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     @JsRuntime.global_this().get_prop("navigator"),
   )
   assert_true(@WebGPU.navigator_gpu(nav) is Some(_))
-  assert_eq(gpu.get_preferred_canvas_format(), "bgra8unorm")
+  assert_eq(gpu.get_preferred_canvas_format(), @WebGPU.GPUTextureFormat::Bgra8unorm)
   assert_true(
     gpu.request_adapter_opt(feature_level="missing") is None,
   )
@@ -383,12 +383,12 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
   }
   let device = adapter.request_device_typed(
     label="main-device",
-    required_features=["bgra8unorm-storage"],
+    required_features=[@WebGPU.GPUFeatureName::Bgra8unormStorage],
     required_limits=[("maxBindGroups", 4.0)],
     default_queue_label="main-queue",
   )
   assert_eq(device.label(), "main-device")
-  device.push_error_scope("validation")
+  device.push_error_scope(@WebGPU.GPUErrorFilter::Validation)
   assert_true(device.pop_error_scope_opt() is None)
   let uncaptured_msg : Ref[String] = { val: "" }
   let err_sub = device.on_uncaptured_error(fn(err_opt) {
@@ -417,7 +417,7 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
       format=gpu.get_preferred_canvas_format(),
       usage=@WebGPU.TEXTURE_USAGE_RENDER_ATTACHMENT |
         @WebGPU.TEXTURE_USAGE_COPY_SRC,
-      alpha_mode="premultiplied",
+      alpha_mode=@WebGPU.GPUCanvasAlphaMode::Premultiplied,
     ),
   )
   let off = @Canvas.OffscreenCanvas::new(128, 64)
@@ -428,20 +428,20 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     usage=@WebGPU.BUFFER_USAGE_VERTEX | @WebGPU.BUFFER_USAGE_COPY_DST,
     data=Bytes::from_array([b'\x01', b'\x02', b'\x03', b'\x04', b'\x05'][:]),
   )
-  assert_eq(vbuf.size(), 8)
+  assert_eq(vbuf.size(), 8.0)
   let tex = device.create_texture_2d(
     label="albedo",
     width=4,
     height=4,
-    format="rgba8unorm",
+    format=@WebGPU.GPUTextureFormat::Rgba8unorm,
     usage=@WebGPU.TEXTURE_USAGE_TEXTURE_BINDING | @WebGPU.TEXTURE_USAGE_COPY_DST,
   )
   assert_eq(tex.width(), 4)
   assert_eq(tex.height(), 4)
   let sampler = device.create_sampler(
     label="linear",
-    mag_filter="linear",
-    min_filter="linear",
+    mag_filter=@WebGPU.GPUFilterMode::Linear,
+    min_filter=@WebGPU.GPUFilterMode::Linear,
   )
   let shader = device.create_shader_module(
     label="shader🚀",
@@ -467,7 +467,7 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     ],
   )
   let ubuf = device.create_buffer(
-    size=16,
+    size=16.0,
     usage=@WebGPU.BUFFER_USAGE_UNIFORM | @WebGPU.BUFFER_USAGE_COPY_DST,
   )
   let bg = device.create_bind_group_typed(
@@ -504,7 +504,7 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     targets=[
       Some(
         @WebGPU.GPUColorTargetState::new(
-          format="bgra8unorm",
+          format=@WebGPU.GPUTextureFormat::Bgra8unorm,
           blend=@WebGPU.GPUBlendState::alpha_blending(),
           write_mask=@WebGPU.COLOR_WRITE_ALL,
         ),
@@ -516,15 +516,15 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     layout=@WebGPU.GPUPipelineLayoutMode::Explicit(pl),
     vertex~,
     primitive=@WebGPU.GPUPrimitiveState::new(
-      topology="triangle-list",
-      cull_mode="back",
+      topology=@WebGPU.GPUPrimitiveTopology::TriangleList,
+      cull_mode=@WebGPU.GPUCullMode::Back,
     ),
     fragment~,
   )
   let queue = device.queue()
   queue.write_buffer_bytes(
     ubuf,
-    0,
+    0.0,
     Bytes::from_array([b'\xaa', b'\xbb', b'\xcc', b'\xdd'][:]),
   )
   let tex_pixels = Bytes::make(64, b'\xff')
@@ -544,8 +544,8 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
         @WebGPU.GPURenderPassColorAttachment::new(
           view=ctx.current_texture_view(),
           clear_value=@WebGPU.GPUColor::new(0.1, 0.2, 0.3, 1.0),
-          load_op="clear",
-          store_op="store",
+          load_op=@WebGPU.GPULoadOp::Clear,
+          store_op=@WebGPU.GPUStoreOp::Store,
         ),
       ),
     ],
@@ -580,7 +580,7 @@ async test "WebGPU compute pipeline, mapped range Bytes survival, and bounds val
     entry_point="main",
   )
   let src = device.create_buffer(
-    size=8,
+    size=8.0,
     usage=@WebGPU.BUFFER_USAGE_STORAGE |
       @WebGPU.BUFFER_USAGE_COPY_SRC |
       @WebGPU.BUFFER_USAGE_COPY_DST,
@@ -595,7 +595,7 @@ async test "WebGPU compute pipeline, mapped range Bytes survival, and bounds val
   // Copied Bytes must stay intact even after unmap() detaches the backing ArrayBuffer
   assert_eq(snap, payload)
   let dst = device.create_buffer(
-    size=8,
+    size=8.0,
     usage=@WebGPU.BUFFER_USAGE_MAP_READ | @WebGPU.BUFFER_USAGE_COPY_DST,
   )
   let enc = device.create_command_encoder()
@@ -603,14 +603,14 @@ async test "WebGPU compute pipeline, mapped range Bytes survival, and bounds val
   cpass.set_pipeline(comp)
   cpass.dispatch_workgroups(4, workgroup_count_y=2)
   cpass.end()
-  enc.copy_buffer_to_buffer(src, dst, size=8)
+  enc.copy_buffer_to_buffer(src, dst, size=8.0)
   queue.submit_one(enc.finish())
   let readback = dst.read_mapped_bytes()
   assert_eq(readback, payload)
-  assert_eq(dst.map_state(), "unmapped")
+  assert_eq(dst.map_state(), @WebGPU.GPUBufferMapState::Unmapped)
   // Bounds checks raise RangeError
   let bad_wb = try {
-    queue.write_buffer_bytes(src, -1, payload)
+    queue.write_buffer_bytes(src, -1.0, payload)
     false
   } catch {
     e => e.name() == "RangeError"
@@ -620,7 +620,7 @@ async test "WebGPU compute pipeline, mapped range Bytes survival, and bounds val
     let tex = device.create_texture_2d(
       width=2,
       height=2,
-      format="rgba8unorm",
+      format=@WebGPU.GPUTextureFormat::Rgba8unorm,
       usage=@WebGPU.TEXTURE_USAGE_COPY_DST,
     )
     queue.write_texture_bytes(

@@ -61,7 +61,21 @@ extern "js" fn ffi_error_name(e : Any) -> String =
 
 ///|
 extern "js" fn ffi_error_message(e : Any) -> String =
-  #| (e) => (e != null && e.message != null) ? String(e.message) : String(e)
+  #| (e) => {
+  #|   if (e != null && e.message != null) return String(e.message);
+  #|   if (e !== null && typeof e === "object") {
+  #|     try {
+  #|       const s = JSON.stringify(e);
+  #|       if (typeof s === "string") return s;
+  #|     } catch (_) {}
+  #|     try {
+  #|       return String(e);
+  #|     } catch (_) {
+  #|       return "[object Object]";
+  #|     }
+  #|   }
+  #|   return String(e);
+  #| }
 
 ///|
 /// Classify a thrown / rejected JavaScript value.
@@ -153,25 +167,52 @@ pub fn JsError::is_unavailable(self : JsError) -> Bool {
 }
 
 ///|
-extern "js" fn ffi_try_sync(op : () -> Any) -> Any =
-  #| (op) => {
+extern "js" fn ffi_new_try_sync_state() -> Any =
+  #| () => ({ failed: false, err: undefined })
+
+///|
+let try_sync_state : Any = ffi_new_try_sync_state()
+
+///|
+extern "js" fn ffi_try_sync(state : Any, op : () -> Any) -> Any =
+  #| (state, op) => {
   #|   try {
-  #|     return { ok: true, value: op() };
+  #|     return op();
   #|   } catch (e) {
-  #|     return { ok: false, error: e };
+  #|     state.failed = true;
+  #|     state.err = e;
+  #|     return undefined;
   #|   }
   #| }
 
 ///|
+extern "js" fn ffi_try_sync_failed(state : Any) -> Bool =
+  #| (state) => {
+  #|   if (!state.failed) return false;
+  #|   state.failed = false;
+  #|   return true;
+  #| }
+
+///|
+extern "js" fn ffi_try_sync_take_error(state : Any) -> Any =
+  #| (state) => {
+  #|   const e = state.err;
+  #|   state.err = undefined;
+  #|   return e;
+  #| }
+
+///|
 /// Run a JavaScript-facing thunk. Host throws become `raise JsError`.
+/// Fast path returns raw `Any` with zero heap allocations; error state is
+/// read and cleared immediately on return so nested re-entrant `try_sync`
+/// calls remain isolated.
 pub fn try_sync(op : () -> Any) -> Any raise JsError {
-  let boxed = ffi_try_sync(op)
-  let ok : Bool = boxed.get("ok").cast()
-  if ok {
-    boxed.get("value")
-  } else {
-    raise JsError::from_js(boxed.get("error"))
+  let res = ffi_try_sync(try_sync_state, op)
+  if ffi_try_sync_failed(try_sync_state) {
+    let err = ffi_try_sync_take_error(try_sync_state)
+    raise JsError::from_js(err)
   }
+  res
 }
 
 ///|

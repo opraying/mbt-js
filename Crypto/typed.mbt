@@ -15,7 +15,7 @@ async fn subtle_digest(
   algo : String,
   data : Bytes,
 ) -> Bytes raise @JsRuntime.JsError {
-  crypto().subtle().digest(@JsRuntime.any(algo), data)
+  crypto().subtle().digest(algo, data)
 }
 
 ///|
@@ -32,11 +32,11 @@ async fn subtle_hmac(
   let crypto_key = subtle.import_key(
     "raw",
     @JsRuntime.any(key),
-    algo,
+    AlgorithmIdentifier::Raw(algo),
     false,
     ["sign"],
   )
-  subtle.sign(@JsRuntime.any("HMAC"), crypto_key, data)
+  subtle.sign("HMAC", crypto_key, data)
 }
 
 ///|
@@ -136,7 +136,9 @@ pub async fn pbkdf2_hmac_sha256(
   let base_key = subtle.import_key(
     "raw",
     @JsRuntime.any(password),
-    @JsRuntime.from_entries([("name", @JsRuntime.any("PBKDF2"))]),
+    AlgorithmIdentifier::Raw(
+      @JsRuntime.from_entries([("name", @JsRuntime.any("PBKDF2"))]),
+    ),
     false,
     ["deriveBits"],
   )
@@ -146,7 +148,7 @@ pub async fn pbkdf2_hmac_sha256(
     ("iterations", @JsRuntime.any(iterations)),
     ("hash", @JsRuntime.any("SHA-256")),
   ])
-  subtle.derive_bits(params, base_key, length=key_len * 8)
+  subtle.derive_bits(AlgorithmIdentifier::Raw(params), base_key, length=key_len * 8)
 }
 
 ///|
@@ -164,11 +166,17 @@ pub async fn aes_gcm_encrypt(
   let crypto_key = subtle.import_key(
     "raw",
     @JsRuntime.any(key),
-    @JsRuntime.from_entries([("name", @JsRuntime.any("AES-GCM"))]),
+    AlgorithmIdentifier::Raw(
+      @JsRuntime.from_entries([("name", @JsRuntime.any("AES-GCM"))]),
+    ),
     false,
     ["encrypt"],
   )
-  subtle.encrypt(aes_gcm_params(iv, aad, tag_bits), crypto_key, plaintext)
+  subtle.encrypt(
+    AlgorithmIdentifier::Raw(aes_gcm_params(iv, aad, tag_bits)),
+    crypto_key,
+    plaintext,
+  )
 }
 
 ///|
@@ -185,12 +193,14 @@ pub async fn aes_gcm_decrypt(
   let crypto_key = subtle.import_key(
     "raw",
     @JsRuntime.any(key),
-    @JsRuntime.from_entries([("name", @JsRuntime.any("AES-GCM"))]),
+    AlgorithmIdentifier::Raw(
+      @JsRuntime.from_entries([("name", @JsRuntime.any("AES-GCM"))]),
+    ),
     false,
     ["decrypt"],
   )
   subtle.decrypt(
-    aes_gcm_params(iv, aad, tag_bits),
+    AlgorithmIdentifier::Raw(aes_gcm_params(iv, aad, tag_bits)),
     crypto_key,
     ciphertext_and_tag,
   )

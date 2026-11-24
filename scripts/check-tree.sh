@@ -2,6 +2,7 @@
 # Verify repository tree invariants:
 #   (a) Every */*.generated.mbt symlink resolves under generated/ (when any exist).
 #   (b) Every @Pkg. reference in hand-written *.mbt has a matching moon.pkg import.
+#   (c) No hand-written non-test *.mbt outside JsRuntime/ and JsTools/fs.mbt declares `extern "js"`.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -106,6 +107,41 @@ def strip_comments_and_strings(src):
         out.append("".join(res))
     return "\n".join(out)
 
+def has_extern_js_decl(src):
+    for line in src.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("#|") or stripped.startswith("$|") or stripped.startswith("//"):
+            continue
+        i = 0
+        n = len(line)
+        in_str = False
+        esc = False
+        while i < n:
+            c = line[i]
+            if in_str:
+                if esc:
+                    esc = False
+                elif c == "\\":
+                    esc = True
+                elif c == '"':
+                    in_str = False
+                i += 1
+                continue
+            if c == "/" and i + 1 < n and line[i + 1] == "/":
+                break
+            if c == '"':
+                in_str = True
+                i += 1
+                continue
+            if (
+                c == "e"
+                and (i == 0 or not (line[i - 1].isalnum() or line[i - 1] == "_"))
+                and re.match(r'extern[ \t]+"js"', line[i:])
+            ):
+                return True
+            i += 1
+    return False
+
 pkg_files = sorted(glob.glob("*/moon.pkg") + glob.glob("examples/*/moon.pkg"))
 checked_mbt = 0
 for pkg_file in pkg_files:
@@ -117,7 +153,11 @@ for pkg_file in pkg_files:
             continue
         checked_mbt += 1
         with open(mbt, "r", encoding="utf-8") as f:
-            cleaned = strip_comments_and_strings(f.read())
+            raw = f.read()
+        rel_mbt = os.path.relpath(mbt, root).replace(os.sep, "/")
+        if pkg_dir != "JsRuntime" and rel_mbt != "JsTools/fs.mbt" and has_extern_js_decl(raw):
+            errors.append(f'forbidden extern "js" outside JsRuntime/ and JsTools/fs.mbt: {rel_mbt}')
+        cleaned = strip_comments_and_strings(raw)
         refs = set(re.findall(r'(?<![A-Za-z0-9_])@([A-Za-z_][A-Za-z0-9_]*)\.', cleaned))
         for ref in sorted(refs):
             if ref not in aliases:

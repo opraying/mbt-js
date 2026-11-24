@@ -15,6 +15,9 @@ fi
 echo "==> 1. check-tree"
 ./scripts/check-tree.sh
 
+echo "==> 1b. extern-abi"
+node scripts/check-extern-abi.mjs
+
 echo "==> 2. package tests (JsRuntime, JsTools, generated)"
 ./scripts/js-build.sh test
 

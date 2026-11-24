@@ -164,7 +164,15 @@ fn has_member_named(iface : IrIface, snake : String) -> Bool {
 }
 
 ///|
-fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
+fn is_event_target_subclass(iface : IrIface) -> Bool {
+  if !(iface.kind is Interface) || iface.pkg == "Event" || !upcast_import_ok(iface.pkg, "Event") {
+    return false
+  }
+  ancestor_chain(iface.name).contains("EventTarget")
+}
+
+///|
+fn emit_iface_type(buf : StringBuilder, iface : IrIface, typed_mbt_src : String) -> Unit {
   let tn = iface_mbt(iface)
   buf.write_string("\{type_doc(iface)}#external\npub type \{tn}\n\n")
   buf.write_string(
@@ -190,6 +198,13 @@ fn emit_iface_type(buf : StringBuilder, iface : IrIface) -> Unit {
         "\{glue_doc(iface, "`\{tn}` inherits from `\{anc}`.")}pub impl Is\{anc_tn} for \{tn} with as_\{snake}(self : \{tn}) {\n  @JsRuntime.from_any(self.as_any())\n}\n\n",
       )
     }
+  }
+  if is_event_target_subclass(iface) &&
+    !has_member_named(iface, "on") &&
+    !typed_mbt_src.contains("pub fn \{tn}::on(") {
+    buf.write_string(
+      "\{glue_doc(iface, "Subscribe to `type_` events on this `\{tn}` with a typed closure, returning a cancellable `@JsRuntime.Subscription`.")}pub fn \{tn}::on(self : \{tn}, type_ : String, handler : (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription {\n  self.as_event_target().on(\n    type_,\n    handler,\n    once=once.unwrap_or(false),\n    capture=capture.unwrap_or(false),\n    passive=passive.unwrap_or(false),\n  )\n}\n\n",
+    )
   }
   let ctor = cast_ctor_expr(iface)
   if ctor != "" && !has_member_named(iface, "cast") {
@@ -221,14 +236,14 @@ fn emit_iterable(
   pub_used : Map[String, Bool],
 ) -> Unit {
   let tn = iface_mbt(iface)
-  let v = as_pub_ty(mbt_return_type(mem.ret))
+  let v = as_pub_ret_ty(mbt_return_type(mem.ret))
   if v.contains("FixedArray") || v.contains("Array[") || v == "Bytes" || v == "Int64" {
     emit_skip_comment(buf, iface.name, mem.name, "iterable element needs coercion")
     return
   }
   let url = iface_docs_url(iface)
   if mem.params.length() == 1 {
-    let k = as_pub_ty(mbt_type_for_param(mem.params[0].ty))
+    let k = as_pub_ret_ty(mbt_type_for_param(mem.params[0].ty))
     if pub_used.get("iter2") is Some(_) || has_member_named(iface, "iter2") {
       return
     }
@@ -244,5 +259,566 @@ fn emit_iterable(
     buf.write_string(
       "\{doc_block("Iterates the values of this `\{js_display(iface)}` (its JS iterator, lazily).", url)}pub fn \{tn}::iter(self : \{tn}) -> Iter[\{v}] {\n  @JsRuntime.iter_of(self.as_any())\n}\n\n",
     )
+  }
+}
+
+///|
+fn emit_idl_enums(buf : StringBuilder, res : IrPackage) -> Unit {
+  let names = enum_names_for_pkg(res.name)
+  let url = res.docs_url
+  for ename in names {
+    let def = match enum_def_by_name(ename) {
+      Some(d) => d
+      None => continue
+    }
+    if def.values.is_empty() {
+      continue
+    }
+    let variants : Array[(String, String)] = []
+    let used : Map[String, Bool] = Map([])
+    for raw in def.values {
+      let mut vn = enum_variant_name(raw)
+      if used.get(vn) is Some(_) {
+        let mut k = 2
+        while used.get("\{vn}_\{k}") is Some(_) {
+          k += 1
+        }
+        vn = "\{vn}_\{k}"
+      }
+      used.set(vn, true)
+      variants.push((vn, raw))
+    }
+    buf.write_string("\{doc_block("WebIDL enum `\{ename}`.", url)}#derive(Eq, Debug)\npub(all) enum \{ename} {\n")
+    for pair in variants {
+      let (vn, _) = pair
+      buf.write_string("  \{vn}\n")
+    }
+    buf.write_string("}\n\n")
+    buf.write_string(
+      "\{doc_block("Expose `Eq` methods on `\{ename}`.", url)}pub extend \{ename} with Eq::{equal, not_equal}\n\n",
+    )
+    buf.write_string(
+      "\{doc_block("Expose `Debug` methods on `\{ename}`.", url)}pub extend \{ename} with @debug.Debug::{to_repr}\n\n",
+    )
+    buf.write_string(
+      "\{doc_block("Format `\{ename}` as its WebIDL string.", url)}pub impl Show for \{ename} with output(self, logger) {\n  logger.write_string(self.to_string())\n}\n\n",
+    )
+    buf.write_string(
+      "\{doc_block("Expose `Show` methods on `\{ename}`.", url)}pub extend \{ename} with Show::{output}\n\n",
+    )
+    buf.write_string(
+      "\{doc_block("Convert `\{ename}` to its JavaScript string value.", url)}pub fn \{ename}::to_string(self : \{ename}) -> String {\n  match self {\n",
+    )
+    for pair in variants {
+      let (vn, raw) = pair
+      buf.write_string("    \{vn} => \"\{raw}\"\n")
+    }
+    buf.write_string("  }\n}\n\n")
+    buf.write_string(
+      "\{doc_block("Parse `\{ename}` from its JavaScript string value.", url)}pub fn \{ename}::from_string(s : String) -> \{ename}? {\n  match s {\n",
+    )
+    for pair in variants {
+      let (vn, raw) = pair
+      buf.write_string("    \"\{raw}\" => Some(\{vn})\n")
+    }
+    buf.write_string("    _ => None\n  }\n}\n\n")
+  }
+}
+
+///|
+fn bag_field(js_name : String, mbt_name : String, mbt_ty : String, optional : Bool) -> TypedBagField {
+  { js_name, mbt_name, mbt_ty, optional }
+}
+
+///|
+fn typed_bags_for_pkg(pkg : String) -> Array[TypedBagDef] {
+  match pkg {
+    "Streams" => [
+      {
+        name: "ReadableStreamReadResult",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read",
+        fields: [
+          bag_field("done", "done", "Bool", false),
+          bag_field("value", "value", "@JsRuntime.Any", true),
+        ],
+      },
+    ]
+    "Encoding" => [
+      {
+        name: "TextEncoderEncodeIntoResult",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto",
+        fields: [
+          bag_field("read", "read", "Double", false),
+          bag_field("written", "written", "Double", false),
+        ],
+      },
+    ]
+    "StorageManager" => [
+      {
+        name: "StorageEstimate",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate",
+        fields: [
+          bag_field("usage", "usage", "Double", true),
+          bag_field("quota", "quota", "Double", true),
+        ],
+      },
+    ]
+    "Crypto" => [
+      {
+        name: "CryptoKeyPair",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey",
+        fields: [
+          bag_field("publicKey", "public_key", "CryptoKey", false),
+          bag_field("privateKey", "private_key", "CryptoKey", false),
+        ],
+      },
+    ]
+    "WebAssembly" => [
+      {
+        name: "WebAssemblyInstantiatedSource",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static",
+        fields: [
+          bag_field("module", "module_", "Module", false),
+          bag_field("instance", "instance", "Instance", false),
+        ],
+      },
+      {
+        name: "ModuleExportDescriptor",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/exports_static",
+        fields: [
+          bag_field("name", "name", "String", false),
+          bag_field("kind", "kind", "String", false),
+        ],
+      },
+      {
+        name: "ModuleImportDescriptor",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/imports_static",
+        fields: [
+          bag_field("module", "module_", "String", false),
+          bag_field("name", "name", "String", false),
+          bag_field("kind", "kind", "String", false),
+        ],
+      },
+    ]
+    "Url" => [
+      {
+        name: "URLPatternComponentResult",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec",
+        fields: [
+          bag_field("input", "input", "String", false),
+          bag_field("groups", "groups", "@JsRuntime.Any", false),
+        ],
+      },
+      {
+        name: "URLPatternResult",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec",
+        fields: [
+          bag_field("inputs", "inputs", "FixedArray[@JsRuntime.Any]", false),
+          bag_field("protocol", "protocol", "URLPatternComponentResult", false),
+          bag_field("username", "username", "URLPatternComponentResult", false),
+          bag_field("password", "password", "URLPatternComponentResult", false),
+          bag_field("hostname", "hostname", "URLPatternComponentResult", false),
+          bag_field("port", "port", "URLPatternComponentResult", false),
+          bag_field("pathname", "pathname", "URLPatternComponentResult", false),
+          bag_field("search", "search", "URLPatternComponentResult", false),
+          bag_field("hash", "hash", "URLPatternComponentResult", false),
+        ],
+      },
+    ]
+    "CookieStore" => [
+      {
+        name: "CookieListItem",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get",
+        fields: [
+          bag_field("name", "name", "String", true),
+          bag_field("value", "value", "String", true),
+          bag_field("domain", "domain", "String", true),
+          bag_field("path", "path", "String", true),
+          bag_field("expires", "expires", "Double", true),
+          bag_field("secure", "secure", "Bool", true),
+          bag_field("sameSite", "same_site", "String", true),
+          bag_field("partitioned", "partitioned", "Bool", true),
+        ],
+      },
+    ]
+    "LockManager" => [
+      {
+        name: "LockInfo",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query",
+        fields: [
+          bag_field("name", "name", "String", true),
+          bag_field("mode", "mode", "String", true),
+          bag_field("clientId", "client_id", "String", true),
+        ],
+      },
+      {
+        name: "LockManagerSnapshot",
+        pkg,
+        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query",
+        fields: [
+          bag_field("held", "held", "FixedArray[LockInfo]", false),
+          bag_field("pending", "pending", "FixedArray[LockInfo]", false),
+        ],
+      },
+    ]
+    _ => []
+  }
+}
+
+///|
+fn emit_typed_bags(buf : StringBuilder, res : IrPackage) -> Unit {
+  for bag in typed_bags_for_pkg(res.name) {
+    let tn = bag.name
+    let url = bag.docs_url
+    buf.write_string("\{doc_block("Typed handle for JS dictionary `\{tn}`.", url)}#external\npub type \{tn}\n\n")
+    buf.write_string(
+      "\{doc_block("View this `\{tn}` as an untyped `@JsRuntime.Any`.", url)}pub fn \{tn}::as_any(self : \{tn}) -> @JsRuntime.Any = \"%identity\"\n\n",
+    )
+    buf.write_string(
+      "\{doc_block("`\{tn}` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for \{tn} with as_any(self : \{tn}) {\n  self.as_any()\n}\n\n",
+    )
+    for f in bag.fields {
+      let sym = ffi_sym(res.name, tn, "get_" + f.mbt_name)
+      if f.optional {
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> @JsRuntime.Any =\n  #| (x) => (x == null ? undefined : x.\{f.js_name})\n\n",
+        )
+        if f.mbt_ty == "Bool" {
+          buf.write_string(
+            "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Bool? {\n  let v = \{sym}(self)\n  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_bool(v)) }\n}\n\n",
+          )
+        } else {
+          buf.write_string(
+            "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> \{f.mbt_ty}? {\n  @JsRuntime.identity_option(\{sym}(self))\n}\n\n",
+          )
+        }
+      } else if f.mbt_ty == "Bool" {
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> Bool =\n  #| (x) => Boolean(x && x.\{f.js_name})\n\n",
+        )
+        buf.write_string(
+          "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Bool {\n  \{sym}(self)\n}\n\n",
+        )
+      } else if f.mbt_ty.has_prefix("FixedArray[") && f.mbt_ty.has_suffix("]") {
+        let inn = f.mbt_ty[11:f.mbt_ty.length() - 1].to_owned()
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> \{f.mbt_ty} =\n  #| (x) => (x && x.\{f.js_name}) || []\n\n",
+        )
+        buf.write_string(
+          "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Array[\{inn}] {\n  Array::from_fixed_array(\{sym}(self))\n}\n\n",
+        )
+      } else {
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> \{f.mbt_ty} =\n  #| (x) => x.\{f.js_name}\n\n",
+        )
+        buf.write_string(
+          "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> \{f.mbt_ty} {\n  \{sym}(self)\n}\n\n",
+        )
+      }
+    }
+    if tn == "URLPatternComponentResult" {
+      buf.write_string(
+        "\{doc_block("Read a named capture group from `URLPatternComponentResult.groups`.", url)}pub fn URLPatternComponentResult::get_group(self : URLPatternComponentResult, key : String) -> String? {\n  @JsRuntime.identity_option(self.groups().get(key))\n}\n\n",
+      )
+    }
+  }
+}
+
+///|
+fn emit_raw_witness(
+  buf : StringBuilder,
+  raw_name : String,
+  doc_desc : String,
+  url : String,
+  emit_as_any : Bool,
+) -> Unit {
+  let snake = to_snake_case(raw_name)
+  buf.write_string(
+    "\{doc_block(doc_desc, url)}#external\npub type \{raw_name}\n\n",
+  )
+  buf.write_string(
+    "///|\nfn \{snake}_from_any(v : @JsRuntime.Any) -> \{raw_name} = \"%identity\"\n\n",
+  )
+  if emit_as_any {
+    buf.write_string(
+      "///|\nfn \{raw_name}::as_any(self : \{raw_name}) -> @JsRuntime.Any = \"%identity\"\n\n",
+    )
+  }
+}
+
+///|
+fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit {
+  let url = res.docs_url
+  match res.name {
+    "Fetch" => {
+      emit_raw_witness(buf, "RawRequestInfo", "Opaque JS witness produced by `ToRequestInfo`.", url, false)
+      buf.write_string(
+        "\{doc_block("Values accepted as `RequestInfo` (`String`, `Request`).", url)}pub(open) trait ToRequestInfo {\n  to_request_info(Self) -> RawRequestInfo\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`String` implements `ToRequestInfo`.", url)}pub impl ToRequestInfo for String with to_request_info(self : String) {\n  raw_request_info_from_any(@JsRuntime.any(self))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`Request` implements `ToRequestInfo`.", url)}pub impl ToRequestInfo for Request with to_request_info(self : Request) {\n  raw_request_info_from_any(self.as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Expose `ToRequestInfo` method on `Request`.", url)}pub extend Request with ToRequestInfo::{to_request_info}\n\n",
+      )
+      emit_raw_witness(buf, "RawHeadersInit", "Opaque JS witness produced by `ToHeadersInit`.", url, true)
+      buf.write_string(
+        "\{doc_block("Values accepted as `HeadersInit` (`Headers`, key-value pairs, `HeadersInit`).", url)}pub(open) trait ToHeadersInit {\n  to_headers_init(Self) -> RawHeadersInit\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper for optional `HeadersInit` parameters.", url)}pub(all) enum HeadersInit {\n  Headers(Headers)\n  Pairs(Array[(String, String)])\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToHeadersInit` value as `HeadersInit`.", url)}pub fn[T : ToHeadersInit] HeadersInit::from(v : T) -> HeadersInit {\n  Raw(v.to_headers_init().as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`Headers` implements `ToHeadersInit`.", url)}pub impl ToHeadersInit for Headers with to_headers_init(self : Headers) {\n  raw_headers_init_from_any(self.as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Expose `ToHeadersInit` method on `Headers`.", url)}pub extend Headers with ToHeadersInit::{to_headers_init}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`Array[(String, String)]` implements `ToHeadersInit`.", url)}pub impl ToHeadersInit for Array[(String, String)] with to_headers_init(self : Array[(String, String)]) {\n  let entries : Array[(String, @JsRuntime.Any)] = []\n  for kv in self {\n    entries.push((kv.0, @JsRuntime.any(kv.1)))\n  }\n  raw_headers_init_from_any(@JsRuntime.from_entries(entries))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`ArrayView[(String, String)]` implements `ToHeadersInit`.", url)}pub impl ToHeadersInit for ArrayView[(String, String)] with to_headers_init(self : ArrayView[(String, String)]) {\n  let entries : Array[(String, @JsRuntime.Any)] = []\n  for kv in self {\n    entries.push((kv.0, @JsRuntime.any(kv.1)))\n  }\n  raw_headers_init_from_any(@JsRuntime.from_entries(entries))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`HeadersInit` implements `ToHeadersInit`.", url)}pub impl ToHeadersInit for HeadersInit with to_headers_init(self : HeadersInit) {\n  raw_headers_init_from_any(match self {\n    Headers(h) => h.as_any()\n    Pairs(ps) => {\n      let entries : Array[(String, @JsRuntime.Any)] = []\n      for kv in ps {\n        entries.push((kv.0, @JsRuntime.any(kv.1)))\n      }\n      @JsRuntime.from_entries(entries)\n    }\n    Raw(a) => a\n  })\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Expose `ToHeadersInit` method on `HeadersInit`.", url)}pub extend HeadersInit with ToHeadersInit::{to_headers_init}\n\n",
+      )
+      emit_raw_witness(buf, "RawBodyInit", "Opaque JS witness produced by `ToBodyInit`.", url, true)
+      buf.write_string(
+        "\{doc_block("Values accepted as `BodyInit` (`String`, `Bytes`, `Blob`, `File`, `FormData`, `URLSearchParams`, `ReadableStream`).", url)}pub(open) trait ToBodyInit {\n  to_body_init(Self) -> RawBodyInit\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper for optional `BodyInit` parameters.", url)}pub(all) enum BodyInit {\n  Text(String)\n  Bytes(Bytes)\n  Blob(@Blob.Blob)\n  File(@Blob.File)\n  FormData(FormData)\n  Params(@Url.URLSearchParams)\n  Stream(@Streams.ReadableStream)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToBodyInit` value as `BodyInit`.", url)}pub fn[T : ToBodyInit] BodyInit::from(v : T) -> BodyInit {\n  Raw(v.to_body_init().as_any())\n}\n\n",
+      )
+      for pair in [
+        ("String", "@JsRuntime.any(self)", false),
+        ("Bytes", "@JsRuntime.any(self)", false),
+        ("@Blob.Blob", "self.as_any()", false),
+        ("@Blob.File", "self.as_any()", false),
+        ("FormData", "self.as_any()", true),
+        ("@Url.URLSearchParams", "self.as_any()", false),
+        ("@Streams.ReadableStream", "self.as_any()", false),
+        (
+          "BodyInit",
+          "match self {\n    Text(s) => @JsRuntime.any(s)\n    Bytes(b) => @JsRuntime.any(b)\n    Blob(b) => b.as_any()\n    File(f) => f.as_any()\n    FormData(fd) => fd.as_any()\n    Params(p) => p.as_any()\n    Stream(s) => s.as_any()\n    Raw(a) => a\n  }",
+          true,
+        ),
+      ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToBodyInit`.", url)}pub impl ToBodyInit for \{ty} with to_body_init(self : \{ty}) {\n  raw_body_init_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToBodyInit` method on `\{ty}`.", url)}pub extend \{ty} with ToBodyInit::{to_body_init}\n\n",
+          )
+        }
+      }
+      buf.write_string(
+        "\{doc_block("Value returned by `FormData` (`String` or `@Blob.File`).", url)}#external\npub type FormDataEntry\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `FormDataEntry` as `@JsRuntime.Any`.", url)}pub fn FormDataEntry::as_any(self : FormDataEntry) -> @JsRuntime.Any = \"%identity\"\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`FormDataEntry` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for FormDataEntry with as_any(self : FormDataEntry) {\n  self.as_any()\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `Some(file)` when this entry is a `@Blob.File`.", url)}pub fn FormDataEntry::as_file(self : FormDataEntry) -> @Blob.File? {\n  @Blob.File::cast(self.as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `true` when this entry is a `@Blob.File`.", url)}pub fn FormDataEntry::is_file(self : FormDataEntry) -> Bool {\n  self.as_file() is Some(_)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `Some(text)` when this entry is a `String`.", url)}pub fn FormDataEntry::as_text(self : FormDataEntry) -> String? {\n  if @JsRuntime.js_typeof(self.as_any()) == \"string\" {\n    Some(@JsRuntime.from_any(self.as_any()))\n  } else {\n    None\n  }\n}\n\n",
+      )
+    }
+    "Blob" => {
+      emit_raw_witness(buf, "RawBlobPart", "Opaque JS witness produced by `ToBlobPart`.", url, true)
+      buf.write_string(
+        "\{doc_block("Values accepted as `BlobPart` (`String`, `Bytes`, `FixedArray[Byte]`, `Blob`, `File`).", url)}pub(open) trait ToBlobPart {\n  to_blob_part(Self) -> RawBlobPart\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper for optional `BlobPart` parameters.", url)}pub(all) enum BlobPart {\n  Text(String)\n  Bytes(Bytes)\n  Blob(Blob)\n  File(File)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToBlobPart` value as `BlobPart`.", url)}pub fn[T : ToBlobPart] BlobPart::from(v : T) -> BlobPart {\n  Raw(v.to_blob_part().as_any())\n}\n\n",
+      )
+      for pair in [
+        ("String", "@JsRuntime.any(self)", false),
+        ("Bytes", "@JsRuntime.any(self)", false),
+        ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
+        ("Blob", "self.as_any()", true),
+        ("File", "self.as_any()", true),
+        (
+          "BlobPart",
+          "match self {\n    Text(s) => @JsRuntime.any(s)\n    Bytes(b) => @JsRuntime.any(b)\n    Blob(b) => b.as_any()\n    File(f) => f.as_any()\n    Raw(a) => a\n  }",
+          true,
+        ),
+      ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToBlobPart`.", url)}pub impl ToBlobPart for \{ty} with to_blob_part(self : \{ty}) {\n  raw_blob_part_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToBlobPart` method on `\{ty}`.", url)}pub extend \{ty} with ToBlobPart::{to_blob_part}\n\n",
+          )
+        }
+      }
+    }
+    "Crypto" => {
+      emit_raw_witness(buf, "RawAlgorithmIdentifier", "Opaque JS witness produced by `ToAlgorithmIdentifier`.", url, true)
+      buf.write_string(
+        "\{doc_block("Values accepted as `AlgorithmIdentifier` (`String` or algorithm object).", url)}pub(open) trait ToAlgorithmIdentifier {\n  to_algorithm_identifier(Self) -> RawAlgorithmIdentifier\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper / escape hatch for WebCrypto `AlgorithmIdentifier` values.", url)}pub(all) enum AlgorithmIdentifier {\n  Name(String)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToAlgorithmIdentifier` value as `AlgorithmIdentifier`.", url)}pub fn[T : ToAlgorithmIdentifier] AlgorithmIdentifier::from(v : T) -> AlgorithmIdentifier {\n  Raw(v.to_algorithm_identifier().as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`String` implements `ToAlgorithmIdentifier`.", url)}pub impl ToAlgorithmIdentifier for String with to_algorithm_identifier(self : String) {\n  raw_algorithm_identifier_from_any(@JsRuntime.any(self))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`AlgorithmIdentifier` implements `ToAlgorithmIdentifier`.", url)}pub impl ToAlgorithmIdentifier for AlgorithmIdentifier with to_algorithm_identifier(self : AlgorithmIdentifier) {\n  raw_algorithm_identifier_from_any(match self {\n    Name(s) => @JsRuntime.any(s)\n    Raw(a) => a\n  })\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Expose `ToAlgorithmIdentifier` method on `AlgorithmIdentifier`.", url)}pub extend AlgorithmIdentifier with ToAlgorithmIdentifier::{to_algorithm_identifier}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Result of `SubtleCrypto.generateKey()` (`CryptoKey` or `CryptoKeyPair`).", url)}#external\npub type GeneratedKey\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `GeneratedKey` as `@JsRuntime.Any`.", url)}pub fn GeneratedKey::as_any(self : GeneratedKey) -> @JsRuntime.Any = \"%identity\"\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`GeneratedKey` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for GeneratedKey with as_any(self : GeneratedKey) {\n  self.as_any()\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `true` when this generated result is a `CryptoKeyPair`.", url)}pub fn GeneratedKey::is_key_pair(self : GeneratedKey) -> Bool {\n  let raw = self.as_any()\n  @JsRuntime.is_object(raw) && raw.has_prop(\"publicKey\")\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Extract the `CryptoKey` when `is_key_pair()` is `false`.", url)}pub fn GeneratedKey::as_key(self : GeneratedKey) -> CryptoKey? {\n  if self.is_key_pair() { None } else { Some(@JsRuntime.from_any(self.as_any())) }\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Extract the `CryptoKeyPair` when `is_key_pair()` is `true`.", url)}pub fn GeneratedKey::as_pair(self : GeneratedKey) -> CryptoKeyPair? {\n  if self.is_key_pair() { Some(@JsRuntime.from_any(self.as_any())) } else { None }\n}\n\n",
+      )
+    }
+    "ArrayBuffer" => {
+      emit_raw_witness(buf, "RawBufferSource", "Opaque JS witness produced by `ToBufferSource`.", url, false)
+      buf.write_string(
+        "\{doc_block("Values accepted as `BufferSource` (`Bytes`, `ArrayBuffer`, `DataView`, TypedArrays).", url)}pub(open) trait ToBufferSource {\n  to_buffer_source(Self) -> RawBufferSource\n}\n\n",
+      )
+      for pair in [
+        ("Bytes", "@JsRuntime.any(self)", false),
+        ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
+        ("ArrayBuffer", "self.as_any()", true),
+        ("SharedArrayBuffer", "self.as_any()", true),
+        ("DataView", "self.as_any()", true),
+        ("Int8Array", "self.as_any()", true),
+        ("Uint8ClampedArray", "self.as_any()", true),
+        ("Int16Array", "self.as_any()", true),
+        ("Uint16Array", "self.as_any()", true),
+        ("Int32Array", "self.as_any()", true),
+        ("Uint32Array", "self.as_any()", true),
+        ("Float32Array", "self.as_any()", true),
+        ("Float64Array", "self.as_any()", true),
+        ("BigInt64Array", "self.as_any()", true),
+        ("BigUint64Array", "self.as_any()", true),
+      ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToBufferSource`.", url)}pub impl ToBufferSource for \{ty} with to_buffer_source(self : \{ty}) {\n  raw_buffer_source_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToBufferSource` method on `\{ty}`.", url)}pub extend \{ty} with ToBufferSource::{to_buffer_source}\n\n",
+          )
+        }
+      }
+    }
+    "Url" => {
+      emit_raw_witness(buf, "RawURLPatternInput", "Opaque JS witness produced by `ToURLPatternInput`.", url, true)
+      buf.write_string(
+        "\{doc_block("Values accepted as `URLPatternInput` (`String` or `URLPatternInit`).", url)}pub(open) trait ToURLPatternInput {\n  to_url_pattern_input(Self) -> RawURLPatternInput\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper for optional `URLPatternInput` parameters.", url)}pub(all) enum URLPatternInput {\n  Pattern(String)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToURLPatternInput` value as `URLPatternInput`.", url)}pub fn[T : ToURLPatternInput] URLPatternInput::from(v : T) -> URLPatternInput {\n  Raw(v.to_url_pattern_input().as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`String` implements `ToURLPatternInput`.", url)}pub impl ToURLPatternInput for String with to_url_pattern_input(self : String) {\n  raw_url_pattern_input_from_any(@JsRuntime.any(self))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`URLPatternInput` implements `ToURLPatternInput`.", url)}pub impl ToURLPatternInput for URLPatternInput with to_url_pattern_input(self : URLPatternInput) {\n  raw_url_pattern_input_from_any(match self {\n    Pattern(s) => @JsRuntime.any(s)\n    Raw(a) => a\n  })\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Expose `ToURLPatternInput` method on `URLPatternInput`.", url)}pub extend URLPatternInput with ToURLPatternInput::{to_url_pattern_input}\n\n",
+      )
+    }
+    "Dom" => {
+      emit_raw_witness(buf, "RawDomNode", "Opaque JS witness produced by `ToDomNode`.", url, true)
+      buf.write_string(
+        "\{doc_block("Values accepted as DOM child nodes (`String`, `Node`, `Element`, etc.).", url)}pub(open) trait ToDomNode {\n  to_dom_node(Self) -> RawDomNode\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper for mixed DOM child node arguments.", url)}pub(all) enum DomNodeArg {\n  Text(String)\n  Node(Node)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToDomNode` value as `DomNodeArg`.", url)}pub fn[T : ToDomNode] DomNodeArg::from(v : T) -> DomNodeArg {\n  Raw(v.to_dom_node().as_any())\n}\n\n",
+      )
+      for pair in [
+        ("String", "@JsRuntime.any(self)", false),
+        ("Node", "self.as_any()", true),
+        ("Element", "self.as_any()", true),
+        ("Text", "self.as_any()", true),
+        ("Comment", "self.as_any()", true),
+        ("DocumentFragment", "self.as_any()", true),
+        ("Document", "self.as_any()", true),
+        (
+          "DomNodeArg",
+          "match self {\n    Text(s) => @JsRuntime.any(s)\n    Node(n) => n.as_any()\n    Raw(a) => a\n  }",
+          true,
+        ),
+      ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToDomNode`.", url)}pub impl ToDomNode for \{ty} with to_dom_node(self : \{ty}) {\n  raw_dom_node_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToDomNode` method on `\{ty}`.", url)}pub extend \{ty} with ToDomNode::{to_dom_node}\n\n",
+          )
+        }
+      }
+    }
+    _ => ()
   }
 }

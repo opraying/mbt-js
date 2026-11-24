@@ -5,7 +5,8 @@ async test "navigator.storage skipped when missing" {
     ()
   } else {
     ignore(@StorageManager.estimate())
-    ignore(@StorageManager.estimate_typed())
+    let est = @StorageManager.estimate_typed()
+    assert_true(est.usage >= 0.0 && est.quota >= 0.0)
     ignore(@StorageManager.persisted())
     ignore(@StorageManager.persist())
     let dir = @StorageManager.get_directory()

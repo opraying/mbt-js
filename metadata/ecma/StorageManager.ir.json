@@ -18,7 +18,7 @@
           "kind": "operation",
           "name": "estimate",
           "args": [],
-          "ret": "Promise<any>",
+          "ret": "Promise<StorageEstimate>",
           "nullable": false
         },
         {

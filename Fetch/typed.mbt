@@ -2,7 +2,7 @@
 /// Build a `Headers` object from `(name, value)` pairs.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/Headers
 pub fn Headers::from_pairs(
-  pairs : Array[(String, String)],
+  pairs : ArrayView[(String, String)],
 ) -> Headers raise @JsRuntime.JsError {
   let h = Headers::new()
   for pair in pairs {
@@ -25,8 +25,8 @@ pub fn Headers::to_pairs(self : Headers) -> Array[(String, String)] {
 pub async fn fetch_bytes(
   input : String,
   method_? : String,
-  headers? : @JsRuntime.Any,
-  body? : @JsRuntime.Any,
+  headers? : HeadersInit,
+  body? : BodyInit,
   signal? : @Abort.AbortSignal,
 ) -> Bytes raise @JsRuntime.JsError {
   let resp = fetch(input, method_?, headers?, body?, signal?)
@@ -39,8 +39,8 @@ pub async fn fetch_bytes(
 pub async fn fetch_text(
   input : String,
   method_? : String,
-  headers? : @JsRuntime.Any,
-  body? : @JsRuntime.Any,
+  headers? : HeadersInit,
+  body? : BodyInit,
   signal? : @Abort.AbortSignal,
 ) -> String raise @JsRuntime.JsError {
   let resp = fetch(input, method_?, headers?, body?, signal?)

@@ -7,6 +7,8 @@ extern "js" fn install_fake_webaudio() -> Unit =
   #|     "AudioBuffer", "AudioBufferSourceNode", "GainNode", "OscillatorNode",
   #|     "BiquadFilterNode", "AnalyserNode", "DynamicsCompressorNode",
   #|     "DelayNode", "StereoPannerNode", "ConvolverNode", "AudioListener",
+  #|     "PannerNode", "PeriodicWave", "ChannelSplitterNode", "ChannelMergerNode",
+  #|     "WaveShaperNode", "AudioWorklet", "AudioParamMap", "AudioWorkletNode",
   #|   ];
   #|   const saved = {};
   #|   for (const k of keys) saved[k] = globalThis[k];
@@ -205,7 +207,9 @@ extern "js" fn install_fake_webaudio() -> Unit =
   #|       this.type = opts.type ?? "sine";
   #|       this.frequency = new AudioParam(opts.frequency ?? 440);
   #|       this.detune = new AudioParam(opts.detune ?? 0);
+  #|       this._periodicWave = null;
   #|     }
+  #|     setPeriodicWave(pw) { this._periodicWave = pw; this.type = "custom"; }
   #|   }
   #|
   #|   class GainNode extends AudioNode {
@@ -305,6 +309,88 @@ extern "js" fn install_fake_webaudio() -> Unit =
   #|     }
   #|   }
   #|
+  #|   class PannerNode extends AudioNode {
+  #|     constructor(ctx, opts = {}) {
+  #|       super(ctx, 1, 1);
+  #|       this.panningModel = opts.panningModel ?? "equalpower";
+  #|       this.distanceModel = opts.distanceModel ?? "inverse";
+  #|       this.positionX = new AudioParam(opts.positionX ?? 0);
+  #|       this.positionY = new AudioParam(opts.positionY ?? 0);
+  #|       this.positionZ = new AudioParam(opts.positionZ ?? 0);
+  #|       this.orientationX = new AudioParam(opts.orientationX ?? 1);
+  #|       this.orientationY = new AudioParam(opts.orientationY ?? 0);
+  #|       this.orientationZ = new AudioParam(opts.orientationZ ?? 0);
+  #|       this.refDistance = opts.refDistance ?? 1;
+  #|       this.maxDistance = opts.maxDistance ?? 10000;
+  #|       this.rolloffFactor = opts.rolloffFactor ?? 1;
+  #|       this.coneInnerAngle = opts.coneInnerAngle ?? 360;
+  #|       this.coneOuterAngle = opts.coneOuterAngle ?? 360;
+  #|       this.coneOuterGain = opts.coneOuterGain ?? 0;
+  #|     }
+  #|     setPosition(x, y, z) { this.positionX.value = x; this.positionY.value = y; this.positionZ.value = z; }
+  #|     setOrientation(x, y, z) { this.orientationX.value = x; this.orientationY.value = y; this.orientationZ.value = z; }
+  #|   }
+  #|
+  #|   class PeriodicWave {
+  #|     constructor(ctx, opts = {}) {
+  #|       this.context = ctx;
+  #|       this.real = opts.real ?? new Float32Array([0, 0]);
+  #|       this.imag = opts.imag ?? new Float32Array([0, 1]);
+  #|       this.disableNormalization = !!opts.disableNormalization;
+  #|     }
+  #|   }
+  #|
+  #|   class ChannelSplitterNode extends AudioNode {
+  #|     constructor(ctx, opts = {}) {
+  #|       super(ctx, 1, opts.numberOfOutputs ?? 6);
+  #|     }
+  #|   }
+  #|
+  #|   class ChannelMergerNode extends AudioNode {
+  #|     constructor(ctx, opts = {}) {
+  #|       super(ctx, opts.numberOfInputs ?? 6, 1);
+  #|     }
+  #|   }
+  #|
+  #|   class WaveShaperNode extends AudioNode {
+  #|     constructor(ctx, opts = {}) {
+  #|       super(ctx, 1, 1);
+  #|       this.curve = opts.curve ? new Float32Array(opts.curve) : null;
+  #|       this.oversample = opts.oversample ?? "none";
+  #|     }
+  #|   }
+  #|
+  #|   class MockPort extends MockEventTarget {
+  #|     constructor() { super(); this.posted = []; }
+  #|     postMessage(msg) { this.posted.push(msg); }
+  #|     start() {}
+  #|     close() {}
+  #|   }
+  #|
+  #|   class AudioWorklet {
+  #|     constructor() { this.modules = []; this.port = new MockPort(); }
+  #|     addModule(url, opts) { this.modules.push({ url, opts }); return Promise.resolve(); }
+  #|   }
+  #|
+  #|   class AudioParamMap extends Map {}
+  #|
+  #|   class AudioWorkletNode extends AudioNode {
+  #|     constructor(ctx, name, opts = {}) {
+  #|       super(ctx, opts.numberOfInputs ?? 1, opts.numberOfOutputs ?? 1);
+  #|       this.name = name;
+  #|       this.options = opts;
+  #|       const map = new AudioParamMap();
+  #|       if (opts.parameterData) {
+  #|         for (const [k, v] of Object.entries(opts.parameterData)) {
+  #|           map.set(k, new AudioParam(v));
+  #|         }
+  #|       }
+  #|       this.parameters = map;
+  #|       this.port = new MockPort();
+  #|       this.onprocessorerror = null;
+  #|     }
+  #|   }
+  #|
   #|   class BaseAudioContext extends MockEventTarget {
   #|     constructor(sampleRate = 48000, channels = 2) {
   #|       super();
@@ -315,6 +401,7 @@ extern "js" fn install_fake_webaudio() -> Unit =
   #|       this.onstatechange = null;
   #|       this.listener = new AudioListener();
   #|       this.destination = new AudioDestinationNode(this, channels);
+  #|       this.audioWorklet = new AudioWorklet();
   #|       this._nodes = [];
   #|     }
   #|     createGain() { const n = new GainNode(this); this._nodes.push(n); return n; }
@@ -325,6 +412,25 @@ extern "js" fn install_fake_webaudio() -> Unit =
   #|     createDelay(maxDelayTime = 1) { const n = new DelayNode(this, { maxDelayTime }); this._nodes.push(n); return n; }
   #|     createStereoPanner() { const n = new StereoPannerNode(this); this._nodes.push(n); return n; }
   #|     createConvolver() { const n = new ConvolverNode(this); this._nodes.push(n); return n; }
+  #|     createPanner() { const n = new PannerNode(this); this._nodes.push(n); return n; }
+  #|     createPeriodicWave(real, imag, constraints = {}) {
+  #|       return new PeriodicWave(this, { real, imag, disableNormalization: constraints.disableNormalization });
+  #|     }
+  #|     createChannelSplitter(numberOfOutputs = 6) {
+  #|       const n = new ChannelSplitterNode(this, { numberOfOutputs });
+  #|       this._nodes.push(n);
+  #|       return n;
+  #|     }
+  #|     createChannelMerger(numberOfInputs = 6) {
+  #|       const n = new ChannelMergerNode(this, { numberOfInputs });
+  #|       this._nodes.push(n);
+  #|       return n;
+  #|     }
+  #|     createWaveShaper() {
+  #|       const n = new WaveShaperNode(this);
+  #|       this._nodes.push(n);
+  #|       return n;
+  #|     }
   #|     createBuffer(ch, len, sr) { return new AudioBuffer({ numberOfChannels: ch, length: len, sampleRate: sr }); }
   #|     createBufferSource() { const n = new AudioBufferSourceNode(this); this._nodes.push(n); return n; }
   #|     decodeAudioData(ab) {
@@ -422,6 +528,14 @@ extern "js" fn install_fake_webaudio() -> Unit =
   #|   globalThis.StereoPannerNode = StereoPannerNode;
   #|   globalThis.ConvolverNode = ConvolverNode;
   #|   globalThis.AudioListener = AudioListener;
+  #|   globalThis.PannerNode = PannerNode;
+  #|   globalThis.PeriodicWave = PeriodicWave;
+  #|   globalThis.ChannelSplitterNode = ChannelSplitterNode;
+  #|   globalThis.ChannelMergerNode = ChannelMergerNode;
+  #|   globalThis.WaveShaperNode = WaveShaperNode;
+  #|   globalThis.AudioWorklet = AudioWorklet;
+  #|   globalThis.AudioParamMap = AudioParamMap;
+  #|   globalThis.AudioWorkletNode = AudioWorkletNode;
   #| }
 
 ///|
@@ -661,5 +775,136 @@ test "WebAudio AudioBuffer & AnalyserNode Float32Array/Double/Float helpers" {
   osc.as_event_target().dispatch_event(@Event.Event::new("ended")) |> ignore
   ended_sub.cancel()
   assert_eq(onended_count.val, 1)
+  uninstall_fake_webaudio()
+}
+
+///|
+test "WebAudio PannerNode, PeriodicWave, ChannelSplitter/Merger, and WaveShaperNode" {
+  install_fake_webaudio()
+  let ctx = @WebAudio.AudioContext::new()
+  let base = ctx.as_base_audio_context()
+  // PannerNode 3D spatialization
+  let panner = @WebAudio.PannerNode::new(
+    base,
+    panning_model=@WebAudio.PanningModelType::Hrtf,
+    distance_model=@WebAudio.DistanceModelType::Exponential,
+    position_x=1.5,
+    ref_distance=2.0,
+    max_distance=50.0,
+    rolloff_factor=1.5,
+  )
+  assert_true(panner.panning_model() == Some(@WebAudio.PanningModelType::Hrtf))
+  assert_true(
+    panner.distance_model() == Some(@WebAudio.DistanceModelType::Exponential),
+  )
+  assert_true(approx_eq(panner.position_x().value(), 1.5))
+  panner.set_position(2.0, 3.0, -4.0)
+  panner.set_orientation(0.0, 0.0, -1.0)
+  assert_true(approx_eq(panner.position_z().value(), -4.0))
+  assert_true(approx_eq(panner.orientation_z().value(), -1.0))
+  panner.set_cone_inner_angle(90.0)
+  panner.set_cone_outer_angle(180.0)
+  panner.set_cone_outer_gain(0.25)
+  assert_eq(panner.cone_inner_angle(), 90.0)
+  assert_eq(panner.cone_outer_angle(), 180.0)
+  assert_eq(panner.cone_outer_gain(), 0.25)
+  let panner2 = ctx.create_panner()
+  panner2.set_panning_model(@WebAudio.PanningModelType::EqualPower)
+  panner2.set_distance_model(@WebAudio.DistanceModelType::Linear)
+  assert_true(
+    panner2.panning_model() == Some(@WebAudio.PanningModelType::EqualPower),
+  )
+  // PeriodicWave + OscillatorNode::set_periodic_wave
+  let wave = ctx.create_periodic_wave([0.0, 0.5], [0.0, 1.0], disable_normalization=true)
+  assert_true(@WebAudio.PeriodicWave::cast(wave) is Some(_))
+  let osc = ctx.create_oscillator()
+  osc.set_periodic_wave(wave)
+  assert_true(osc.oscillator_type() == Some(@WebAudio.OscillatorType::Custom))
+  let wave2 = @WebAudio.PeriodicWave::new(base, real=[0.0, 0.25], imag=[0.0, 0.75])
+  assert_true(@WebAudio.PeriodicWave::cast(wave2) is Some(_))
+  // ChannelSplitterNode & ChannelMergerNode
+  let splitter = ctx.create_channel_splitter(number_of_outputs=4)
+  assert_eq(splitter.number_of_outputs(), 4)
+  let merger = ctx.create_channel_merger(number_of_inputs=4)
+  assert_eq(merger.number_of_inputs(), 4)
+  ignore(@WebAudio.connect_nodes(splitter, merger, output=1, input=0))
+  let bad_split = try {
+    ignore(ctx.create_channel_splitter(number_of_outputs=0))
+    false
+  } catch {
+    e => e.name() == "RangeError"
+  }
+  assert_true(bad_split)
+  // WaveShaperNode
+  let shaper = ctx.create_wave_shaper()
+  assert_true(shaper.curve_doubles() is None)
+  assert_true(shaper.oversample() == Some(@WebAudio.OverSampleType::None_))
+  shaper.set_curve_doubles(Some([-1.0, 0.0, 1.0]))
+  shaper.set_oversample(@WebAudio.OverSampleType::FourX)
+  assert_true(shaper.oversample() == Some(@WebAudio.OverSampleType::FourX))
+  let curve = shaper.curve_doubles().unwrap()
+  assert_eq(curve.length(), 3)
+  assert_true(approx_eq(curve[0], -1.0))
+  shaper.set_curve_f32(None)
+  assert_true(shaper.curve_f32() is None)
+  let shaper2 = @WebAudio.WaveShaperNode::new(
+    base,
+    curve=[0.0, 0.5],
+    oversample=@WebAudio.OverSampleType::TwoX,
+  )
+  assert_true(shaper2.oversample() == Some(@WebAudio.OverSampleType::TwoX))
+  ignore(
+    @WebAudio.connect_nodes(osc, shaper)
+    |> @WebAudio.connect_nodes(panner)
+    |> @WebAudio.connect_nodes(ctx.destination()),
+  )
+  uninstall_fake_webaudio()
+}
+
+///|
+async test "WebAudio AudioWorklet and AudioWorkletNode" {
+  install_fake_webaudio()
+  let ctx = @WebAudio.AudioContext::new()
+  let worklet = match ctx.audio_worklet() {
+    Some(w) => w
+    None => fail("expected audioWorklet")
+  }
+  assert_true(worklet.port() is Some(_))
+  worklet.add_module("https://example.com/proc-🎵.js", credentials="same-origin")
+  let mods = worklet.as_any().get_prop("modules")
+  assert_eq(mods.get_prop("length").cast(), 1)
+  assert_eq(
+    mods.get_index(0).get_prop("url").cast(),
+    "https://example.com/proc-🎵.js",
+  )
+  let node = @WebAudio.AudioWorkletNode::new(
+    ctx.as_base_audio_context(),
+    "gain-proc",
+    number_of_inputs=1,
+    number_of_outputs=1,
+    output_channel_count=[2],
+    parameter_data=[("gain", 0.5)],
+  )
+  let params = node.parameters()
+  assert_eq(params.size(), 1)
+  assert_true(params.has("gain"))
+  assert_false(params.has("missing"))
+  assert_true(params.get("missing") is None)
+  match params.get("gain") {
+    Some(p) => assert_true(approx_eq(p.value(), 0.5))
+    None => fail("expected gain param")
+  }
+  assert_eq(params.keys(), ["gain"])
+  node.port().post_message_with_options(@JsRuntime.any("ping"))
+  assert_eq(node.port().as_any().get_prop("posted").get_index(0).cast(), "ping")
+  let err_count : Ref[Int] = { val: 0 }
+  let err_sub = node.on_processor_error(fn(_ev) { err_count.val += 1 })
+  node.as_event_target().dispatch_event(@Event.Event::new("processorerror")) |> ignore
+  err_sub.cancel()
+  assert_eq(err_count.val, 1)
+  ignore(@WebAudio.connect_nodes(node, ctx.destination()))
+  // Null-safety when audioWorklet is absent on a host
+  ctx.as_any().set_prop("audioWorklet", @JsRuntime.null())
+  assert_true(ctx.audio_worklet() is None)
   uninstall_fake_webaudio()
 }

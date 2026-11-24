@@ -5,6 +5,7 @@ import {
   "opraying/js/Html",
   "opraying/js/Event",
   "opraying/js/Media",
+  "opraying/js/Message",
   "opraying/js/ArrayBuffer",
 }
 

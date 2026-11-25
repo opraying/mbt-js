@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Allocate `len` cryptographically random bytes as an immutable `Bytes`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues
 pub fn Crypto::random_bytes(

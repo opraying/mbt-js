@@ -128,3 +128,66 @@ test "safe_storage fallback on SecurityError and pass-through on real localStora
 
   restore_local_storage_desc(saved)
 }
+
+///|
+extern "js" fn make_mock_storage() -> @JsRuntime.Any =
+  #| () => {
+  #|   const m = new Map();
+  #|   return {
+  #|     get length() { return m.size; },
+  #|     key: (i) => {
+  #|       if (i < 0 || i >= m.size) return null;
+  #|       return Array.from(m.keys())[i] ?? null;
+  #|     },
+  #|     getItem: (k) => (m.has(k) ? m.get(k) : null),
+  #|     setItem: (k, v) => m.set(k, String(v)),
+  #|     removeItem: (k) => m.delete(k),
+  #|     clear: () => m.clear(),
+  #|   };
+  #| }
+
+///|
+test "Storage::* typed helpers and safe_storage_* typed helpers" {
+  let st : @Storage.Storage = @JsRuntime.from_any(make_mock_storage())
+  assert_false(st.has("missing"))
+  assert_eq(st.get_or("missing", "fallback"), "fallback")
+  st.set_many([("a", "1"), ("b", "-42"), ("flag", "true"), ("off", "false"), ("bad", "12x")])
+  assert_true(st.has("a"))
+  assert_eq(st.get_or("a", "fallback"), "1")
+  assert_eq(st.get_int("a"), Some(1))
+  assert_eq(st.get_int("b"), Some(-42))
+  assert_eq(st.get_int("bad"), None)
+  assert_eq(st.get_int("missing"), None)
+  st.set_int("count", 99)
+  assert_eq(st.get_int("count"), Some(99))
+  assert_eq(st.get_bool("flag"), Some(true))
+  assert_eq(st.get_bool("off"), Some(false))
+  assert_eq(st.get_bool("bad"), None)
+  st.set_bool("enabled", true)
+  assert_eq(st.get_bool("enabled"), Some(true))
+  assert_true(st.keys().contains("count"))
+  assert_true(st.entries().contains(("count", "99")))
+  st.remove_many(["a", "b"])
+  assert_false(st.has("a"))
+  assert_false(st.has("b"))
+
+  let saved = save_local_storage_desc()
+  install_throwing_local_storage_getter()
+  @Storage.safe_storage_clear()
+  assert_false(@Storage.safe_storage_has("k"))
+  assert_eq(@Storage.safe_storage_get_or("k", "d"), "d")
+  @Storage.safe_storage_set_many([("x", "7"), ("ok", "false")])
+  assert_true(@Storage.safe_storage_has("x"))
+  assert_eq(@Storage.safe_storage_get_or("x", "d"), "7")
+  assert_eq(@Storage.safe_storage_get_int("x"), Some(7))
+  assert_eq(@Storage.safe_storage_get_bool("ok"), Some(false))
+  @Storage.safe_storage_set_int("n", -5)
+  @Storage.safe_storage_set_bool("yes", true)
+  assert_eq(@Storage.safe_storage_get_int("n"), Some(-5))
+  assert_eq(@Storage.safe_storage_get_bool("yes"), Some(true))
+  @Storage.safe_storage_remove_many(["x", "n"])
+  assert_false(@Storage.safe_storage_has("x"))
+  assert_false(@Storage.safe_storage_has("n"))
+  @Storage.safe_storage_clear()
+  restore_local_storage_desc(saved)
+}

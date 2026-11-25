@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Spawn a child process with explicit `args : ArrayView[String]` and optional
 /// `cwd` / `env` (`ArrayView[(String, String)]`).
 /// Since: outside the WinterTC baseline; check is_available().
@@ -61,4 +62,84 @@ pub async fn ChildProcess::wait_exit(
   )
   let p : @JsRuntime.Promise[Int] = bag["promise"].cast()
   p.wait()
+}
+
+///|
+/// Execute `file` synchronously with explicit `args : ArrayView[String]` and
+/// return UTF-8 stdout.
+/// Since: outside the WinterTC baseline; check is_available().
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn exec_file_sync_args(
+  file : String,
+  args : ArrayView[String],
+) -> String raise @JsRuntime.JsError {
+  exec_file_sync(file, args=@JsRuntime.any(FixedArray::from_array(args)))
+}
+
+///|
+/// Execute `file` synchronously with explicit `args : ArrayView[String]` and
+/// return raw stdout `Bytes`.
+/// Since: outside the WinterTC baseline; check is_available().
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn exec_file_sync_args_bytes(
+  file : String,
+  args : ArrayView[String],
+) -> Bytes raise @JsRuntime.JsError {
+  exec_file_sync_bytes(file, args=@JsRuntime.any(FixedArray::from_array(args)))
+}
+
+///|
+/// Read `child.exitCode` when the child has exited with a numeric code.
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn ChildProcess::exit_code(self : ChildProcess) -> Int? {
+  let v = self.as_any()["exitCode"]
+  if @JsRuntime.js_typeof(v) == "number" {
+    Some(@JsRuntime.to_int32(v))
+  } else {
+    None
+  }
+}
+
+///|
+/// Read `child.signalCode` when the child was terminated by a signal.
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn ChildProcess::signal_code(self : ChildProcess) -> String? {
+  let v = self.as_any()["signalCode"]
+  if @JsRuntime.js_typeof(v) == "string" {
+    Some(v.cast())
+  } else {
+    None
+  }
+}
+
+///|
+/// Return whether `child.killed` is `true`.
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn ChildProcess::killed(self : ChildProcess) -> Bool {
+  @JsRuntime.to_bool(self.as_any()["killed"])
+}
+
+///|
+/// Return `true` when the child has neither exited nor been killed.
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn ChildProcess::is_running(self : ChildProcess) -> Bool {
+  self.exit_code() is None && self.signal_code() is None && !self.killed()
+}
+
+///|
+/// Send `SIGTERM` to this child process.
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn ChildProcess::terminate(
+  self : ChildProcess,
+) -> Bool raise @JsRuntime.JsError {
+  self.kill(signal="SIGTERM")
+}
+
+///|
+/// Send `SIGKILL` to this child process.
+/// Docs: https://nodejs.org/api/child_process.html
+pub fn ChildProcess::kill_force(
+  self : ChildProcess,
+) -> Bool raise @JsRuntime.JsError {
+  self.kill(signal="SIGKILL")
 }

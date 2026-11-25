@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Build a `Headers` object from `(name, value)` pairs.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Headers/Headers
 pub fn Headers::from_pairs(

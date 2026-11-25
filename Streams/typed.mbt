@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: stdlib-traits
 /// The next chunk of this stream, or `None` once it is done (S6: async
 /// iteration). The first call takes the stream's default reader (locking the
 /// stream, like `for await`) and later calls reuse it.

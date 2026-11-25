@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Subscribe to `message` events on this `Worker`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/message_event
 pub fn Worker::on_message(

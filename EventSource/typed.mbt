@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Subscribe to `open` events on this `EventSource`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/open_event
 pub fn EventSource::on_open(

@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: builder-values
 /// Result of `TextEncoder.prototype.encodeInto()`.
 pub(all) struct EncodeIntoResult {
   read : Int

@@ -61,4 +61,34 @@ async test "spawn_args and wait_exit" {
   )
   ignore(child.stdin())
   assert_eq(child.wait_exit(), 0)
+  assert_eq(child.exit_code(), Some(0))
+  assert_eq(child.signal_code(), None)
+  assert_false(child.is_running())
+}
+
+///|
+test "exec_file_sync_args and bytes" {
+  let s = @NodeChildProcess.exec_file_sync_args(
+    "node",
+    ["-e", "process.stdout.write('args-ok')"],
+  )
+  assert_eq(s, "args-ok")
+  let b = @NodeChildProcess.exec_file_sync_args_bytes(
+    "node",
+    ["-e", "process.stdout.write('args-bytes')"],
+  )
+  assert_eq(b, b"args-bytes")
+}
+
+///|
+async test "child terminate and killed state" {
+  let child = @NodeChildProcess.spawn_args(
+    "node",
+    ["-e", "setTimeout(() => {}, 5000)"],
+  )
+  assert_true(child.is_running())
+  ignore(child.terminate())
+  ignore(child.wait_exit())
+  assert_true(child.killed())
+  assert_false(child.is_running())
 }

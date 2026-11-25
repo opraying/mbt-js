@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Storage quota and usage returned by `StorageManager::estimate_typed()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate
 #derive(Eq)

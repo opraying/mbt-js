@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: builder-values
 pub const BUFFER_USAGE_MAP_READ : Int = 0x0001
 
 ///|

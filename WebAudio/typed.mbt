@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: builder-values
 fn read_finite_double(obj : @JsRuntime.Any, key : String) -> Double {
   let v = obj.get_prop(key)
   if @JsRuntime.js_typeof(v) == "number" {

@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Asynchronous `fs.promises.stat(path)` returning typed `@NodeFs.Stats`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/fs.html

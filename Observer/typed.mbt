@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 fn read_entries_length(entries : @JsRuntime.Any) -> Int? {
   let len_val = entries.get_prop("length")
   if @JsRuntime.js_typeof(len_val) == "number" {

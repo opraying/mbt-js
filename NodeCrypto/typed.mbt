@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: builder-values
 /// Update this `Hash` / `Hmac` with binary `Bytes`.
 /// Docs: https://nodejs.org/api/crypto.html
 pub fn Hash::update_bytes(

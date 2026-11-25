@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Habit helper: listen for `type_` on an `Element` via `@Event.EventTarget::on`
 /// and return a cancellable `@JsRuntime.Subscription`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener

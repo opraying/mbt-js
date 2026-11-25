@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: higher-order
 /// Typed `Document.styleSheets` helper.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/styleSheets
 pub fn document_style_sheets(doc : @Dom.Document) -> StyleSheetList raise @JsRuntime.JsError {

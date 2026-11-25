@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Remote sender metadata delivered by UDP `DgramSocket::on_message`.
 /// Docs: https://nodejs.org/api/dgram.html#event-message
 #derive(Eq)

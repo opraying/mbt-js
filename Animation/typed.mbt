@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: higher-order
 /// Typed `Element.animate(keyframes, options?)` wrapper.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/animate
 pub fn element_animate(

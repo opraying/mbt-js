@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Typed wrapper over a `MessageEvent` delivered by `MessagePort`.
 /// (`Event` cannot be imported here because `Event` imports `Message`.)
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessageEvent

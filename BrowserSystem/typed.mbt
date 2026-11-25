@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Read `navigator.clipboard`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/clipboard
 pub fn navigator_clipboard(

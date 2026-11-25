@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: stdlib-traits
 /// Copy a Node `Buffer` (or `Uint8Array`) into immutable MoonBit `Bytes`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/buffer.html

@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Current browser `Window` (`globalThis.window`).
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/window
 pub fn window() -> Window raise @JsRuntime.JsError {

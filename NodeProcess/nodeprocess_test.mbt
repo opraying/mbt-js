@@ -40,3 +40,32 @@ test "get_env, set_env, chdir, hrtime_bigint, kill" {
     _ => ()
   }
 }
+
+///|
+test "NodeProcess typed helpers" {
+  let key = "MBT_JS_TYPED_TEST_ENV"
+  @NodeProcess.set_env(key, "hello")
+  assert_true(@NodeProcess.has_env(key))
+  assert_eq(@NodeProcess.env_or(key, "fallback"), "hello")
+  assert_false(@NodeProcess.has_env("MBT_JS_MISSING_ENV_XYZ_987"))
+  assert_eq(@NodeProcess.env_or("MBT_JS_MISSING_ENV_XYZ_987", "fallback"), "fallback")
+  assert_true(@NodeProcess.env_keys().contains(key))
+  assert_true(@NodeProcess.args_view().length() > 0)
+  ignore(@NodeProcess.user_args())
+  assert_true(@NodeProcess.pid_or(-1) > 0)
+  assert_true(@NodeProcess.cwd_safe() is Some(_))
+  assert_true(@NodeProcess.node_version() is Some(_))
+  ignore(@NodeProcess.is_windows())
+  @NodeProcess.next_tick_fn(fn() { () })
+  let prev = @NodeProcess.exit_code_int()
+  @NodeProcess.set_exit_code(7)
+  assert_eq(@NodeProcess.exit_code_int(), Some(7))
+  match prev {
+    Some(c) => @NodeProcess.set_exit_code(c)
+    None =>
+      @JsRuntime.global_this()["process"].set_prop_safe(
+        "exitCode",
+        @JsRuntime.undefined(),
+      )
+  }
+}

@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Whether `navigator.share` is available on this host
 /// (`typeof this.share === "function"`).
 /// Since: outside the WinterTC baseline; check is_available() and can_share().

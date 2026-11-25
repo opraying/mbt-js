@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Cast a raw `fs.Stats` object (`stat_sync`, `lstat_sync`) to `Stats`.
 /// Docs: https://nodejs.org/api/fs.html
 pub fn[S : @JsRuntime.JsValue] Stats::from_any(value : S) -> Stats {

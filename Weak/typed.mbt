@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: stdlib-traits
 /// A typed JavaScript `WeakRef` (API_CONSISTENCY.md D3/S11): holds `T`
 /// without keeping it alive. `T` must be an object on the JS side (a MoonBit
 /// struct, enum payload, closure or any `#external` handle); primitives make

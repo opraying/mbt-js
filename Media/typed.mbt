@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: higher-order
 /// Read `navigator.mediaDevices`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/mediaDevices
 pub fn navigator_media_devices(

@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Habit helper (API_CONSISTENCY.md D6/S5): `emitter.on(name, …)` with a
 /// typed closure receiving the emitted arguments; `cancel()` calls
 /// `emitter.off(name, listener)`. `once=true` uses `emitter.once`.

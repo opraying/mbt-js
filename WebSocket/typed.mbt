@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: sum-view
 /// Payload delivered by `WebSocket::on_message`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/message_event
 pub(all) enum WebSocketMessage {

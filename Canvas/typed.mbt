@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: builder-values
 /// Obtain a typed 2D rendering context from an `HTMLCanvasElement`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext
 pub fn HTMLCanvasElement::get_context_2d(

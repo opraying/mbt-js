@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Subscribe to `message` events on this `BroadcastChannel`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/message_event
 pub fn BroadcastChannel::on_message(

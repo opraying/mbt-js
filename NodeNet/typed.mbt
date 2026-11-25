@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Subscribe to `"connection"` events on this `NetServer` with a typed
 /// `(Socket) -> Unit` handler. `cancel()` detaches via `off`.
 /// Docs: https://nodejs.org/api/net.html

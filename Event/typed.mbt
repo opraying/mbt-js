@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Habit helper (API_CONSISTENCY.md D6/S5): listen for `type` with a typed
 /// closure and get a `Subscription` back. `cancel()` aborts the listener's
 /// private `AbortSignal` (no need to keep the closure for

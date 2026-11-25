@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Await an `IDBRequest` until `success` or `error` fires.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBRequest
 pub async fn IDBRequest::wait(

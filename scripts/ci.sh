@@ -18,6 +18,9 @@ echo "==> 1. check-tree"
 echo "==> 1b. extern-abi"
 node scripts/check-extern-abi.mjs
 
+echo "==> 1c. mbt-idioms"
+node scripts/check-mbt-idioms.mjs
+
 echo "==> 2. package tests (JsRuntime, JsTools, generated)"
 ./scripts/js-build.sh test
 

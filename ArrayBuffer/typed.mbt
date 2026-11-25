@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: stdlib-traits
 fn check_index(len : Int, index : Int) -> Unit {
   if index < 0 || index >= len {
     abort("TypedArray index out of bounds: \{index} for length \{len}")

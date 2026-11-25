@@ -1,4 +1,5 @@
 ///|
+/// - **Overlay**: raii-async
 /// Create a `Readable` stream backed by `data` (via a closed `PassThrough`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html

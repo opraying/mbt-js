@@ -6,6 +6,33 @@ fn check_index(len : Int, index : Int) -> Unit {
 }
 
 ///|
+fn clamp_offset(offset : Int, len : Int) -> Int {
+  if offset < 0 {
+    0
+  } else if offset > len {
+    len
+  } else {
+    offset
+  }
+}
+
+///|
+fn[A : @JsRuntime.JsValue] typed_array_clamped_view(
+  ta : A,
+  len : Int,
+  start : Int,
+  end : Int?,
+) -> A {
+  let lo = clamp_offset(start, len)
+  let hi = match end {
+    None => len
+    Some(e) => clamp_offset(e, len)
+  }
+  let hi = if hi > lo { hi } else { lo }
+  ta.as_any().call("subarray", [@JsRuntime.any(lo), @JsRuntime.any(hi)]).cast()
+}
+
+///|
 fn raw_get_double(raw : @JsRuntime.Any, len : Int, index : Int) -> Double {
   check_index(len, index)
   raw.get_index(index).cast()
@@ -150,6 +177,18 @@ pub fn Float32Array::to_array(self : Float32Array) -> Array[Double] {
 }
 
 ///|
+/// Return a zero-copy `Float32Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Float32Array::clamped_view(
+  self : Float32Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Float32Array {
+  typed_array_clamped_view(self, self.length(), start, end)
+}
+
+///|
 /// Read the element at `index` from this `Float64Array`.
 #alias("_[_]")
 pub fn Float64Array::get(self : Float64Array, index : Int) -> Double {
@@ -182,6 +221,18 @@ pub fn Float64Array::to_array(self : Float64Array) -> Array[Double] {
 }
 
 ///|
+/// Return a zero-copy `Float64Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Float64Array::clamped_view(
+  self : Float64Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Float64Array {
+  typed_array_clamped_view(self, self.length(), start, end)
+}
+
+///|
 /// Read the element at `index` from this `Int32Array`.
 #alias("_[_]")
 pub fn Int32Array::get(self : Int32Array, index : Int) -> Int {
@@ -207,6 +258,18 @@ pub fn Int32Array::from_array(
 /// Copy all elements of this `Int32Array` into a MoonBit `Array[Int]`.
 pub fn Int32Array::to_array(self : Int32Array) -> Array[Int] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
+}
+
+///|
+/// Return a zero-copy `Int32Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Int32Array::clamped_view(
+  self : Int32Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Int32Array {
+  typed_array_clamped_view(self, self.length(), start, end)
 }
 
 ///|
@@ -242,6 +305,18 @@ pub fn Uint8ClampedArray::to_array(self : Uint8ClampedArray) -> Array[Int] {
 }
 
 ///|
+/// Return a zero-copy `Uint8ClampedArray` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Uint8ClampedArray::clamped_view(
+  self : Uint8ClampedArray,
+  start? : Int = 0,
+  end? : Int,
+) -> Uint8ClampedArray {
+  typed_array_clamped_view(self, self.length(), start, end)
+}
+
+///|
 /// Read the element at `index` from this `Int8Array`.
 #alias("_[_]")
 pub fn Int8Array::get(self : Int8Array, index : Int) -> Int {
@@ -270,6 +345,18 @@ pub fn Int8Array::to_array(self : Int8Array) -> Array[Int] {
 }
 
 ///|
+/// Return a zero-copy `Int8Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Int8Array::clamped_view(
+  self : Int8Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Int8Array {
+  typed_array_clamped_view(self, self.length(), start, end)
+}
+
+///|
 /// Read the element at `index` from this `Int16Array`.
 #alias("_[_]")
 pub fn Int16Array::get(self : Int16Array, index : Int) -> Int {
@@ -295,6 +382,18 @@ pub fn Int16Array::from_array(
 /// Copy all elements of this `Int16Array` into a MoonBit `Array[Int]`.
 pub fn Int16Array::to_array(self : Int16Array) -> Array[Int] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
+}
+
+///|
+/// Return a zero-copy `Int16Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Int16Array::clamped_view(
+  self : Int16Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Int16Array {
+  typed_array_clamped_view(self, self.length(), start, end)
 }
 
 ///|
@@ -330,6 +429,18 @@ pub fn Uint16Array::to_array(self : Uint16Array) -> Array[Int] {
 }
 
 ///|
+/// Return a zero-copy `Uint16Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Uint16Array::clamped_view(
+  self : Uint16Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Uint16Array {
+  typed_array_clamped_view(self, self.length(), start, end)
+}
+
+///|
 /// Read the element at `index` from this `Uint32Array`.
 #alias("_[_]")
 pub fn Uint32Array::get(self : Uint32Array, index : Int) -> UInt {
@@ -359,6 +470,18 @@ pub fn Uint32Array::from_array(
 /// Copy all elements of this `Uint32Array` into a MoonBit `Array[UInt]`.
 pub fn Uint32Array::to_array(self : Uint32Array) -> Array[UInt] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_uint)
+}
+
+///|
+/// Return a zero-copy `Uint32Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn Uint32Array::clamped_view(
+  self : Uint32Array,
+  start? : Int = 0,
+  end? : Int,
+) -> Uint32Array {
+  typed_array_clamped_view(self, self.length(), start, end)
 }
 
 ///|
@@ -394,6 +517,18 @@ pub fn BigInt64Array::to_array(self : BigInt64Array) -> Array[Int64] {
 }
 
 ///|
+/// Return a zero-copy `BigInt64Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn BigInt64Array::clamped_view(
+  self : BigInt64Array,
+  start? : Int = 0,
+  end? : Int,
+) -> BigInt64Array {
+  typed_array_clamped_view(self, self.length(), start, end)
+}
+
+///|
 /// Read the element at `index` from this `BigUint64Array`.
 #alias("_[_]")
 pub fn BigUint64Array::get(self : BigUint64Array, index : Int) -> UInt64 {
@@ -423,4 +558,16 @@ pub fn BigUint64Array::from_array(
 /// Copy all elements of this `BigUint64Array` into a MoonBit `Array[UInt64]`.
 pub fn BigUint64Array::to_array(self : BigUint64Array) -> Array[UInt64] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_u64)
+}
+
+///|
+/// Return a zero-copy `BigUint64Array` view (`subarray`) sharing the underlying
+/// buffer with clamped MoonBit bounds (`start` defaults to `0`, `end` to `length`).
+#alias("_[_:_]")
+pub fn BigUint64Array::clamped_view(
+  self : BigUint64Array,
+  start? : Int = 0,
+  end? : Int,
+) -> BigUint64Array {
+  typed_array_clamped_view(self, self.length(), start, end)
 }

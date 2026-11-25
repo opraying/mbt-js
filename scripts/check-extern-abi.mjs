@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Static ABI linter for MoonBit v0.10.20 `--target js` `extern "js"` signatures.
+// Static ABI linter for MoonBit v0.10.22 `--target js` `extern "js"` signatures.
 // Scans all non-test `.mbt` files (hand-written and generated) and validates every
 // `extern "js" fn` parameter and return type against `scripts/abi.mjs`.
 //
@@ -23,11 +23,13 @@ const SKIP_DIRS = new Set(["_build", "node_modules", ".git", ".mooncakes", "_rel
 const CANONICAL_INT64_NORMALIZERS = new Set(["JsRuntime/ffi.mbt::i64_to_js"])
 const CANONICAL_UINT_NORMALIZERS = new Set(["JsRuntime/ffi.mbt::u32_to_js"])
 
-// Explicit allowlist of `extern "js"` helpers verified to return genuine JS `BigInt` (`Int64`).
-// Every other `extern "js"` returning `Int64` is flagged for audit.
+// Explicit allowlist of `extern "js"` helpers verified to return genuine JS `BigInt` (`Int64` / `UInt64`).
+// Every other `extern "js"` returning `Int64` or `UInt64` (or accepting `UInt64`) is flagged for audit.
 const INT64_RETURN_ALLOWLIST = new Set([
   "JsRuntime/ffi.mbt::num_to_i64_trunc",
 ])
+const CANONICAL_UINT64_NORMALIZERS = new Set([])
+const UINT64_RETURN_ALLOWLIST = new Set([])
 
 // Explicit allowlist of hand-written `extern "js"` helpers whose JS implementations
 // are verified to return bounded or `| 0`-truncated 32-bit integers.
@@ -271,6 +273,8 @@ for (const file of scanFiles) {
     const key = `${rel}::${decl.fnName}`
     const allowRawInt64Param = CANONICAL_INT64_NORMALIZERS.has(key)
     const allowRawInt64Return = INT64_RETURN_ALLOWLIST.has(key)
+    const allowRawUInt64Param = CANONICAL_UINT64_NORMALIZERS.has(key)
+    const allowRawUInt64Return = UINT64_RETURN_ALLOWLIST.has(key)
     const allowRawUIntParam = CANONICAL_UINT_NORMALIZERS.has(key)
     const allowRawInt32Return = BOUNDED_INT_RETURN_ALLOWLIST.has(key)
 
@@ -292,6 +296,8 @@ for (const file of scanFiles) {
         externalTypes,
         allowRawInt64Param,
         allowRawInt64Return,
+        allowRawUInt64Param,
+        allowRawUInt64Return,
         allowRawUIntParam,
         allowRawInt32Return,
         strictExternalOption: true,
@@ -315,6 +321,8 @@ for (const file of scanFiles) {
         externalTypes,
         allowRawInt64Param,
         allowRawInt64Return,
+        allowRawUInt64Param,
+        allowRawUInt64Return,
         allowRawUIntParam,
         allowRawInt32Return,
         strictExternalOption: true,

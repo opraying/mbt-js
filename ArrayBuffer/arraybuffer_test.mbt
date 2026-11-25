@@ -111,3 +111,56 @@ test "typed array indexing, from_array, and to_array across element types" {
   bu64[0] = 1234567890123456789UL
   assert_eq(bu64.to_array(), [1234567890123456789UL, 0xFFFF_FFFF_FFFF_FFFFUL])
 }
+
+///|
+test "typed array zero-copy clamped_view slicing and bounds clamping" {
+  let u8c = @ArrayBuffer.Uint8ClampedArray::from_array([10, 20, 30, 40, 50][:])
+  let mid = u8c[1:4]
+  assert_eq(mid.to_array(), [20, 30, 40])
+  assert_true(mid.buffer().as_any() == u8c.buffer().as_any())
+  // Mutating the view mutates the underlying buffer (zero-copy)
+  mid[1] = 99
+  assert_eq(u8c[2], 99)
+
+  // Clamped bounds: negative start, overflowing end, inverted range, empty slice
+  assert_eq(u8c[-5:2].to_array(), [10, 20])
+  assert_eq(u8c[3:100].to_array(), [40, 50])
+  assert_eq(u8c[4:1].to_array(), [])
+  assert_eq(u8c[-9:-3].to_array(), [])
+  assert_eq(u8c[:].to_array(), [10, 20, 99, 40, 50])
+  assert_eq(u8c[:2].to_array(), [10, 20])
+  assert_eq(u8c[3:].to_array(), [40, 50])
+  assert_eq(u8c.clamped_view(start=1, end=3).to_array(), [20, 99])
+
+  // Other typed array element types share the same zero-copy clamped slicing
+  let i8 = @ArrayBuffer.Int8Array::from_array([-10, -5, 0, 5][:])
+  assert_eq(i8[1:3].to_array(), [-5, 0])
+
+  let i16 = @ArrayBuffer.Int16Array::from_array([-100, 200, 300][:])
+  assert_eq(i16[1:].to_array(), [200, 300])
+
+  let u16 = @ArrayBuffer.Uint16Array::from_array([1, 2, 65535][:])
+  assert_eq(u16[:2].to_array(), [1, 2])
+
+  let i32 = @ArrayBuffer.Int32Array::from_array([10, 20, 30, 40][:])
+  let i32_sub = i32[1:3]
+  i32_sub[0] = 777
+  assert_eq(i32[1], 777)
+
+  let u32 = @ArrayBuffer.Uint32Array::from_array([1U, 2U, 0xFFFF_FFFFU][:])
+  assert_eq(u32[1:3].to_array(), [2U, 0xFFFF_FFFFU])
+
+  let f32 = @ArrayBuffer.Float32Array::from_array([1.5, 2.5, 3.5][:])
+  assert_eq(f32[1:3].to_array(), [2.5, 3.5])
+
+  let f64 = @ArrayBuffer.Float64Array::from_array([1.25, 2.5, 3.75][:])
+  assert_eq(f64[-1:2].to_array(), [1.25, 2.5])
+
+  let bi64 = @ArrayBuffer.BigInt64Array::from_array([-1L, 2L, 3L][:])
+  assert_eq(bi64[1:3].to_array(), [2L, 3L])
+
+  let bu64 = @ArrayBuffer.BigUint64Array::from_array(
+    [1UL, 2UL, 0xFFFF_FFFF_FFFF_FFFFUL][:],
+  )
+  assert_eq(bu64[1:].to_array(), [2UL, 0xFFFF_FFFF_FFFF_FFFFUL])
+}

@@ -23,24 +23,6 @@ pub impl Show for RemoteInfo with fn output(self, logger) {
 pub extend RemoteInfo with Show::{to_string, output}
 
 ///|
-extern "js" fn nodedgram_bind_port(
-  sock : DgramSocket,
-  port : Int,
-  address : @JsRuntime.Any,
-) -> @JsRuntime.Promise[Int] =
-  #| (sock, port, address) => new Promise((resolve, reject) => {
-  #|   const onErr = (err) => reject(err);
-  #|   sock.once("error", onErr);
-  #|   const onListen = () => {
-  #|     sock.removeListener("error", onErr);
-  #|     const addr = sock.address();
-  #|     resolve(addr && typeof addr === "object" ? (addr.port | 0) : (port | 0));
-  #|   };
-  #|   if (address === undefined) sock.bind(port, onListen);
-  #|   else sock.bind(port, address, onListen);
-  #| })
-
-///|
 /// Bind this UDP socket to `(port?, address?)` and resolve with the actual bound UDP port.
 /// Docs: https://nodejs.org/api/dgram.html#socketbindport-address-callback
 pub async fn DgramSocket::bind_port(
@@ -48,30 +30,12 @@ pub async fn DgramSocket::bind_port(
   port? : Int = 0,
   address? : String,
 ) -> Int raise @JsRuntime.JsError {
-  nodedgram_bind_port(self, port, @JsRuntime.from_option_undef(address)).wait()
+  @JsRuntime.nodedgram_bind_port(
+    self.as_any(),
+    port,
+    @JsRuntime.from_option_undef(address),
+  ).wait()
 }
-
-///|
-extern "js" fn nodedgram_on_message(
-  sock : DgramSocket,
-  handler : (Bytes, String, String, Int, Int) -> Unit,
-) -> @JsRuntime.Any =
-  #| (sock, handler) => {
-  #|   const fn_ = (msg, rinfo) => {
-  #|     const bytes = msg instanceof Uint8Array
-  #|       ? new Uint8Array(msg.buffer, msg.byteOffset, msg.byteLength)
-  #|       : new Uint8Array(0);
-  #|     handler(
-  #|       bytes,
-  #|       String(rinfo?.address ?? ""),
-  #|       String(rinfo?.family ?? ""),
-  #|       (rinfo?.port ?? 0) | 0,
-  #|       (rinfo?.size ?? bytes.length) | 0,
-  #|     );
-  #|   };
-  #|   sock.on("message", fn_);
-  #|   return fn_;
-  #| }
 
 ///|
 /// Subscribe to incoming UDP datagrams with a typed `(Bytes, RemoteInfo) -> Unit` handler.
@@ -80,10 +44,24 @@ pub fn DgramSocket::on_message(
   self : DgramSocket,
   handler : (Bytes, RemoteInfo) -> Unit,
 ) -> @JsRuntime.Subscription {
-  let listener = nodedgram_on_message(self, fn(bytes, address, family, port, size) {
-    handler(bytes, { address, family, port, size })
-  })
   let raw = self.as_any()
+  let listener = @JsRuntime.nodedgram_on_message(raw, fn(
+    bytes,
+    address,
+    family,
+    port_raw,
+    size_raw,
+  ) {
+    handler(
+      bytes,
+      {
+        address,
+        family,
+        port: @JsRuntime.to_int32(port_raw),
+        size: @JsRuntime.to_int32(size_raw),
+      },
+    )
+  })
   let active : Ref[Bool] = { val: true }
   @JsRuntime.Subscription::new(
     fn() {
@@ -141,22 +119,10 @@ pub fn DgramSocket::ref_unit(self : DgramSocket) -> Unit raise @JsRuntime.JsErro
 }
 
 ///|
-extern "js" fn nodedgram_close_async(
-  sock : DgramSocket,
-) -> @JsRuntime.Promise[Unit] =
-  #| (sock) => new Promise((resolve) => {
-  #|   try {
-  #|     sock.close(() => resolve(undefined));
-  #|   } catch (_) {
-  #|     resolve(undefined);
-  #|   }
-  #| })
-
-///|
 /// Close this UDP socket and await completion of its close callback.
 /// Docs: https://nodejs.org/api/dgram.html#socketclosecallback
 pub async fn DgramSocket::close_async(
   self : DgramSocket,
 ) -> Unit raise @JsRuntime.JsError {
-  nodedgram_close_async(self).wait()
+  @JsRuntime.nodedgram_close_async(self.as_any()).wait()
 }

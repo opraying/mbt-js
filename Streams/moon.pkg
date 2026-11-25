@@ -2,11 +2,16 @@
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/async/io",
   "opraying/js/JsRuntime",
   "opraying/js/Abort",
 }
 
 supported_targets = "js"
+
+options(
+  "allow-experimental-packages": true,
+)
 
 import {
   "moonbitlang/async",

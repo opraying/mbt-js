@@ -613,3 +613,105 @@ async test "MainLoopWaker coalesces wakes, re-arms, and respects close" {
   @JsRuntime.sleep_ms(0)
   assert_eq(count.val, 2)
 }
+
+///|
+extern "js" fn test_uint8_array_mutate(
+  arr : @JsRuntime.Any,
+  idx : Int,
+  val : Int,
+) -> Unit =
+  #| (arr, idx, val) => { arr[idx] = val; }
+
+///|
+extern "js" fn test_uint8_array_shares_buffer(
+  arr : @JsRuntime.Any,
+  bytes : Bytes,
+) -> Bool =
+  #| (arr, bytes) => arr instanceof Uint8Array && arr.buffer === bytes.buffer
+
+///|
+extern "js" fn test_uint8_array_byte_offset(arr : @JsRuntime.Any) -> Int =
+  #| (arr) => arr.byteOffset | 0
+
+///|
+extern "js" fn test_uint8_array_byte_length(arr : @JsRuntime.Any) -> Int =
+  #| (arr) => arr.byteLength | 0
+
+///|
+test "bytes_view_to_uint8_array copies slice cleanly and isolates mutations" {
+  let src = b"\x01\x02\x03\x04\x05\x06"
+  let view = src[2:5]
+  let copied = @JsRuntime.bytes_view_to_uint8_array(view)
+  assert_eq(test_uint8_array_byte_length(copied), 3)
+  assert_eq(test_uint8_array_byte_offset(copied), 0)
+  assert_false(test_uint8_array_shares_buffer(copied, src))
+  assert_eq(@JsRuntime.bytes_from_uint8_array(copied), b"\x03\x04\x05")
+
+  // Mutating the returned Uint8Array must not affect `src`
+  test_uint8_array_mutate(copied, 0, 99)
+  assert_eq(src[2], b'\x03')
+
+  // Empty slice with non-zero offset
+  let empty_view = src[3:3]
+  let empty_copied = @JsRuntime.bytes_view_to_uint8_array(empty_view)
+  assert_eq(test_uint8_array_byte_length(empty_copied), 0)
+  assert_eq(@JsRuntime.bytes_from_uint8_array(empty_copied), b"")
+}
+
+///|
+test "bytes_view_as_readonly_uint8_array creates O(1) view over slice" {
+  let src = b"\x0a\x0b\x0c\x0d\x0e\x0f"
+  let view = src[2:5]
+  let ro = @JsRuntime.bytes_view_as_readonly_uint8_array(view)
+  assert_true(test_uint8_array_shares_buffer(ro, src))
+  assert_eq(test_uint8_array_byte_offset(ro), 2)
+  assert_eq(test_uint8_array_byte_length(ro), 3)
+  assert_eq(@JsRuntime.bytes_from_uint8_array(ro), b"\x0c\x0d\x0e")
+
+  // Empty slice with non-zero offset
+  let empty_view = src[4:4]
+  let ro_empty = @JsRuntime.bytes_view_as_readonly_uint8_array(empty_view)
+  assert_true(test_uint8_array_shares_buffer(ro_empty, src))
+  assert_eq(test_uint8_array_byte_offset(ro_empty), 4)
+  assert_eq(test_uint8_array_byte_length(ro_empty), 0)
+}
+
+///|
+test "concat_bytes concatenates empty, single, and multi-chunk arrays" {
+  assert_eq(@JsRuntime.concat_bytes([]), b"")
+  assert_eq(@JsRuntime.concat_bytes([b"", b""]), b"")
+  assert_eq(@JsRuntime.concat_bytes([b"\x01\x02"]), b"\x01\x02")
+  assert_eq(
+    @JsRuntime.concat_bytes([b"\x01\x02", b"", b"\x03\x04\x05", b"\x06"]),
+    b"\x01\x02\x03\x04\x05\x06",
+  )
+}
+
+///|
+test "tap and Any::tap support fluent side-effect chains and error propagation" {
+  let obj = @JsRuntime.new_object().tap(fn(o) {
+    o.set_prop("x", @JsRuntime.any(10))
+    o.set_prop("y", @JsRuntime.any(32))
+  })
+  let sum : Int = (obj.get_prop("x").cast() : Int) +
+    (obj.get_prop("y").cast() : Int)
+  assert_eq(sum, 42)
+
+  let arr = [1, 2]
+    |> @JsRuntime.tap(fn(xs) { xs.push(3) })
+    |> @JsRuntime.tap(fn(xs) { xs.push(4) })
+  assert_eq(arr, [1, 2, 3, 4])
+
+  let raised = try {
+    ignore(
+      @JsRuntime.tap(obj, fn(o) raise {
+        ignore(o.call_method("nonExistentMethod", []))
+      }),
+    )
+    false
+  } catch {
+    @JsRuntime.JsError::Thrown(..) => true
+    _ => false
+  }
+  assert_true(raised)
+}

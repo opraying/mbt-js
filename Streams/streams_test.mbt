@@ -150,3 +150,103 @@ async test "ReadableStream from_bytes, next_bytes, collect_bytes" {
   let s2 = @Streams.ReadableStream::from_bytes(b"stream-bytes")
   assert_eq(s2.collect_bytes(), b"stream-bytes")
 }
+
+///|
+fn stream_from_chunks(
+  chunks : Array[Bytes],
+) -> @Streams.ReadableStream raise @JsRuntime.JsError {
+  let underlying = @JsRuntime.from_entries([
+    (
+      "start",
+      @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+        try {
+          for chunk in chunks {
+            ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(chunk))
+          }
+          ctrl.close()
+        } catch {
+          _ => ()
+        }
+      }),
+    ),
+  ])
+  @Streams.ReadableStream::new(underlying_source=underlying)
+}
+
+///|
+async test "StreamReader read_all across multiple and empty chunks" {
+  let stream = stream_from_chunks([b"hel", b"", b"lo ", b"world"])
+  let reader = stream.to_binary_reader()
+  assert_eq(reader.read_all(), b"hello world")
+  assert_eq(reader.read(), None)
+}
+
+///|
+async test "StreamReader read_exactly spans chunks and buffers remainder" {
+  let stream = stream_from_chunks([b"ab", b"cdefgh", b"ij"])
+  let reader = @Streams.StreamReader::new(stream)
+  assert_eq(reader.read_exactly(3), b"abc")
+  assert_eq(reader.read_exactly(4), b"defg")
+  assert_eq(reader.read_exactly(3), b"hij")
+  let eof_hit = try {
+    ignore(reader.read_exactly(1))
+    false
+  } catch {
+    @io.UnexpectedEof => true
+    err => raise err
+  }
+  assert_true(eof_hit)
+}
+
+///|
+async test "StreamReader read_until with and without delimiter across chunks" {
+  let stream = stream_from_chunks([b"alpha-", b"-beta--ga", b"mma"])
+  let reader = @Streams.StreamReader::new(stream)
+  assert_eq(reader.read_until(b"--"), Some(b"alpha"))
+  assert_eq(
+    reader.read_until(b"--", include_delimiter=true),
+    Some(b"beta--"),
+  )
+  assert_eq(reader.read_until(b"--"), Some(b"gamma"))
+  assert_eq(reader.read_until(b"--"), None)
+}
+
+///|
+async test "StreamWriter write and write_reader on TransformStream" {
+  let transform = @Streams.TransformStream::new()
+  let mut got = b""
+  @async.with_task_group(root => {
+    root.spawn_bg(() => {
+      let writer = transform.writable().to_binary_writer()
+      let slice_src = b"xxhello-yy"
+      writer.write(slice_src[2:8])
+      writer.flush_partial_data()
+      let src_reader = stream_from_chunks([b"wor", b"ld!"]).to_binary_reader()
+      writer.write_reader(src_reader)
+      writer.close()
+    })
+    root.spawn_bg(() => {
+      let reader = transform.readable().to_binary_reader()
+      got = reader.read_all()
+    })
+  })
+  assert_eq(got, b"hello-world!")
+}
+
+///|
+async test "StreamReader and StreamWriter interoperate with Utf8Reader and Utf8Writer" {
+  let transform = @Streams.TransformStream::new()
+  let mut text = ""
+  @async.with_task_group(root => {
+    root.spawn_bg(() => {
+      let writer = transform.writable().to_binary_writer()
+      @io.Utf8Writer(writer).write("line1\nline2")
+      writer.close()
+    })
+    root.spawn_bg(() => {
+      let reader = transform.readable().to_binary_reader()
+      text = @io.Utf8Reader(reader).read_all()
+    })
+  })
+  assert_eq(text, "line1\nline2")
+}

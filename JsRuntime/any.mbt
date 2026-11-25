@@ -55,3 +55,19 @@ pub fn Any::as_any(self : Any) -> Any = "%identity"
 pub impl JsValue for Any with as_any(self : Any) -> Any {
   self
 }
+
+///|
+/// Execute `f(value)` for its side effects and return `value`, enabling
+/// fluent pipelines (`x |> @JsRuntime.tap(fn(v) { ... })`).
+pub fn[T] tap(value : T, f : (T) -> Unit raise?) -> T raise? {
+  f(value)
+  value
+}
+
+///|
+/// Execute `f(self)` for its side effects and return `self`, enabling
+/// fluent method chaining on `@JsRuntime.Any`.
+pub fn Any::tap(self : Any, f : (Any) -> Unit raise?) -> Any raise? {
+  f(self)
+  self
+}

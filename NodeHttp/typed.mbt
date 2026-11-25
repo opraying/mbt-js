@@ -58,24 +58,6 @@ pub fn create_typed_server(
 }
 
 ///|
-extern "js" fn nodehttp_server_listen_port(
-  srv : Server,
-  port : Int,
-  host : @JsRuntime.Any,
-) -> @JsRuntime.Promise[Int] =
-  #| (srv, port, host) => new Promise((resolve, reject) => {
-  #|   const onErr = (err) => { reject(err); };
-  #|   srv.once("error", onErr);
-  #|   const onListen = () => {
-  #|     srv.removeListener("error", onErr);
-  #|     const addr = srv.address();
-  #|     resolve(addr && typeof addr === "object" ? (addr.port | 0) : (port | 0));
-  #|   };
-  #|   if (host === undefined) srv.listen(port, onListen);
-  #|   else srv.listen(port, host, onListen);
-  #| })
-
-///|
 /// Bind this `http.Server` to `(port, host?)` and resolve with the actual bound TCP port
 /// (including ephemeral `port=0` assignments).
 /// Docs: https://nodejs.org/api/http.html#serverlisten
@@ -84,20 +66,12 @@ pub async fn Server::listen_port(
   port : Int,
   host? : String,
 ) -> Int raise @JsRuntime.JsError {
-  nodehttp_server_listen_port(self, port, @JsRuntime.from_option_undef(host)).wait()
+  @JsRuntime.nodehttp_server_listen_port(
+    self.as_any(),
+    port,
+    @JsRuntime.from_option_undef(host),
+  ).wait()
 }
-
-///|
-extern "js" fn nodehttp_server_close_async(
-  srv : Server,
-) -> @JsRuntime.Promise[Unit] =
-  #| (srv) => new Promise((resolve) => {
-  #|   try {
-  #|     srv.close(() => resolve(undefined));
-  #|   } catch (_) {
-  #|     resolve(undefined);
-  #|   }
-  #| })
 
 ///|
 /// Set a response HTTP header without returning raw `Any`.
@@ -151,22 +125,6 @@ pub fn IncomingMessage::on_close(
 }
 
 ///|
-extern "js" fn nodehttp_server_on_upgrade(
-  srv : Server,
-  handler : (IncomingMessage, @NodeNet.Socket, Bytes) -> Unit,
-) -> @JsRuntime.Any =
-  #| (srv, handler) => {
-  #|   const fn_ = (req, socket, head) => {
-  #|     const bytes = head instanceof Uint8Array
-  #|       ? new Uint8Array(head.buffer, head.byteOffset, head.byteLength)
-  #|       : new Uint8Array(0);
-  #|     handler(req, socket, bytes);
-  #|   };
-  #|   srv.on("upgrade", fn_);
-  #|   return fn_;
-  #| }
-
-///|
 /// Subscribe to HTTP `"upgrade"` events (e.g. RFC 6455 WebSocket handshakes)
 /// with a strongly-typed `(IncomingMessage, NodeNet.Socket, head: Bytes) -> Unit` handler.
 /// Docs: https://nodejs.org/api/http.html#event-upgrade
@@ -174,8 +132,14 @@ pub fn Server::on_upgrade(
   self : Server,
   handler : (IncomingMessage, @NodeNet.Socket, Bytes) -> Unit,
 ) -> @JsRuntime.Subscription {
-  let listener = nodehttp_server_on_upgrade(self, handler)
   let raw = self.as_any()
+  let listener = @JsRuntime.nodehttp_server_on_upgrade(raw, fn(
+    req_raw,
+    sock_raw,
+    head,
+  ) {
+    handler(@JsRuntime.from_any(req_raw), @JsRuntime.from_any(sock_raw), head)
+  })
   let active : Ref[Bool] = { val: true }
   @JsRuntime.Subscription::new(
     fn() {
@@ -190,5 +154,5 @@ pub fn Server::on_upgrade(
 /// Close this `http.Server` and await completion of its close callback.
 /// Docs: https://nodejs.org/api/http.html#serverclosecallback
 pub async fn Server::close_async(self : Server) -> Unit raise @JsRuntime.JsError {
-  nodehttp_server_close_async(self).wait()
+  @JsRuntime.nodehttp_server_close_async(self.as_any()).wait()
 }

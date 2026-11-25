@@ -30,30 +30,14 @@ pub fn Socket::write_bytes(
 }
 
 ///|
-extern "js" fn nodenet_socket_on_data(
-  sock : Socket,
-  handler : (Bytes) -> Unit,
-) -> @JsRuntime.Any =
-  #| (sock, handler) => {
-  #|   const fn_ = (chunk) => {
-  #|     const bytes = chunk instanceof Uint8Array
-  #|       ? new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength)
-  #|       : new TextEncoder().encode(String(chunk));
-  #|     handler(bytes);
-  #|   };
-  #|   sock.on("data", fn_);
-  #|   return fn_;
-  #| }
-
-///|
 /// Subscribe to `"data"` events on this `Socket` delivering `Bytes`.
 /// Docs: https://nodejs.org/api/net.html#event-data
 pub fn Socket::on_data(
   self : Socket,
   handler : (Bytes) -> Unit,
 ) -> @JsRuntime.Subscription {
-  let listener = nodenet_socket_on_data(self, handler)
   let raw = self.as_any()
+  let listener = @JsRuntime.nodenet_socket_on_data(raw, handler)
   let active : Ref[Bool] = { val: true }
   @JsRuntime.Subscription::new(
     fn() {

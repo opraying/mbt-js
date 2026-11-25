@@ -15,5 +15,10 @@ test "NodeV8 heap statistics and serialize/deserialize" {
     let bytes = @NodeV8.serialize(obj)
     let out = @NodeV8.deserialize(bytes)
     assert_eq((out.get("msg").cast() : String), "v8-roundtrip")
+  } else {
+    // Bun 1.4+ implements cachedDataVersionTag; older Bun throws NotImplementedError.
+    ignore(@NodeV8.cached_data_version_tag()) catch {
+      _ => ()
+    }
   }
 }

@@ -102,6 +102,29 @@ pub fn generate_ed25519_key_pair_pem() -> PemKeyPair raise @JsRuntime.JsError {
 }
 
 ///|
+/// Generate an EC key pair (default `prime256v1` / P-256) encoded as SPKI public
+/// PEM and PKCS#8 private PEM.
+/// Docs: https://nodejs.org/api/crypto.html#cryptogeneratekeypairsynctype-options
+pub fn generate_ec_key_pair_pem(
+  named_curve? : String = "prime256v1",
+) -> PemKeyPair raise @JsRuntime.JsError {
+  let pub_enc = @JsRuntime.new_object()
+  pub_enc.set("type", @JsRuntime.any("spki"))
+  pub_enc.set("format", @JsRuntime.any("pem"))
+  let priv_enc = @JsRuntime.new_object()
+  priv_enc.set("type", @JsRuntime.any("pkcs8"))
+  priv_enc.set("format", @JsRuntime.any("pem"))
+  let opts = @JsRuntime.new_object()
+  opts.set("namedCurve", @JsRuntime.any(named_curve))
+  opts.set("publicKeyEncoding", pub_enc)
+  opts.set("privateKeyEncoding", priv_enc)
+  let pair = generate_key_pair_sync("ec", options=opts)
+  let public_key : String = pair.get("publicKey").cast()
+  let private_key : String = pair.get("privateKey").cast()
+  { public_key, private_key }
+}
+
+///|
 /// One-shot sign `data` with a PEM-encoded private key (pass `algorithm=None` for Ed25519/Ed448).
 /// Docs: https://nodejs.org/api/crypto.html#cryptosignalgorithm-data-key-callback
 pub fn sign_pem(

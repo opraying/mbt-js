@@ -6,7 +6,7 @@
 
 name = "opraying/js"
 
-version = "0.1.5"
+version = "0.1.6"
 
 repository = "https://github.com/opraying/mbt-js"
 

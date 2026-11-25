@@ -11,6 +11,14 @@ extern "js" fn ffi_object_keys(obj : Any) -> FixedArray[String] =
   #| (obj) => Object.keys(obj)
 
 ///|
+/// Return `Object.keys(obj)` directly as a `FixedArray[String]` without
+/// allocating an extra MoonBit `Array` wrapper.
+pub fn object_keys_fixed(obj : Any) -> FixedArray[String] {
+  ffi_object_keys(obj)
+}
+
+///|
+/// Return `Object.keys(obj)` as a MoonBit `Array[String]`.
 pub fn object_keys(obj : Any) -> Array[String] {
   Array::from_fixed_array(ffi_object_keys(obj))
 }
@@ -20,6 +28,14 @@ extern "js" fn ffi_object_values(obj : Any) -> FixedArray[Any] =
   #| (obj) => Object.values(obj)
 
 ///|
+/// Return `Object.values(obj)` directly as a `FixedArray[Any]` without
+/// allocating an extra MoonBit `Array` wrapper.
+pub fn object_values_fixed(obj : Any) -> FixedArray[Any] {
+  ffi_object_values(obj)
+}
+
+///|
+/// Return `Object.values(obj)` as a MoonBit `Array[Any]`.
 pub fn object_values(obj : Any) -> Array[Any] {
   Array::from_fixed_array(ffi_object_values(obj))
 }

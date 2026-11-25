@@ -715,3 +715,35 @@ test "tap and Any::tap support fluent side-effect chains and error propagation" 
   }
   assert_true(raised)
 }
+
+///|
+test "object_keys_fixed, object_values_fixed, and slice-backed bytes conversions" {
+  let empty_obj = @JsRuntime.new_object()
+  assert_eq(@JsRuntime.object_keys_fixed(empty_obj).length(), 0)
+  assert_eq(@JsRuntime.object_values_fixed(empty_obj).length(), 0)
+
+  let obj = @JsRuntime.from_entries([
+    ("alpha", @JsRuntime.any(1)),
+    ("beta", @JsRuntime.any(2)),
+  ])
+  let keys = @JsRuntime.object_keys_fixed(obj)
+  let vals = @JsRuntime.object_values_fixed(obj)
+  assert_eq(keys, ["alpha", "beta"])
+  assert_eq(vals.length(), 2)
+  assert_eq((vals[0].cast() : Int), 1)
+  assert_eq((vals[1].cast() : Int), 2)
+
+  // Empty and non-empty ArrayBuffer / Uint8Array / FixedArray roundtrips with mutation isolation
+  let empty_ab = @JsRuntime.bytes_to_array_buffer(b"")
+  assert_eq(@JsRuntime.bytes_from_array_buffer(empty_ab), b"")
+  assert_eq(@JsRuntime.bytes_to_fixed_array(b"").length(), 0)
+
+  let orig = b"\x10\x20\x30\x40\x50"
+  let ab = @JsRuntime.bytes_to_array_buffer(orig)
+  let copied = @JsRuntime.bytes_from_array_buffer(ab)
+  assert_eq(copied, orig)
+  let fa = @JsRuntime.bytes_to_fixed_array(copied)
+  fa[0] = b'\xff'
+  assert_eq(copied[0], b'\x10')
+  assert_eq(@JsRuntime.bytes_from_fixed_array(fa), b"\xff\x20\x30\x40\x50")
+}

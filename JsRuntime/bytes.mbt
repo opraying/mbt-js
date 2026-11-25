@@ -55,9 +55,9 @@ pub fn bytes_view_as_readonly_uint8_array(view : BytesView) -> Any {
 ///|
 extern "js" fn ffi_bytes_from_uint8_array(view : Any) -> Bytes =
   #| (view) => {
-  #|   if (view instanceof Uint8Array) return new Uint8Array(view);
+  #|   if (view instanceof Uint8Array) return view.slice();
   #|   if (ArrayBuffer.isView(view)) {
-  #|     return new Uint8Array(new Uint8Array(view.buffer, view.byteOffset, view.byteLength));
+  #|     return new Uint8Array(view.buffer.slice(view.byteOffset, view.byteOffset + view.byteLength));
   #|   }
   #|   throw new TypeError("expected Uint8Array or ArrayBufferView");
   #| }
@@ -83,7 +83,8 @@ pub fn bytes_to_array_buffer(bytes : Bytes) -> Any {
 extern "js" fn ffi_bytes_from_array_buffer(buf : Any) -> Bytes =
   #| (buf) => {
   #|   if (buf instanceof ArrayBuffer || (typeof SharedArrayBuffer === "function" && buf instanceof SharedArrayBuffer)) {
-  #|     return new Uint8Array(new Uint8Array(buf));
+  #|     const copy = buf.slice(0);
+  #|     return copy instanceof ArrayBuffer ? new Uint8Array(copy) : new Uint8Array(buf).slice();
   #|   }
   #|   throw new TypeError("expected ArrayBuffer");
   #| }
@@ -104,7 +105,7 @@ pub fn bytes_from_fixed_array(arr : FixedArray[Byte]) -> Bytes {
 ///|
 /// Copy an immutable MoonBit `Bytes` into a mutable `FixedArray[Byte]`.
 pub fn bytes_to_fixed_array(bytes : Bytes) -> FixedArray[Byte] {
-  FixedArray::makei(bytes.length(), fn(i) { bytes[i] })
+  bytes.to_fixedarray()
 }
 
 ///|

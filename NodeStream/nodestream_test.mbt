@@ -26,4 +26,13 @@ async test "PassThrough write_bytes, to_bytes, Readable::from_bytes" {
   assert_eq(pt.to_bytes(), b"hello stream")
   let r = @NodeStream.Readable::from_bytes(b"from-bytes")
   assert_eq(r.to_bytes(), b"from-bytes")
+  let r2 = @NodeStream.Readable::from_bytes(b"web-bridge")
+  let web_r = @NodeStream.Readable::to_web(r2)
+  let back_r = @NodeStream.Readable::from_web(web_r)
+  assert_eq(back_r.to_bytes(), b"web-bridge")
+  // String-encoded Readable chunks must also decode via bytes_from_chunk.
+  let pt_str = @NodeStream.PassThrough::new()
+  ignore(pt_str.as_any().call("setEncoding", [@JsRuntime.any("utf8")]))
+  ignore(pt_str.as_any().call("end", [@JsRuntime.any("utf8-chunk-ok")]))
+  assert_eq(pt_str.as_readable().to_bytes(), b"utf8-chunk-ok")
 }

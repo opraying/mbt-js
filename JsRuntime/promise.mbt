@@ -23,6 +23,13 @@ extern "js" fn ffi_promise_reject(error : Any) -> Any =
   #| (error) => Promise.reject(error)
 
 ///|
+/// Invoke `f` inside `try_sync` and return its `Promise[T]` so synchronous
+/// throws before Promise creation become `@JsRuntime.JsError`.
+pub fn[T] try_promise(f : () -> Promise[T]) -> Promise[T] raise JsError {
+  from_any(try_sync(fn() { f().to_any() }))
+}
+
+///|
 /// `Promise.resolve(value)`.
 pub fn[A] Promise::resolve(x : A) -> Promise[A] {
   ffi_promise_resolve(identity(x)) |> identity

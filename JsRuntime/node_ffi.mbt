@@ -10,7 +10,7 @@ extern "js" fn ffi_nodenet_socket_on_data(
   #| (sock, handler) => {
   #|   const fn_ = (chunk) => {
   #|     const bytes = chunk instanceof Uint8Array
-  #|       ? new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength)
+  #|       ? new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength).slice()
   #|       : new TextEncoder().encode(String(chunk));
   #|     handler(bytes);
   #|   };
@@ -83,7 +83,7 @@ extern "js" fn ffi_nodehttp_server_on_upgrade(
   #| (srv, handler) => {
   #|   const fn_ = (req, socket, head) => {
   #|     const bytes = head instanceof Uint8Array
-  #|       ? new Uint8Array(head.buffer, head.byteOffset, head.byteLength)
+  #|       ? new Uint8Array(head.buffer, head.byteOffset, head.byteLength).slice()
   #|       : new Uint8Array(0);
   #|     handler(req, socket, bytes);
   #|   };
@@ -139,7 +139,7 @@ extern "js" fn ffi_nodedgram_on_message(
   #| (sock, handler) => {
   #|   const fn_ = (msg, rinfo) => {
   #|     const bytes = msg instanceof Uint8Array
-  #|       ? new Uint8Array(msg.buffer, msg.byteOffset, msg.byteLength)
+  #|       ? new Uint8Array(msg.buffer, msg.byteOffset, msg.byteLength).slice()
   #|       : new Uint8Array(0);
   #|     handler(
   #|       bytes,

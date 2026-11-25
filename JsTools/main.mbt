@@ -30,6 +30,7 @@ fn print_allowlist() -> Unit {
   dump(browser_non_dom())
   dump(browser_dom_apis())
   dump(node_apis())
+  dump(bun_apis())
 }
 
 ///|
@@ -171,7 +172,8 @@ fn generate_one(
   }
   if !force &&
     stamp_matches(res.name, stamp) &&
-    file_exists(mbt_path) {
+    file_exists(mbt_path) &&
+    file_exists(pkg_file) {
     ignore(symlink(mbt_link, "../\{mbt_path}"))
     write_package_readme(cfg, type_names(res))
     return false
@@ -216,7 +218,7 @@ fn generate_one(
     mbt_src.contains("#derive(Eq, Debug)") ||
     (file_exists(typed_path) &&
     (match read_utf8_file(typed_path) {
-      Ok(ts) => ts.contains("@debug.Debug") || ts.contains("Debug)")
+      Ok(ts) => ts.contains("@debug.Debug")
       Err(_) => false
     }))
   let moon_pkg_txt = emit_moon_pkg(mod_name, res.name, imports, uses_runtime, uses_debug~) + extra_tests

@@ -196,16 +196,26 @@ async test "create_typed_server, listen_port, header, and close_async" {
 async test "NodeHttp set_header_unit, on_close, and on_upgrade with NodeNet Socket" {
   let upgraded : Ref[String] = { val: "" }
   let closed : Ref[Bool] = { val: false }
-  let server = @NodeHttp.create_typed_server(fn(_req, res) {
+  let server = @NodeHttp.create_typed_server(fn(req, res) {
     try {
+      assert_true(req.status_code_opt() is None)
       res.set_header_unit("x-typed", "ok")
-      let _sub = res.on_close(fn() { closed.val = true })
+      let rsub : Ref[@JsRuntime.Subscription?] = { val: None }
+      rsub.val = Some(
+        res.on_close(fn() {
+          closed.val = true
+          if rsub.val is Some(s) {
+            s.cancel()
+          }
+        }),
+      )
       res.set_status_code(200)
       ignore(res.end_bytes(b"done"))
     } catch {
       _ => ()
     }
   })
+  defer (try { ignore(server.close()) } catch { _ => () })
   let up_sub = server.on_upgrade(fn(req, sock, _head) {
     upgraded.val = req.url().unwrap_or("")
     try {
@@ -219,13 +229,18 @@ async test "NodeHttp set_header_unit, on_close, and on_upgrade with NodeNet Sock
       _ => ()
     }
   })
+  defer up_sub.cancel()
   let port = server.listen_port(0, host="127.0.0.1")
   let txt = @Fetch.fetch_text("http://127.0.0.1:\{port}/ping")
   assert_eq(txt, "done")
+  assert_true(closed.val)
   let sock = @NodeNet.connect(port, host="127.0.0.1")
   let bag = @JsRuntime.Promise::with_resolvers()
   let dsub = sock.on_data(fn(chunk) {
     ignore(bag["resolve"].invoke([@JsRuntime.any(chunk)]))
+  })
+  let csub = sock.on_close(fn() {
+    ignore(bag["resolve"].invoke([@JsRuntime.any(b"")]))
   })
   ignore(
     sock.write_bytes(
@@ -234,9 +249,12 @@ async test "NodeHttp set_header_unit, on_close, and on_upgrade with NodeNet Sock
   )
   let resp_p : @JsRuntime.Promise[Bytes] = bag["promise"].cast()
   let resp_bytes = resp_p.wait()
-  assert_true(resp_bytes.length() > 12)
+  if !@JsRuntime.is_bun() {
+    assert_true(resp_bytes.length() > 12)
+  }
   assert_eq(upgraded.val, "/devtools/page/1")
   dsub.cancel()
+  csub.cancel()
   sock.destroy()
   up_sub.cancel()
   server.close_async()

@@ -80,6 +80,15 @@ test "phase2 lists exist and stay at phase 2" {
   for api in node_apis() {
     assert_eq(phase(api), 2)
   }
+  for api in bun_apis() {
+    assert_eq(phase(api), 2)
+  }
+  assert_true(has(names(bun_apis()), "Bun"))
+  assert_true(has(names(bun_apis()), "Database"))
+  assert_true(has(names(bun_apis()), "bunFfi"))
+  assert_true(has(names(bun_apis()), "bunJsc"))
+  assert_true(has(names(node_apis()), "DatabaseSync"))
+  assert_true(has(names(node_apis()), "nodeUrl"))
   assert_true(has(names(node_apis()), "fs"))
   assert_true(has(names(browser_non_dom()), "indexedDB"))
   assert_true(has(names(browser_non_dom()), "BroadcastChannel"))

@@ -28,6 +28,23 @@ test "set_interval can be cleared" {
 
 ///|
 test "report_error does not throw" {
+  // Bun dispatches `reportError` to Node's `uncaughtException` hook and exits 1
+  // if no listener intercepts it.
+  if @JsRuntime.is_bun() {
+    let proc = @JsRuntime.global_this().get("process")
+    if @JsRuntime.is_object(proc) &&
+      @JsRuntime.js_typeof(proc.get("on")) == "function" {
+      let seen : Ref[Bool] = { val: false }
+      let listener = @JsRuntime.from_fn1(fn(_err : @JsRuntime.Any) {
+        seen.val = true
+      })
+      ignore(proc.call("on", [@JsRuntime.any("uncaughtException"), listener]))
+      @JsRuntime.report_error(@JsRuntime.any("mbt-js-report"))
+      ignore(proc.call("off", [@JsRuntime.any("uncaughtException"), listener]))
+      assert_true(seen.val)
+      return
+    }
+  }
   @JsRuntime.report_error(@JsRuntime.any("mbt-js-report"))
 }
 
@@ -746,4 +763,28 @@ test "object_keys_fixed, object_values_fixed, and slice-backed bytes conversions
   fa[0] = b'\xff'
   assert_eq(copied[0], b'\x10')
   assert_eq(@JsRuntime.bytes_from_fixed_array(fa), b"\xff\x20\x30\x40\x50")
+}
+
+///|
+async test "ESM import_module, builtin_module, and runtime detection" {
+  let m = @JsRuntime.import_module("data:text/javascript,export const x = 42")
+  let x : Int = m.get("x").cast()
+  assert_eq(x, 42)
+  assert_true(@JsRuntime.builtin_module("node:path") is Some(_))
+  assert_true(@JsRuntime.builtin_module("node:__does_not_exist__") is None)
+  let resolved_readme = @JsRuntime.resolve_module("./README.md")
+  assert_true(resolved_readme.has_prefix("file://"))
+  assert_true(resolved_readme.has_suffix("/README.md"))
+  let resolved_from_file = @JsRuntime.resolve_module("./bytes.mbt", parent="JsRuntime/esm.mbt")
+  assert_true(resolved_from_file.has_suffix("/JsRuntime/bytes.mbt"))
+  let resolved_from_dir = @JsRuntime.resolve_module("./bytes.mbt", parent="JsRuntime")
+  assert_eq(resolved_from_dir, resolved_from_file)
+  let resolved_from_url = @JsRuntime.resolve_module("./bytes.mbt", parent=resolved_from_file)
+  assert_eq(resolved_from_url, resolved_from_file)
+  assert_eq(@JsRuntime.resolve_module("node:fs"), "node:fs")
+  let name = @JsRuntime.runtime_name()
+  assert_true(name == "node" || name == "bun" || name == "deno" || name == "browser" || name == "js")
+  if @JsRuntime.is_bun() {
+    assert_eq(name, "bun")
+  }
 }

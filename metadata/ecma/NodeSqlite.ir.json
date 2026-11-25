@@ -1,0 +1,89 @@
+{
+  "package": "NodeSqlite",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "nodeSqlite",
+      "kind": "namespace",
+      "docs": "https://nodejs.org/api/sqlite.html",
+      "members": [
+        { "kind": "attribute", "name": "constants", "ret": "any", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "backup",
+          "args": [
+            { "name": "sourceDb", "ty": "DatabaseSync", "optional": false },
+            { "name": "destinationFile", "ty": "string", "optional": false }
+          ],
+          "ret": "Promise<double>",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "DatabaseSync",
+      "kind": "interface",
+      "docs": "https://nodejs.org/api/sqlite.html#class-databasesync",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "location", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "open", "ty": "boolean" },
+                { "name": "readOnly", "ty": "boolean" },
+                { "name": "enableForeignKeyConstraints", "ty": "boolean" },
+                { "name": "enableDoubleQuotedStringLiterals", "ty": "boolean" },
+                { "name": "allowExtension", "ty": "boolean" },
+                { "name": "timeout", "ty": "long" }
+              ]
+            }
+          ]
+        },
+        { "kind": "attribute", "name": "isOpen", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "isTransaction", "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "open", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "close", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "exec", "args": [{ "name": "sql", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "prepare", "args": [{ "name": "sql", "ty": "string", "optional": false }], "ret": "StatementSync", "nullable": false },
+        { "kind": "operation", "name": "location", "args": [{ "name": "dbName", "ty": "string", "optional": true }], "ret": "string", "nullable": true },
+        { "kind": "operation", "name": "enableLoadExtension", "args": [{ "name": "allow", "ty": "boolean", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "enableDefensive", "args": [{ "name": "active", "ty": "boolean", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "loadExtension", "args": [{ "name": "path", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "serialize", "args": [{ "name": "dbName", "ty": "string", "optional": true }], "ret": "bytes", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "deserialize",
+          "args": [
+            { "name": "buffer", "ty": "bytes", "optional": false },
+            { "name": "dbName", "ty": "string", "optional": true }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "StatementSync",
+      "kind": "interface",
+      "docs": "https://nodejs.org/api/sqlite.html#class-statementsync",
+      "members": [
+        { "kind": "attribute", "name": "sourceSQL", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "expandedSQL", "ret": "string", "nullable": false },
+        { "kind": "operation", "name": "run", "args": [], "ret": "StatementResultingChanges", "nullable": false },
+        { "kind": "operation", "name": "get", "args": [], "ret": "any", "nullable": true },
+        { "kind": "operation", "name": "all", "args": [], "ret": "any[]", "nullable": false },
+        { "kind": "operation", "name": "iterate", "args": [], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "columns", "args": [], "ret": "StatementColumnMetadata[]", "nullable": false },
+        { "kind": "operation", "name": "setReadBigInts", "args": [{ "name": "enable", "ty": "boolean", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "setReturnArrays", "args": [{ "name": "enable", "ty": "boolean", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "setAllowBareNamedParameters", "args": [{ "name": "enable", "ty": "boolean", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "setAllowUnknownNamedParameters", "args": [{ "name": "enable", "ty": "boolean", "optional": false }], "ret": "undefined", "nullable": false }
+      ]
+    }
+  ]
+}

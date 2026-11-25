@@ -52,6 +52,9 @@ test "mbt_type_name capitalizes lowercase IDL names" {
   assert_eq(to_snake_case("isTTY"), "is_tty")
   assert_eq(to_snake_case("isIPv4"), "is_ipv4")
   assert_eq(to_snake_case("isIPv6"), "is_ipv6")
+  assert_eq(to_snake_case("randomUUIDv7"), "random_uuid_v7")
+  assert_eq(to_snake_case("randomUUIDv5"), "random_uuid_v5")
+  assert_eq(to_snake_case("stripTypeScriptTypes"), "strip_typescript_types")
 }
 
 ///|
@@ -295,22 +298,22 @@ test "phase 3 host surfaces emit" {
     fail("expected NodeFs.mkdir_sync")
   }
   let fsp = emit_package_sources(resolve_package(w, "NodeFsPromises"))
-  if !fsp.contains("require(\"node:fs/promises\")") {
+  if !fsp.contains("getBuiltinModule(\"node:fs/promises\")") {
     fail("expected node:fs/promises")
   }
   let crypto = emit_package_sources(resolve_package(w, "NodeCrypto"))
-  if !crypto.contains("require(\"node:crypto\")") {
+  if !crypto.contains("getBuiltinModule(\"node:crypto\")") {
     fail("expected node:crypto")
   }
   if !crypto.contains("randomBytes") {
     fail("expected NodeCrypto.random_bytes")
   }
   let timers = emit_package_sources(resolve_package(w, "NodeTimers"))
-  if !timers.contains("require(\"node:timers/promises\")") {
+  if !timers.contains("getBuiltinModule(\"node:timers/promises\")") {
     fail("expected node:timers/promises")
   }
   let util = emit_package_sources(resolve_package(w, "NodeUtil"))
-  if !util.contains("require(\"node:util\")") {
+  if !util.contains("getBuiltinModule(\"node:util\")") {
     fail("expected node:util")
   }
   let err = emit_package_sources(resolve_package(w, "Error"))
@@ -325,7 +328,7 @@ test "phase 3 host surfaces emit" {
     fail("expected Temporal.Now")
   }
   let wt = emit_package_sources(resolve_package(w, "NodeWorkerThreads"))
-  if !wt.contains("require(\"node:worker_threads\")") || !wt.contains("__m.Worker") {
+  if !wt.contains("getBuiltinModule(\"node:worker_threads\")") || !wt.contains("__m.Worker") {
     fail("expected node:worker_threads Worker")
   }
   if !wt.contains("isMainThread") {
@@ -641,8 +644,8 @@ test "phase 6 promise attributes wait and array holes" {
 test "phase 12 node leftovers urlpattern and cheap ecma" {
   let w = wb_build_ir_world()
   let cluster = emit_package_sources(resolve_package(w, "NodeCluster"))
-  if !cluster.contains("require(\"node:cluster\")") {
-    fail("expected node:cluster require")
+  if !cluster.contains("getBuiltinModule(\"node:cluster\")") {
+    fail("expected node:cluster getBuiltinModule")
   }
   if !cluster.contains("pub fn is_primary(") {
     fail("expected cluster.isPrimary")
@@ -654,8 +657,8 @@ test "phase 12 node leftovers urlpattern and cheap ecma" {
   if !vm.contains("pub fn run_in_new_context(") {
     fail("expected vm.runInNewContext")
   }
-  if !vm.contains("require(\"node:vm\")") {
-    fail("expected node:vm require")
+  if !vm.contains("getBuiltinModule(\"node:vm\")") {
+    fail("expected node:vm getBuiltinModule")
   }
   let http2 = emit_package_sources(resolve_package(w, "NodeHttp2"))
   if !http2.contains("pub fn create_server(") {
@@ -936,10 +939,10 @@ test "WEB-03: skip comments, parsed dictionaries/enums, and union widening" {
 }
 
 ///|
-test "WEB-03: node module cache emits single require and new surfaces" {
+test "WEB-03: node module cache emits single getBuiltinModule and new surfaces" {
   let w = wb_build_ir_world()
   let fs = emit_package_sources(resolve_package(w, "NodeFs"))
-  assert_eq(fs.split("require(\"node:fs\")").to_array().length(), 2)
+  assert_eq(fs.split("getBuiltinModule(\"node:fs\")").to_array().length(), 2)
   assert_true(fs.contains("pub type Stats"))
   assert_true(fs.contains("pub type Dirent"))
   assert_true(fs.contains("recursive? : Bool"))
@@ -1109,4 +1112,45 @@ test "Wave J5A: Raw witness types, EventTarget::on, signal AbortSignal, TypedArr
   assert_true(html.contains("from : @Dom.Node"))
   assert_true(html.contains("relative_to? : @Dom.Node"))
   assert_true(html.contains("pub fn HTMLButtonElement::on("))
+}
+
+///|
+test "parse_ecma inline fields dict emits optional labelled parameters" {
+  let raw =
+    #|{
+    #|  "name": "Bun",
+    #|  "kind": "namespace",
+    #|  "members": [
+    #|    {
+    #|      "kind": "operation",
+    #|      "name": "which",
+    #|      "args": [
+    #|        { "name": "bin", "ty": "string", "optional": false },
+    #|        {
+    #|          "name": "options",
+    #|          "ty": "object",
+    #|          "optional": true,
+    #|          "fields": [
+    #|            { "name": "PATH", "ty": "string" },
+    #|            { "name": "cwd", "ty": "string" }
+    #|          ]
+    #|        }
+    #|      ],
+    #|      "ret": "string?"
+    #|    }
+    #|  ]
+    #|}
+  let json = @json.parse(raw) catch {
+    e => fail("\{e}")
+  }
+  let iface = match iface_from_ecma(json, "Bun") {
+    Ok(i) => i
+    Err(e) => fail(e)
+  }
+  let pkg : IrPackage = { name: "Bun", ifaces: [iface], docs_url: "https://bun.sh/docs/api/utils" }
+  let src = emit_package_sources(pkg)
+  assert_true(src.contains("pub fn which(bin : String, path? : String, cwd? : String) -> String?"))
+  assert_true(src.contains(".PATH = path"))
+  assert_true(src.contains(".cwd = cwd"))
+  assert_true(src.contains("typeof Bun === \"object\""))
 }

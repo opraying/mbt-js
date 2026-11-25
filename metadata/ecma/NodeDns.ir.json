@@ -58,6 +58,55 @@
           ],
           "ret": "Promise<any>",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolve6",
+          "args": [{ "name": "hostname", "ty": "string", "optional": false }],
+          "ret": "Promise<string[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolveMx",
+          "args": [{ "name": "hostname", "ty": "string", "optional": false }],
+          "ret": "Promise<any[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolveTxt",
+          "args": [{ "name": "hostname", "ty": "string", "optional": false }],
+          "ret": "Promise<any[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolveSrv",
+          "args": [{ "name": "hostname", "ty": "string", "optional": false }],
+          "ret": "Promise<any[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolveNs",
+          "args": [{ "name": "hostname", "ty": "string", "optional": false }],
+          "ret": "Promise<string[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolveCname",
+          "args": [{ "name": "hostname", "ty": "string", "optional": false }],
+          "ret": "Promise<string[]>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getServers",
+          "args": [],
+          "ret": "string[]",
+          "nullable": false
         }
       ]
     }

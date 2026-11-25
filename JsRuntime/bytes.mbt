@@ -109,6 +109,31 @@ pub fn bytes_to_fixed_array(bytes : Bytes) -> FixedArray[Byte] {
 }
 
 ///|
+extern "js" fn ffi_bytes_from_chunk(chunk : Any) -> Bytes =
+  #| (chunk) => {
+  #|   if (chunk instanceof Uint8Array) {
+  #|     return new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength).slice();
+  #|   }
+  #|   if (ArrayBuffer.isView(chunk)) {
+  #|     return new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength).slice();
+  #|   }
+  #|   if (chunk instanceof ArrayBuffer || (typeof SharedArrayBuffer === "function" && chunk instanceof SharedArrayBuffer)) {
+  #|     return new Uint8Array(chunk).slice();
+  #|   }
+  #|   if (typeof chunk === "string") {
+  #|     return new TextEncoder().encode(chunk);
+  #|   }
+  #|   return new Uint8Array(0);
+  #| }
+
+///|
+/// Safely convert a JS `Uint8Array`, `ArrayBufferView`, `ArrayBuffer`, or UTF-8
+/// `String` chunk (e.g. from stream/socket callbacks) into an immutable `Bytes`.
+pub fn bytes_from_chunk(chunk : Any) -> Bytes {
+  ffi_bytes_from_chunk(chunk)
+}
+
+///|
 extern "js" fn ffi_concat_bytes(
   chunks : FixedArray[Bytes],
   total : Int,

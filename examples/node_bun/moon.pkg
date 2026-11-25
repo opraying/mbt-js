@@ -1,0 +1,24 @@
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Fetch",
+  "opraying/js/Streams",
+  "opraying/js/NodeUrl",
+  "opraying/js/NodeSqlite",
+  "opraying/js/NodeModule",
+  "opraying/js/NodeV8",
+  "opraying/js/NodeStream",
+  "opraying/js/Bun",
+  "opraying/js/BunSqlite",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"
+
+options(
+  link: {
+    "js": {
+      "format": "esm",
+    },
+  },
+)

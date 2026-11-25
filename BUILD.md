@@ -16,9 +16,9 @@ The default target is `js` (`moon.mod` `preferred_target`). Pass `--target js` a
 | # | Situation | Command | Measured wall (this machine) |
 | --- | --- | --- | --- |
 | R1 | Inner loop (one package) | `./scripts/js-build.sh generate <Pkg> --with-deps` then `./scripts/js-build.sh check` | **~0.23–0.29s** |
-| R2 | Regenerate all 94 packages | `./scripts/js-build.sh generate -j 8` then `./scripts/js-build.sh check` | **~0.29s** stamp-hit / **~0.26s** `--force` |
+| R2 | Regenerate all 104 packages | `./scripts/js-build.sh generate -j 8` then `./scripts/js-build.sh check` | **~0.29s** stamp-hit / **~1.2s** `--force` |
 | R3 | Whole-module 0-warning check (1 moon process) | `./scripts/js-build.sh check` | **~0.11s** warm (named subset: **~0.06s**) |
-| R4 | Package tests (`JsRuntime`, `JsTools`, generated test pkgs) | `./scripts/js-build.sh test` | **~4.9s** (291 tests) |
+| R4 | Package tests (`JsRuntime`, `JsTools`, generated test pkgs) | `./scripts/js-build.sh test` (`--runtime node\|bun\|all`) | **~5.5s** (440+ tests) |
 | R5 | Tree invariants (+ feature-guard lint) | `./scripts/check-tree.sh` (`./scripts/check-feature-guards.sh`) | ~0.3s (~0.4s) |
 | R6 | PR gate (once, at the end): generate, tree, tests, check, examples, guards, API diff | `./scripts/ci.sh` | ~10s |
 | R7 | Consumer SDK tarball | `./scripts/js-build.sh pack --check` | **~3.9s** (cold stage check) |
@@ -36,8 +36,13 @@ The default target is `js` (`moon.mod` `preferred_target`). Pass `--target js` a
 ```bash
 moon run JsTools --target js -- --print-allowlist
 moon run JsTools --target js -- --print-packages
-./scripts/js-build.sh run examples/hello
+./scripts/js-build.sh run --runtime all examples/hello
+./scripts/js-build.sh run --runtime all examples/node_bun
+./scripts/js-build.sh run --runtime bun path/to/script.mbt   # standalone .mbt ESM runner
+./scripts/js-build.sh test --runtime all                     # Node + Bun via MOON_NODE_OVERRIDE
 ```
+
+Executable examples (`examples/*`), `JsTools`, and `scripts/new-app.sh` emit ESM (`options(link: { "js": { "format": "esm" } })`). Built-in host modules (`node:*`, `bun:*`) load via `process.getBuiltinModule(...)` with `require(...)` fallback so generated code works in pure ESM.
 
 ## Shipping (Consumer Source SDK)
 

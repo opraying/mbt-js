@@ -4,7 +4,13 @@
 ///|
 fn availability_line(pkg : String) -> String {
   if is_guarded_pkg(pkg) {
-    let host = if is_node_pkg(pkg) { "Node.js (and Node-compatible hosts)" } else { "hosts that provide it (browsers; some server runtimes)" }
+    let host = if is_node_pkg(pkg) {
+      "Node.js (and Node-compatible hosts)"
+    } else if is_bun_pkg(pkg) {
+      "Bun"
+    } else {
+      "hosts that provide it (browsers; some server runtimes)"
+    }
     "Availability: outside the WinterTC baseline, for \{host}. Check `@\{pkg}.is_available()`; on other hosts every constructor, static and free function raises `JsError` `NotSupportedError` (`is_unavailable()`)."
   } else {
     "Availability: baseline (ECMA-262 + WinterTC Minimum Common API): every supported JavaScript host."

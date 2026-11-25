@@ -21,10 +21,7 @@ pub async fn Readable::to_bytes(
   let chunks : Array[Bytes] = []
   let raw = self.as_any()
   while @JsRuntime.async_iter_next(raw) is Some(chunk) {
-    let bs = @JsRuntime.bytes_from_uint8_array(chunk) catch {
-      _ => @JsRuntime.bytes_from_array_buffer(chunk)
-    }
-    chunks.push(bs)
+    chunks.push(@JsRuntime.bytes_from_chunk(chunk))
   }
   @JsRuntime.concat_bytes(chunks)
 }

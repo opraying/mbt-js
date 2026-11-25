@@ -1,0 +1,88 @@
+{
+  "package": "BunSqlite",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "Database",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/sqlite",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "filename", "ty": "string", "optional": true },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "readonly", "mbt_name": "read_only", "ty": "boolean" },
+                { "name": "create", "ty": "boolean" },
+                { "name": "readwrite", "ty": "boolean" },
+                { "name": "safeIntegers", "ty": "boolean" },
+                { "name": "strict", "ty": "boolean" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "open",
+          "args": [{ "name": "filename", "ty": "string", "optional": false }],
+          "ret": "Database",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "deserialize",
+          "args": [
+            { "name": "serialized", "ty": "bytes", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "readonly", "mbt_name": "read_only", "ty": "boolean" },
+                { "name": "strict", "ty": "boolean" }
+              ]
+            }
+          ],
+          "ret": "Database",
+          "nullable": false
+        },
+        { "kind": "attribute", "name": "filename", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "handle", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "inTransaction", "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "exec", "args": [{ "name": "sql", "ty": "string", "optional": false }], "ret": "Database", "nullable": false },
+        { "kind": "operation", "name": "run", "args": [{ "name": "sql", "ty": "string", "optional": false }], "ret": "SqliteChanges", "nullable": false },
+        { "kind": "operation", "name": "query", "args": [{ "name": "sql", "ty": "string", "optional": false }], "ret": "Statement", "nullable": false },
+        { "kind": "operation", "name": "prepare", "args": [{ "name": "sql", "ty": "string", "optional": false }], "ret": "Statement", "nullable": false },
+        { "kind": "operation", "name": "serialize", "args": [{ "name": "name", "ty": "string", "optional": true }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "clearQueryCache", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "loadExtension", "args": [{ "name": "name", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "close", "args": [{ "name": "throwOnError", "ty": "boolean", "optional": true }], "ret": "undefined", "nullable": false }
+      ]
+    },
+    {
+      "name": "Statement",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/sqlite#statements",
+      "members": [
+        { "kind": "attribute", "name": "columnNames", "ret": "string[]", "nullable": false },
+        { "kind": "attribute", "name": "columnTypes", "ret": "string[]", "nullable": false },
+        { "kind": "attribute", "name": "declaredTypes", "ret": "string[]", "nullable": false },
+        { "kind": "attribute", "name": "paramsCount", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "native", "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "run", "args": [], "ret": "SqliteChanges", "nullable": false },
+        { "kind": "operation", "name": "get", "args": [], "ret": "any", "nullable": true },
+        { "kind": "operation", "name": "all", "args": [], "ret": "any[]", "nullable": false },
+        { "kind": "operation", "name": "values", "args": [], "ret": "any[]", "nullable": false },
+        { "kind": "operation", "name": "raw", "args": [], "ret": "any[]", "nullable": false },
+        { "kind": "operation", "name": "finalize", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "toString", "args": [], "ret": "string", "nullable": false }
+      ]
+    }
+  ]
+}

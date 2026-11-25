@@ -24,6 +24,11 @@ fn is_node_pkg(pkg : String) -> Bool {
 }
 
 ///|
+fn is_bun_pkg(pkg : String) -> Bool {
+  pkg == "Bun" || pkg.has_prefix("Bun")
+}
+
+///|
 fn is_ecma_iface(name : String) -> Bool {
   for api in ecma_builtins() {
     if self_name(api) == name {
@@ -63,8 +68,18 @@ fn nav_has(prop : String) -> String {
 ///|
 /// The JavaScript expression probed once at load by `<Pkg>.is_available()`.
 pub fn feature_probe(pkg : String) -> String {
+  if pkg == "NodeSqlite" {
+    return "typeof process === \"object\" && process !== null && typeof process.getBuiltinModule === \"function\" && !!process.getBuiltinModule(\"node:sqlite\")"
+  }
   if is_node_pkg(pkg) {
-    return "typeof process === \"object\" && process !== null && !!(process.versions && process.versions.node) && typeof require === \"function\""
+    return "typeof process === \"object\" && process !== null && !!(process.versions && process.versions.node) && (typeof process.getBuiltinModule === \"function\" || typeof require === \"function\")"
+  }
+  if pkg == "Bun" {
+    return "typeof Bun === \"object\" && Bun !== null && typeof Bun.version === \"string\""
+  }
+  if is_bun_pkg(pkg) {
+    let js_mod = read_config(pkg).js_module
+    return "typeof Bun === \"object\" && Bun !== null && typeof Bun.version === \"string\" && ((typeof process === \"object\" && process !== null && typeof process.getBuiltinModule === \"function\" && !!process.getBuiltinModule(\"\{js_mod}\")) || typeof require === \"function\")"
   }
   match pkg {
     "IndexedDB" => "typeof indexedDB === \"object\" && indexedDB !== null"
@@ -112,6 +127,8 @@ fn js_display(iface : IrIface) -> String {
   if js_mod != "" {
     let m = if js_mod.has_prefix("node:") {
       js_mod[5:].to_owned()
+    } else if js_mod.has_prefix("bun:") {
+      js_mod[4:].to_owned()
     } else {
       js_mod
     }
@@ -164,7 +181,7 @@ fn mdn_base(iface : IrIface) -> String {
 ///|
 /// Docs URL of an interface page.
 pub fn iface_docs_url(iface : IrIface) -> String {
-  if is_node_pkg(iface.pkg) {
+  if is_node_pkg(iface.pkg) || is_bun_pkg(iface.pkg) {
     return read_config(iface.pkg).docs_url
   }
   if iface.kind is Global {
@@ -179,7 +196,7 @@ pub fn iface_docs_url(iface : IrIface) -> String {
 ///|
 /// Docs URL of one member. `static_m`: MDN web pages use `<m>_static`.
 pub fn member_docs_url(iface : IrIface, js_member : String, static_m : Bool) -> String {
-  if is_node_pkg(iface.pkg) {
+  if is_node_pkg(iface.pkg) || is_bun_pkg(iface.pkg) {
     return read_config(iface.pkg).docs_url
   }
   if iface.kind is Global {
@@ -322,7 +339,13 @@ pub fn apply_feature_guards(src : String) -> (String, Int) {
 /// `is_available()` + the private guard for a non-baseline package.
 pub fn emit_feature_detection(buf : StringBuilder, pkg : String, guards : Int) -> Unit {
   let probe = feature_probe(pkg)
-  let what = if is_node_pkg(pkg) { "Node.js built-ins" } else { "`\{pkg}`" }
+  let what = if is_node_pkg(pkg) {
+    "Node.js built-ins"
+  } else if is_bun_pkg(pkg) {
+    "Bun built-ins"
+  } else {
+    "`\{pkg}`"
+  }
   buf.write_string(
     "///|\nextern \"js\" fn feature_probe() -> Bool =\n  #| () => { try { return !!(\{probe}); } catch (_) { return false; } }\n\n",
   )

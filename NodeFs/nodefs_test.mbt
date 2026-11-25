@@ -149,6 +149,11 @@ test "NodeFs Stats, Dirent, recursive mkdir/rm, bytes write/append, symlink, tru
   sub.cancel()
   assert_false(sub.is_active())
   watcher.close()
+  let globbed = @NodeFs.glob_sync("*.mbt", cwd="NodeFs")
+  assert_true(globbed.contains("typed.mbt"))
+  let cp_dst = "\{root}/copied"
+  @NodeFs.cp_sync(nested, cp_dst, recursive=true)
+  assert_true(@NodeFs.exists_sync(cp_dst))
   @NodeFs.rm_sync(root, recursive=true, force=true)
   assert_false(@NodeFs.exists_sync(root))
 }

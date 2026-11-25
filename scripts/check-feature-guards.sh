@@ -9,7 +9,7 @@ pkgs="$(moon run JsTools --target js -- --print-allowlist 2>/dev/null | awk '$1 
 [[ -n "${pkgs}" ]] || { echo "check-feature-guards: no phase-2 packages listed" >&2; exit 1; }
 
 python3 - ${pkgs} <<'PY'
-import glob, re, sys
+import glob, os, re, sys
 errors, guarded, n_pkgs = [], 0, 0
 for pkg in sys.argv[1:]:
     files = sorted(glob.glob(f"generated/{pkg}/*.generated.mbt"))
@@ -30,6 +30,49 @@ for pkg in sys.argv[1:]:
             errors.append(f"{pkg}: unguarded {line.strip()[:90]}")
         else:
             guarded += 1
+    typed_path = f"{pkg}/typed.mbt"
+    if os.path.isfile(typed_path) and pkg.startswith(("Node", "Bun")):
+        tsrc = open(typed_path, encoding="utf-8").read()
+        tlines = tsrc.split("\n")
+        guarded_names = set(re.findall(r"pub (?:async )?fn(?:\[[^\]]*\])? ([A-Za-z0-9_:]+)\(", src))
+        i = 0
+        while i < len(tlines):
+            line = tlines[i]
+            if re.match(r"pub (async )?fn\b", line):
+                sig_lines = [line]
+                j = i
+                while not tlines[j].rstrip().endswith("{") and j + 1 < len(tlines):
+                    j += 1
+                    sig_lines.append(tlines[j])
+                sig = " ".join(s.strip() for s in sig_lines)
+                k = j + 1
+                body_lines = []
+                while k < len(tlines):
+                    body_lines.append(tlines[k])
+                    if tlines[k].startswith("}"):
+                        break
+                    k += 1
+                body = "\n".join(body_lines)
+                is_free_or_static = (
+                    "self : " not in sig
+                    and "::cast(" not in sig
+                    and "::from_string(" not in sig
+                    and "::from_any(" not in sig
+                    and "::from(" not in sig
+                    and "::to_js_any(" not in sig
+                )
+                if is_free_or_static:
+                    if (
+                        "require_available()" in body
+                        or "is_available()" in body
+                        or any(f"{g}(" in body for g in guarded_names if not g.endswith("is_available"))
+                    ):
+                        guarded += 1
+                    else:
+                        errors.append(f"{pkg}/typed.mbt: unguarded {sig[:90]}")
+                i = k + 1
+                continue
+            i += 1
 for e in errors:
     print(f"error: {e}", file=sys.stderr)
 if errors:

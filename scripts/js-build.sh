@@ -4,19 +4,21 @@
 # Usage:
 #   ./scripts/js-build.sh generate [Pkg ...] [--with-deps] [--force]
 #   ./scripts/js-build.sh check [Pkg ...]
-#   ./scripts/js-build.sh test [Pkg ...]
+#   ./scripts/js-build.sh test [Pkg ...] [--runtime node|bun|all]
 #   ./scripts/js-build.sh build <pkg_or_example>
-#   ./scripts/js-build.sh run <pkg_or_example> [-- args...]
+#   ./scripts/js-build.sh run [--runtime node|bun|all] <pkg_or_file.mbt> [-- args...]
 #   ./scripts/js-build.sh publish-check [Pkg ...]
 #   ./scripts/js-build.sh extern-abi [path ...]
 #   ./scripts/js-build.sh pack [--generate] [--check]
 set -euo pipefail
 
+CALLER_PWD="$(pwd)"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${REPO_ROOT}"
 
 TARGET="${MOON_TARGET:-js}"
+DEFAULT_RUNTIME="${JS_RUNTIME:-node}"
 
 usage() {
   cat <<'EOF'
@@ -27,14 +29,190 @@ Commands:
   generate [Pkg ...] [--with-deps] [-j N|--jobs N] [--force]
                            Run JsTools IDL / lib.es* -> MoonBit generator.
   check [Pkg ...]          Run ONE `moon check --deny-warn --target js` (whole module or named Pkg ...).
-  test [Pkg ...]           Run `moon test --target js` on packages (default: JsRuntime JsTools + test pkgs).
+  test [Pkg ...] [--runtime node|bun|all]
+                           Run `moon test --target js` on packages (default: JsRuntime JsTools + test pkgs).
   build <path>             Run `moon build <path> --target js`.
-  run <path> [-- args...]  Run `moon run <path> --target js`.
+  run [--runtime node|bun|all] <path|file.mbt|file.mbtx> [-- args...]
+                           Run a package, `.mbtx` script, or standalone `.mbt` file (ESM).
   publish-check [Pkg ...]  Verify tree + 0-warning check + extern ABI lint.
   extern-abi [path ...]    Run `node scripts/check-extern-abi.mjs` on repo or paths.
   pack [--generate] [--check] [-j N]
                            Stage consumer SDK tarball under _release/.
 EOF
+}
+
+run_with_runtime() {
+  local rt="$1"
+  shift
+  case "${rt}" in
+    node)
+      "$@"
+      ;;
+    bun)
+      local bun_bin
+      bun_bin="$(command -v bun 2>/dev/null || echo "")"
+      if [[ -z "${bun_bin}" ]]; then
+        echo "error: bun executable not found on PATH" >&2
+        exit 1
+      fi
+      MOON_NODE_OVERRIDE="${bun_bin}" "$@"
+      ;;
+    *)
+      echo "error: unknown runtime '${rt}' (expected node, bun, or all)" >&2
+      exit 1
+      ;;
+  esac
+}
+
+run_for_runtimes() {
+  local rt="$1"
+  shift
+  case "${rt}" in
+    node|bun)
+      run_with_runtime "${rt}" "$@"
+      ;;
+    all)
+      echo "==> runtime: node"
+      run_with_runtime node "$@"
+      echo "==> runtime: bun"
+      run_with_runtime bun "$@"
+      ;;
+    *)
+      echo "error: unknown runtime '${rt}' (expected node, bun, or all)" >&2
+      exit 1
+      ;;
+  esac
+}
+
+prepare_standalone_mbt() {
+  local src_file="$1"
+  python3 - "${REPO_ROOT}" "${src_file}" <<'PY'
+import hashlib, os, re, sys
+
+repo_root = os.path.abspath(sys.argv[1])
+src_file = os.path.realpath(sys.argv[2])
+with open(src_file, "r", encoding="utf-8") as f:
+    src = f.read()
+
+with open(os.path.join(repo_root, "moon.mod"), "r", encoding="utf-8") as f:
+    mod_txt = f.read()
+m_ver = re.search(r'version\s*=\s*"([^"]+)"', mod_txt)
+js_ver = m_ver.group(1) if m_ver else "0.1.3"
+m_async = re.search(r'"(moonbitlang/async@[^"]+)"', mod_txt)
+async_dep = m_async.group(1) if m_async else "moonbitlang/async@0.22.10"
+
+# Strip // comments, #| lines, and "..." strings (preserving \{...} interpolations) before scanning @Pkg. refs.
+cleaned_lines = []
+for line in src.splitlines():
+    st = line.lstrip()
+    if st.startswith("//") or st.startswith("#|") or st.startswith("$|"):
+        continue
+    out = []
+    i, n, in_str, interp_stack = 0, len(line), False, []
+    while i < n:
+        c = line[i]
+        if in_str:
+            if c == "\\" and i + 1 < n:
+                if line[i + 1] == "{":
+                    interp_stack.append(1)
+                    in_str = False
+                    out.append(" ")
+                    i += 2
+                    continue
+                i += 2
+                continue
+            if c == '"':
+                in_str = False
+                out.append(" ")
+                i += 1
+                continue
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and line[i + 1] == "/":
+            break
+        if c == '"':
+            in_str = True
+            out.append(" ")
+            i += 1
+            continue
+        if interp_stack:
+            if c == "{":
+                interp_stack[-1] += 1
+            elif c == "}":
+                interp_stack[-1] -= 1
+                if interp_stack[-1] == 0:
+                    interp_stack.pop()
+                    in_str = True
+                    out.append(" ")
+                    i += 1
+                    continue
+        out.append(c)
+        i += 1
+    cleaned_lines.append("".join(out))
+cleaned = "\n".join(cleaned_lines)
+
+refs = sorted(set(re.findall(r'(?<![A-Za-z0-9_])@([A-Za-z_][A-Za-z0-9_]*)\.', cleaned)))
+imports = []
+needs_async_mod = bool(re.search(r'\basync\s+fn\s+main\b', cleaned))
+uses_async_pkg = False
+for ref in refs:
+    if ref == "env":
+        imports.append("moonbitlang/core/env")
+    elif ref == "async":
+        uses_async_pkg = True
+        needs_async_mod = True
+    elif os.path.isdir(os.path.join(repo_root, ref)) and os.path.isfile(os.path.join(repo_root, ref, "moon.pkg")):
+        imports.append(f"opraying/js/{ref}")
+if uses_async_pkg and "moonbitlang/async" not in imports:
+    imports.append("moonbitlang/async")
+
+key = hashlib.sha256(src_file.encode("utf-8")).hexdigest()[:12]
+work_dir = os.path.join(repo_root, "_build", "standalone", key)
+app_dir = os.path.join(work_dir, "app")
+os.makedirs(app_dir, exist_ok=True)
+
+def write_if_changed(path, content):
+    if os.path.isfile(path):
+        with open(path, "r", encoding="utf-8") as f:
+            if f.read() == content:
+                return
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+
+work_txt = 'members = [\n  "../../..",\n  "app",\n]\n'
+async_line = f'  "{async_dep}",\n' if needs_async_mod else ""
+mod_out = (
+    'name = "standalone/app"\n'
+    'version = "0.1.0"\n'
+    'import {\n'
+    f'  "opraying/js@{js_ver}",\n'
+    f'{async_line}'
+    '}\n'
+    'preferred_target = "js"\n'
+    'supported_targets = "js"\n'
+)
+imp_block = ""
+if imports:
+    imp_block = "import {\n" + "".join(f'  "{p}",\n' for p in imports) + "}\n\n"
+pkg_out = (
+    f"{imp_block}"
+    'pkgtype(kind: "executable")\n\n'
+    'supported_targets = "js"\n\n'
+    'options(\n'
+    '  link: {\n'
+    '    "js": {\n'
+    '      "format": "esm",\n'
+    '    },\n'
+    '  },\n'
+    ')\n'
+)
+
+write_if_changed(os.path.join(work_dir, "moon.work"), work_txt)
+write_if_changed(os.path.join(app_dir, "moon.mod"), mod_out)
+write_if_changed(os.path.join(app_dir, "moon.pkg"), pkg_out)
+write_if_changed(os.path.join(app_dir, "main.mbt"), src)
+print(app_dir)
+PY
 }
 
 if [[ $# -eq 0 ]]; then
@@ -118,11 +296,27 @@ case "${CMD}" in
     fi
     ;;
   test)
+    RT="${DEFAULT_RUNTIME}"
     PKGS=()
-    for a in "$@"; do
-      case "$a" in
+    while [[ $# -gt 0 ]]; do
+      case "$1" in
         -h|--help) usage; exit 0 ;;
-        *) PKGS+=("$(strip_pkg_prefix "$a")") ;;
+        --runtime)
+          if [[ $# -lt 2 ]]; then
+            echo "error: --runtime requires node, bun, or all" >&2
+            exit 1
+          fi
+          RT="$2"
+          shift 2
+          ;;
+        --runtime=*)
+          RT="${1#--runtime=}"
+          shift
+          ;;
+        *)
+          PKGS+=("$(strip_pkg_prefix "$1")")
+          shift
+          ;;
       esac
     done
     if [[ ${#PKGS[@]} -eq 0 ]]; then
@@ -131,13 +325,133 @@ case "${CMD}" in
         PKGS+=("${line}")
       done < <(host_test_packages)
     fi
-    moon test --target "${TARGET}" "${PKGS[@]}"
+    run_for_runtimes "${RT}" moon test --target "${TARGET}" "${PKGS[@]}"
     ;;
   build)
     moon build "$@" --target "${TARGET}"
     ;;
   run)
-    moon run "$@" --target "${TARGET}"
+    RT="${DEFAULT_RUNTIME}"
+    RUN_ARGS=()
+    TARGET_ARG=""
+    SEEN_DASH=0
+    while [[ $# -gt 0 ]]; do
+      if [[ "${SEEN_DASH}" -eq 1 ]]; then
+        RUN_ARGS+=("$1")
+        shift
+        continue
+      fi
+      case "$1" in
+        -h|--help) usage; exit 0 ;;
+        --runtime)
+          if [[ $# -lt 2 ]]; then
+            echo "error: --runtime requires node, bun, or all" >&2
+            exit 1
+          fi
+          RT="$2"
+          shift 2
+          ;;
+        --runtime=*)
+          RT="${1#--runtime=}"
+          shift
+          ;;
+        --)
+          SEEN_DASH=1
+          RUN_ARGS+=("--")
+          shift
+          ;;
+        -*)
+          RUN_ARGS+=("$1")
+          shift
+          ;;
+        *)
+          if [[ -z "${TARGET_ARG}" ]]; then
+            TARGET_ARG="$1"
+          else
+            RUN_ARGS+=("$1")
+          fi
+          shift
+          ;;
+      esac
+    done
+    if [[ -z "${TARGET_ARG}" ]]; then
+      echo "error: run requires a package path, .mbtx script, or standalone .mbt file" >&2
+      exit 1
+    fi
+    RESOLVED_ARG="${TARGET_ARG}"
+    if [[ ! -e "${RESOLVED_ARG}" && -e "${CALLER_PWD}/${TARGET_ARG}" ]]; then
+      RESOLVED_ARG="${CALLER_PWD}/${TARGET_ARG}"
+    fi
+    if [[ -f "${RESOLVED_ARG}" && "${RESOLVED_ARG}" == *.mbt ]]; then
+      SRC_DIR="$(dirname "${RESOLVED_ARG}")"
+      if [[ ! -f "${SRC_DIR}/moon.pkg" ]]; then
+        APP_DIR="$(prepare_standalone_mbt "${RESOLVED_ARG}")"
+        WORK_DIR="$(dirname "${APP_DIR}")"
+        if ! build_out="$((cd "${APP_DIR}" && moon build . --target "${TARGET}") 2>&1)"; then
+          printf '%s\n' "${build_out}" >&2
+          exit 1
+        fi
+        BUILT_JS=""
+        for cand in \
+          "${WORK_DIR}/_build/${TARGET}/debug/build/standalone/app/app.js" \
+          "${WORK_DIR}/_build/${TARGET}/debug/build/app.js" \
+          "${WORK_DIR}/_build/${TARGET}/debug/build/app/app.js" \
+          "${APP_DIR}/_build/${TARGET}/debug/build/standalone/app/app.js" \
+          "${APP_DIR}/_build/${TARGET}/debug/build/app.js"; do
+          if [[ -f "${cand}" ]]; then
+            BUILT_JS="${cand}"
+            break
+          fi
+        done
+        if [[ -z "${BUILT_JS}" ]]; then
+          echo "error: standalone build succeeded but JS entrypoint was not found under ${WORK_DIR}/_build" >&2
+          exit 1
+        fi
+        PASS_ARGS=()
+        if [[ ${#RUN_ARGS[@]} -gt 0 ]]; then
+          if [[ "${RUN_ARGS[0]}" == "--" ]]; then
+            PASS_ARGS=("${RUN_ARGS[@]:1}")
+          else
+            PASS_ARGS=("${RUN_ARGS[@]}")
+          fi
+        fi
+        run_standalone_js() {
+          local host_rt="$1"
+          shift
+          case "${host_rt}" in
+            node)
+              (cd "${CALLER_PWD}" && node --enable-source-maps "${BUILT_JS}" "$@")
+              ;;
+            bun)
+              local bun_bin
+              bun_bin="$(command -v bun 2>/dev/null || echo "")"
+              if [[ -z "${bun_bin}" ]]; then
+                echo "error: bun executable not found on PATH" >&2
+                exit 1
+              fi
+              (cd "${CALLER_PWD}" && "${bun_bin}" "${BUILT_JS}" "$@")
+              ;;
+          esac
+        }
+        case "${RT}" in
+          node|bun)
+            run_standalone_js "${RT}" ${PASS_ARGS[@]+"${PASS_ARGS[@]}"}
+            ;;
+          all)
+            echo "==> runtime: node"
+            run_standalone_js node ${PASS_ARGS[@]+"${PASS_ARGS[@]}"}
+            echo "==> runtime: bun"
+            run_standalone_js bun ${PASS_ARGS[@]+"${PASS_ARGS[@]}"}
+            ;;
+          *)
+            echo "error: unknown runtime '${RT}' (expected node, bun, or all)" >&2
+            exit 1
+            ;;
+        esac
+        exit 0
+      fi
+    fi
+    run_for_runtimes "${RT}" moon run "${RESOLVED_ARG}" --target "${TARGET}" ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}
     ;;
   publish-check)
     ./scripts/check-tree.sh

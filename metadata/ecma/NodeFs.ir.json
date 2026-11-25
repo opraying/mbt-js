@@ -500,6 +500,58 @@
           ],
           "ret": "undefined",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cpSync",
+          "args": [
+            { "name": "src", "ty": "string", "optional": false },
+            { "name": "dest", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "recursive", "ty": "boolean" },
+                { "name": "force", "ty": "boolean" },
+                { "name": "errorOnExist", "ty": "boolean" },
+                { "name": "preserveTimestamps", "ty": "boolean" }
+              ]
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "globSync",
+          "args": [
+            { "name": "pattern", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "cwd", "ty": "string" }
+              ]
+            }
+          ],
+          "ret": "string[]",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "fstatSync",
+          "args": [{ "name": "fd", "ty": "long", "optional": false }],
+          "ret": "Stats",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "fsyncSync",
+          "args": [{ "name": "fd", "ty": "long", "optional": false }],
+          "ret": "undefined",
+          "nullable": false
         }
       ]
     },

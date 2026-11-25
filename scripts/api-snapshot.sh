@@ -10,7 +10,21 @@
 # Interfaces are written by `moon check` (`./scripts/js-build.sh check`).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-default_dir="${API_BASELINE_DIR:-$(cd ../.. && pwd)/mbt-platforms/api-baselines/js/0.1.0}"
+default_dir="${API_BASELINE_DIR:-}"
+if [[ -z "$default_dir" ]]; then
+  cand="$(cd ../.. && pwd)/mbt-platforms/api-baselines/js/0.1.0"
+  if [[ -d "$cand" ]]; then
+    default_dir="$cand"
+  else
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+    primary_root="${common_dir%/.git}"
+    if [[ -n "$primary_root" && -d "$primary_root/../../mbt-platforms/api-baselines/js/0.1.0" ]]; then
+      default_dir="$(cd "$primary_root/../.." && pwd)/mbt-platforms/api-baselines/js/0.1.0"
+    else
+      default_dir="$cand"
+    fi
+  fi
+fi
 cmd="${1:-}"; dir="${2:-$default_dir}"
 # JsTools (the generator) is not shipped (.moonignore), so not public API.
 pkgs() { for f in */pkg.generated.mbti; do p="${f%%/*}"; [[ "$p" == JsTools ]] || echo "$p"; done; }

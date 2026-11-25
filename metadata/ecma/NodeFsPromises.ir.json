@@ -388,6 +388,27 @@
           ],
           "ret": "Promise<undefined>",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "cp",
+          "args": [
+            { "name": "src", "ty": "string", "optional": false },
+            { "name": "dest", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "recursive", "ty": "boolean" },
+                { "name": "force", "ty": "boolean" },
+                { "name": "errorOnExist", "ty": "boolean" },
+                { "name": "preserveTimestamps", "ty": "boolean" }
+              ]
+            }
+          ],
+          "ret": "Promise<undefined>",
+          "nullable": false
         }
       ]
     }

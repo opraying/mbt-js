@@ -1,0 +1,78 @@
+{
+  "package": "NodeDiagnosticsChannel",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "diagnostics_channel",
+      "kind": "namespace",
+      "docs": "https://nodejs.org/api/diagnostics_channel.html",
+      "members": [
+        { "kind": "operation", "name": "channel", "args": [{ "name": "name", "ty": "string", "optional": false }], "ret": "DiagnosticsChannel", "nullable": false },
+        { "kind": "operation", "name": "hasSubscribers", "args": [{ "name": "name", "ty": "string", "optional": false }], "ret": "boolean", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "subscribe",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "onMessage", "ty": "any", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "unsubscribe",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "onMessage", "ty": "any", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "tracingChannel", "args": [{ "name": "nameOrChannels", "ty": "string", "optional": false }], "ret": "TracingChannel", "nullable": false }
+      ]
+    },
+    {
+      "name": "DiagnosticsChannel",
+      "kind": "interface",
+      "docs": "https://nodejs.org/api/diagnostics_channel.html#class-channel",
+      "members": [
+        { "kind": "attribute", "name": "name", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "hasSubscribers", "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "publish", "args": [{ "name": "message", "ty": "any", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "subscribe", "args": [{ "name": "onMessage", "ty": "any", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "unsubscribe", "args": [{ "name": "onMessage", "ty": "any", "optional": false }], "ret": "boolean", "nullable": false }
+      ]
+    },
+    {
+      "name": "TracingChannel",
+      "kind": "interface",
+      "docs": "https://nodejs.org/api/diagnostics_channel.html#class-tracingchannel",
+      "members": [
+        { "kind": "attribute", "name": "hasSubscribers", "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "subscribe", "args": [{ "name": "subscribers", "ty": "any", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "unsubscribe", "args": [{ "name": "subscribers", "ty": "any", "optional": false }], "ret": "boolean", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "traceSync",
+          "args": [
+            { "name": "fn", "ty": "any", "optional": false },
+            { "name": "context", "ty": "any", "optional": true }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "tracePromise",
+          "args": [
+            { "name": "fn", "ty": "any", "optional": false },
+            { "name": "context", "ty": "any", "optional": true }
+          ],
+          "ret": "Promise<any>",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

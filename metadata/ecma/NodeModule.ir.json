@@ -1,0 +1,85 @@
+{
+  "package": "NodeModule",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "nodeModule",
+      "kind": "namespace",
+      "docs": "https://nodejs.org/api/module.html",
+      "members": [
+        { "kind": "attribute", "name": "builtinModules", "ret": "string[]", "nullable": false },
+        { "kind": "operation", "name": "isBuiltin", "args": [{ "name": "moduleName", "ty": "string", "optional": false }], "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "findPackageJSON", "args": [{ "name": "specifier", "ty": "string", "optional": false }, { "name": "base", "ty": "string", "optional": true }], "ret": "string", "nullable": true },
+        {
+          "kind": "operation",
+          "name": "stripTypeScriptTypes",
+          "args": [
+            { "name": "code", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "mode", "ty": "string" },
+                { "name": "sourceMap", "ty": "boolean" },
+                { "name": "sourceUrl", "ty": "string" }
+              ]
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "enableCompileCache", "args": [{ "name": "cacheDir", "ty": "string", "optional": true }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "flushCompileCache", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "getCompileCacheDir", "args": [], "ret": "string", "nullable": true },
+        {
+          "kind": "operation",
+          "name": "register",
+          "args": [
+            { "name": "specifier", "ty": "string", "optional": false },
+            { "name": "parentURL", "ty": "string", "optional": true }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "findSourceMap", "args": [{ "name": "path", "ty": "string", "optional": false }], "ret": "SourceMap", "nullable": true }
+      ]
+    },
+    {
+      "name": "SourceMap",
+      "kind": "interface",
+      "docs": "https://nodejs.org/api/module.html#class-modulesourcemap",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "payload", "ty": "any", "optional": false },
+            { "name": "options", "ty": "object", "optional": true, "fields": [{ "name": "lineLengths", "ty": "long[]" }] }
+          ]
+        },
+        { "kind": "attribute", "name": "payload", "ret": "any", "nullable": false },
+        { "kind": "attribute", "name": "lineLengths", "ret": "long[]", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "findEntry",
+          "args": [
+            { "name": "lineOffset", "ty": "long", "optional": false },
+            { "name": "columnOffset", "ty": "long", "optional": false }
+          ],
+          "ret": "SourceMapEntry",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "findOrigin",
+          "args": [
+            { "name": "lineNumber", "ty": "long", "optional": false },
+            { "name": "columnNumber", "ty": "long", "optional": false }
+          ],
+          "ret": "SourceMapOrigin",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

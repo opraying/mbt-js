@@ -1,0 +1,865 @@
+{
+  "package": "Bun",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "Bun",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/utils",
+      "members": [
+        { "kind": "attribute", "name": "version", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "revision", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "main", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "argv", "ret": "string[]", "nullable": false },
+        { "kind": "attribute", "name": "cwd", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "origin", "ret": "string", "nullable": true },
+        { "kind": "attribute", "name": "isMainThread", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "stdin", "ret": "BunFile", "nullable": false },
+        { "kind": "attribute", "name": "stdout", "ret": "BunFile", "nullable": false },
+        { "kind": "attribute", "name": "stderr", "ret": "BunFile", "nullable": false },
+        { "kind": "attribute", "name": "env", "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "nanoseconds", "args": [], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "sleep", "args": [{ "name": "ms", "ty": "double", "optional": false }], "ret": "Promise<undefined>", "nullable": false },
+        { "kind": "operation", "name": "sleepSync", "args": [{ "name": "ms", "ty": "double", "optional": false }], "ret": "undefined", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "which",
+          "args": [
+            { "name": "bin", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "PATH", "ty": "string" },
+                { "name": "cwd", "ty": "string" }
+              ]
+            }
+          ],
+          "ret": "string",
+          "nullable": true
+        },
+        {
+          "kind": "operation",
+          "name": "randomUUIDv7",
+          "args": [
+            { "name": "encoding", "ty": "string", "optional": true },
+            { "name": "timestamp", "ty": "double", "optional": true }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "randomUUIDv5",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "ns", "ty": "string", "optional": false }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "escapeHTML", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "string", "nullable": false },
+        { "kind": "operation", "name": "stringWidth", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "stripANSI", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "string", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "deepEquals",
+          "args": [
+            { "name": "a", "ty": "any", "optional": false },
+            { "name": "b", "ty": "any", "optional": false },
+            { "name": "strict", "ty": "boolean", "optional": true }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "deepMatch",
+          "args": [
+            { "name": "subset", "ty": "any", "optional": false },
+            { "name": "object", "ty": "any", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "gzipSync", "args": [{ "name": "data", "ty": "bytes", "optional": false }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "gunzipSync", "args": [{ "name": "data", "ty": "bytes", "optional": false }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "deflateSync", "args": [{ "name": "data", "ty": "bytes", "optional": false }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "inflateSync", "args": [{ "name": "data", "ty": "bytes", "optional": false }], "ret": "bytes", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "zstdCompressSync",
+          "args": [
+            { "name": "data", "ty": "bytes", "optional": false },
+            { "name": "options", "ty": "object", "optional": true, "fields": [{ "name": "level", "ty": "long" }] }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "zstdDecompressSync", "args": [{ "name": "data", "ty": "bytes", "optional": false }], "ret": "bytes", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "zstdCompress",
+          "args": [
+            { "name": "data", "ty": "bytes", "optional": false },
+            { "name": "options", "ty": "object", "optional": true, "fields": [{ "name": "level", "ty": "long" }] }
+          ],
+          "ret": "Promise<bytes>",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "zstdDecompress", "args": [{ "name": "data", "ty": "bytes", "optional": false }], "ret": "Promise<bytes>", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "hash",
+          "args": [
+            { "name": "input", "ty": "bytes", "optional": false },
+            { "name": "seed", "ty": "double", "optional": true }
+          ],
+          "ret": "int64",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "sha", "args": [{ "name": "input", "ty": "bytes", "optional": false }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "peek", "args": [{ "name": "promise", "ty": "any", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "gc", "args": [{ "name": "force", "ty": "boolean", "optional": true }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "shrink", "args": [], "ret": "undefined", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "resolveSync",
+          "args": [
+            { "name": "specifier", "ty": "string", "optional": false },
+            { "name": "root", "ty": "string", "optional": false }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "resolve",
+          "args": [
+            { "name": "specifier", "ty": "string", "optional": false },
+            { "name": "root", "ty": "string", "optional": false }
+          ],
+          "ret": "Promise<string>",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "fileURLToPath", "args": [{ "name": "url", "ty": "string", "optional": false }], "ret": "string", "nullable": false },
+        { "kind": "operation", "name": "pathToFileURL", "args": [{ "name": "path", "ty": "string", "optional": false }], "ret": "@Url.URL", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "file",
+          "args": [
+            { "name": "path", "ty": "string", "optional": false },
+            { "name": "options", "ty": "object", "optional": true, "fields": [{ "name": "type", "ty": "string" }] }
+          ],
+          "ret": "BunFile",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "write",
+          "args": [
+            { "name": "destination", "ty": "string", "optional": false },
+            { "name": "input", "ty": "bytes", "optional": false }
+          ],
+          "ret": "Promise<double>",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "readableStreamToText", "args": [{ "name": "stream", "ty": "@Streams.ReadableStream", "optional": false }], "ret": "Promise<string>", "nullable": false },
+        { "kind": "operation", "name": "readableStreamToBytes", "args": [{ "name": "stream", "ty": "@Streams.ReadableStream", "optional": false }], "ret": "Promise<bytes>", "nullable": false },
+        { "kind": "operation", "name": "readableStreamToJSON", "args": [{ "name": "stream", "ty": "@Streams.ReadableStream", "optional": false }], "ret": "Promise<any>", "nullable": false },
+        { "kind": "operation", "name": "readableStreamToBlob", "args": [{ "name": "stream", "ty": "@Streams.ReadableStream", "optional": false }], "ret": "Promise<@Blob.Blob>", "nullable": false },
+        { "kind": "operation", "name": "readableStreamToArray", "args": [{ "name": "stream", "ty": "@Streams.ReadableStream", "optional": false }], "ret": "Promise<any[]>", "nullable": false },
+        { "kind": "operation", "name": "serve", "args": [{ "name": "options", "ty": "any", "optional": false }], "ret": "BunServer", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "spawn",
+          "args": [
+            { "name": "cmd", "ty": "string[]", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "cwd", "ty": "string" },
+                { "name": "stdin", "ty": "string" },
+                { "name": "stdout", "ty": "string" },
+                { "name": "stderr", "ty": "string" }
+              ]
+            }
+          ],
+          "ret": "Subprocess",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "spawnSync",
+          "args": [
+            { "name": "cmd", "ty": "string[]", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "cwd", "ty": "string" },
+                { "name": "stdin", "ty": "bytes" }
+              ]
+            }
+          ],
+          "ret": "SyncSubprocess",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "BunHash",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/hashing#bun-hash",
+      "members": [
+        { "kind": "operation", "name": "wyhash", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "double", "optional": true }], "ret": "int64", "nullable": false },
+        { "kind": "operation", "name": "crc32", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "long", "optional": true }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "adler32", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "long", "optional": true }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "cityHash32", "args": [{ "name": "input", "ty": "bytes", "optional": false }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "cityHash64", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "double", "optional": true }], "ret": "int64", "nullable": false },
+        { "kind": "operation", "name": "xxHash32", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "long", "optional": true }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "xxHash64", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "double", "optional": true }], "ret": "int64", "nullable": false },
+        { "kind": "operation", "name": "xxHash3", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "double", "optional": true }], "ret": "int64", "nullable": false },
+        { "kind": "operation", "name": "murmur32v3", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "long", "optional": true }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "murmur64v2", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "double", "optional": true }], "ret": "int64", "nullable": false },
+        { "kind": "operation", "name": "rapidhash", "args": [{ "name": "input", "ty": "bytes", "optional": false }, { "name": "seed", "ty": "double", "optional": true }], "ret": "int64", "nullable": false }
+      ]
+    },
+    {
+      "name": "BunCsrf",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/csrf",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "generate",
+          "args": [
+            { "name": "secret", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "encoding", "ty": "string" },
+                { "name": "expiresIn", "ty": "double" }
+              ]
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "verify",
+          "args": [
+            { "name": "token", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": false,
+              "fields": [
+                { "name": "secret", "ty": "string", "optional": false },
+                { "name": "encoding", "ty": "string" },
+                { "name": "maxAge", "ty": "double" }
+              ]
+            }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "password",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/hashing#bun-password",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "hash",
+          "args": [
+            { "name": "password", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "algorithm", "ty": "string" },
+                { "name": "cost", "ty": "long" }
+              ]
+            }
+          ],
+          "ret": "Promise<string>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "hashSync",
+          "args": [
+            { "name": "password", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "algorithm", "ty": "string" },
+                { "name": "cost", "ty": "long" }
+              ]
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "verify",
+          "args": [
+            { "name": "password", "ty": "string", "optional": false },
+            { "name": "hash", "ty": "string", "optional": false },
+            { "name": "algorithm", "ty": "string", "optional": true }
+          ],
+          "ret": "Promise<boolean>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "verifySync",
+          "args": [
+            { "name": "password", "ty": "string", "optional": false },
+            { "name": "hash", "ty": "string", "optional": false },
+            { "name": "algorithm", "ty": "string", "optional": true }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "semver",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/semver",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "satisfies",
+          "args": [
+            { "name": "version", "ty": "string", "optional": false },
+            { "name": "range", "ty": "string", "optional": false }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "order",
+          "args": [
+            { "name": "a", "ty": "string", "optional": false },
+            { "name": "b", "ty": "string", "optional": false }
+          ],
+          "ret": "long",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "TOML",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/utils#bun-toml-parse",
+      "members": [
+        { "kind": "operation", "name": "parse", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "stringify", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "string", "nullable": false }
+      ]
+    },
+    {
+      "name": "JSON5",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/utils",
+      "members": [
+        { "kind": "operation", "name": "parse", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "stringify", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "string", "nullable": false }
+      ]
+    },
+    {
+      "name": "JSONC",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/utils",
+      "members": [
+        { "kind": "operation", "name": "parse", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "any", "nullable": false }
+      ]
+    },
+    {
+      "name": "YAML",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/utils",
+      "members": [
+        { "kind": "operation", "name": "parse", "args": [{ "name": "input", "ty": "string", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "stringify", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "string", "nullable": false }
+      ]
+    },
+    {
+      "name": "bunDns",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/dns",
+      "members": [
+        { "kind": "operation", "name": "lookup", "args": [{ "name": "hostname", "ty": "string", "optional": false }], "ret": "Promise<any>", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "prefetch",
+          "args": [
+            { "name": "hostname", "ty": "string", "optional": false },
+            { "name": "port", "ty": "long", "optional": true }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "getCacheStats", "args": [], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "getServers", "args": [], "ret": "string[]", "nullable": false }
+      ]
+    },
+    {
+      "name": "BunFile",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/file-io",
+      "members": [
+        { "kind": "attribute", "name": "size", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "type", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "name", "ret": "string", "nullable": true },
+        { "kind": "attribute", "name": "lastModified", "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "text", "args": [], "ret": "Promise<string>", "nullable": false },
+        { "kind": "operation", "name": "bytes", "args": [], "ret": "Promise<bytes>", "nullable": false },
+        { "kind": "operation", "name": "json", "args": [], "ret": "Promise<any>", "nullable": false },
+        { "kind": "operation", "name": "arrayBuffer", "args": [], "ret": "Promise<@ArrayBuffer.ArrayBuffer>", "nullable": false },
+        { "kind": "operation", "name": "stream", "args": [], "ret": "@Streams.ReadableStream", "nullable": false },
+        { "kind": "operation", "name": "exists", "args": [], "ret": "Promise<boolean>", "nullable": false },
+        { "kind": "operation", "name": "unlink", "args": [], "ret": "Promise<undefined>", "nullable": false },
+        { "kind": "operation", "name": "delete", "args": [], "ret": "Promise<undefined>", "nullable": false },
+        { "kind": "operation", "name": "stat", "args": [], "ret": "Promise<@NodeFs.Stats>", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "writer",
+          "args": [{ "name": "options", "ty": "object", "optional": true, "fields": [{ "name": "highWaterMark", "ty": "long" }] }],
+          "ret": "FileSink",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "slice",
+          "args": [
+            { "name": "begin", "ty": "double", "optional": true },
+            { "name": "end", "ty": "double", "optional": true },
+            { "name": "contentType", "ty": "string", "optional": true }
+          ],
+          "ret": "BunFile",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FileSink",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/file-io#incremental-writing-filesink",
+      "members": [
+        { "kind": "operation", "name": "write", "args": [{ "name": "chunk", "ty": "bytes", "optional": false }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "flush", "args": [], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "end", "args": [{ "name": "error", "ty": "any", "optional": true }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "close", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "ref", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "unref", "args": [], "ret": "undefined", "nullable": false }
+      ]
+    },
+    {
+      "name": "BunServer",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/http",
+      "members": [
+        { "kind": "attribute", "name": "port", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "hostname", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "url", "ret": "@Url.URL", "nullable": false },
+        { "kind": "attribute", "name": "pendingRequests", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "pendingWebSockets", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "development", "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "stop", "args": [{ "name": "closeActiveConnections", "ty": "boolean", "optional": true }], "ret": "Promise<undefined>", "nullable": false },
+        { "kind": "operation", "name": "reload", "args": [{ "name": "options", "ty": "any", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "ref", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "unref", "args": [], "ret": "undefined", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "upgrade",
+          "args": [
+            { "name": "request", "ty": "@Fetch.Request", "optional": false },
+            { "name": "options", "ty": "any", "optional": true }
+          ],
+          "ret": "boolean",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "publish",
+          "args": [
+            { "name": "topic", "ty": "string", "optional": false },
+            { "name": "data", "ty": "bytes", "optional": false },
+            { "name": "compress", "ty": "boolean", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "subscriberCount", "args": [{ "name": "topic", "ty": "string", "optional": false }], "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "requestIP", "args": [{ "name": "request", "ty": "@Fetch.Request", "optional": false }], "ret": "SocketAddress", "nullable": true },
+        {
+          "kind": "operation",
+          "name": "timeout",
+          "args": [
+            { "name": "request", "ty": "@Fetch.Request", "optional": false },
+            { "name": "seconds", "ty": "long", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ServerWebSocket",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/websockets",
+      "members": [
+        { "kind": "attribute", "name": "readyState", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "remoteAddress", "ret": "string", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "send",
+          "args": [
+            { "name": "data", "ty": "string", "optional": false },
+            { "name": "compress", "ty": "boolean", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "sendText",
+          "args": [
+            { "name": "data", "ty": "string", "optional": false },
+            { "name": "compress", "ty": "boolean", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "sendBinary",
+          "args": [
+            { "name": "data", "ty": "bytes", "optional": false },
+            { "name": "compress", "ty": "boolean", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "close",
+          "args": [
+            { "name": "code", "ty": "long", "optional": true },
+            { "name": "reason", "ty": "string", "optional": true }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "ping", "args": [], "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "pong", "args": [], "ret": "long", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "publish",
+          "args": [
+            { "name": "topic", "ty": "string", "optional": false },
+            { "name": "data", "ty": "string", "optional": false },
+            { "name": "compress", "ty": "boolean", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "subscribe", "args": [{ "name": "topic", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "unsubscribe", "args": [{ "name": "topic", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "isSubscribed", "args": [{ "name": "topic", "ty": "string", "optional": false }], "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "cork", "args": [{ "name": "cb", "ty": "any", "optional": false }], "ret": "any", "nullable": false }
+      ]
+    },
+    {
+      "name": "Subprocess",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/spawn",
+      "members": [
+        { "kind": "attribute", "name": "pid", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "killed", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "exitCode", "ret": "long", "nullable": true },
+        { "kind": "attribute", "name": "signalCode", "ret": "string", "nullable": true },
+        { "kind": "attribute", "name": "exited", "ret": "Promise<long>", "nullable": false },
+        { "kind": "attribute", "name": "stdout", "ret": "@Streams.ReadableStream", "nullable": true },
+        { "kind": "attribute", "name": "stderr", "ret": "@Streams.ReadableStream", "nullable": true },
+        { "kind": "attribute", "name": "stdin", "ret": "FileSink", "nullable": true },
+        { "kind": "operation", "name": "kill", "args": [{ "name": "exitCode", "ty": "long", "optional": true }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "ref", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "unref", "args": [], "ret": "undefined", "nullable": false }
+      ]
+    },
+    {
+      "name": "SyncSubprocess",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/spawn#blocking-api-bun-spawnsync",
+      "members": [
+        { "kind": "attribute", "name": "pid", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "exitCode", "ret": "long", "nullable": false },
+        { "kind": "attribute", "name": "success", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "stdout", "ret": "bytes", "nullable": false },
+        { "kind": "attribute", "name": "stderr", "ret": "bytes", "nullable": false }
+      ]
+    },
+    {
+      "name": "Glob",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/glob",
+      "members": [
+        { "kind": "constructor", "args": [{ "name": "pattern", "ty": "string", "optional": false }] },
+        { "kind": "operation", "name": "match", "args": [{ "name": "path", "ty": "string", "optional": false }], "ret": "boolean", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "scanSync",
+          "args": [
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "cwd", "ty": "string" },
+                { "name": "dot", "ty": "boolean" },
+                { "name": "absolute", "ty": "boolean" },
+                { "name": "onlyFiles", "ty": "boolean" },
+                { "name": "followSymlinks", "ty": "boolean" }
+              ]
+            }
+          ],
+          "ret": "any",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Transpiler",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/transpiler",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "loader", "ty": "string" },
+                { "name": "target", "ty": "string" },
+                { "name": "minifyWhitespace", "ty": "boolean" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "name": "transform",
+          "args": [
+            { "name": "code", "ty": "string", "optional": false },
+            { "name": "loader", "ty": "string", "optional": true }
+          ],
+          "ret": "Promise<string>",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "transformSync",
+          "args": [
+            { "name": "code", "ty": "string", "optional": false },
+            { "name": "loader", "ty": "string", "optional": true }
+          ],
+          "ret": "string",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "scan", "args": [{ "name": "code", "ty": "string", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "scanImports", "args": [{ "name": "code", "ty": "string", "optional": false }], "ret": "TranspilerImport[]", "nullable": false }
+      ]
+    },
+    {
+      "name": "CryptoHasher",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/hashing#bun-cryptohasher",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "algorithm", "ty": "string", "optional": false },
+            { "name": "key", "ty": "bytes", "optional": true }
+          ]
+        },
+        { "kind": "attribute", "name": "algorithm", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "byteLength", "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "update", "args": [{ "name": "input", "ty": "bytes", "optional": false }], "ret": "CryptoHasher", "nullable": false },
+        { "kind": "operation", "name": "digest", "args": [], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "copy", "args": [], "ret": "CryptoHasher", "nullable": false }
+      ]
+    },
+    {
+      "name": "ArrayBufferSink",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/utils#bun-arraybuffersink",
+      "members": [
+        { "kind": "constructor", "args": [] },
+        {
+          "kind": "operation",
+          "name": "start",
+          "args": [
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "highWaterMark", "ty": "long" },
+                { "name": "stream", "ty": "boolean" },
+                { "name": "asUint8Array", "ty": "boolean" }
+              ]
+            }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "write", "args": [{ "name": "chunk", "ty": "bytes", "optional": false }], "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "flush", "args": [], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "end", "args": [], "ret": "bytes", "nullable": false }
+      ]
+    },
+    {
+      "name": "Cookie",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/cookies",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "value", "ty": "string", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "domain", "ty": "string" },
+                { "name": "path", "ty": "string" },
+                { "name": "maxAge", "ty": "long" },
+                { "name": "httpOnly", "ty": "boolean" },
+                { "name": "secure", "ty": "boolean" },
+                { "name": "sameSite", "ty": "string" },
+                { "name": "partitioned", "ty": "boolean" }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "parse",
+          "args": [{ "name": "raw", "ty": "string", "optional": false }],
+          "ret": "Cookie",
+          "nullable": false
+        },
+        { "kind": "attribute", "name": "name", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "value", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "domain", "ret": "string", "nullable": true },
+        { "kind": "attribute", "name": "path", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "maxAge", "ret": "long", "nullable": true },
+        { "kind": "attribute", "name": "secure", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "httpOnly", "ret": "boolean", "nullable": false },
+        { "kind": "attribute", "name": "sameSite", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "partitioned", "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "isExpired", "args": [], "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "serialize", "args": [], "ret": "string", "nullable": false },
+        { "kind": "operation", "name": "toString", "args": [], "ret": "string", "nullable": false }
+      ]
+    },
+    {
+      "name": "CookieMap",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/cookies#cookiemap",
+      "members": [
+        { "kind": "constructor", "args": [{ "name": "init", "ty": "string", "optional": true }] },
+        { "kind": "attribute", "name": "size", "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "get", "args": [{ "name": "name", "ty": "string", "optional": false }], "ret": "string", "nullable": true },
+        { "kind": "operation", "name": "has", "args": [{ "name": "name", "ty": "string", "optional": false }], "ret": "boolean", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "set",
+          "args": [
+            { "name": "name", "ty": "string", "optional": false },
+            { "name": "value", "ty": "string", "optional": false }
+          ],
+          "ret": "undefined",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "delete", "args": [{ "name": "name", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "toSetCookieHeaders", "args": [], "ret": "string[]", "nullable": false }
+      ]
+    },
+    {
+      "name": "FileSystemRouter",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/file-system-router",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": false,
+              "fields": [
+                { "name": "style", "ty": "string", "optional": false },
+                { "name": "dir", "ty": "string", "optional": false },
+                { "name": "origin", "ty": "string" },
+                { "name": "assetPrefix", "ty": "string" }
+              ]
+            }
+          ]
+        },
+        { "kind": "attribute", "name": "origin", "ret": "string", "nullable": true },
+        { "kind": "attribute", "name": "assetPrefix", "ret": "string", "nullable": true },
+        { "kind": "operation", "name": "match", "args": [{ "name": "requestOrUrl", "ty": "string", "optional": false }], "ret": "any", "nullable": true },
+        { "kind": "operation", "name": "reload", "args": [], "ret": "undefined", "nullable": false }
+      ]
+    },
+    {
+      "name": "Archive",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/utils",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "entries", "ty": "any", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "compress", "ty": "string" },
+                { "name": "level", "ty": "long" }
+              ]
+            }
+          ]
+        },
+        { "kind": "operation", "name": "bytes", "args": [], "ret": "Promise<bytes>", "nullable": false },
+        { "kind": "operation", "name": "blob", "args": [], "ret": "Promise<@Blob.Blob>", "nullable": false },
+        { "kind": "operation", "name": "extract", "args": [{ "name": "dir", "ty": "string", "optional": false }], "ret": "Promise<double>", "nullable": false }
+      ]
+    }
+  ]
+}

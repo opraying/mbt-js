@@ -10,14 +10,14 @@ Reference for FFI mechanics only: [mizchi/js.mbt](https://github.com/mizchi/js.m
 
 | Path | Role |
 | --- | --- |
-| `JsRuntime/` | Hand-written MoonBit runtime: `Any`, `Nullable`/`Nullish`, `Promise`, `JsError`, async kit, `Subscription`, JSON, timers. **Only** hand-written `extern "js"` |
-| `JsTools/` | Allowlist + translator CLI (`moon run JsTools --target js -- …`). Emitter landed |
-| `Json/` `Fetch/` `Url/` `NodeFs/` `Dom/` `Canvas/` `WebGPU/` … | Generated PascalCase packages (phase 1 + phase 2 Node/browser non-DOM + 16 phase 2 browser DOM/Web APIs). Appear after `generate` |
+| `JsRuntime/` | Hand-written MoonBit runtime: `Any`, `Nullable`/`Nullish`, `Promise`, `JsError`, async kit, `Subscription`, JSON, timers, ESM `import_module` / `builtin_module` / `resolve_module` / host detection. **Only** hand-written `extern "js"` |
+| `JsTools/` | Allowlist + translator CLI (`moon run JsTools --target js -- …`). Emitter landed (ESM) |
+| `Json/` `Fetch/` `Url/` `NodeFs/` `NodeSqlite/` `Bun/` `BunSqlite/` `Dom/` `Canvas/` `WebGPU/` … | Generated PascalCase packages (phase 1 + phase 2 Node/Bun/browser non-DOM + 16 phase 2 browser DOM/Web APIs). Appear after `generate` |
 | `generated/<Pkg>/` | Translator output. Gitignored (as are the `<Pkg>/*.generated.mbt` symlinks and every `pkg.generated.mbti`, same as objc2/jni); shipped in consumer SDK tarballs via `.moonignore` |
 | `<Pkg>/typed.mbt` | Hand-written covers over generated code (`Event`, `NodeEvents`, `Streams`, `Weak`); no `extern "js"` |
 | `metadata/` | Vendored `lib.es*.d.ts` and Web IDL snapshots (gitignored once fetch exists) |
 | `scripts/` | `js-build.sh`, `check-tree.sh`, `check-feature-guards.sh`, `ci.sh`, `pack-sdk.sh`, `test-sdk-consumer.sh`, `new-app.sh` (counter), `api-snapshot.sh` (baseline: `mbt-platforms/api-baselines/js/0.1.0`) |
-| `examples/` | `hello/` (`JsRuntime` smoke), `counter/` (`--smoke`), `showcase/`, `habits/` (README snippets, compile-checked) |
+| `examples/` | `hello/` (`JsRuntime` smoke), `counter/` (`--smoke`), `showcase/`, `habits/` (README snippets, compile-checked), `node_bun/` (Node + Bun ESM demo) |
 | `BUILD.md` | Check, test, generate, packaging cookbook |
 | `JsTools/TRANSLATOR.md` | Translator contract, allowlist, skip triage |
 
@@ -48,7 +48,7 @@ Boards, handoffs, and the port plan live in the coordinator workspace (`mbt-plat
 | R14 | Ignore generate stamps (`_cache/emit-stamps/`) | `./scripts/js-build.sh generate … --force` | deleting `_cache/` as the first move |
 | R15 | README-only refresh | `moon run JsTools --target js -- --readmes` | a full generate |
 
-Platform extras: `moon run JsTools --target js -- --print-allowlist`, `moon run JsTools --target js -- --print-packages`, `./scripts/js-build.sh run examples/hello`.
+Platform extras: `moon run JsTools --target js -- --print-allowlist`, `moon run JsTools --target js -- --print-packages`, `./scripts/js-build.sh run --runtime all examples/node_bun`, `./scripts/js-build.sh test --runtime bun`, `./scripts/js-build.sh run --runtime bun path/to/file.mbt` (standalone `.mbt` ESM runner).
 
 ## Rules ("Do not", including loop bans)
 

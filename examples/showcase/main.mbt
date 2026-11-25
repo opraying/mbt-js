@@ -36,7 +36,28 @@ async fn tour() -> Unit raise @JsRuntime.JsError {
   println("fetch: \{body.length()} bytes")
 
   // streams: async iteration with next()
-  let stream = @Streams.ReadableStream::from(@JsRuntime.json_parse("[\"a\",\"b\",\"c\"]"))
+  let rs_ctor = @JsRuntime.global_this().get("ReadableStream")
+  let stream = if !@JsRuntime.is_undefined(rs_ctor) &&
+    !@JsRuntime.is_undefined(rs_ctor.get("from")) {
+    @Streams.ReadableStream::from(@JsRuntime.json_parse("[\"a\",\"b\",\"c\"]"))
+  } else {
+    let underlying = @JsRuntime.from_entries([
+      (
+        "start",
+        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+          try {
+            ctrl.enqueue(chunk=@JsRuntime.any("a"))
+            ctrl.enqueue(chunk=@JsRuntime.any("b"))
+            ctrl.enqueue(chunk=@JsRuntime.any("c"))
+            ctrl.close()
+          } catch {
+            _ => ()
+          }
+        }),
+      ),
+    ])
+    @Streams.ReadableStream::new(underlying_source=underlying)
+  }
   let chunks : Array[String] = []
   while stream.next() is Some(chunk) {
     chunks.push(chunk.cast())

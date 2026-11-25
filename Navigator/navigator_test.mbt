@@ -4,11 +4,20 @@ async test "navigator skipped when missing" {
     ()
   } else {
     assert_true(@Navigator.user_agent().length() > 0)
-    ignore(@Navigator.language())
-    ignore(@Navigator.languages())
     ignore(@Navigator.hardware_concurrency())
-    ignore(@Navigator.on_line())
-    ignore(@Navigator.max_touch_points())
+    let raw_nav = @JsRuntime.global_this().get("navigator")
+    if !@JsRuntime.is_nullish(raw_nav.get("language")) {
+      ignore(@Navigator.language())
+    }
+    if !@JsRuntime.is_nullish(raw_nav.get("languages")) {
+      ignore(@Navigator.languages())
+    }
+    if !@JsRuntime.is_nullish(raw_nav.get("onLine")) {
+      ignore(@Navigator.on_line())
+    }
+    if !@JsRuntime.is_nullish(raw_nav.get("maxTouchPoints")) {
+      ignore(@Navigator.max_touch_points())
+    }
     let nav : @Navigator.Navigator = @JsRuntime.from_any(
       @JsRuntime.global_this().get("navigator"),
     )

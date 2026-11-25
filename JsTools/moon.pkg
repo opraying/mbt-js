@@ -14,3 +14,11 @@ import {
 pkgtype(kind: "executable")
 
 supported_targets = "js"
+
+options(
+  link: {
+    "js": {
+      "format": "esm",
+    },
+  },
+)

@@ -10,4 +10,7 @@ test "gzip_sync round trip" {
   let br = @NodeZlib.brotli_compress_sync(raw)
   let br_out = @NodeZlib.brotli_decompress_sync(br)
   assert_eq(br_out, raw)
+  let zs = @NodeZlib.zstd_compress_sync(raw)
+  let zs_out = @NodeZlib.zstd_decompress_sync(zs)
+  assert_eq(zs_out, raw)
 }

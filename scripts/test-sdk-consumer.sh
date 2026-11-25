@@ -36,11 +36,14 @@ members = [
 ]
 EOF
 
+JS_VER="$(sed -nE 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "${ROOT}/moon.mod" | head -1)"
+JS_VER="${JS_VER:-0.1.3}"
+
 cat > "${DEMO}/moon.mod" <<EOF
 name = "demo/hello-app"
 version = "0.1.0"
 import {
-  "opraying/js@0.1.0",
+  "opraying/js@${JS_VER}",
 }
 preferred_target = "js"
 supported_targets = "js"
@@ -55,6 +58,13 @@ import {
 }
 pkgtype(kind: "executable")
 supported_targets = "js"
+options(
+  link: {
+    "js": {
+      "format": "esm",
+    },
+  },
+)
 EOF
 
 # Habit-shaped consumer: T::new, EventTarget::on -> Subscription, iter2,
@@ -87,9 +97,13 @@ EOF
 echo "==> tarball $(ls -lh "${TARBALL}" | awk '{print $5,$9}')"
 du -sh "${WORK}/${SDK}"
 
-echo "==> moon run consumer via workspace"
+echo "==> moon run consumer via workspace (Node ESM)"
 (
   cd "${DEMO}"
   moon check . --target js --deny-warn
   moon run . --target js
+  if command -v bun >/dev/null 2>&1; then
+    echo "==> moon run consumer via workspace (Bun ESM)"
+    MOON_NODE_OVERRIDE="$(command -v bun)" moon run . --target js
+  fi
 )

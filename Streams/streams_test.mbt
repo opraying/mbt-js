@@ -132,8 +132,29 @@ async test "cancel and writer write close" {
 }
 ///|
 async test "ReadableStream::next drains chunks then None" {
-  let src = @JsRuntime.json_parse("[1, 2, 3]")
-  let stream = @Streams.ReadableStream::from(src)
+  let rs = @JsRuntime.global_this().get("ReadableStream")
+  let stream = if !@JsRuntime.is_undefined(rs) &&
+    !@JsRuntime.is_undefined(rs.get("from")) {
+    let src = @JsRuntime.json_parse("[1, 2, 3]")
+    @Streams.ReadableStream::from(src)
+  } else {
+    let underlying = @JsRuntime.from_entries([
+      (
+        "start",
+        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+          try {
+            ctrl.enqueue(chunk=@JsRuntime.any(1))
+            ctrl.enqueue(chunk=@JsRuntime.any(2))
+            ctrl.enqueue(chunk=@JsRuntime.any(3))
+            ctrl.close()
+          } catch {
+            _ => ()
+          }
+        }),
+      ),
+    ])
+    @Streams.ReadableStream::new(underlying_source=underlying)
+  }
   let got : Array[Int] = []
   while stream.next() is Some(v) {
     got.push(v.cast())

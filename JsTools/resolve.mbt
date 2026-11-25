@@ -155,7 +155,7 @@ pub fn resolve_package(world : IrWorld, target_pkg : String) -> IrPackage {
       None => ()
     }
   }
-  let cfg = default_config(target_pkg)
+  let cfg = read_config(target_pkg)
   { name: target_pkg, ifaces, docs_url: cfg.docs_url }
 }
 

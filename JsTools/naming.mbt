@@ -104,6 +104,12 @@ fn fix_known_snake(s : String) -> String {
     "json"
   } else if s == "random_u_u_i_d" {
     "random_uuid"
+  } else if s == "random_uui_dv7" || s == "random_u_u_i_dv7" {
+    "random_uuid_v7"
+  } else if s == "random_uui_dv5" || s == "random_u_u_i_dv5" {
+    "random_uuid_v5"
+  } else if s == "strip_type_script_types" {
+    "strip_typescript_types"
   } else if s == "to_i_s_o_string" {
     "to_iso_string"
   } else if s == "to_u_t_c_string" {

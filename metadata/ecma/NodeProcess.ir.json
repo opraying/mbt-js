@@ -169,6 +169,20 @@
           ],
           "ret": "boolean",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "loadEnvFile",
+          "args": [{ "name": "path", "ty": "string", "optional": true }],
+          "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "getBuiltinModule",
+          "args": [{ "name": "id", "ty": "string", "optional": false }],
+          "ret": "any",
+          "nullable": true
         }
       ]
     }

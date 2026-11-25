@@ -1,0 +1,22 @@
+{
+  "package": "NodeV8",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "v8",
+      "kind": "namespace",
+      "docs": "https://nodejs.org/api/v8.html",
+      "members": [
+        { "kind": "operation", "name": "cachedDataVersionTag", "args": [], "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "getHeapStatistics", "args": [], "ret": "HeapInfo", "nullable": false },
+        { "kind": "operation", "name": "getHeapSpaceStatistics", "args": [], "ret": "any[]", "nullable": false },
+        { "kind": "operation", "name": "getHeapCodeStatistics", "args": [], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "serialize", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "deserialize", "args": [{ "name": "buffer", "ty": "bytes", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "setFlagsFromString", "args": [{ "name": "flags", "ty": "string", "optional": false }], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "takeCoverage", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "stopCoverage", "args": [], "ret": "undefined", "nullable": false }
+      ]
+    }
+  ]
+}

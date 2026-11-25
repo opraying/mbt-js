@@ -381,6 +381,8 @@ fn from_ffi_expr(expr : String, ty : String) -> String {
     if is_int32_ty(core) {
       let conv = if core == "UInt" || core == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
       "(match (@JsRuntime.identity_option(\{expr}) : @JsRuntime.Any?) { None => None; Some(v) => Some(\{conv}(v)) })"
+    } else if core == "Int64" {
+      "(match (@JsRuntime.identity_option(\{expr}) : @JsRuntime.Any?) { None => None; Some(v) => Some(@JsRuntime.num_to_i64_trunc(v)) })"
     } else if is_enum_mbt(core) is Some(_) {
       "(match (@JsRuntime.identity_option(\{expr}) : String?) { None => None; Some(s) => \{core}::from_string(s) })"
     } else if is_fixed_array_seq_ty(core) {
@@ -388,6 +390,8 @@ fn from_ffi_expr(expr : String, ty : String) -> String {
       if is_int32_ty(inn) {
         let conv = if inn == "UInt" || inn == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
         "(match (@JsRuntime.identity_option(\{expr}) : FixedArray[@JsRuntime.Any]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa).map(\{conv})) })"
+      } else if inn == "Int64" {
+        "(match (@JsRuntime.identity_option(\{expr}) : FixedArray[@JsRuntime.Any]?) { None => None; Some(fa) => Some(Array::from_fixed_array(fa).map(@JsRuntime.num_to_i64_trunc)) })"
       } else if is_enum_mbt(inn) is Some(_) {
         if inn.has_suffix("?") {
           let e_base = strip_qmark(inn)
@@ -404,6 +408,8 @@ fn from_ffi_expr(expr : String, ty : String) -> String {
   } else if is_int32_ty(ty) {
     let conv = if ty == "UInt" || ty == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
     "\{conv}(\{expr})"
+  } else if ty == "Int64" {
+    "@JsRuntime.num_to_i64_trunc(\{expr})"
   } else if is_enum_mbt(ty) is Some(_) {
     "(match \{ty}::from_string(\{expr}) { Some(v) => v; None => abort(\"unexpected \{ty}\") })"
   } else if is_fixed_array_seq_ty(ty) {
@@ -411,6 +417,8 @@ fn from_ffi_expr(expr : String, ty : String) -> String {
     if is_int32_ty(inn) {
       let conv = if inn == "UInt" || inn == "UInt32" { "@JsRuntime.to_u32" } else { "@JsRuntime.to_int32" }
       "Array::from_fixed_array(\{expr}).map(\{conv})"
+    } else if inn == "Int64" {
+      "Array::from_fixed_array(\{expr}).map(@JsRuntime.num_to_i64_trunc)"
     } else if is_enum_mbt(inn) is Some(_) {
       if inn.has_suffix("?") {
         let e_base = strip_qmark(inn)
@@ -430,13 +438,13 @@ fn from_ffi_expr(expr : String, ty : String) -> String {
 fn ffi_scalar_ret_ty(mbt : String) -> String {
   if mbt.has_suffix("?") {
     "@JsRuntime.Any"
-  } else if is_int32_ty(mbt) {
+  } else if is_int32_ty(mbt) || mbt == "Int64" {
     "@JsRuntime.Any"
   } else if is_enum_mbt(mbt) is Some(_) {
     "String"
   } else if is_fixed_array_seq_ty(mbt) {
     let inn = seq_inner(mbt)
-    if is_int32_ty(inn) {
+    if is_int32_ty(inn) || inn == "Int64" {
       "FixedArray[@JsRuntime.Any]"
     } else if is_enum_mbt(inn) is Some(_) {
       if inn.has_suffix("?") {
@@ -1037,7 +1045,9 @@ fn emit_namespace_fn(
     "(\{js_args_list(ps)})"
   }
   let js_ns_recv = if use_mod {
-    if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
+    if iface.pkg == "BunFfi" && iface.name == "FfiRead" {
+      "__m.read"
+    } else if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
       "__m.\{js_ns}"
     } else {
       "__m"
@@ -1136,7 +1146,12 @@ fn emit_namespace_fn(
     } else if is_cp_promisify {
       let js_call = js_omit_trailing_undef("__u.promisify(__m.\{mem.name})", ps)
       buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
-    } else if use_mod && has_optional_param(ps) {
+    } else if iface.pkg == "BunFfi" && mem.name == "toBuffer" {
+      let js_call = js_omit_trailing_undef("\{js_ns_recv}.\{mem.name}", ps)
+      buf.write_string(
+        "  #| \{js_params} => ((x) => (x == null ? x : x instanceof Uint8Array ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength).slice() : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength).slice() : new Uint8Array(x).slice()))(\{js_call})\n\n",
+      )
+    } else if (use_mod || iface.pkg == "Bun") && has_optional_param(ps) {
       let js_call = js_omit_trailing_undef("\{js_ns_recv}.\{mem.name}", ps)
       buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
     } else {
@@ -1177,7 +1192,7 @@ fn emit_namespace_fn(
     "\{sym}(\{call_args})"
   }
   let waited = match inner {
-    Some(_) => call + ".wait()"
+    Some(_) => "@JsRuntime.try_promise(fn() { \{call} }).wait()"
     None => call
   }
   buf.write_string(" {\n")
@@ -1204,7 +1219,9 @@ fn emit_namespace_getter(
   let ns_sym_iface = if iface.name == "navigator" { "ns_" + iface.name } else { iface.name }
   let sym = ffi_sym(iface.pkg, ns_sym_iface, "get_" + fname)
   let host = if use_mod {
-    let recv = if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
+    let recv = if iface.pkg == "BunFfi" && iface.name == "FfiRead" {
+      "__m.read"
+    } else if js_ns[0].to_int() >= 65 && js_ns[0].to_int() <= 90 {
       "__m.\{js_ns}"
     } else {
       "__m"
@@ -1231,7 +1248,7 @@ fn emit_namespace_getter(
   let raise_s = raise_jserror_s(inner is Some(_), false)
   let raw_call = if use_mod { "\{sym}(node_module())" } else { "\{sym}()" }
   let call = match inner {
-    Some(_) => raw_call + ".wait()"
+    Some(_) => "@JsRuntime.try_promise(fn() { \{raw_call} }).wait()"
     None => raw_call
   }
   buf.write_string(
@@ -1347,6 +1364,18 @@ fn js_host_name(iface : IrIface) -> String {
     "Worker"
   } else if iface.pkg == "NodeReadline" && iface.name == "ReadlineInterface" {
     "Interface"
+  } else if iface.pkg == "NodeDiagnosticsChannel" && iface.name == "DiagnosticsChannel" {
+    "Channel"
+  } else if iface.pkg == "BunFfi" && iface.name == "FfiRead" {
+    "read"
+  } else if iface.pkg == "Bun" && iface.name == "bunDns" {
+    "Bun.dns"
+  } else if iface.pkg == "Bun" && iface.name == "BunHash" {
+    "Bun.hash"
+  } else if iface.pkg == "Bun" && iface.name == "BunCsrf" {
+    "Bun.CSRF"
+  } else if iface.pkg == "Bun" && iface.name != "Bun" {
+    "Bun.\{iface.name}"
   } else if iface.name == "Permissions" {
     "navigator.permissions"
   } else if iface.name == "cookieStore" {
@@ -1436,7 +1465,7 @@ fn emit_constructor(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix
         js_omit_trailing_undef(head, ps)
       }
       emit_js_dict_return(buf, ps, invoke_call)
-    } else if (use_mod || iface.name == "Symbol") && has_optional_param(ps) {
+    } else if (use_mod || iface.pkg == "Bun" || iface.name == "Symbol") && has_optional_param(ps) {
       let js_call = js_omit_trailing_undef(js_ctor_head(js_name), ps)
       buf.write_string("  #| (\{js_params}) => \{js_call}\n\n")
     } else {
@@ -1506,9 +1535,19 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
       ps,
       js_coerce(js_omit_trailing_undef("\{js_target}.\{mem.name}", ps), ret),
     )
-  } else if js_mod != "" && has_optional_param(ps) {
+  } else if (js_mod != "" || iface.pkg == "Bun") && has_optional_param(ps) {
     let js_call = js_omit_trailing_undef("\{js_target}.\{mem.name}", ps)
     buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
+  } else if iface.pkg == "NodeModule" && mem.name == "findEntry" {
+    let js_call = "\{js_target}.\{mem.name}(\{js_call_args_list(ps)})"
+    buf.write_string(
+      "  #| \{js_params} => ((x) => (x == null || x.generatedLine === undefined ? undefined : x))(\{js_call})\n\n",
+    )
+  } else if iface.pkg == "NodeModule" && mem.name == "findOrigin" {
+    let js_call = "\{js_target}.\{mem.name}(\{js_call_args_list(ps)})"
+    buf.write_string(
+      "  #| \{js_params} => ((x) => (x == null || x.fileName === undefined ? undefined : x))(\{js_call})\n\n",
+    )
   } else {
     let js_call = if ps.is_empty() {
       "\{js_target}.\{mem.name}()"
@@ -1553,7 +1592,7 @@ fn emit_method(buf : StringBuilder, iface : IrIface, mem : IrMember, suffix : St
     "\{sym}(self, \{args})"
   }
   let waited = match inner {
-    Some(_) => call + ".wait()"
+    Some(_) => "@JsRuntime.try_promise(fn() { \{call} }).wait()"
     None => call
   }
   if sync_raise {
@@ -1641,7 +1680,7 @@ fn emit_getter(buf : StringBuilder, iface : IrIface, mem : IrMember, snake : Str
   let async_s = if inner is Some(_) { "async " } else { "" }
   let raise_s = raise_jserror_s(inner is Some(_), false)
   let call = match inner {
-    Some(_) => "\{sym}(self).wait()"
+    Some(_) => "@JsRuntime.try_promise(fn() { \{sym}(self) }).wait()"
     None => "\{sym}(self)"
   }
   buf.write_string(
@@ -1733,7 +1772,17 @@ fn namespace_count(res : IrPackage) -> Int {
 
 ///|
 fn namespace_fn_prefix(iface : IrIface, ns_count : Int) -> String {
-  if ns_count > 1 {
+  if iface.name == iface.pkg || iface.name == "bunFfi" {
+    ""
+  } else if iface.pkg == "Bun" && iface.name == "bunDns" {
+    "dns_"
+  } else if iface.pkg == "Bun" && iface.name == "BunHash" {
+    "hash_"
+  } else if iface.pkg == "Bun" && iface.name == "BunCsrf" {
+    "csrf_"
+  } else if iface.pkg == "BunFfi" && iface.name == "FfiRead" {
+    "read_"
+  } else if ns_count > 1 {
     to_snake_case(iface.name) + "_"
   } else {
     ""
@@ -1888,7 +1937,7 @@ pub fn emit_package_sources(res : IrPackage) -> String {
   let emitted = buf.to_string()
   if cfg.js_module != "" && emitted.contains("node_module()") {
     buf.write_string(
-      "///|\nextern \"js\" fn ffi_require_node_module() -> @JsRuntime.Any =\n  #| () => require(\"\{cfg.js_module}\")\n\n",
+      "///|\nextern \"js\" fn ffi_require_node_module() -> @JsRuntime.Any =\n  #| () => (typeof process === \"object\" && process !== null && typeof process.getBuiltinModule === \"function\" ? process.getBuiltinModule(\"\{cfg.js_module}\") : (typeof require === \"function\" ? require(\"\{cfg.js_module}\") : undefined))\n\n",
     )
     buf.write_string(
       "///|\nlet node_module_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }\n\n",
@@ -1899,7 +1948,7 @@ pub fn emit_package_sources(res : IrPackage) -> String {
   }
   if res.name == "NodeChildProcess" && emitted.contains("node_util_module()") {
     buf.write_string(
-      "///|\nextern \"js\" fn ffi_require_node_util() -> @JsRuntime.Any =\n  #| () => require(\"node:util\")\n\n",
+      "///|\nextern \"js\" fn ffi_require_node_util() -> @JsRuntime.Any =\n  #| () => (typeof process === \"object\" && process !== null && typeof process.getBuiltinModule === \"function\" ? process.getBuiltinModule(\"node:util\") : (typeof require === \"function\" ? require(\"node:util\") : undefined))\n\n",
     )
     buf.write_string(
       "///|\nlet node_util_cache : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }\n\n",

@@ -3,35 +3,35 @@
 
 ///|
 extern "js" fn ffi_file_exists(path : String) -> Bool =
-  #| (path) => require("node:fs").existsSync(path)
+  #| (path) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:fs") : require("node:fs")).existsSync(path)
 
 ///|
 extern "js" fn ffi_read_file(path : String) -> String =
-  #| (path) => require("node:fs").readFileSync(path, "utf8")
+  #| (path) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:fs") : require("node:fs")).readFileSync(path, "utf8")
 
 ///|
 extern "js" fn ffi_write_file(path : String, contents : String) -> Bool =
-  #| (path, contents) => { try { const p = require("node:path"); const f = require("node:fs"); if (f.existsSync(path)) { try { if (f.readFileSync(path, "utf8") === contents) return true; } catch(_) {} } f.mkdirSync(p.dirname(path), {recursive:true}); f.writeFileSync(path, contents, "utf8"); return true; } catch(e) { return false; } }
+  #| (path, contents) => { try { const get = (id) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule(id) : require(id)); const p = get("node:path"); const f = get("node:fs"); if (f.existsSync(path)) { try { if (f.readFileSync(path, "utf8") === contents) return true; } catch(_) {} } f.mkdirSync(p.dirname(path), {recursive:true}); f.writeFileSync(path, contents, "utf8"); return true; } catch(e) { return false; } }
 
 ///|
 extern "js" fn ffi_mkdir_p(path : String) -> Unit =
-  #| (path) => require("node:fs").mkdirSync(path, { recursive: true })
+  #| (path) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:fs") : require("node:fs")).mkdirSync(path, { recursive: true })
 
 ///|
 extern "js" fn ffi_symlink(link_path : String, target_rel : String) -> Bool =
-  #| (linkPath, targetRel) => { try { const f = require("node:fs"); const p = require("node:path"); const abs = p.resolve(p.dirname(linkPath), targetRel); try { if (f.readlinkSync(linkPath) === abs) return true; } catch(_) {} try { f.unlinkSync(linkPath); } catch(_) {} f.symlinkSync(abs, linkPath); return true; } catch(e) { return false; } }
+  #| (linkPath, targetRel) => { try { const get = (id) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule(id) : require(id)); const f = get("node:fs"); const p = get("node:path"); const abs = p.resolve(p.dirname(linkPath), targetRel); try { if (f.readlinkSync(linkPath) === abs) return true; } catch(_) {} try { f.unlinkSync(linkPath); } catch(_) {} f.symlinkSync(abs, linkPath); return true; } catch(e) { return false; } }
 
 ///|
 extern "js" fn ffi_unlink(path : String) -> Unit =
-  #| (path) => { try { require("node:fs").unlinkSync(path); } catch(e) {} }
+  #| (path) => { try { (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:fs") : require("node:fs")).unlinkSync(path); } catch(e) {} }
 
 ///|
 extern "js" fn ffi_file_fingerprint(path : String) -> String =
-  #| (path) => { const f = require("node:fs"); if (!f.existsSync(path)) return ""; const st = f.statSync(path); return st.size + ":" + st.mtimeMs; }
+  #| (path) => { const f = (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:fs") : require("node:fs")); if (!f.existsSync(path)) return ""; const st = f.statSync(path); return st.size + ":" + st.mtimeMs; }
 
 ///|
 extern "js" fn ffi_readdir(path : String) -> FixedArray[String] =
-  #| (path) => { try { return require("node:fs").readdirSync(path); } catch(e) { return []; } }
+  #| (path) => { try { return (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule("node:fs") : require("node:fs")).readdirSync(path); } catch(e) { return []; } }
 
 ///|
 extern "js" fn ffi_now_us() -> Double =

@@ -29,10 +29,7 @@ pub async fn IncomingMessage::read_body_bytes(
   let chunks : Array[Bytes] = []
   let raw = self.as_any()
   while @JsRuntime.async_iter_next(raw) is Some(chunk) {
-    let bs = @JsRuntime.bytes_from_uint8_array(chunk) catch {
-      _ => @JsRuntime.bytes_from_array_buffer(chunk)
-    }
-    chunks.push(bs)
+    chunks.push(@JsRuntime.bytes_from_chunk(chunk))
   }
   @JsRuntime.concat_bytes(chunks)
 }
@@ -46,6 +43,18 @@ pub fn IncomingMessage::header(self : IncomingMessage, name : String) -> String?
     None
   } else {
     Some(raw.to_string())
+  }
+}
+
+///|
+/// Read `IncomingMessage.statusCode` as `Int?` (`None` on server requests where Node sets `null`).
+/// Docs: https://nodejs.org/api/http.html#messagestatuscode
+pub fn IncomingMessage::status_code_opt(self : IncomingMessage) -> Int? {
+  let raw = self.as_any().get("statusCode")
+  if @JsRuntime.is_nullish(raw) {
+    None
+  } else {
+    Some(@JsRuntime.to_int32(raw))
   }
 }
 

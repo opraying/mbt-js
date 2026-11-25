@@ -63,6 +63,22 @@
           "args": [],
           "ret": "any",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "toWeb",
+          "args": [{ "name": "streamReadable", "ty": "Readable", "optional": false }],
+          "ret": "@Streams.ReadableStream",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "fromWeb",
+          "args": [{ "name": "readableStream", "ty": "@Streams.ReadableStream", "optional": false }],
+          "ret": "Readable",
+          "nullable": false
         }
       ]
     },
@@ -120,6 +136,22 @@
           "name": "uncork",
           "args": [],
           "ret": "undefined",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "toWeb",
+          "args": [{ "name": "streamWritable", "ty": "Writable", "optional": false }],
+          "ret": "@Streams.WritableStream",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "static": true,
+          "name": "fromWeb",
+          "args": [{ "name": "writableStream", "ty": "@Streams.WritableStream", "optional": false }],
+          "ret": "Writable",
           "nullable": false
         }
       ]

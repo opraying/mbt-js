@@ -11,7 +11,8 @@ MoonBit compiles **to JavaScript**. The generator emits MoonBit that calls the h
 | Closed API surface | `JsTools/allowlist.mbt` (this is the allowlist; not `lib.dom.d.ts`) |
 | ECMA-262 builtins | TypeScript `lib.es*.d.ts` under `metadata/ecma/` (never `lib.dom.d.ts`) |
 | Minimum Common Web API | [ECMA-429 / WinterTC](https://min-common-api.proposal.wintertc.org/) interface table, implemented from WHATWG/W3C Web IDL (`metadata/idl/`, `@webref/idl`) |
-| Node.js (phase 2) | `@types/node` snapshot under `metadata/node/` |
+| Node.js (phase 2) | Seed IR snapshots under `metadata/ecma/Node*.ir.json` (`node_apis()`) |
+| Bun (phase 2) | Seed IR snapshots under `metadata/ecma/Bun*.ir.json` (`bun_apis()`: `globalThis.Bun` + `bun:*`) |
 | Browser non-DOM (phase 2) | Seed IR (`metadata/ecma/*.ir.json`) filtered by `browser_non_dom()` |
 | Browser DOM & Web APIs (phase 2) | 50 `w3c/webref` `idlparsed` JSON specs under `metadata/idl/` filtered by `browser_dom_apis()` (`Geometry` -> ... -> `BrowserSystem`) |
 | Config | `<Pkg>/translation-config.toml` (`[allowlist]`, `[skiplist]` `members`/`interfaces`, `[rename]`, `[overload]`) |
@@ -32,7 +33,7 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 
 | Bucket | Status | Details |
 | --- | --- | --- |
-| **Allowlist data** | Can | `ecma_builtins`, `wintercg_interfaces`, `wintercg_globals`, `browser_non_dom`, `browser_dom_apis`, `node_apis`, `forbidden` |
+| **Allowlist data** | Can | `ecma_builtins`, `wintercg_interfaces`, `wintercg_globals`, `browser_non_dom`, `browser_dom_apis`, `node_apis`, `bun_apis`, `forbidden` |
 | **CLI** | Can | `generate`, `--with-deps`, `--force`, `--readmes`, `--print-allowlist`, `--print-packages` |
 | **ECMA-262 builtins** | Can (seed IR) | `metadata/ecma/*.ir.json`; full `lib.es*.d.ts` parse still **Not yet** |
 | **WinterTC / ECMA-429** | Can (phase 1 subset) | Parse vendored `metadata/idl/*.json`; emit when metadata + IR map (e.g. `Json`, `Url`); unmapped members skipped with comments |
@@ -45,8 +46,8 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 | **Browser DOM / CSSOM / Canvas / WebGL / WebGPU / WebAudio / Media / System** | Can (phase 2) | 16 topologically layered packages (`Geometry` -> ... -> `BrowserSystem`) from `w3c/webref` `idlparsed` JSONs, deduplicated against Phase-1 & ECMA-seeded packages |
 | **npm packages** | Cannot | Not `opraying/js`. A later overlay (analogous to `JniUi`) may exist as a different module |
 | **`lib.dom.d.ts` input** | Cannot | Strictly banned; browser DOM uses `w3c/webref` `idlparsed` JSONs under `metadata/idl/` |
-| **Node / IndexedDB / Storage / Worker / WebSocket** | Can (phase 2) | Seed IR + skip-on-host tests. Node FFI uses `require("node:…")` (`#module` cannot wrap arrow-function bodies) |
-| **Phase 3 hosts** | Can | WinterTC Tag/Exception/streaming; thickened Node/browser slices; BroadcastChannel/CacheStorage/EventSource/PerformanceObserver/OPFS/Web Locks; Node crypto/zlib/dns/tls/workers/readline/timers/util/ALS/fs.promises; Intl/Temporal/Error subclasses |
+| **Node / Bun / IndexedDB / Storage / Worker / WebSocket** | Can (phase 2) | Seed IR + skip-on-host tests. Built-in `node:*` / `bun:*` FFI loads via `process.getBuiltinModule("...")` (fallback `require(...)`) so pure ESM works without `createRequire` |
+| **Phase 3 & 4 hosts** | Can | WinterTC Tag/Exception/streaming; thickened Node/browser slices; Node `sqlite`/`url`/`module`/`perf_hooks`/`diagnostics_channel`/`v8`; Bun (`globalThis.Bun` + `bun:sqlite`/`bun:ffi`/`bun:jsc`); Intl/Temporal/Error subclasses |
 | **`wasm-gc` target** | Not yet | `js_core` in mizchi dual-targets wasm-gc. `opraying/js` is `supported_targets = "js"` until someone measures it |
 
 ## Type & ABI rules
@@ -58,6 +59,7 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 | `number` (i32-shaped) | `Int` | Overloads that are truly IEEE floats use `Double` |
 | `number` (float) | `Double` | |
 | `bigint` | `BigInt` | |
+| `int64` | `Int64` | Normalized at FFI boundary via `i64_to_js` / `num_to_i64_trunc` |
 | `undefined` missing value | `T?` | After `identity_option` (especially `@JsRuntime.Any?` host returns) |
 | `null` | `Nullable[T]` on fields; `identity_option` at the boundary | Never store JS `null` in `T?` |
 | `null \| undefined` | `Nullish[T]` | |
@@ -83,13 +85,13 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 - **Inheritance / casts (S10).** `as_<ancestor>()` for every bound IDL ancestor; across packages too, unless the ancestor's package already (transitively) imports this one (e.g. `MessagePort` → `EventTarget` is skipped: `Event` imports `Message`). `pub(open) trait Is<Type>` for local bases. `T::cast(@JsRuntime.Any) -> T?` tests `instanceof` against the host constructor (`None` on hosts without it; not emitted for lower-case names, `Symbol`, `BigInt`).
 - **Iteration (S6).** `iterable<V>`/`setlike<V>` → `iter() -> Iter[V]`, `iterable<K, V>`/`maplike<K, V>` → `iter2() -> Iter2[K, V]` (lazy over the JS iterator via `JsRuntime.iter_of`/`iter2_of`); ECMA `Map`/`Set` too. Async iterables are hand-written (`ReadableStream::next`).
 - **Docs (S4).** Every generated `pub` item: `///|`, a summary naming the JS member, an optional `Since:` line, `/// Docs: <url>` last. URLs: MDN `Web/API/<Iface>/<member>` (`<member>_static` for statics and `console`), MDN JavaScript reference for ECMAScript built-ins, MDN WebAssembly JavaScript interface, `nodejs.org/api/<module>.html` for `Node*`.
-- **Feature detection (S7, D9).** Packages outside the WinterTC baseline (allowlist phase 2: browser-only hosts and `Node*`) get `is_available() -> Bool` (a probe evaluated once at load: `typeof X`, `navigator.X`, or `process.versions.node` + `require` for `Node*`) and `require_available()` as the first statement of every constructor, static, constant and free function (which therefore raise `JsError` `NotSupportedError`, `is_unavailable()`), plus `/// Since: outside the WinterTC baseline; check is_available().`. `T::cast` is not guarded. `scripts/check-feature-guards.sh` (in `ci.sh`) lints it.
+- **Feature detection (S7, D9).** Packages outside the WinterTC baseline (allowlist phase 2: browser-only hosts, `Node*`, and `Bun*`) get `is_available() -> Bool` (a probe evaluated once at load: `typeof X`, `navigator.X`, `process.versions.node` + `getBuiltinModule`/`require` for `Node*`, `typeof Bun === "object"` + `getBuiltinModule` for `Bun*`) and `require_available()` as the first statement of every constructor, static, constant and free function (which therefore raise `JsError` `NotSupportedError`, `is_unavailable()`), plus `/// Since: outside the WinterTC baseline; check is_available().`. `T::cast` is not guarded. `scripts/check-feature-guards.sh` (in `ci.sh`) lints it.
 - **Callbacks (S5).** IDL callback parameters stay `@JsRuntime.Any` (one public shape per member). Typed closures come from the hand-written habit helpers `EventTarget::on(type, (Event) -> Unit) -> Subscription` and `EventEmitter::on_event(name, (Array[Any]) -> Unit) -> Subscription`.
 
 ## Caching & determinism
 
 - Output lives in `generated/<Pkg>/` (gitignored) with a symlink `<Pkg>/<stem>.generated.mbt`.
-- Emit stamps under `_cache/emit-stamps/`, schema id in the stamp file (`EMIT_SCHEMA`, bump on emitter changes), inputs = metadata + `allowlist.mbt` + `<Pkg>/translation-config.toml`; `--force` ignores them.
+- Emit stamps under `_cache/emit-stamps/`, schema id in the stamp file (`EMIT_SCHEMA`, bump on emitter changes), inputs = metadata + `allowlist.mbt` + `<Pkg>/translation-config.toml` + `<Pkg>/typed.mbt`; `--force` ignores them.
 - Sorted declarations, stable package order from `phase1_packages()`.
 - `<Pkg>/README.md` is always generated (`--readmes`). Never hand-edit.
 

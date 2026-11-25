@@ -144,7 +144,17 @@ fn cast_ctor_expr(iface : IrIface) -> String {
   }
   let js_mod = read_config(iface.pkg).js_module
   if js_mod != "" {
-    "require(\"\{js_mod}\").\{js_host_name(iface)}"
+    match iface.name {
+      "IntervalHistogram" | "TracingChannel" => ""
+      _ => "__m.\{js_host_name(iface)}"
+    }
+  } else if iface.pkg == "Bun" {
+    match iface.name {
+      "Glob" | "Transpiler" | "CryptoHasher" | "ArrayBufferSink" | "Cookie"
+      | "CookieMap" | "FileSystemRouter" | "Archive" =>
+        "globalThis.\{js_host_name(iface)}"
+      _ => ""
+    }
   } else {
     match iface.pkg {
       "Intl" | "Temporal" | "WebAssembly" => js_host_name(iface)
@@ -472,6 +482,117 @@ fn typed_bags_for_pkg(pkg : String) -> Array[TypedBagDef] {
         ],
       },
     ]
+    "NodeSqlite" => [
+      {
+        name: "StatementResultingChanges",
+        pkg,
+        docs_url: "https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters",
+        fields: [
+          bag_field("changes", "changes", "Double", false),
+          bag_field("lastInsertRowid", "last_insert_rowid", "Double", false),
+          bag_field("changes", "changes_i64", "Int64", false),
+          bag_field("lastInsertRowid", "last_insert_rowid_i64", "Int64", false),
+        ],
+      },
+      {
+        name: "StatementColumnMetadata",
+        pkg,
+        docs_url: "https://nodejs.org/api/sqlite.html#statementcolumns",
+        fields: [
+          bag_field("column", "column", "String", true),
+          bag_field("database", "database", "String", true),
+          bag_field("name", "name", "String", false),
+          bag_field("origin", "origin", "String", true),
+          bag_field("table", "table", "String", true),
+        ],
+      },
+    ]
+    "NodeModule" => [
+      {
+        name: "SourceMapEntry",
+        pkg,
+        docs_url: "https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset",
+        fields: [
+          bag_field("generatedLine", "generated_line", "Int", false),
+          bag_field("generatedColumn", "generated_column", "Int", false),
+          bag_field("originalSource", "original_source", "String", true),
+          bag_field("originalLine", "original_line", "Int", true),
+          bag_field("originalColumn", "original_column", "Int", true),
+          bag_field("name", "name", "String", true),
+        ],
+      },
+      {
+        name: "SourceMapOrigin",
+        pkg,
+        docs_url: "https://nodejs.org/api/module.html#sourcemapfindoriginlinenumber-columnnumber",
+        fields: [
+          bag_field("name", "name", "String", true),
+          bag_field("fileName", "file_name", "String", false),
+          bag_field("lineNumber", "line_number", "Int", false),
+          bag_field("columnNumber", "column_number", "Int", false),
+        ],
+      },
+    ]
+    "NodePerfHooks" => [
+      {
+        name: "EventLoopUtilization",
+        pkg,
+        docs_url: "https://nodejs.org/api/perf_hooks.html#perf_hookseventlooputilizationutilization1-utilization2",
+        fields: [
+          bag_field("idle", "idle", "Double", false),
+          bag_field("active", "active", "Double", false),
+          bag_field("utilization", "utilization", "Double", false),
+        ],
+      },
+    ]
+    "NodeV8" => [
+      {
+        name: "HeapInfo",
+        pkg,
+        docs_url: "https://nodejs.org/api/v8.html#v8getheapstatistics",
+        fields: [
+          bag_field("total_heap_size", "total_heap_size", "Double", false),
+          bag_field("used_heap_size", "used_heap_size", "Double", false),
+          bag_field("heap_size_limit", "heap_size_limit", "Double", false),
+          bag_field("malloced_memory", "malloced_memory", "Double", false),
+          bag_field("external_memory", "external_memory", "Double", false),
+        ],
+      },
+    ]
+    "BunSqlite" => [
+      {
+        name: "SqliteChanges",
+        pkg,
+        docs_url: "https://bun.sh/docs/api/sqlite",
+        fields: [
+          bag_field("changes", "changes", "Double", false),
+          bag_field("lastInsertRowid", "last_insert_rowid", "Double", false),
+          bag_field("changes", "changes_i64", "Int64", false),
+          bag_field("lastInsertRowid", "last_insert_rowid_i64", "Int64", false),
+        ],
+      },
+    ]
+    "Bun" => [
+      {
+        name: "SocketAddress",
+        pkg,
+        docs_url: "https://bun.sh/docs/api/http",
+        fields: [
+          bag_field("address", "address", "String", false),
+          bag_field("port", "port", "Int", false),
+          bag_field("family", "family", "String", false),
+        ],
+      },
+      {
+        name: "TranspilerImport",
+        pkg,
+        docs_url: "https://bun.sh/docs/api/transpiler",
+        fields: [
+          bag_field("path", "path", "String", false),
+          bag_field("kind", "kind", "String", false),
+        ],
+      },
+    ]
     _ => []
   }
 }
@@ -498,6 +619,14 @@ fn emit_typed_bags(buf : StringBuilder, res : IrPackage) -> Unit {
           buf.write_string(
             "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Bool? {\n  let v = \{sym}(self)\n  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_bool(v)) }\n}\n\n",
           )
+        } else if f.mbt_ty == "Int" {
+          buf.write_string(
+            "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Int? {\n  let v = \{sym}(self)\n  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.to_int32(v)) }\n}\n\n",
+          )
+        } else if f.mbt_ty == "Int64" {
+          buf.write_string(
+            "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Int64? {\n  let v = \{sym}(self)\n  if @JsRuntime.is_nullish(v) { None } else { Some(@JsRuntime.num_to_i64_trunc(v)) }\n}\n\n",
+          )
         } else {
           buf.write_string(
             "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> \{f.mbt_ty}? {\n  @JsRuntime.identity_option(\{sym}(self))\n}\n\n",
@@ -509,6 +638,27 @@ fn emit_typed_bags(buf : StringBuilder, res : IrPackage) -> Unit {
         )
         buf.write_string(
           "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Bool {\n  \{sym}(self)\n}\n\n",
+        )
+      } else if f.mbt_ty == "Int" {
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> @JsRuntime.Any =\n  #| (x) => (x ? x.\{f.js_name} : 0) | 0\n\n",
+        )
+        buf.write_string(
+          "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Int {\n  @JsRuntime.to_int32(\{sym}(self))\n}\n\n",
+        )
+      } else if f.mbt_ty == "Int64" {
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> @JsRuntime.Any =\n  #| (x) => (x == null ? 0 : x.\{f.js_name})\n\n",
+        )
+        buf.write_string(
+          "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Int64 {\n  @JsRuntime.num_to_i64_trunc(\{sym}(self))\n}\n\n",
+        )
+      } else if f.mbt_ty == "Double" {
+        buf.write_string(
+          "///|\nextern \"js\" fn \{sym}(bag : \{tn}) -> Double =\n  #| (x) => (x == null ? 0 : typeof x.\{f.js_name} === \"bigint\" ? Number(x.\{f.js_name}) : x.\{f.js_name})\n\n",
+        )
+        buf.write_string(
+          "\{doc_block("Reads `\{tn}.\{f.js_name}`.", url)}pub fn \{tn}::\{f.mbt_name}(self : \{tn}) -> Double {\n  \{sym}(self)\n}\n\n",
         )
       } else if f.mbt_ty.has_prefix("FixedArray[") && f.mbt_ty.has_suffix("]") {
         let inn = f.mbt_ty[11:f.mbt_ty.length() - 1].to_owned()

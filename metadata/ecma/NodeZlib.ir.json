@@ -84,6 +84,20 @@
           ],
           "ret": "bytes",
           "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "zstdCompressSync",
+          "args": [{ "name": "data", "ty": "bytes", "optional": false }],
+          "ret": "bytes",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "zstdDecompressSync",
+          "args": [{ "name": "data", "ty": "bytes", "optional": false }],
+          "ret": "bytes",
+          "nullable": false
         }
       ]
     }

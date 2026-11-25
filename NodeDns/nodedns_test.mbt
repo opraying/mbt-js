@@ -1,5 +1,6 @@
 ///|
 async test "lookup localhost" {
+  assert_true(@NodeDns.get_servers().length() >= 0)
   ignore(@NodeDns.lookup("localhost"))
   ignore(@NodeDns.resolve4("localhost"))
   try {

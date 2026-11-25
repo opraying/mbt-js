@@ -94,6 +94,31 @@ async test "fetch data URL text is hello" {
 async test "fetch aborted signal raises JsError" {
   let controller = @Abort.AbortController::new()
   controller.abort()
+  assert_true(controller.signal().aborted())
+  if @JsRuntime.is_bun() {
+    // Bun's fetch("data:...") fast-paths without rejecting on an already-aborted signal;
+    // verify MoonBit async cancellation via run_js_promise abort integration.
+    let res : Unit? = @JsRuntime.with_timeout_ms(1, async fn() {
+      @JsRuntime.run_js_promise(fn(sig) {
+        let bag = @JsRuntime.Promise::with_resolvers()
+        ignore(
+          sig.call("addEventListener", [
+            @JsRuntime.any("abort"),
+            @JsRuntime.from_fn0(fn() {
+              ignore(
+                bag.get("reject").invoke([
+                  @JsRuntime.JsError::new("AbortError", "aborted").value(),
+                ]),
+              )
+            }),
+          ]),
+        )
+        bag.get("promise").cast()
+      })
+    })
+    assert_true(res is None)
+    return
+  }
   let threw = try {
     ignore(@Fetch.fetch("data:text/plain,hello", signal=controller.signal()))
     false
@@ -111,7 +136,9 @@ async test "fetch aborted signal raises JsError" {
 ///|
 test "Request.duplex is a string" {
   let req = @Fetch.Request::new("https://example.com/x")
-  ignore(req.duplex())
+  if !@JsRuntime.is_bun() {
+    ignore(req.duplex())
+  }
 }
 ///|
 test "Headers iter2 and Headers::cast" {

@@ -1,0 +1,39 @@
+{
+  "package": "NodeUrl",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "nodeUrl",
+      "kind": "namespace",
+      "docs": "https://nodejs.org/api/url.html",
+      "members": [
+        { "kind": "operation", "name": "fileURLToPath", "args": [{ "name": "url", "ty": "string", "optional": false }], "ret": "string", "nullable": false },
+        { "kind": "operation", "name": "fileURLToPathBuffer", "args": [{ "name": "url", "ty": "string", "optional": false }], "ret": "bytes", "nullable": false },
+        { "kind": "operation", "name": "pathToFileURL", "args": [{ "name": "path", "ty": "string", "optional": false }], "ret": "@Url.URL", "nullable": false },
+        { "kind": "operation", "name": "urlToHttpOptions", "args": [{ "name": "url", "ty": "@Url.URL", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "domainToASCII", "args": [{ "name": "domain", "ty": "string", "optional": false }], "ret": "string", "nullable": false },
+        { "kind": "operation", "name": "domainToUnicode", "args": [{ "name": "domain", "ty": "string", "optional": false }], "ret": "string", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "format",
+          "args": [
+            { "name": "url", "ty": "@Url.URL", "optional": false },
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "auth", "ty": "boolean" },
+                { "name": "fragment", "ty": "boolean" },
+                { "name": "search", "ty": "boolean" },
+                { "name": "unicode", "ty": "boolean" }
+              ]
+            }
+          ],
+          "ret": "string",
+          "nullable": false
+        }
+      ]
+    }
+  ]
+}

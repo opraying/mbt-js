@@ -42,6 +42,7 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     "string" => "String"
     "boolean" => "Bool"
     "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" => "Int"
+    "int64" => "Int64"
     "long long" | "unsigned long long" => "Double"
     "float" | "double" => "Double"
     "undefined" | "void" => "Unit"
@@ -132,6 +133,43 @@ fn member_from_ecma(json : Json, iface_name : String) -> Result[IrMember, String
                             dict_group: group,
                           },
                         )
+                      }
+                    } else if ap.get("fields") is Some(fj) {
+                      match json_array(fj) {
+                        Ok(farr) => {
+                          group += 1
+                          for fitem in farr {
+                            match json_object(fitem) {
+                              Ok(fp) => {
+                                let fname = opt_string(fp, "name")
+                                let mbt_override = opt_string(fp, "mbt_name")
+                                let fty_s = opt_string(fp, "ty")
+                                let fnull = opt_bool(fp, "nullable")
+                                let fopt = match fp.get("optional") {
+                                  Some(False) => false
+                                  _ => true
+                                }
+                                if fname != "" && fty_s != "" {
+                                  let p_name = if mbt_override != "" {
+                                    escape_mbt_ident(mbt_override)
+                                  } else {
+                                    escape_mbt_ident(fname)
+                                  }
+                                  params.push({
+                                    name: p_name,
+                                    ty: ir_type_from_ecma(fty_s, fnull),
+                                    optional: fopt,
+                                    variadic: false,
+                                    js_prop: fname,
+                                    dict_group: group,
+                                  })
+                                }
+                              }
+                              Err(_) => ()
+                            }
+                          }
+                        }
+                        Err(_) => ()
                       }
                     } else {
                       let pname = escape_mbt_ident(opt_string(ap, "name"))

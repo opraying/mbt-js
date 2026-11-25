@@ -1,0 +1,65 @@
+{
+  "package": "NodePerfHooks",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "perf_hooks",
+      "kind": "namespace",
+      "docs": "https://nodejs.org/api/perf_hooks.html",
+      "members": [
+        { "kind": "attribute", "name": "performance", "ret": "@Performance.Performance", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "eventLoopUtilization",
+          "args": [
+            { "name": "utilization1", "ty": "EventLoopUtilization", "optional": true },
+            { "name": "utilization2", "ty": "EventLoopUtilization", "optional": true }
+          ],
+          "ret": "EventLoopUtilization",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "monitorEventLoopDelay",
+          "args": [{ "name": "options", "ty": "object", "optional": true, "fields": [{ "name": "resolution", "ty": "long" }] }],
+          "ret": "IntervalHistogram",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "createHistogram",
+          "args": [
+            {
+              "name": "options",
+              "ty": "object",
+              "optional": true,
+              "fields": [
+                { "name": "lowest", "ty": "double" },
+                { "name": "highest", "ty": "double" },
+                { "name": "figures", "ty": "long" }
+              ]
+            }
+          ],
+          "ret": "IntervalHistogram",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "IntervalHistogram",
+      "kind": "interface",
+      "docs": "https://nodejs.org/api/perf_hooks.html#class-intervalhistogram-extends-histogram",
+      "members": [
+        { "kind": "attribute", "name": "min", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "max", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "mean", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "stddev", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "count", "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "enable", "args": [], "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "disable", "args": [], "ret": "boolean", "nullable": false },
+        { "kind": "operation", "name": "reset", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "percentile", "args": [{ "name": "percentile", "ty": "double", "optional": false }], "ret": "double", "nullable": false }
+      ]
+    }
+  ]
+}

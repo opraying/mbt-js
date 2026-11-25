@@ -34,6 +34,14 @@ import {
 pkgtype(kind: "executable")
 
 supported_targets = "js"
+
+options(
+  link: {
+    "js": {
+      "format": "esm",
+    },
+  },
+)
 EOF
 
 # The JS counter (API_CONSISTENCY.md D12): an EventTarget receives "click"

@@ -2,12 +2,12 @@
 
 MoonBit bindings for the **JavaScript host** — ECMAScript built-ins and the [Minimum Common Web API](https://min-common-api.proposal.wintertc.org/) (ECMA-429 / WinterTC). MoonBit compiles to JS and these packages call the APIs already on `globalThis` (V8 in a browser, Node, Deno, Bun). This is not a native embedding of an engine.
 
-Phase 1 is the closed WinterTC + ECMA-262 baseline. Phase 2 adds host-specific APIs: Node.js (`Node*`), browser non-DOM (`IndexedDB`, `Storage`, `WebSocket`, Workers, …), and 16 topologically layered browser DOM/Web API packages (`Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`). npm packages and `lib.dom.d.ts` remain out of scope.
+Phase 1 is the closed WinterTC + ECMA-262 baseline. Phase 2 adds host-specific APIs: Node.js (`Node*`, including `NodeSqlite`, `NodeUrl`, `NodeModule`, `NodePerfHooks`, `NodeDiagnosticsChannel`, `NodeV8`), Bun (`Bun`, `BunSqlite`, `BunFfi`, `BunJsc`), browser non-DOM (`IndexedDB`, `Storage`, `WebSocket`, Workers, …), and 16 topologically layered browser DOM/Web API packages (`Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`). npm packages and `lib.dom.d.ts` remain out of scope.
 
 ## Platform requirements
 
-- MoonBit (`moon`) with the JS backend
-- Node.js 18+ (or Deno / Bun / a browser) to **run** the compiled JS
+- MoonBit (`moon`) with the JS backend (ESM-first `options(link: { "js": { "format": "esm" } })`)
+- Node.js 22+ (or Bun 1.x / Deno / a browser) to **run** the compiled JS
 - Python 3 (tree / pack scripts)
 
 ## Quick Start
@@ -17,7 +17,7 @@ Add `opraying/js` in your `moon.mod` (or resolve a local checkout / unpacked SDK
 ```
 // moon.mod
 import {
-  "opraying/js@0.1.0",
+  "opraying/js@0.1.3",
 }
 ```
 
@@ -28,15 +28,26 @@ import {
 }
 pkgtype(kind: "executable")
 supported_targets = "js"
+options(
+  link: {
+    "js": {
+      "format": "esm",
+    },
+  },
+)
 ```
 
-Run the included examples or scaffold a new app (the JS `counter`):
+Run the included examples, run a standalone `.mbt` / `.mbtx` file directly, or scaffold a new ESM app:
 
 ```bash
 moon run examples/hello --target js
-moon run examples/counter --target js -- --smoke
+./scripts/js-build.sh run --runtime bun examples/node_bun
+./scripts/js-build.sh run --runtime all path/to/script.mbt
+./scripts/js-build.sh test --runtime all
 ./scripts/new-app.sh my-app
 ```
+
+Built-in host modules (`node:*`, `bun:*`) load synchronously via `process.getBuiltinModule(...)` (with `require(...)` fallback) so generated packages work in pure ESM without `createRequire`. For dynamic ESM imports (`import("./mod.js")` or `data:` URLs) and pure-ESM module resolution, use `@JsRuntime.import_module(specifier)` and `@JsRuntime.resolve_module(specifier, parent?)`.
 
 `async fn main` needs `"moonbitlang/async"` in the app's `moon.pkg` (a toolchain rule). Without it, start async work from `fn main` with `@JsRuntime.run_async(async fn() { ... })`.
 
@@ -79,7 +90,7 @@ let source = @JsRuntime.from_entries([("start", @JsRuntime.from_fn1(fn(_ctrl : @
 
 Errors: every host failure is `@JsRuntime.JsError` with `name()`/`domain()` (`TypeError`, `AbortError`, …), `message()`, `code()` (`DOMException.code` or 0), `value()` (the thrown JS value), and the classifiers `is_cancelled()` (`AbortError`, incl. a cancelled MoonBit task), `is_timeout()` (`TimeoutError`) and `is_unavailable()` (`NotSupportedError` from a feature guard, or a `ReferenceError` for a missing global).
 
-Feature detection: packages outside the WinterTC baseline (`IndexedDB`, `Storage`, `WebSocket`, `Worker`, `LockManager`, `Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`, …, every `Node*`) export `is_available() -> Bool`; on a host without the API their constructors, statics and free functions raise `NotSupportedError` (`is_unavailable()`). `@JsRuntime.has_animation_frame()` guards `request_animation_frame` / `on_animation_frame` / `next_animation_frame`.
+Feature detection: packages outside the WinterTC baseline (`IndexedDB`, `Storage`, `WebSocket`, `Worker`, `LockManager`, `Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`, …, every `Node*`, every `Bun*`) export `is_available() -> Bool`; on a host without the API their constructors, statics and free functions raise `NotSupportedError` (`is_unavailable()`). `@JsRuntime.has_animation_frame()` guards `request_animation_frame` / `on_animation_frame` / `next_animation_frame`. `@JsRuntime.{is_node, is_bun, is_deno, runtime_name, import_module, builtin_module, resolve_module}` inspect the host and resolve/load ESM and builtin modules cleanly.
 
 Async kit (`@JsRuntime`): `run_async`, `sleep_ms`, `yield_now`, `with_timeout_ms`, `with_timeout`, `all_async`, `any_async`, `on_timeout(ms, f) -> Subscription`. Apps do not import `moonbitlang/async` packages for these.
 
@@ -107,6 +118,7 @@ Naming: constructors are `T::new(...)` (later IDL overloads `T::from_<x>`); gett
 - [counter](examples/counter) — the cross-platform counter: an `EventTarget` clicked by a timer (`--smoke`: two clicks, `count=2`)
 - [showcase](examples/showcase) — fetch, streams, Web Crypto, timeouts, abort, feature detection
 - [habits](examples/habits) — the README "Habits" snippets, compile-checked
+- [node_bun](examples/node_bun) — ESM cross-host demo (`import_module`, `NodeUrl`, `NodeSqlite`, `NodeStream` Web bridges, `NodeV8`, `Bun.serve_fetch`, `BunSqlite`, `Bun.zstd`)
 
 ## Documentation
 

@@ -1,0 +1,25 @@
+{
+  "package": "BunJsc",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "bunJsc",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/jsc",
+      "members": [
+        { "kind": "operation", "name": "serialize", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "@ArrayBuffer.ArrayBuffer", "nullable": false },
+        { "kind": "operation", "name": "deserialize", "args": [{ "name": "buffer", "ty": "@ArrayBuffer.ArrayBuffer", "optional": false }], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "estimateShallowMemoryUsageOf", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "heapSize", "args": [], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "heapStats", "args": [], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "memoryUsage", "args": [], "ret": "any", "nullable": false },
+        { "kind": "operation", "name": "edenGC", "args": [], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "fullGC", "args": [], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "gcAndSweep", "args": [], "ret": "double", "nullable": false },
+        { "kind": "operation", "name": "drainMicrotasks", "args": [], "ret": "undefined", "nullable": false },
+        { "kind": "operation", "name": "callerSourceOrigin", "args": [], "ret": "string", "nullable": true },
+        { "kind": "operation", "name": "describe", "args": [{ "name": "value", "ty": "any", "optional": false }], "ret": "string", "nullable": false }
+      ]
+    }
+  ]
+}

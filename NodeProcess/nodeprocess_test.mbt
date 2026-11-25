@@ -63,9 +63,13 @@ test "NodeProcess typed helpers" {
   match prev {
     Some(c) => @NodeProcess.set_exit_code(c)
     None =>
-      @JsRuntime.global_this()["process"].set_prop_safe(
-        "exitCode",
-        @JsRuntime.undefined(),
-      )
+      if @JsRuntime.is_bun() {
+        @NodeProcess.set_exit_code(0)
+      } else {
+        @JsRuntime.global_this()["process"].set_prop_safe(
+          "exitCode",
+          @JsRuntime.undefined(),
+        )
+      }
   }
 }

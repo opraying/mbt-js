@@ -300,6 +300,55 @@ pub fn node_apis() -> Array[HostApi] {
     api("node", "Stats", "NodeFs", 2),
     api("node", "Dirent", "NodeFs", 2),
     api("node", "ReadlineInterface", "NodeReadline", 2),
+    api("node", "nodeSqlite", "NodeSqlite", 2),
+    api("node", "DatabaseSync", "NodeSqlite", 2),
+    api("node", "StatementSync", "NodeSqlite", 2),
+    api("node", "nodeUrl", "NodeUrl", 2),
+    api("node", "nodeModule", "NodeModule", 2),
+    api("node", "SourceMap", "NodeModule", 2),
+    api("node", "perf_hooks", "NodePerfHooks", 2),
+    api("node", "IntervalHistogram", "NodePerfHooks", 2),
+    api("node", "diagnostics_channel", "NodeDiagnosticsChannel", 2),
+    api("node", "DiagnosticsChannel", "NodeDiagnosticsChannel", 2),
+    api("node", "TracingChannel", "NodeDiagnosticsChannel", 2),
+    api("node", "v8", "NodeV8", 2),
+  ]
+}
+
+///|
+/// Phase 2: Bun host globals (`globalThis.Bun`) and `bun:*` built-in modules.
+pub fn bun_apis() -> Array[HostApi] {
+  [
+    api("bun", "Bun", "Bun", 2),
+    api("bun", "BunHash", "Bun", 2),
+    api("bun", "BunCsrf", "Bun", 2),
+    api("bun", "password", "Bun", 2),
+    api("bun", "semver", "Bun", 2),
+    api("bun", "TOML", "Bun", 2),
+    api("bun", "JSON5", "Bun", 2),
+    api("bun", "JSONC", "Bun", 2),
+    api("bun", "YAML", "Bun", 2),
+    api("bun", "bunDns", "Bun", 2),
+    api("bun", "BunFile", "Bun", 2),
+    api("bun", "FileSink", "Bun", 2),
+    api("bun", "BunServer", "Bun", 2),
+    api("bun", "ServerWebSocket", "Bun", 2),
+    api("bun", "Subprocess", "Bun", 2),
+    api("bun", "SyncSubprocess", "Bun", 2),
+    api("bun", "Glob", "Bun", 2),
+    api("bun", "Transpiler", "Bun", 2),
+    api("bun", "CryptoHasher", "Bun", 2),
+    api("bun", "ArrayBufferSink", "Bun", 2),
+    api("bun", "Cookie", "Bun", 2),
+    api("bun", "CookieMap", "Bun", 2),
+    api("bun", "FileSystemRouter", "Bun", 2),
+    api("bun", "Archive", "Bun", 2),
+    api("bun", "Database", "BunSqlite", 2),
+    api("bun", "Statement", "BunSqlite", 2),
+    api("bun", "bunFfi", "BunFfi", 2),
+    api("bun", "FfiRead", "BunFfi", 2),
+    api("bun", "CString", "BunFfi", 2),
+    api("bun", "bunJsc", "BunJsc", 2),
   ]
 }
 
@@ -767,6 +816,7 @@ pub fn phase2_packages() -> Array[String] {
   add(browser_non_dom())
   add(browser_dom_apis())
   add(node_apis())
+  add(bun_apis())
   out
 }
 
@@ -783,6 +833,9 @@ pub fn all_host_apis() -> Array[HostApi] {
     out.push(x)
   }
   for x in node_apis() {
+    out.push(x)
+  }
+  for x in bun_apis() {
     out.push(x)
   }
   out

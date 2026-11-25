@@ -1,0 +1,193 @@
+{
+  "package": "BunFfi",
+  "source": "phase4",
+  "interfaces": [
+    {
+      "name": "bunFfi",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/ffi",
+      "members": [
+        { "kind": "attribute", "name": "suffix", "ret": "string", "nullable": false },
+        { "kind": "attribute", "name": "FFIType", "ret": "any", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "dlopen",
+          "args": [
+            { "name": "path", "ty": "string", "optional": false },
+            { "name": "symbols", "ty": "any", "optional": false }
+          ],
+          "ret": "any",
+          "nullable": false
+        },
+        { "kind": "operation", "name": "linkSymbols", "args": [{ "name": "symbols", "ty": "any", "optional": false }], "ret": "any", "nullable": false },
+        {
+          "kind": "operation",
+          "name": "toArrayBuffer",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true },
+            { "name": "byteLength", "ty": "double", "optional": true }
+          ],
+          "ret": "@ArrayBuffer.ArrayBuffer",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "toBuffer",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true },
+            { "name": "byteLength", "ty": "double", "optional": true }
+          ],
+          "ret": "bytes",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "FfiRead",
+      "kind": "namespace",
+      "docs": "https://bun.sh/docs/api/ffi#reading-pointers",
+      "members": [
+        {
+          "kind": "operation",
+          "name": "u8",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "i8",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "u16",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "i16",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "u32",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "i32",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "long",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "i64",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "int64",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "u64",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "int64",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "intptr",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "int64",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "f32",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "f64",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "double",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "ptr",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true }
+          ],
+          "ret": "double",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "CString",
+      "kind": "interface",
+      "docs": "https://bun.sh/docs/api/ffi#cstrings",
+      "members": [
+        {
+          "kind": "constructor",
+          "args": [
+            { "name": "ptr", "ty": "double", "optional": false },
+            { "name": "byteOffset", "ty": "double", "optional": true },
+            { "name": "byteLength", "ty": "double", "optional": true }
+          ]
+        },
+        { "kind": "attribute", "name": "ptr", "ret": "double", "nullable": false },
+        { "kind": "attribute", "name": "byteLength", "ret": "long", "nullable": false },
+        { "kind": "operation", "name": "toString", "args": [], "ret": "string", "nullable": false }
+      ]
+    }
+  ]
+}

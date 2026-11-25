@@ -27,16 +27,41 @@ echo "==> 2. package tests (JsRuntime, JsTools, generated)"
 echo "==> 3. whole-module 0-warning check (one moon process)"
 ./scripts/js-build.sh check
 
-echo "==> 4. examples (hello, counter --smoke, showcase, habits)"
+echo "==> 4. examples (hello, counter --smoke, showcase, habits, node_bun)"
 moon run examples/hello --target js
 moon run examples/counter --target js -- --smoke
 moon run examples/showcase --target js
 moon run examples/habits --target js -- --run
+moon run examples/node_bun --target js
+
+if command -v bun >/dev/null 2>&1; then
+  echo "==> 4b. bun runtime gate (tests + ESM examples)"
+  ./scripts/js-build.sh test --runtime bun
+  ./scripts/js-build.sh run --runtime bun examples/hello
+  ./scripts/js-build.sh run --runtime bun examples/counter -- --smoke
+  ./scripts/js-build.sh run --runtime bun examples/showcase
+  ./scripts/js-build.sh run --runtime bun examples/habits -- --run
+  ./scripts/js-build.sh run --runtime bun examples/node_bun
+fi
 
 echo "==> 5. feature-detection guards (non-baseline packages)"
 ./scripts/check-feature-guards.sh
 
-baseline="${API_BASELINE_DIR:-$(cd ../.. && pwd)/mbt-platforms/api-baselines/js/0.1.0}"
+baseline="${API_BASELINE_DIR:-}"
+if [[ -z "$baseline" ]]; then
+  cand="$(cd ../.. && pwd)/mbt-platforms/api-baselines/js/0.1.0"
+  if [[ -d "$cand" ]]; then
+    baseline="$cand"
+  else
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+    primary_root="${common_dir%/.git}"
+    if [[ -n "$primary_root" && -d "$primary_root/../../mbt-platforms/api-baselines/js/0.1.0" ]]; then
+      baseline="$(cd "$primary_root/../.." && pwd)/mbt-platforms/api-baselines/js/0.1.0"
+    else
+      baseline="$cand"
+    fi
+  fi
+fi
 if [[ -d "$baseline" ]]; then
   echo "==> 6. API diff vs $baseline"
   ./scripts/api-snapshot.sh diff "$baseline"

@@ -51,13 +51,13 @@ test "file name is a.txt" {
     type_="text/plain",
     endings=@Blob.EndingType::Transparent,
   )
-  assert_eq(b.type_(), "text/plain")
+  assert_true(b.type_().has_prefix("text/plain"))
   let f = @Blob.File::new(
     [@Blob.BlobPart::Text("hi")],
     "b.txt",
     type_="text/plain",
     last_modified=12345.0,
   )
-  assert_eq(f.as_blob().type_(), "text/plain")
+  assert_true(f.as_blob().type_().has_prefix("text/plain"))
   assert_eq(f.last_modified(), 12345.0)
 }

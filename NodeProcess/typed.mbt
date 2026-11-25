@@ -24,7 +24,11 @@ pub fn set_env(key : String, value : String) -> Unit raise @JsRuntime.JsError {
 pub fn hrtime_bigint() -> BigInt raise @JsRuntime.JsError {
   ignore(cwd())
   @JsRuntime.try_sync(fn() {
-    @JsRuntime.global_this()["process"]["hrtime"].call("bigint", [])
+    let proc = match @JsRuntime.builtin_module("node:process") {
+      Some(m) => m
+      None => @JsRuntime.global_this()["process"]
+    }
+    proc["hrtime"].call("bigint", [])
   }).cast()
 }
 

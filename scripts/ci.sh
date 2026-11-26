@@ -21,6 +21,9 @@ node scripts/check-extern-abi.mjs
 echo "==> 1c. mbt-idioms"
 node scripts/check-mbt-idioms.mjs
 
+echo "==> 1d. moonfmt (tracked MoonBit sources)"
+./scripts/check-fmt.sh
+
 echo "==> 2. package tests (JsRuntime, JsTools, generated)"
 ./scripts/js-build.sh test
 

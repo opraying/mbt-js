@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Worker"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type Worker
+pub fn Worker::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Worker::as_any(Self) -> @JsRuntime.Any
+pub fn Worker::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] Worker::cast(S) -> Self?
+pub fn Worker::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Worker::from_script_url(@JsRuntime.Any, type_? : WorkerType, name? : String) -> Self raise @JsRuntime.JsError
+pub fn Worker::new(String, type_? : WorkerType, name? : String) -> Self raise @JsRuntime.JsError
+pub fn Worker::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Worker::on_error(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn Worker::on_message(Self, (@Event.MessageEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn Worker::onerror(Self) -> @JsRuntime.Any
+pub fn Worker::onmessage(Self) -> @JsRuntime.Any
+pub fn Worker::onmessageerror(Self) -> @JsRuntime.Any
+pub fn Worker::post_message(Self, @JsRuntime.Any, ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn Worker::post_message_with_options(Self, @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn Worker::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Worker::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn Worker::set_onmessage(Self, @JsRuntime.Any) -> Unit
+pub fn Worker::set_onmessageerror(Self, @JsRuntime.Any) -> Unit
+pub fn Worker::terminate(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Worker
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WorkerType {
+  Classic
+  Module
+}
+pub fn WorkerType::equal(Self, Self) -> Bool
+pub fn WorkerType::from_string(String) -> Self?
+pub fn WorkerType::not_equal(Self, Self) -> Bool
+pub fn WorkerType::output(Self, &Logger) -> Unit
+pub fn WorkerType::to_repr(Self) -> @debug.Repr
+pub fn WorkerType::to_string(Self) -> String
+pub impl Show for WorkerType
+
+// Type aliases
+
+// Traits

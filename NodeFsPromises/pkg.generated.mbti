@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeFsPromises"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/NodeFs",
+}
+
+// Values
+pub async fn access(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn append_file(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn append_file_bytes(String, Bytes) -> Unit raise @JsRuntime.JsError
+
+pub async fn chmod(String, Int32) -> Unit raise @JsRuntime.JsError
+
+pub async fn copy_file(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn cp(String, String, recursive? : Bool, force? : Bool, error_on_exist? : Bool, preserve_timestamps? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub async fn lstat(String) -> @NodeFs.Stats raise @JsRuntime.JsError
+
+pub async fn lstat_typed(String) -> @NodeFs.Stats raise @JsRuntime.JsError
+
+pub async fn mkdir(String, recursive? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub async fn mkdtemp(String) -> String raise @JsRuntime.JsError
+
+pub async fn read_file(String) -> String raise @JsRuntime.JsError
+
+pub async fn read_file_bytes(String) -> Bytes raise @JsRuntime.JsError
+
+pub async fn readdir(String) -> Array[String] raise @JsRuntime.JsError
+
+pub async fn readdir_entries(String) -> Array[@NodeFs.Dirent] raise @JsRuntime.JsError
+
+pub async fn readlink(String) -> String raise @JsRuntime.JsError
+
+pub async fn realpath(String) -> String raise @JsRuntime.JsError
+
+pub async fn rename(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn rm(String, recursive? : Bool, force? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub async fn rmdir(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn stat(String) -> @NodeFs.Stats raise @JsRuntime.JsError
+
+pub async fn stat_typed(String) -> @NodeFs.Stats raise @JsRuntime.JsError
+
+pub async fn symlink(String, String, type_? : String) -> Unit raise @JsRuntime.JsError
+
+pub async fn truncate(String, len? : Double) -> Unit raise @JsRuntime.JsError
+
+pub async fn unlink(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn utimes(String, Double, Double) -> Unit raise @JsRuntime.JsError
+
+pub async fn write_file(String, String) -> Unit raise @JsRuntime.JsError
+
+pub async fn write_file_bytes(String, Bytes) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

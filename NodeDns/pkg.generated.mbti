@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeDns"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn get_servers() -> Array[String] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub async fn lookup(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn resolve(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn resolve4(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn resolve6(String) -> Array[String] raise @JsRuntime.JsError
+
+pub async fn resolve_cname(String) -> Array[String] raise @JsRuntime.JsError
+
+pub async fn resolve_mx(String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub async fn resolve_ns(String) -> Array[String] raise @JsRuntime.JsError
+
+pub async fn resolve_srv(String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub async fn resolve_txt(String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub async fn reverse(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeEvents"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub async fn once(@JsRuntime.Any, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type EventEmitter
+pub fn EventEmitter::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] EventEmitter::cast(S) -> Self?
+pub fn EventEmitter::emit(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn EventEmitter::emit_args(Self, String, ArrayView[@JsRuntime.Any]) -> Bool raise @JsRuntime.JsError
+pub fn EventEmitter::event_names(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn EventEmitter::listener_count(Self, String) -> Int32 raise @JsRuntime.JsError
+pub fn EventEmitter::new() -> Self raise @JsRuntime.JsError
+pub fn EventEmitter::off(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::on_event(Self, String, (Array[@JsRuntime.Any]) -> Unit, once? : Bool) -> @JsRuntime.Subscription
+pub fn EventEmitter::once(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::remove_all_listeners(Self, event? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn EventEmitter::set_max_listeners(Self, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for EventEmitter
+
+// Type aliases
+
+// Traits

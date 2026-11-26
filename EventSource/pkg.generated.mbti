@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/EventSource"
+
+import {
+  "opraying/js/Abort",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type EventSource
+pub fn EventSource::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn EventSource::as_any(Self) -> @JsRuntime.Any
+pub fn EventSource::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] EventSource::cast(S) -> Self?
+pub fn EventSource::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn EventSource::closed() -> Int32 raise @JsRuntime.JsError
+pub fn EventSource::connecting() -> Int32 raise @JsRuntime.JsError
+pub fn EventSource::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn EventSource::new(String, with_credentials? : Bool) -> Self raise @JsRuntime.JsError
+pub fn EventSource::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn EventSource::on_error(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn EventSource::on_message(Self, (@Event.MessageEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn EventSource::on_open(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn EventSource::onerror(Self) -> @JsRuntime.Any
+pub fn EventSource::onmessage(Self) -> @JsRuntime.Any
+pub fn EventSource::onopen(Self) -> @JsRuntime.Any
+pub fn EventSource::open() -> Int32 raise @JsRuntime.JsError
+pub fn EventSource::ready_state(Self) -> Int32
+pub fn EventSource::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn EventSource::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn EventSource::set_onmessage(Self, @JsRuntime.Any) -> Unit
+pub fn EventSource::set_onopen(Self, @JsRuntime.Any) -> Unit
+pub fn EventSource::url(Self) -> String
+pub fn EventSource::with_credentials(Self) -> Bool
+pub impl @JsRuntime.JsValue for EventSource
+
+// Type aliases
+
+// Traits

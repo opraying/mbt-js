@@ -1,0 +1,100 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Intl"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Collator
+pub fn Collator::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Collator::cast(S) -> Self?
+pub fn Collator::compare(Self, String, String) -> Int32 raise @JsRuntime.JsError
+pub fn Collator::new(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Collator::resolved_options(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Collator
+
+#external
+pub type DateTimeFormat
+pub fn DateTimeFormat::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DateTimeFormat::cast(S) -> Self?
+pub fn DateTimeFormat::format(Self, Double) -> String raise @JsRuntime.JsError
+pub fn DateTimeFormat::format_to_parts(Self, value? : Double) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn DateTimeFormat::new(locale? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DateTimeFormat
+
+#external
+pub type DisplayNames
+pub fn DisplayNames::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DisplayNames::cast(S) -> Self?
+pub fn DisplayNames::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Self raise @JsRuntime.JsError
+pub fn DisplayNames::of(Self, String) -> String? raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DisplayNames
+
+#external
+pub type DurationFormat
+pub fn DurationFormat::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DurationFormat::cast(S) -> Self?
+pub fn DurationFormat::format(Self, @JsRuntime.Any) -> String raise @JsRuntime.JsError
+pub fn DurationFormat::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DurationFormat
+
+#external
+pub type ListFormat
+pub fn ListFormat::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ListFormat::cast(S) -> Self?
+pub fn ListFormat::format(Self, @JsRuntime.Any) -> String raise @JsRuntime.JsError
+pub fn ListFormat::format_to_parts(Self, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn ListFormat::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ListFormat
+
+#external
+pub type Locale
+pub fn Locale::as_any(Self) -> @JsRuntime.Any
+pub fn Locale::base_name(Self) -> String
+pub fn[S : @JsRuntime.JsValue] Locale::cast(S) -> Self?
+pub fn Locale::language(Self) -> String
+pub fn Locale::new(String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Locale
+
+#external
+pub type NumberFormat
+pub fn NumberFormat::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] NumberFormat::cast(S) -> Self?
+pub fn NumberFormat::format(Self, Double) -> String raise @JsRuntime.JsError
+pub fn NumberFormat::format_to_parts(Self, value? : Double) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn NumberFormat::new(locale? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for NumberFormat
+
+#external
+pub type PluralRules
+pub fn PluralRules::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] PluralRules::cast(S) -> Self?
+pub fn PluralRules::new(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn PluralRules::select(Self, Double) -> String raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for PluralRules
+
+#external
+pub type RelativeTimeFormat
+pub fn RelativeTimeFormat::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RelativeTimeFormat::cast(S) -> Self?
+pub fn RelativeTimeFormat::format(Self, Double, String) -> String raise @JsRuntime.JsError
+pub fn RelativeTimeFormat::new(locale? : String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for RelativeTimeFormat
+
+#external
+pub type Segmenter
+pub fn Segmenter::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Segmenter::cast(S) -> Self?
+pub fn Segmenter::new(locale? : String, locale_matcher? : String, type_? : String, style? : String, granularity? : String, fallback? : String) -> Self raise @JsRuntime.JsError
+pub fn Segmenter::segment(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Segmenter
+
+// Type aliases
+
+// Traits

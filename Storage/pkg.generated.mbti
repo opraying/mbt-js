@@ -1,0 +1,90 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Storage"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub fn local_storage_clear() -> Unit raise @JsRuntime.JsError
+
+pub fn local_storage_get_item(String) -> String? raise @JsRuntime.JsError
+
+pub fn local_storage_key(Int32) -> String? raise @JsRuntime.JsError
+
+pub fn local_storage_keys() -> Array[String] raise @JsRuntime.JsError
+
+pub fn local_storage_length() -> Int32 raise @JsRuntime.JsError
+
+pub fn local_storage_remove_item(String) -> Unit raise @JsRuntime.JsError
+
+pub fn local_storage_set_item(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn safe_storage_clear() -> Unit
+
+pub fn safe_storage_get(String) -> String?
+
+pub fn safe_storage_get_bool(String) -> Bool?
+
+pub fn safe_storage_get_int(String) -> Int32?
+
+pub fn safe_storage_get_or(String, String) -> String
+
+pub fn safe_storage_has(String) -> Bool
+
+pub fn safe_storage_remove(String) -> Unit
+
+pub fn safe_storage_remove_many(ArrayView[String]) -> Unit
+
+pub fn safe_storage_set(String, String) -> Unit
+
+pub fn safe_storage_set_bool(String, Bool) -> Unit
+
+pub fn safe_storage_set_int(String, Int32) -> Unit
+
+pub fn safe_storage_set_many(ArrayView[(String, String)]) -> Unit
+
+pub fn session_storage_clear() -> Unit raise @JsRuntime.JsError
+
+pub fn session_storage_get_item(String) -> String? raise @JsRuntime.JsError
+
+pub fn session_storage_key(Int32) -> String? raise @JsRuntime.JsError
+
+pub fn session_storage_keys() -> Array[String] raise @JsRuntime.JsError
+
+pub fn session_storage_length() -> Int32 raise @JsRuntime.JsError
+
+pub fn session_storage_remove_item(String) -> Unit raise @JsRuntime.JsError
+
+pub fn session_storage_set_item(String, String) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Storage
+pub fn Storage::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Storage::cast(S) -> Self?
+pub fn Storage::clear(Self) -> Unit raise @JsRuntime.JsError
+pub fn Storage::entries(Self) -> Array[(String, String)] raise @JsRuntime.JsError
+pub fn Storage::get_bool(Self, String) -> Bool? raise @JsRuntime.JsError
+pub fn Storage::get_int(Self, String) -> Int32? raise @JsRuntime.JsError
+pub fn Storage::get_item(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Storage::get_or(Self, String, String) -> String raise @JsRuntime.JsError
+pub fn Storage::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Storage::key(Self, Int32) -> String? raise @JsRuntime.JsError
+pub fn Storage::keys(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn Storage::length(Self) -> Int32
+pub fn Storage::remove_item(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Storage::remove_many(Self, ArrayView[String]) -> Unit raise @JsRuntime.JsError
+pub fn Storage::set_bool(Self, String, Bool) -> Unit raise @JsRuntime.JsError
+pub fn Storage::set_int(Self, String, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Storage::set_item(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Storage::set_many(Self, ArrayView[(String, String)]) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Storage
+
+// Type aliases
+
+// Traits

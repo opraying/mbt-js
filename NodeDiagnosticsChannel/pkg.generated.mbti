@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeDiagnosticsChannel"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn channel(String) -> DiagnosticsChannel raise @JsRuntime.JsError
+
+pub fn has_subscribers(String) -> Bool raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn subscribe(String, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn subscribe_typed(String, (@JsRuntime.Any, String) -> Unit) -> @JsRuntime.Subscription raise @JsRuntime.JsError
+
+pub fn tracing_channel(String) -> TracingChannel raise @JsRuntime.JsError
+
+pub fn unsubscribe(String, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type DiagnosticsChannel
+pub fn DiagnosticsChannel::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DiagnosticsChannel::cast(S) -> Self?
+pub fn DiagnosticsChannel::has_subscribers(Self) -> Bool
+pub fn DiagnosticsChannel::name(Self) -> String
+pub fn DiagnosticsChannel::publish(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn DiagnosticsChannel::subscribe(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn DiagnosticsChannel::subscribe_typed(Self, (@JsRuntime.Any, String) -> Unit) -> @JsRuntime.Subscription raise @JsRuntime.JsError
+pub fn DiagnosticsChannel::unsubscribe(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DiagnosticsChannel
+
+#external
+pub type TracingChannel
+pub fn TracingChannel::as_any(Self) -> @JsRuntime.Any
+pub fn TracingChannel::has_subscribers(Self) -> Bool
+pub fn TracingChannel::subscribe(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn TracingChannel::trace_promise(Self, @JsRuntime.Any, context? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn TracingChannel::trace_sync(Self, @JsRuntime.Any, context? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn TracingChannel::unsubscribe(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for TracingChannel
+
+// Type aliases
+
+// Traits

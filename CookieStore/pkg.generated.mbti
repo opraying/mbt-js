@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/CookieStore"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn delete_(String) -> Unit raise @JsRuntime.JsError
+
+pub async fn get(String) -> CookieListItem? raise @JsRuntime.JsError
+
+pub async fn get_all() -> Array[CookieListItem] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub async fn set(String, String) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type CookieListItem
+pub fn CookieListItem::as_any(Self) -> @JsRuntime.Any
+pub fn CookieListItem::domain(Self) -> String?
+pub fn CookieListItem::expires(Self) -> Double?
+pub fn CookieListItem::name(Self) -> String?
+pub fn CookieListItem::partitioned(Self) -> Bool?
+pub fn CookieListItem::path(Self) -> String?
+pub fn CookieListItem::same_site(Self) -> String?
+pub fn CookieListItem::secure(Self) -> Bool?
+pub fn CookieListItem::value(Self) -> String?
+pub impl @JsRuntime.JsValue for CookieListItem
+
+// Type aliases
+
+// Traits

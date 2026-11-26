@@ -1,0 +1,121 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Crypto"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn aes_gcm_decrypt(Bytes, Bytes, Bytes, aad? : Bytes, tag_bits? : Int32) -> Bytes raise @JsRuntime.JsError
+
+pub async fn aes_gcm_encrypt(Bytes, Bytes, Bytes, aad? : Bytes, tag_bits? : Int32) -> Bytes raise @JsRuntime.JsError
+
+pub fn crypto() -> Crypto
+
+pub async fn hmac_sha1(Bytes, Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn hmac_sha256(Bytes, Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn hmac_sha384(Bytes, Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn hmac_sha512(Bytes, Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn pbkdf2_hmac_sha256(Bytes, Bytes, Int32, Int32) -> Bytes raise @JsRuntime.JsError
+
+pub async fn sha1(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn sha256(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn sha384(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub async fn sha512(Bytes) -> Bytes raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+pub(all) enum AlgorithmIdentifier {
+  Name(String)
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToAlgorithmIdentifier] AlgorithmIdentifier::from(T) -> Self
+pub fn AlgorithmIdentifier::to_algorithm_identifier(Self) -> RawAlgorithmIdentifier
+pub impl ToAlgorithmIdentifier for AlgorithmIdentifier
+
+#external
+pub type Crypto
+pub fn Crypto::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Crypto::cast(S) -> Self?
+pub fn Crypto::get_random_values(Self, FixedArray[Byte]) -> FixedArray[Byte] raise @JsRuntime.JsError
+pub fn Crypto::random_bytes(Self, Int32) -> Bytes raise @JsRuntime.JsError
+pub fn Crypto::random_uuid(Self) -> String raise @JsRuntime.JsError
+pub fn Crypto::subtle(Self) -> SubtleCrypto
+pub impl @JsRuntime.JsValue for Crypto
+
+#external
+pub type CryptoKey
+pub fn CryptoKey::algorithm(Self) -> @JsRuntime.Any
+pub fn CryptoKey::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CryptoKey::cast(S) -> Self?
+pub fn CryptoKey::extractable(Self) -> Bool
+pub fn CryptoKey::type_(Self) -> KeyType
+pub fn CryptoKey::usages(Self) -> @JsRuntime.Any
+pub impl @JsRuntime.JsValue for CryptoKey
+
+#external
+pub type CryptoKeyPair
+pub fn CryptoKeyPair::as_any(Self) -> @JsRuntime.Any
+pub fn CryptoKeyPair::private_key(Self) -> CryptoKey
+pub fn CryptoKeyPair::public_key(Self) -> CryptoKey
+pub impl @JsRuntime.JsValue for CryptoKeyPair
+
+#external
+pub type GeneratedKey
+pub fn GeneratedKey::as_any(Self) -> @JsRuntime.Any
+pub fn GeneratedKey::as_key(Self) -> CryptoKey?
+pub fn GeneratedKey::as_pair(Self) -> CryptoKeyPair?
+pub fn GeneratedKey::is_key_pair(Self) -> Bool
+pub impl @JsRuntime.JsValue for GeneratedKey
+
+#derive(Eq, @debug.Debug)
+pub(all) enum KeyType {
+  Public
+  Private
+  Secret
+}
+pub fn KeyType::equal(Self, Self) -> Bool
+pub fn KeyType::from_string(String) -> Self?
+pub fn KeyType::not_equal(Self, Self) -> Bool
+pub fn KeyType::output(Self, &Logger) -> Unit
+pub fn KeyType::to_repr(Self) -> @debug.Repr
+pub fn KeyType::to_string(Self) -> String
+pub impl Show for KeyType
+
+#external
+pub type RawAlgorithmIdentifier
+
+#external
+pub type SubtleCrypto
+pub fn SubtleCrypto::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] SubtleCrypto::cast(S) -> Self?
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::decrypt(Self, A, CryptoKey, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::derive_bits(Self, A, CryptoKey, length? : Int32) -> Bytes raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto::derive_key(Self, A, CryptoKey, A2, Bool, ArrayView[String]) -> CryptoKey raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::digest(Self, A, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::encrypt(Self, A, CryptoKey, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn SubtleCrypto::export_key(Self, String, CryptoKey) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::generate_key(Self, A, Bool, ArrayView[String]) -> GeneratedKey raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::import_key(Self, String, @JsRuntime.Any, A, Bool, ArrayView[String]) -> CryptoKey raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::sign(Self, A, CryptoKey, Bytes) -> Bytes raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier, A2 : ToAlgorithmIdentifier] SubtleCrypto::unwrap_key(Self, String, Bytes, CryptoKey, A, A2, Bool, ArrayView[String]) -> CryptoKey raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::verify(Self, A, CryptoKey, Bytes, Bytes) -> Bool raise @JsRuntime.JsError
+pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::wrap_key(Self, String, CryptoKey, CryptoKey, A) -> Bytes raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for SubtleCrypto
+
+// Type aliases
+
+// Traits
+pub(open) trait ToAlgorithmIdentifier {
+  fn to_algorithm_identifier(Self) -> RawAlgorithmIdentifier
+}
+pub impl ToAlgorithmIdentifier for String

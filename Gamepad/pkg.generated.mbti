@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Gamepad"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+  "opraying/js/Navigator",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub fn navigator_get_gamepads(@Navigator.Navigator) -> Array[Gamepad?] raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Gamepad
+pub fn Gamepad::as_any(Self) -> @JsRuntime.Any
+pub fn Gamepad::axes(Self) -> Array[Double]
+pub fn Gamepad::buttons(Self) -> Array[GamepadButton]
+pub fn[S : @JsRuntime.JsValue] Gamepad::cast(S) -> Self?
+pub fn Gamepad::connected(Self) -> Bool
+pub fn Gamepad::id(Self) -> String
+pub fn Gamepad::index(Self) -> Int32
+pub fn Gamepad::mapping(Self) -> GamepadMappingType
+pub fn Gamepad::timestamp(Self) -> Double
+pub fn Gamepad::touches(Self) -> Array[@JsRuntime.Any]
+pub impl @JsRuntime.JsValue for Gamepad
+
+#external
+pub type GamepadButton
+pub fn GamepadButton::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GamepadButton::cast(S) -> Self?
+pub fn GamepadButton::pressed(Self) -> Bool
+pub fn GamepadButton::touched(Self) -> Bool
+pub fn GamepadButton::value(Self) -> Double
+pub impl @JsRuntime.JsValue for GamepadButton
+
+#external
+pub type GamepadEvent
+pub fn GamepadEvent::as_any(Self) -> @JsRuntime.Any
+pub fn GamepadEvent::as_event(Self) -> @Event.Event
+pub fn GamepadEvent::bubbles(Self) -> Bool
+pub fn GamepadEvent::cancel_bubble(Self) -> Bool
+pub fn GamepadEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] GamepadEvent::cast(S) -> Self?
+pub fn GamepadEvent::composed(Self) -> Bool
+pub fn GamepadEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn GamepadEvent::current_target(Self) -> @Event.EventTarget?
+pub fn GamepadEvent::default_prevented(Self) -> Bool
+pub fn GamepadEvent::event_phase(Self) -> Int32
+pub fn GamepadEvent::gamepad(Self) -> Gamepad
+pub fn GamepadEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn GamepadEvent::is_trusted(Self) -> Bool
+pub fn GamepadEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, gamepad? : Gamepad) -> Self raise @JsRuntime.JsError
+pub fn GamepadEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn GamepadEvent::return_value(Self) -> Bool
+pub fn GamepadEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn GamepadEvent::set_return_value(Self, Bool) -> Unit
+pub fn GamepadEvent::src_element(Self) -> @Event.EventTarget?
+pub fn GamepadEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn GamepadEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn GamepadEvent::target(Self) -> @Event.EventTarget?
+pub fn GamepadEvent::time_stamp(Self) -> Double
+pub fn GamepadEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for GamepadEvent
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GamepadMappingType {
+  Empty
+  Standard
+  XrStandard
+}
+pub fn GamepadMappingType::equal(Self, Self) -> Bool
+pub fn GamepadMappingType::from_string(String) -> Self?
+pub fn GamepadMappingType::not_equal(Self, Self) -> Bool
+pub fn GamepadMappingType::output(Self, &Logger) -> Unit
+pub fn GamepadMappingType::to_repr(Self) -> @debug.Repr
+pub fn GamepadMappingType::to_string(Self) -> String
+pub impl Show for GamepadMappingType
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeDgram"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn create_socket(String) -> DgramSocket raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type DgramSocket
+pub fn DgramSocket::add_membership(Self, String, multicast_interface? : String) -> Unit raise @JsRuntime.JsError
+pub fn DgramSocket::address(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DgramSocket::as_any(Self) -> @JsRuntime.Any
+pub fn DgramSocket::bind(Self, port? : Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn DgramSocket::bind_port(Self, port? : Int32, address? : String) -> Int32 raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] DgramSocket::cast(S) -> Self?
+pub fn DgramSocket::close(Self) -> Unit raise @JsRuntime.JsError
+pub async fn DgramSocket::close_async(Self) -> Unit raise @JsRuntime.JsError
+pub fn DgramSocket::on_message(Self, (Bytes, RemoteInfo) -> Unit) -> @JsRuntime.Subscription
+pub fn DgramSocket::ref_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DgramSocket::ref_unit(Self) -> Unit raise @JsRuntime.JsError
+pub fn DgramSocket::send(Self, Bytes, Int32, String) -> Int32 raise @JsRuntime.JsError
+pub fn DgramSocket::set_broadcast(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn DgramSocket::unref(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DgramSocket::unref_unit(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DgramSocket
+
+#derive(Eq)
+pub(all) struct RemoteInfo {
+  address : String
+  family : String
+  port : Int32
+  size : Int32
+}
+pub fn RemoteInfo::equal(Self, Self) -> Bool
+pub fn RemoteInfo::not_equal(Self, Self) -> Bool
+pub fn RemoteInfo::output(Self, &Logger) -> Unit
+pub fn RemoteInfo::to_string(Self) -> String
+pub impl Show for RemoteInfo
+
+// Type aliases
+
+// Traits

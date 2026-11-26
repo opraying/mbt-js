@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Function"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Function
+pub fn Function::apply(Self, @JsRuntime.Any, ArrayView[@JsRuntime.Any]) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Function::as_any(Self) -> @JsRuntime.Any
+pub fn Function::bind(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Function::call(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Function::cast(S) -> Self?
+pub fn Function::length(Self) -> Int32
+pub fn Function::name(Self) -> String
+pub impl @JsRuntime.JsValue for Function
+
+// Type aliases
+
+// Traits

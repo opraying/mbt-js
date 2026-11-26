@@ -1,0 +1,258 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/BrowserSystem"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Blob",
+  "opraying/js/DomException",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+  "opraying/js/Navigator",
+  "opraying/js/StorageManager",
+}
+
+// Values
+pub async fn clipboard_read_text() -> String raise @JsRuntime.JsError
+
+pub async fn clipboard_write_text(String) -> Unit raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn navigator_clipboard(@Navigator.Navigator) -> Clipboard? raise @JsRuntime.JsError
+
+pub fn navigator_geolocation(@Navigator.Navigator) -> Geolocation? raise @JsRuntime.JsError
+
+pub fn navigator_permissions(@Navigator.Navigator) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn navigator_wake_lock(@Navigator.Navigator) -> WakeLock? raise @JsRuntime.JsError
+
+pub async fn show_directory_picker(mode? : String) -> @StorageManager.FileSystemDirectoryHandle raise @JsRuntime.JsError
+
+pub async fn show_open_file_picker(multiple? : Bool, exclude_accept_all_option? : Bool) -> Array[@StorageManager.FileSystemFileHandle] raise @JsRuntime.JsError
+
+pub async fn show_save_file_picker(suggested_name? : String) -> @StorageManager.FileSystemFileHandle raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Clipboard
+pub fn Clipboard::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Clipboard::as_any(Self) -> @JsRuntime.Any
+pub fn Clipboard::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] Clipboard::cast(S) -> Self?
+pub fn Clipboard::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Clipboard::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub async fn Clipboard::read(Self, unsanitized? : ArrayView[String]) -> Array[ClipboardItem] raise @JsRuntime.JsError
+pub async fn Clipboard::read_text(Self) -> String raise @JsRuntime.JsError
+pub fn Clipboard::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub async fn Clipboard::write(Self, ArrayView[ClipboardItem]) -> Unit raise @JsRuntime.JsError
+pub async fn Clipboard::write_text(Self, String) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Clipboard
+
+#external
+pub type ClipboardItem
+pub fn ClipboardItem::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ClipboardItem::cast(S) -> Self?
+pub async fn ClipboardItem::get_type(Self, String) -> @Blob.Blob raise @JsRuntime.JsError
+pub fn ClipboardItem::new(@JsRuntime.Any, presentation_style? : PresentationStyle) -> Self raise @JsRuntime.JsError
+pub fn ClipboardItem::presentation_style(Self) -> PresentationStyle
+pub fn ClipboardItem::supports(String) -> Bool raise @JsRuntime.JsError
+pub fn ClipboardItem::types(Self) -> Array[String]
+pub impl @JsRuntime.JsValue for ClipboardItem
+
+#external
+pub type EyeDropper
+pub fn EyeDropper::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] EyeDropper::cast(S) -> Self?
+pub fn EyeDropper::new() -> Self raise @JsRuntime.JsError
+pub async fn EyeDropper::open(Self, signal? : @Abort.AbortSignal) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for EyeDropper
+
+#external
+pub type FileReader
+pub fn FileReader::abort(Self) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::as_any(Self) -> @JsRuntime.Any
+pub fn FileReader::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] FileReader::cast(S) -> Self?
+pub fn FileReader::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn FileReader::done() -> Int32 raise @JsRuntime.JsError
+pub fn FileReader::empty() -> Int32 raise @JsRuntime.JsError
+pub fn FileReader::error(Self) -> @DomException.DOMException?
+pub fn FileReader::loading() -> Int32 raise @JsRuntime.JsError
+pub fn FileReader::new() -> Self raise @JsRuntime.JsError
+pub fn FileReader::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn FileReader::read_as_array_buffer(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::read_as_binary_string(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::read_as_data_url(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::read_as_text(Self, @Blob.Blob, encoding? : String) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::ready_state(Self) -> Int32
+pub fn FileReader::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn FileReader::result(Self) -> @JsRuntime.Any?
+pub fn FileReader::set_onabort(Self, (@Event.Event) -> Unit) -> Unit
+pub fn FileReader::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn FileReader::set_onload(Self, (@Event.Event) -> Unit) -> Unit
+pub fn FileReader::set_onloadend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn FileReader::set_onloadstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn FileReader::set_onprogress(Self, (@Event.Event) -> Unit) -> Unit
+pub impl @JsRuntime.JsValue for FileReader
+
+#external
+pub type Geolocation
+pub fn Geolocation::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Geolocation::cast(S) -> Self?
+pub fn Geolocation::clear_watch(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Geolocation::get_current_position(Self, @JsRuntime.Any, error_callback? : @JsRuntime.Any, enable_high_accuracy? : Bool, timeout? : Int32, maximum_age? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Geolocation::watch_position(Self, @JsRuntime.Any, error_callback? : @JsRuntime.Any, enable_high_accuracy? : Bool, timeout? : Int32, maximum_age? : Int32) -> Int32 raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Geolocation
+
+#external
+pub type GeolocationCoordinates
+pub fn GeolocationCoordinates::accuracy(Self) -> Double
+pub fn GeolocationCoordinates::altitude(Self) -> Double?
+pub fn GeolocationCoordinates::altitude_accuracy(Self) -> Double?
+pub fn GeolocationCoordinates::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GeolocationCoordinates::cast(S) -> Self?
+pub fn GeolocationCoordinates::heading(Self) -> Double?
+pub fn GeolocationCoordinates::latitude(Self) -> Double
+pub fn GeolocationCoordinates::longitude(Self) -> Double
+pub fn GeolocationCoordinates::speed(Self) -> Double?
+pub fn GeolocationCoordinates::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GeolocationCoordinates
+
+#external
+pub type GeolocationPosition
+pub fn GeolocationPosition::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GeolocationPosition::cast(S) -> Self?
+pub fn GeolocationPosition::coords(Self) -> GeolocationCoordinates
+pub fn GeolocationPosition::timestamp(Self) -> Double
+pub fn GeolocationPosition::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GeolocationPosition
+
+#external
+pub type GeolocationPositionError
+pub fn GeolocationPositionError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GeolocationPositionError::cast(S) -> Self?
+pub fn GeolocationPositionError::code(Self) -> Int32
+pub fn GeolocationPositionError::message(Self) -> String
+pub fn GeolocationPositionError::permission_denied() -> Int32 raise @JsRuntime.JsError
+pub fn GeolocationPositionError::position_unavailable() -> Int32 raise @JsRuntime.JsError
+pub fn GeolocationPositionError::timeout() -> Int32 raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GeolocationPositionError
+
+#external
+pub type Notification
+pub fn Notification::actions(Self) -> Array[@JsRuntime.Any]
+pub fn Notification::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Notification::as_any(Self) -> @JsRuntime.Any
+pub fn Notification::as_event_target(Self) -> @Event.EventTarget
+pub fn Notification::badge(Self) -> String
+pub fn Notification::body(Self) -> String
+pub fn[S : @JsRuntime.JsValue] Notification::cast(S) -> Self?
+pub fn Notification::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn Notification::data(Self) -> @JsRuntime.Any
+pub fn Notification::dir(Self) -> NotificationDirection
+pub fn Notification::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Notification::icon(Self) -> String
+pub fn Notification::image(Self) -> String
+pub fn Notification::lang(Self) -> String
+pub fn Notification::max_actions(Self) -> Int32
+pub fn Notification::navigate(Self) -> String
+pub fn Notification::new(String, dir? : NotificationDirection, lang? : String, body? : String, navigate? : String, tag? : String, image? : String, icon? : String, badge? : String, timestamp? : Double, renotify? : Bool, silent? : Bool, require_interaction? : Bool, data? : @JsRuntime.Any, actions? : ArrayView[@JsRuntime.Any]) -> Self raise @JsRuntime.JsError
+pub fn Notification::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Notification::permission(Self) -> NotificationPermission
+pub fn Notification::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Notification::renotify(Self) -> Bool
+pub async fn Notification::request_permission(deprecated_callback? : @JsRuntime.Any) -> NotificationPermission raise @JsRuntime.JsError
+pub fn Notification::require_interaction(Self) -> Bool
+pub fn Notification::set_onclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Notification::set_onclose(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Notification::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Notification::set_onshow(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Notification::silent(Self) -> Bool?
+pub fn Notification::tag(Self) -> String
+pub fn Notification::timestamp(Self) -> Double
+pub fn Notification::title(Self) -> String
+pub impl @JsRuntime.JsValue for Notification
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NotificationDirection {
+  Auto
+  Ltr
+  Rtl
+}
+pub fn NotificationDirection::equal(Self, Self) -> Bool
+pub fn NotificationDirection::from_string(String) -> Self?
+pub fn NotificationDirection::not_equal(Self, Self) -> Bool
+pub fn NotificationDirection::output(Self, &Logger) -> Unit
+pub fn NotificationDirection::to_repr(Self) -> @debug.Repr
+pub fn NotificationDirection::to_string(Self) -> String
+pub impl Show for NotificationDirection
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NotificationPermission {
+  Default
+  Denied
+  Granted
+}
+pub fn NotificationPermission::equal(Self, Self) -> Bool
+pub fn NotificationPermission::from_string(String) -> Self?
+pub fn NotificationPermission::not_equal(Self, Self) -> Bool
+pub fn NotificationPermission::output(Self, &Logger) -> Unit
+pub fn NotificationPermission::to_repr(Self) -> @debug.Repr
+pub fn NotificationPermission::to_string(Self) -> String
+pub impl Show for NotificationPermission
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PresentationStyle {
+  Unspecified
+  Inline
+  Attachment
+}
+pub fn PresentationStyle::equal(Self, Self) -> Bool
+pub fn PresentationStyle::from_string(String) -> Self?
+pub fn PresentationStyle::not_equal(Self, Self) -> Bool
+pub fn PresentationStyle::output(Self, &Logger) -> Unit
+pub fn PresentationStyle::to_repr(Self) -> @debug.Repr
+pub fn PresentationStyle::to_string(Self) -> String
+pub impl Show for PresentationStyle
+
+#external
+pub type WakeLock
+pub fn WakeLock::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WakeLock::cast(S) -> Self?
+pub async fn WakeLock::request(Self, type_? : WakeLockType) -> WakeLockSentinel raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for WakeLock
+
+#external
+pub type WakeLockSentinel
+pub fn WakeLockSentinel::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn WakeLockSentinel::as_any(Self) -> @JsRuntime.Any
+pub fn WakeLockSentinel::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] WakeLockSentinel::cast(S) -> Self?
+pub fn WakeLockSentinel::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn WakeLockSentinel::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub async fn WakeLockSentinel::release(Self) -> Unit raise @JsRuntime.JsError
+pub fn WakeLockSentinel::released(Self) -> Bool
+pub fn WakeLockSentinel::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn WakeLockSentinel::set_onrelease(Self, (@Event.Event) -> Unit) -> Unit
+pub fn WakeLockSentinel::type_(Self) -> WakeLockType
+pub impl @JsRuntime.JsValue for WakeLockSentinel
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WakeLockType {
+  Screen
+}
+pub fn WakeLockType::equal(Self, Self) -> Bool
+pub fn WakeLockType::from_string(String) -> Self?
+pub fn WakeLockType::not_equal(Self, Self) -> Bool
+pub fn WakeLockType::output(Self, &Logger) -> Unit
+pub fn WakeLockType::to_repr(Self) -> @debug.Repr
+pub fn WakeLockType::to_string(Self) -> String
+pub impl Show for WakeLockType
+
+// Type aliases
+
+// Traits

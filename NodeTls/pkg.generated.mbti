@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeTls"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/NodeNet",
+}
+
+// Values
+pub fn connect(@JsRuntime.Any) -> @NodeNet.Socket raise @JsRuntime.JsError
+
+pub fn create_server(options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn get_ciphers() -> Array[String] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn root_certificates() -> Array[String] raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

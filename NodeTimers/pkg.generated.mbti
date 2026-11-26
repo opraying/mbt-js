@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeTimers"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub async fn set_immediate() -> Unit raise @JsRuntime.JsError
+
+pub async fn set_timeout(Int32) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

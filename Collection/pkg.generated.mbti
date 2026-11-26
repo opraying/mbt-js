@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Collection"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Map
+pub fn Map::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Map::cast(S) -> Self?
+pub fn Map::clear(Self) -> Unit raise @JsRuntime.JsError
+pub fn Map::delete_(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn Map::for_each(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Map::get(Self, @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Map::has(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn Map::iter2(Self) -> Iter2[@JsRuntime.Any, @JsRuntime.Any]
+pub fn Map::new() -> Self raise @JsRuntime.JsError
+pub fn Map::set(Self, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Map::size(Self) -> Int32
+pub impl @JsRuntime.JsValue for Map
+
+#external
+pub type Set
+pub fn Set::add(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Set::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Set::cast(S) -> Self?
+pub fn Set::clear(Self) -> Unit raise @JsRuntime.JsError
+pub fn Set::delete_(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn Set::for_each(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Set::has(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn Set::iter(Self) -> Iter[@JsRuntime.Any]
+pub fn Set::new() -> Self raise @JsRuntime.JsError
+pub fn Set::size(Self) -> Int32
+pub impl @JsRuntime.JsValue for Set
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/ServiceWorker"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn controller() -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub async fn get_registration(client_url? : String) -> ServiceWorkerRegistration? raise @JsRuntime.JsError
+
+pub async fn get_registrations() -> Array[ServiceWorkerRegistration] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub async fn ready() -> ServiceWorkerRegistration raise @JsRuntime.JsError
+
+pub async fn register(String) -> ServiceWorkerRegistration raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type ServiceWorkerRegistration
+pub fn ServiceWorkerRegistration::active(Self) -> @JsRuntime.Any?
+pub fn ServiceWorkerRegistration::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ServiceWorkerRegistration::cast(S) -> Self?
+pub fn ServiceWorkerRegistration::installing(Self) -> @JsRuntime.Any?
+pub async fn ServiceWorkerRegistration::unregister(Self) -> Bool raise @JsRuntime.JsError
+pub async fn ServiceWorkerRegistration::update(Self) -> Unit raise @JsRuntime.JsError
+pub fn ServiceWorkerRegistration::waiting(Self) -> @JsRuntime.Any?
+pub impl @JsRuntime.JsValue for ServiceWorkerRegistration
+
+// Type aliases
+
+// Traits

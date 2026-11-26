@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeUtil"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn callbackify(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn format(String) -> String raise @JsRuntime.JsError
+
+pub fn inherits(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn inspect(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn parse_args(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn promisify(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn types() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

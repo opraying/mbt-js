@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Error"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type AggregateError
+pub fn AggregateError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AggregateError::cast(S) -> Self?
+pub fn AggregateError::cause(Self) -> @JsRuntime.Any?
+pub fn AggregateError::message(Self) -> String
+pub fn AggregateError::name(Self) -> String
+pub fn AggregateError::new(@JsRuntime.Any, message? : String, cause? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn AggregateError::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for AggregateError
+
+#external
+pub type ErrorObject
+pub fn ErrorObject::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ErrorObject::cast(S) -> Self?
+pub fn ErrorObject::cause(Self) -> @JsRuntime.Any?
+pub fn ErrorObject::message(Self) -> String
+pub fn ErrorObject::name(Self) -> String
+pub fn ErrorObject::new(message? : String, cause? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn ErrorObject::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for ErrorObject
+
+#external
+pub type RangeError
+pub fn RangeError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RangeError::cast(S) -> Self?
+pub fn RangeError::cause(Self) -> @JsRuntime.Any?
+pub fn RangeError::message(Self) -> String
+pub fn RangeError::name(Self) -> String
+pub fn RangeError::new(message? : String, cause? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn RangeError::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for RangeError
+
+#external
+pub type SyntaxError
+pub fn SyntaxError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] SyntaxError::cast(S) -> Self?
+pub fn SyntaxError::cause(Self) -> @JsRuntime.Any?
+pub fn SyntaxError::message(Self) -> String
+pub fn SyntaxError::name(Self) -> String
+pub fn SyntaxError::new(message? : String, cause? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn SyntaxError::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for SyntaxError
+
+#external
+pub type TypeError
+pub fn TypeError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TypeError::cast(S) -> Self?
+pub fn TypeError::cause(Self) -> @JsRuntime.Any?
+pub fn TypeError::message(Self) -> String
+pub fn TypeError::name(Self) -> String
+pub fn TypeError::new(message? : String, cause? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn TypeError::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for TypeError
+
+#external
+pub type URIError
+pub fn URIError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] URIError::cast(S) -> Self?
+pub fn URIError::cause(Self) -> @JsRuntime.Any?
+pub fn URIError::message(Self) -> String
+pub fn URIError::name(Self) -> String
+pub fn URIError::new(message? : String, cause? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn URIError::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for URIError
+
+// Type aliases
+
+// Traits

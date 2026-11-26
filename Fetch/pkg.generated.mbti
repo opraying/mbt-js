@@ -1,0 +1,322 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Fetch"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Blob",
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+  "opraying/js/Url",
+}
+
+// Values
+pub async fn[T : ToRequestInfo] fetch(T, method_? : String, headers? : HeadersInit, body? : BodyInit, mode? : RequestMode, credentials? : RequestCredentials, cache? : RequestCache, redirect? : RequestRedirect, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : RequestDuplex, priority? : RequestPriority, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError
+
+pub async fn fetch_bytes(String, method_? : String, headers? : HeadersInit, body? : BodyInit, signal? : @Abort.AbortSignal) -> Bytes raise @JsRuntime.JsError
+
+pub async fn fetch_request(Request, signal? : @Abort.AbortSignal) -> Response raise @JsRuntime.JsError
+
+pub async fn fetch_text(String, method_? : String, headers? : HeadersInit, body? : BodyInit, signal? : @Abort.AbortSignal) -> String raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+pub(all) enum BodyInit {
+  Text(String)
+  Bytes(Bytes)
+  Blob(@Blob.Blob)
+  File(@Blob.File)
+  FormData(FormData)
+  Params(@Url.URLSearchParams)
+  Stream(@Streams.ReadableStream)
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToBodyInit] BodyInit::from(T) -> Self
+pub fn BodyInit::to_body_init(Self) -> RawBodyInit
+pub impl ToBodyInit for BodyInit
+
+#external
+pub type FormData
+pub fn FormData::append(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::append_blob(Self, String, @Blob.Blob, filename? : String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] FormData::cast(S) -> Self?
+pub fn FormData::delete_(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::get(Self, String) -> FormDataEntry? raise @JsRuntime.JsError
+pub fn FormData::get_all(Self, String) -> Array[FormDataEntry] raise @JsRuntime.JsError
+pub fn FormData::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn FormData::iter2(Self) -> Iter2[String, FormDataEntry]
+pub fn FormData::new() -> Self raise @JsRuntime.JsError
+pub fn FormData::set(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::set_blob(Self, String, @Blob.Blob, filename? : String) -> Unit raise @JsRuntime.JsError
+pub fn FormData::to_body_init(Self) -> RawBodyInit
+pub impl ToBodyInit for FormData
+pub impl @JsRuntime.JsValue for FormData
+
+#external
+pub type FormDataEntry
+pub fn FormDataEntry::as_any(Self) -> @JsRuntime.Any
+pub fn FormDataEntry::as_file(Self) -> @Blob.File?
+pub fn FormDataEntry::as_text(Self) -> String?
+pub fn FormDataEntry::is_file(Self) -> Bool
+pub impl @JsRuntime.JsValue for FormDataEntry
+
+#external
+pub type Headers
+pub fn Headers::append(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Headers::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Headers::cast(S) -> Self?
+pub fn Headers::delete_(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Headers::from_pairs(ArrayView[(String, String)]) -> Self raise @JsRuntime.JsError
+pub fn Headers::get(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Headers::get_set_cookie(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn Headers::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Headers::iter2(Self) -> Iter2[String, String]
+pub fn Headers::new(init? : HeadersInit) -> Self raise @JsRuntime.JsError
+pub fn Headers::set(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Headers::to_headers_init(Self) -> RawHeadersInit
+pub fn Headers::to_pairs(Self) -> Array[(String, String)]
+pub impl ToHeadersInit for Headers
+pub impl @JsRuntime.JsValue for Headers
+
+pub(all) enum HeadersInit {
+  Headers(Headers)
+  Pairs(Array[(String, String)])
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToHeadersInit] HeadersInit::from(T) -> Self
+pub fn HeadersInit::to_headers_init(Self) -> RawHeadersInit
+pub impl ToHeadersInit for HeadersInit
+
+#external
+pub type RawBodyInit
+
+#external
+pub type RawHeadersInit
+
+#external
+pub type RawRequestInfo
+
+#external
+pub type Request
+pub async fn Request::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Request::as_any(Self) -> @JsRuntime.Any
+pub async fn Request::blob(Self) -> @Blob.Blob raise @JsRuntime.JsError
+pub fn Request::body(Self) -> @Streams.ReadableStream?
+pub fn Request::body_used(Self) -> Bool
+pub async fn Request::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Request::cache(Self) -> RequestCache
+pub fn[S : @JsRuntime.JsValue] Request::cast(S) -> Self?
+pub fn Request::clone(Self) -> Self raise @JsRuntime.JsError
+pub fn Request::credentials(Self) -> RequestCredentials
+pub fn Request::destination(Self) -> RequestDestination
+pub fn Request::duplex(Self) -> RequestDuplex
+pub async fn Request::form_data(Self) -> FormData raise @JsRuntime.JsError
+pub fn Request::headers(Self) -> Headers
+pub fn Request::integrity(Self) -> String
+pub fn Request::is_history_navigation(Self) -> Bool
+pub fn Request::is_reload_navigation(Self) -> Bool
+pub async fn Request::json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Request::keepalive(Self) -> Bool
+pub fn Request::method_(Self) -> String
+pub fn Request::mode(Self) -> RequestMode
+pub fn[R : ToRequestInfo] Request::new(R, method_? : String, headers? : HeadersInit, body? : BodyInit, signal? : @Abort.AbortSignal, mode? : RequestMode, credentials? : RequestCredentials, cache? : RequestCache, redirect? : RequestRedirect, referrer? : String, referrer_policy? : String, integrity? : String, keepalive? : Bool, duplex? : RequestDuplex, priority? : RequestPriority) -> Self raise @JsRuntime.JsError
+pub fn Request::redirect(Self) -> RequestRedirect
+pub fn Request::referrer(Self) -> String
+pub fn Request::referrer_policy(Self) -> String
+pub fn Request::signal(Self) -> @Abort.AbortSignal
+pub async fn Request::text(Self) -> String raise @JsRuntime.JsError
+pub fn Request::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn Request::to_request_info(Self) -> RawRequestInfo
+pub fn Request::url(Self) -> String
+pub impl ToRequestInfo for Request
+pub impl @JsRuntime.JsValue for Request
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestCache {
+  Default
+  NoStore
+  Reload
+  NoCache
+  ForceCache
+  OnlyIfCached
+}
+pub fn RequestCache::equal(Self, Self) -> Bool
+pub fn RequestCache::from_string(String) -> Self?
+pub fn RequestCache::not_equal(Self, Self) -> Bool
+pub fn RequestCache::output(Self, &Logger) -> Unit
+pub fn RequestCache::to_repr(Self) -> @debug.Repr
+pub fn RequestCache::to_string(Self) -> String
+pub impl Show for RequestCache
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestCredentials {
+  Omit
+  SameOrigin
+  Include
+}
+pub fn RequestCredentials::equal(Self, Self) -> Bool
+pub fn RequestCredentials::from_string(String) -> Self?
+pub fn RequestCredentials::not_equal(Self, Self) -> Bool
+pub fn RequestCredentials::output(Self, &Logger) -> Unit
+pub fn RequestCredentials::to_repr(Self) -> @debug.Repr
+pub fn RequestCredentials::to_string(Self) -> String
+pub impl Show for RequestCredentials
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestDestination {
+  Empty
+  Audio
+  Audioworklet
+  Document
+  Embed
+  Font
+  Frame
+  Iframe
+  Image
+  Json
+  Manifest
+  Object
+  Paintworklet
+  Report
+  Script
+  Sharedworker
+  Style
+  Text
+  Track
+  Video
+  Worker
+  Xslt
+}
+pub fn RequestDestination::equal(Self, Self) -> Bool
+pub fn RequestDestination::from_string(String) -> Self?
+pub fn RequestDestination::not_equal(Self, Self) -> Bool
+pub fn RequestDestination::output(Self, &Logger) -> Unit
+pub fn RequestDestination::to_repr(Self) -> @debug.Repr
+pub fn RequestDestination::to_string(Self) -> String
+pub impl Show for RequestDestination
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestDuplex {
+  Half
+}
+pub fn RequestDuplex::equal(Self, Self) -> Bool
+pub fn RequestDuplex::from_string(String) -> Self?
+pub fn RequestDuplex::not_equal(Self, Self) -> Bool
+pub fn RequestDuplex::output(Self, &Logger) -> Unit
+pub fn RequestDuplex::to_repr(Self) -> @debug.Repr
+pub fn RequestDuplex::to_string(Self) -> String
+pub impl Show for RequestDuplex
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestMode {
+  Navigate
+  SameOrigin
+  NoCors
+  Cors
+}
+pub fn RequestMode::equal(Self, Self) -> Bool
+pub fn RequestMode::from_string(String) -> Self?
+pub fn RequestMode::not_equal(Self, Self) -> Bool
+pub fn RequestMode::output(Self, &Logger) -> Unit
+pub fn RequestMode::to_repr(Self) -> @debug.Repr
+pub fn RequestMode::to_string(Self) -> String
+pub impl Show for RequestMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestPriority {
+  High
+  Low
+  Auto
+}
+pub fn RequestPriority::equal(Self, Self) -> Bool
+pub fn RequestPriority::from_string(String) -> Self?
+pub fn RequestPriority::not_equal(Self, Self) -> Bool
+pub fn RequestPriority::output(Self, &Logger) -> Unit
+pub fn RequestPriority::to_repr(Self) -> @debug.Repr
+pub fn RequestPriority::to_string(Self) -> String
+pub impl Show for RequestPriority
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RequestRedirect {
+  Follow
+  Error
+  Manual
+}
+pub fn RequestRedirect::equal(Self, Self) -> Bool
+pub fn RequestRedirect::from_string(String) -> Self?
+pub fn RequestRedirect::not_equal(Self, Self) -> Bool
+pub fn RequestRedirect::output(Self, &Logger) -> Unit
+pub fn RequestRedirect::to_repr(Self) -> @debug.Repr
+pub fn RequestRedirect::to_string(Self) -> String
+pub impl Show for RequestRedirect
+
+#external
+pub type Response
+pub async fn Response::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Response::as_any(Self) -> @JsRuntime.Any
+pub async fn Response::blob(Self) -> @Blob.Blob raise @JsRuntime.JsError
+pub fn Response::body(Self) -> @Streams.ReadableStream?
+pub fn Response::body_used(Self) -> Bool
+pub async fn Response::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Response::cast(S) -> Self?
+pub fn Response::clone(Self) -> Self raise @JsRuntime.JsError
+pub fn Response::error() -> Self raise @JsRuntime.JsError
+pub async fn Response::form_data(Self) -> FormData raise @JsRuntime.JsError
+pub fn Response::from_json(@JsRuntime.Any, status? : Int32, status_text? : String, headers? : HeadersInit) -> Self raise @JsRuntime.JsError
+pub fn Response::headers(Self) -> Headers
+pub async fn Response::json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Response::new(body? : BodyInit, status? : Int32, status_text? : String, headers? : HeadersInit) -> Self raise @JsRuntime.JsError
+pub fn Response::ok(Self) -> Bool
+pub async fn Response::read_body_chunks(Self, (Bytes) -> Unit, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Response::redirect(String, status? : Int32) -> Self raise @JsRuntime.JsError
+pub fn Response::redirected(Self) -> Bool
+pub fn Response::status(Self) -> Int32
+pub fn Response::status_text(Self) -> String
+pub async fn Response::text(Self) -> String raise @JsRuntime.JsError
+pub fn Response::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn Response::type_(Self) -> ResponseType
+pub fn Response::url(Self) -> String
+pub impl @JsRuntime.JsValue for Response
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ResponseType {
+  Basic
+  Cors
+  Default
+  Error
+  Opaque
+  Opaqueredirect
+}
+pub fn ResponseType::equal(Self, Self) -> Bool
+pub fn ResponseType::from_string(String) -> Self?
+pub fn ResponseType::not_equal(Self, Self) -> Bool
+pub fn ResponseType::output(Self, &Logger) -> Unit
+pub fn ResponseType::to_repr(Self) -> @debug.Repr
+pub fn ResponseType::to_string(Self) -> String
+pub impl Show for ResponseType
+
+// Type aliases
+
+// Traits
+pub(open) trait ToBodyInit {
+  fn to_body_init(Self) -> RawBodyInit
+}
+pub impl ToBodyInit for String
+pub impl ToBodyInit for Bytes
+pub impl ToBodyInit for @Blob.Blob
+pub impl ToBodyInit for @Blob.File
+pub impl ToBodyInit for @Streams.ReadableStream
+pub impl ToBodyInit for @Url.URLSearchParams
+
+pub(open) trait ToHeadersInit {
+  fn to_headers_init(Self) -> RawHeadersInit
+}
+pub impl ToHeadersInit for Array[(String, String)]
+pub impl ToHeadersInit for ArrayView[(String, String)]
+
+pub(open) trait ToRequestInfo {
+  fn to_request_info(Self) -> RawRequestInfo
+}
+pub impl ToRequestInfo for String

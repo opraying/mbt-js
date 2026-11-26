@@ -1,0 +1,96 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Observer"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Dom",
+  "opraying/js/Geometry",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type IntersectionObserver
+pub fn IntersectionObserver::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] IntersectionObserver::cast(S) -> Self?
+pub fn IntersectionObserver::delay(Self) -> Int32
+pub fn IntersectionObserver::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn IntersectionObserver::new(@JsRuntime.Any, root? : @JsRuntime.Any, root_margin? : String, scroll_margin? : String, threshold? : @JsRuntime.Any, delay? : Int32, track_visibility? : Bool) -> Self raise @JsRuntime.JsError
+pub fn IntersectionObserver::observe(Self, @Dom.Element) -> Unit raise @JsRuntime.JsError
+pub fn IntersectionObserver::observe_ratio(@Dom.Element, (Bool, Double) -> Unit, threshold? : Double) -> @JsRuntime.Subscription
+pub fn IntersectionObserver::root(Self) -> @JsRuntime.Any?
+pub fn IntersectionObserver::root_margin(Self) -> String
+pub fn IntersectionObserver::scroll_margin(Self) -> String
+pub fn IntersectionObserver::take_records(Self) -> Array[IntersectionObserverEntry] raise @JsRuntime.JsError
+pub fn IntersectionObserver::thresholds(Self) -> Array[Double]
+pub fn IntersectionObserver::track_visibility(Self) -> Bool
+pub fn IntersectionObserver::unobserve(Self, @Dom.Element) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for IntersectionObserver
+
+#external
+pub type IntersectionObserverEntry
+pub fn IntersectionObserverEntry::as_any(Self) -> @JsRuntime.Any
+pub fn IntersectionObserverEntry::bounding_client_rect(Self) -> @Geometry.DOMRectReadOnly
+pub fn[S : @JsRuntime.JsValue] IntersectionObserverEntry::cast(S) -> Self?
+pub fn IntersectionObserverEntry::intersection_ratio(Self) -> Double
+pub fn IntersectionObserverEntry::intersection_rect(Self) -> @Geometry.DOMRectReadOnly
+pub fn IntersectionObserverEntry::is_intersecting(Self) -> Bool
+pub fn IntersectionObserverEntry::is_visible(Self) -> Bool
+pub fn IntersectionObserverEntry::new(time~ : Double, root_bounds~ : @JsRuntime.Any, bounding_client_rect~ : @JsRuntime.Any, intersection_rect~ : @JsRuntime.Any, is_intersecting~ : Bool, is_visible~ : Bool, intersection_ratio~ : Double, target~ : @Dom.Element) -> Self raise @JsRuntime.JsError
+pub fn IntersectionObserverEntry::root_bounds(Self) -> @Geometry.DOMRectReadOnly?
+pub fn IntersectionObserverEntry::target(Self) -> @Dom.Element
+pub fn IntersectionObserverEntry::time(Self) -> Double
+pub impl @JsRuntime.JsValue for IntersectionObserverEntry
+
+#external
+pub type ResizeObserver
+pub fn ResizeObserver::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ResizeObserver::cast(S) -> Self?
+pub fn ResizeObserver::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn ResizeObserver::new(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn ResizeObserver::observe(Self, @Dom.Element, box? : ResizeObserverBoxOptions) -> Unit raise @JsRuntime.JsError
+pub fn ResizeObserver::observe_box(@Dom.Element, (Double, Double) -> Unit) -> @JsRuntime.Subscription
+pub fn ResizeObserver::unobserve(Self, @Dom.Element) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ResizeObserver
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ResizeObserverBoxOptions {
+  BorderBox
+  ContentBox
+  DevicePixelContentBox
+}
+pub fn ResizeObserverBoxOptions::equal(Self, Self) -> Bool
+pub fn ResizeObserverBoxOptions::from_string(String) -> Self?
+pub fn ResizeObserverBoxOptions::not_equal(Self, Self) -> Bool
+pub fn ResizeObserverBoxOptions::output(Self, &Logger) -> Unit
+pub fn ResizeObserverBoxOptions::to_repr(Self) -> @debug.Repr
+pub fn ResizeObserverBoxOptions::to_string(Self) -> String
+pub impl Show for ResizeObserverBoxOptions
+
+#external
+pub type ResizeObserverEntry
+pub fn ResizeObserverEntry::as_any(Self) -> @JsRuntime.Any
+pub fn ResizeObserverEntry::border_box_size(Self) -> Array[ResizeObserverSize]
+pub fn[S : @JsRuntime.JsValue] ResizeObserverEntry::cast(S) -> Self?
+pub fn ResizeObserverEntry::content_box_size(Self) -> Array[ResizeObserverSize]
+pub fn ResizeObserverEntry::content_rect(Self) -> @Geometry.DOMRectReadOnly
+pub fn ResizeObserverEntry::device_pixel_content_box_size(Self) -> Array[ResizeObserverSize]
+pub fn ResizeObserverEntry::target(Self) -> @Dom.Element
+pub impl @JsRuntime.JsValue for ResizeObserverEntry
+
+#external
+pub type ResizeObserverSize
+pub fn ResizeObserverSize::as_any(Self) -> @JsRuntime.Any
+pub fn ResizeObserverSize::block_size(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] ResizeObserverSize::cast(S) -> Self?
+pub fn ResizeObserverSize::inline_size(Self) -> Double
+pub impl @JsRuntime.JsValue for ResizeObserverSize
+
+// Type aliases
+
+// Traits

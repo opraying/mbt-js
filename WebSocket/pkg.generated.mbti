@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/WebSocket"
+
+import {
+  "opraying/js/Abort",
+  "opraying/js/Blob",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type WebSocket
+pub fn WebSocket::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::as_any(Self) -> @JsRuntime.Any
+pub fn WebSocket::as_event_target(Self) -> @Event.EventTarget
+pub fn WebSocket::binary_type(Self) -> String
+pub fn WebSocket::buffered_amount(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] WebSocket::cast(S) -> Self?
+pub fn WebSocket::close(Self, code? : Int32, reason? : String) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::closed() -> Int32 raise @JsRuntime.JsError
+pub fn WebSocket::closing() -> Int32 raise @JsRuntime.JsError
+pub fn WebSocket::connecting() -> Int32 raise @JsRuntime.JsError
+pub fn WebSocket::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn WebSocket::extensions(Self) -> String
+pub fn WebSocket::new(String, protocols? : ArrayView[String]) -> Self raise @JsRuntime.JsError
+pub fn WebSocket::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn WebSocket::on_close(Self, (Int32, String, Bool) -> Unit) -> @JsRuntime.Subscription
+pub fn WebSocket::on_error(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn WebSocket::on_message(Self, (WebSocketMessage) -> Unit) -> @JsRuntime.Subscription
+pub fn WebSocket::on_open(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn WebSocket::open() -> Int32 raise @JsRuntime.JsError
+pub fn WebSocket::protocol(Self) -> String
+pub fn WebSocket::ready_state(Self) -> Int32
+pub fn WebSocket::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::send(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::send_blob(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::send_bytes(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::set_binary_type(Self, String) -> Unit
+pub fn WebSocket::url(Self) -> String
+pub impl @JsRuntime.JsValue for WebSocket
+
+pub(all) enum WebSocketMessage {
+  Text(String)
+  Binary(Bytes)
+  Other(@JsRuntime.Any)
+}
+
+// Type aliases
+
+// Traits

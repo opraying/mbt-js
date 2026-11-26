@@ -1,0 +1,708 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Media"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Blob",
+  "opraying/js/Event",
+  "opraying/js/Html",
+  "opraying/js/JsRuntime",
+  "opraying/js/Navigator",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub fn navigator_media_devices(@Navigator.Navigator) -> MediaDevices raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AppendMode {
+  Segments
+  Sequence
+}
+pub fn AppendMode::equal(Self, Self) -> Bool
+pub fn AppendMode::from_string(String) -> Self?
+pub fn AppendMode::not_equal(Self, Self) -> Bool
+pub fn AppendMode::output(Self, &Logger) -> Unit
+pub fn AppendMode::to_repr(Self) -> @debug.Repr
+pub fn AppendMode::to_string(Self) -> String
+pub impl Show for AppendMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BitrateMode {
+  Constant
+  Variable
+}
+pub fn BitrateMode::equal(Self, Self) -> Bool
+pub fn BitrateMode::from_string(String) -> Self?
+pub fn BitrateMode::not_equal(Self, Self) -> Bool
+pub fn BitrateMode::output(Self, &Logger) -> Unit
+pub fn BitrateMode::to_repr(Self) -> @debug.Repr
+pub fn BitrateMode::to_string(Self) -> String
+pub impl Show for BitrateMode
+
+#external
+pub type BlobEvent
+pub fn BlobEvent::as_any(Self) -> @JsRuntime.Any
+pub fn BlobEvent::as_event(Self) -> @Event.Event
+pub fn BlobEvent::bubbles(Self) -> Bool
+pub fn BlobEvent::cancel_bubble(Self) -> Bool
+pub fn BlobEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] BlobEvent::cast(S) -> Self?
+pub fn BlobEvent::composed(Self) -> Bool
+pub fn BlobEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn BlobEvent::current_target(Self) -> @Event.EventTarget?
+pub fn BlobEvent::data(Self) -> @Blob.Blob
+pub fn BlobEvent::default_prevented(Self) -> Bool
+pub fn BlobEvent::event_phase(Self) -> Int32
+pub fn BlobEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BlobEvent::is_trusted(Self) -> Bool
+pub fn BlobEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, data~ : @Blob.Blob, timecode? : Double) -> Self raise @JsRuntime.JsError
+pub fn BlobEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn BlobEvent::return_value(Self) -> Bool
+pub fn BlobEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn BlobEvent::set_return_value(Self, Bool) -> Unit
+pub fn BlobEvent::src_element(Self) -> @Event.EventTarget?
+pub fn BlobEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn BlobEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn BlobEvent::target(Self) -> @Event.EventTarget?
+pub fn BlobEvent::time_stamp(Self) -> Double
+pub fn BlobEvent::timecode(Self) -> Double
+pub fn BlobEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for BlobEvent
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EndOfStreamError {
+  Network
+  Decode
+}
+pub fn EndOfStreamError::equal(Self, Self) -> Bool
+pub fn EndOfStreamError::from_string(String) -> Self?
+pub fn EndOfStreamError::not_equal(Self, Self) -> Bool
+pub fn EndOfStreamError::output(Self, &Logger) -> Unit
+pub fn EndOfStreamError::to_repr(Self) -> @debug.Repr
+pub fn EndOfStreamError::to_string(Self) -> String
+pub impl Show for EndOfStreamError
+
+#external
+pub type MediaDeviceInfo
+pub fn MediaDeviceInfo::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] MediaDeviceInfo::cast(S) -> Self?
+pub fn MediaDeviceInfo::device_id(Self) -> String
+pub fn MediaDeviceInfo::group_id(Self) -> String
+pub fn MediaDeviceInfo::kind(Self) -> MediaDeviceKind
+pub fn MediaDeviceInfo::label(Self) -> String
+pub fn MediaDeviceInfo::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for MediaDeviceInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MediaDeviceKind {
+  Audioinput
+  Audiooutput
+  Videoinput
+}
+pub fn MediaDeviceKind::equal(Self, Self) -> Bool
+pub fn MediaDeviceKind::from_string(String) -> Self?
+pub fn MediaDeviceKind::not_equal(Self, Self) -> Bool
+pub fn MediaDeviceKind::output(Self, &Logger) -> Unit
+pub fn MediaDeviceKind::to_repr(Self) -> @debug.Repr
+pub fn MediaDeviceKind::to_string(Self) -> String
+pub impl Show for MediaDeviceKind
+
+#external
+pub type MediaDevices
+pub fn MediaDevices::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaDevices::as_any(Self) -> @JsRuntime.Any
+pub fn MediaDevices::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] MediaDevices::cast(S) -> Self?
+pub fn MediaDevices::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub async fn MediaDevices::enumerate_devices(Self) -> Array[MediaDeviceInfo] raise @JsRuntime.JsError
+pub fn MediaDevices::get_supported_constraints(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn MediaDevices::get_user_media(Self, video? : @JsRuntime.Any, audio? : @JsRuntime.Any) -> MediaStream raise @JsRuntime.JsError
+pub fn MediaDevices::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaDevices::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaDevices::set_ondevicechange(Self, (@Event.Event) -> Unit) -> Unit
+pub impl @JsRuntime.JsValue for MediaDevices
+
+#external
+pub type MediaRecorder
+pub fn MediaRecorder::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::as_any(Self) -> @JsRuntime.Any
+pub fn MediaRecorder::as_event_target(Self) -> @Event.EventTarget
+pub fn MediaRecorder::audio_bitrate_mode(Self) -> BitrateMode
+pub fn MediaRecorder::audio_bits_per_second(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] MediaRecorder::cast(S) -> Self?
+pub fn MediaRecorder::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn MediaRecorder::is_type_supported(String) -> Bool raise @JsRuntime.JsError
+pub fn MediaRecorder::mime_type(Self) -> String
+pub fn MediaRecorder::new(MediaStream, mime_type? : String, audio_bits_per_second? : Int32, video_bits_per_second? : Int32, bits_per_second? : Int32, audio_bitrate_mode? : BitrateMode, video_key_frame_interval_duration? : Double, video_key_frame_interval_count? : Int32) -> Self raise @JsRuntime.JsError
+pub fn MediaRecorder::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaRecorder::pause(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::request_data(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::resume_(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::set_ondataavailable(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaRecorder::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaRecorder::set_onpause(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaRecorder::set_onresume(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaRecorder::set_onstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaRecorder::set_onstop(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaRecorder::start(Self, timeslice? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::state(Self) -> RecordingState
+pub fn MediaRecorder::stop(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::stream(Self) -> MediaStream
+pub fn MediaRecorder::video_bits_per_second(Self) -> Int32
+pub impl @JsRuntime.JsValue for MediaRecorder
+
+#external
+pub type MediaSource
+pub fn MediaSource::active_source_buffers(Self) -> SourceBufferList
+pub fn MediaSource::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::add_source_buffer(Self, String) -> SourceBuffer raise @JsRuntime.JsError
+pub fn MediaSource::as_any(Self) -> @JsRuntime.Any
+pub fn MediaSource::as_event_target(Self) -> @Event.EventTarget
+pub fn MediaSource::can_construct_in_dedicated_worker(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] MediaSource::cast(S) -> Self?
+pub fn MediaSource::clear_live_seekable_range(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn MediaSource::duration(Self) -> Double
+pub fn MediaSource::end_of_stream(Self, error? : EndOfStreamError) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::is_type_supported(String) -> Bool raise @JsRuntime.JsError
+pub fn MediaSource::new() -> Self raise @JsRuntime.JsError
+pub fn MediaSource::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaSource::ready_state(Self) -> ReadyState
+pub fn MediaSource::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::remove_source_buffer(Self, SourceBuffer) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::set_duration(Self, Double) -> Unit
+pub fn MediaSource::set_live_seekable_range(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::set_onsourceclose(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaSource::set_onsourceended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaSource::set_onsourceopen(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaSource::source_buffers(Self) -> SourceBufferList
+pub impl @JsRuntime.JsValue for MediaSource
+
+#external
+pub type MediaStream
+pub fn MediaStream::active(Self) -> Bool
+pub fn MediaStream::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaStream::add_track(Self, MediaStreamTrack) -> Unit raise @JsRuntime.JsError
+pub fn MediaStream::as_any(Self) -> @JsRuntime.Any
+pub fn MediaStream::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] MediaStream::cast(S) -> Self?
+pub fn MediaStream::clone(Self) -> Self raise @JsRuntime.JsError
+pub fn MediaStream::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn MediaStream::from_media_stream(Self) -> Self raise @JsRuntime.JsError
+pub fn MediaStream::from_tracks(ArrayView[MediaStreamTrack]) -> Self raise @JsRuntime.JsError
+pub fn MediaStream::get_audio_tracks(Self) -> Array[MediaStreamTrack] raise @JsRuntime.JsError
+pub fn MediaStream::get_track_by_id(Self, String) -> MediaStreamTrack? raise @JsRuntime.JsError
+pub fn MediaStream::get_tracks(Self) -> Array[MediaStreamTrack] raise @JsRuntime.JsError
+pub fn MediaStream::get_video_tracks(Self) -> Array[MediaStreamTrack] raise @JsRuntime.JsError
+pub fn MediaStream::id(Self) -> String
+pub fn MediaStream::new() -> Self raise @JsRuntime.JsError
+pub fn MediaStream::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaStream::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaStream::remove_track(Self, MediaStreamTrack) -> Unit raise @JsRuntime.JsError
+pub fn MediaStream::set_onaddtrack(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaStream::set_onremovetrack(Self, (@Event.Event) -> Unit) -> Unit
+pub impl @JsRuntime.JsValue for MediaStream
+
+#external
+pub type MediaStreamTrack
+pub fn MediaStreamTrack::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub async fn MediaStreamTrack::apply_constraints(Self, width? : @JsRuntime.Any, height? : @JsRuntime.Any, aspect_ratio? : @JsRuntime.Any, frame_rate? : @JsRuntime.Any, facing_mode? : @JsRuntime.Any, resize_mode? : @JsRuntime.Any, sample_rate? : @JsRuntime.Any, sample_size? : @JsRuntime.Any, echo_cancellation? : @JsRuntime.Any, auto_gain_control? : @JsRuntime.Any, noise_suppression? : @JsRuntime.Any, latency? : @JsRuntime.Any, channel_count? : @JsRuntime.Any, device_id? : @JsRuntime.Any, group_id? : @JsRuntime.Any, background_blur? : @JsRuntime.Any, advanced? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamTrack::as_any(Self) -> @JsRuntime.Any
+pub fn MediaStreamTrack::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] MediaStreamTrack::cast(S) -> Self?
+pub fn MediaStreamTrack::clone(Self) -> Self raise @JsRuntime.JsError
+pub fn MediaStreamTrack::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn MediaStreamTrack::enabled(Self) -> Bool
+pub fn MediaStreamTrack::get_capabilities(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn MediaStreamTrack::get_constraints(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn MediaStreamTrack::get_settings(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn MediaStreamTrack::id(Self) -> String
+pub fn MediaStreamTrack::kind(Self) -> String
+pub fn MediaStreamTrack::label(Self) -> String
+pub fn MediaStreamTrack::muted(Self) -> Bool
+pub fn MediaStreamTrack::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaStreamTrack::ready_state(Self) -> MediaStreamTrackState
+pub fn MediaStreamTrack::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamTrack::set_enabled(Self, Bool) -> Unit
+pub fn MediaStreamTrack::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaStreamTrack::set_onmute(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaStreamTrack::set_onunmute(Self, (@Event.Event) -> Unit) -> Unit
+pub fn MediaStreamTrack::stop(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for MediaStreamTrack
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MediaStreamTrackState {
+  Live
+  Ended
+}
+pub fn MediaStreamTrackState::equal(Self, Self) -> Bool
+pub fn MediaStreamTrackState::from_string(String) -> Self?
+pub fn MediaStreamTrackState::not_equal(Self, Self) -> Bool
+pub fn MediaStreamTrackState::output(Self, &Logger) -> Unit
+pub fn MediaStreamTrackState::to_repr(Self) -> @debug.Repr
+pub fn MediaStreamTrackState::to_string(Self) -> String
+pub impl Show for MediaStreamTrackState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCBundlePolicy {
+  Balanced
+  MaxCompat
+  MaxBundle
+}
+pub fn RTCBundlePolicy::equal(Self, Self) -> Bool
+pub fn RTCBundlePolicy::from_string(String) -> Self?
+pub fn RTCBundlePolicy::not_equal(Self, Self) -> Bool
+pub fn RTCBundlePolicy::output(Self, &Logger) -> Unit
+pub fn RTCBundlePolicy::to_repr(Self) -> @debug.Repr
+pub fn RTCBundlePolicy::to_string(Self) -> String
+pub impl Show for RTCBundlePolicy
+
+#external
+pub type RTCDataChannel
+pub fn RTCDataChannel::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::as_any(Self) -> @JsRuntime.Any
+pub fn RTCDataChannel::as_event_target(Self) -> @Event.EventTarget
+pub fn RTCDataChannel::buffered_amount(Self) -> Int32
+pub fn RTCDataChannel::buffered_amount_low_threshold(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] RTCDataChannel::cast(S) -> Self?
+pub fn RTCDataChannel::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn RTCDataChannel::id(Self) -> Int32?
+pub fn RTCDataChannel::label(Self) -> String
+pub fn RTCDataChannel::max_packet_life_time(Self) -> Int32?
+pub fn RTCDataChannel::max_retransmits(Self) -> Int32?
+pub fn RTCDataChannel::negotiated(Self) -> Bool
+pub fn RTCDataChannel::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn RTCDataChannel::ordered(Self) -> Bool
+pub fn RTCDataChannel::protocol(Self) -> String
+pub fn RTCDataChannel::ready_state(Self) -> RTCDataChannelState
+pub fn RTCDataChannel::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::send(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::send_blob(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::send_bytes(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::send_bytes_data(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::set_buffered_amount_low_threshold(Self, Int32) -> Unit
+pub fn RTCDataChannel::set_onbufferedamountlow(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCDataChannel::set_onclose(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCDataChannel::set_onclosing(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCDataChannel::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCDataChannel::set_onmessage(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCDataChannel::set_onopen(Self, (@Event.Event) -> Unit) -> Unit
+pub impl @JsRuntime.JsValue for RTCDataChannel
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCDataChannelState {
+  Connecting
+  Open
+  Closing
+  Closed
+}
+pub fn RTCDataChannelState::equal(Self, Self) -> Bool
+pub fn RTCDataChannelState::from_string(String) -> Self?
+pub fn RTCDataChannelState::not_equal(Self, Self) -> Bool
+pub fn RTCDataChannelState::output(Self, &Logger) -> Unit
+pub fn RTCDataChannelState::to_repr(Self) -> @debug.Repr
+pub fn RTCDataChannelState::to_string(Self) -> String
+pub impl Show for RTCDataChannelState
+
+#external
+pub type RTCIceCandidate
+pub fn RTCIceCandidate::address(Self) -> String?
+pub fn RTCIceCandidate::as_any(Self) -> @JsRuntime.Any
+pub fn RTCIceCandidate::candidate(Self) -> String
+pub fn[S : @JsRuntime.JsValue] RTCIceCandidate::cast(S) -> Self?
+pub fn RTCIceCandidate::component(Self) -> RTCIceComponent?
+pub fn RTCIceCandidate::foundation(Self) -> String?
+pub fn RTCIceCandidate::new(candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int32, username_fragment? : String, relay_protocol? : RTCIceServerTransportProtocol, url? : String) -> Self raise @JsRuntime.JsError
+pub fn RTCIceCandidate::port(Self) -> Int32?
+pub fn RTCIceCandidate::priority(Self) -> Int32?
+pub fn RTCIceCandidate::protocol(Self) -> RTCIceProtocol?
+pub fn RTCIceCandidate::related_address(Self) -> String?
+pub fn RTCIceCandidate::related_port(Self) -> Int32?
+pub fn RTCIceCandidate::relay_protocol(Self) -> RTCIceServerTransportProtocol?
+pub fn RTCIceCandidate::sdp_m_line_index(Self) -> Int32?
+pub fn RTCIceCandidate::sdp_mid(Self) -> String?
+pub fn RTCIceCandidate::tcp_type(Self) -> RTCIceTcpCandidateType?
+pub fn RTCIceCandidate::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn RTCIceCandidate::type_(Self) -> RTCIceCandidateType?
+pub fn RTCIceCandidate::url(Self) -> String?
+pub fn RTCIceCandidate::username_fragment(Self) -> String?
+pub impl @JsRuntime.JsValue for RTCIceCandidate
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceCandidateType {
+  Host
+  Srflx
+  Prflx
+  Relay
+}
+pub fn RTCIceCandidateType::equal(Self, Self) -> Bool
+pub fn RTCIceCandidateType::from_string(String) -> Self?
+pub fn RTCIceCandidateType::not_equal(Self, Self) -> Bool
+pub fn RTCIceCandidateType::output(Self, &Logger) -> Unit
+pub fn RTCIceCandidateType::to_repr(Self) -> @debug.Repr
+pub fn RTCIceCandidateType::to_string(Self) -> String
+pub impl Show for RTCIceCandidateType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceComponent {
+  Rtp
+  Rtcp
+}
+pub fn RTCIceComponent::equal(Self, Self) -> Bool
+pub fn RTCIceComponent::from_string(String) -> Self?
+pub fn RTCIceComponent::not_equal(Self, Self) -> Bool
+pub fn RTCIceComponent::output(Self, &Logger) -> Unit
+pub fn RTCIceComponent::to_repr(Self) -> @debug.Repr
+pub fn RTCIceComponent::to_string(Self) -> String
+pub impl Show for RTCIceComponent
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceConnectionState {
+  Closed
+  Failed
+  Disconnected
+  New
+  Checking
+  Completed
+  Connected
+}
+pub fn RTCIceConnectionState::equal(Self, Self) -> Bool
+pub fn RTCIceConnectionState::from_string(String) -> Self?
+pub fn RTCIceConnectionState::not_equal(Self, Self) -> Bool
+pub fn RTCIceConnectionState::output(Self, &Logger) -> Unit
+pub fn RTCIceConnectionState::to_repr(Self) -> @debug.Repr
+pub fn RTCIceConnectionState::to_string(Self) -> String
+pub impl Show for RTCIceConnectionState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceGatheringState {
+  New
+  Gathering
+  Complete
+}
+pub fn RTCIceGatheringState::equal(Self, Self) -> Bool
+pub fn RTCIceGatheringState::from_string(String) -> Self?
+pub fn RTCIceGatheringState::not_equal(Self, Self) -> Bool
+pub fn RTCIceGatheringState::output(Self, &Logger) -> Unit
+pub fn RTCIceGatheringState::to_repr(Self) -> @debug.Repr
+pub fn RTCIceGatheringState::to_string(Self) -> String
+pub impl Show for RTCIceGatheringState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceProtocol {
+  Udp
+  Tcp
+}
+pub fn RTCIceProtocol::equal(Self, Self) -> Bool
+pub fn RTCIceProtocol::from_string(String) -> Self?
+pub fn RTCIceProtocol::not_equal(Self, Self) -> Bool
+pub fn RTCIceProtocol::output(Self, &Logger) -> Unit
+pub fn RTCIceProtocol::to_repr(Self) -> @debug.Repr
+pub fn RTCIceProtocol::to_string(Self) -> String
+pub impl Show for RTCIceProtocol
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceServerTransportProtocol {
+  Udp
+  Tcp
+  Tls
+}
+pub fn RTCIceServerTransportProtocol::equal(Self, Self) -> Bool
+pub fn RTCIceServerTransportProtocol::from_string(String) -> Self?
+pub fn RTCIceServerTransportProtocol::not_equal(Self, Self) -> Bool
+pub fn RTCIceServerTransportProtocol::output(Self, &Logger) -> Unit
+pub fn RTCIceServerTransportProtocol::to_repr(Self) -> @debug.Repr
+pub fn RTCIceServerTransportProtocol::to_string(Self) -> String
+pub impl Show for RTCIceServerTransportProtocol
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceTcpCandidateType {
+  Active
+  Passive
+  So
+}
+pub fn RTCIceTcpCandidateType::equal(Self, Self) -> Bool
+pub fn RTCIceTcpCandidateType::from_string(String) -> Self?
+pub fn RTCIceTcpCandidateType::not_equal(Self, Self) -> Bool
+pub fn RTCIceTcpCandidateType::output(Self, &Logger) -> Unit
+pub fn RTCIceTcpCandidateType::to_repr(Self) -> @debug.Repr
+pub fn RTCIceTcpCandidateType::to_string(Self) -> String
+pub impl Show for RTCIceTcpCandidateType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCIceTransportPolicy {
+  Relay
+  All
+}
+pub fn RTCIceTransportPolicy::equal(Self, Self) -> Bool
+pub fn RTCIceTransportPolicy::from_string(String) -> Self?
+pub fn RTCIceTransportPolicy::not_equal(Self, Self) -> Bool
+pub fn RTCIceTransportPolicy::output(Self, &Logger) -> Unit
+pub fn RTCIceTransportPolicy::to_repr(Self) -> @debug.Repr
+pub fn RTCIceTransportPolicy::to_string(Self) -> String
+pub impl Show for RTCIceTransportPolicy
+
+#external
+pub type RTCPeerConnection
+pub fn RTCPeerConnection::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::add_ice_candidate(Self, candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int32, username_fragment? : String) -> Unit raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::add_ice_candidate_with_success_callback(Self, candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int32, username_fragment? : String, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::add_track(Self, MediaStreamTrack, ArrayView[MediaStream]) -> RTCRtpSender raise @JsRuntime.JsError
+pub fn RTCPeerConnection::add_transceiver(Self, @JsRuntime.Any, direction? : RTCRtpTransceiverDirection, streams? : ArrayView[MediaStream], send_encodings? : ArrayView[@JsRuntime.Any]) -> RTCRtpTransceiver raise @JsRuntime.JsError
+pub fn RTCPeerConnection::as_any(Self) -> @JsRuntime.Any
+pub fn RTCPeerConnection::as_event_target(Self) -> @Event.EventTarget
+pub fn RTCPeerConnection::can_trickle_ice_candidates(Self) -> Bool?
+pub fn[S : @JsRuntime.JsValue] RTCPeerConnection::cast(S) -> Self?
+pub fn RTCPeerConnection::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::connection_state(Self) -> RTCPeerConnectionState
+pub async fn RTCPeerConnection::create_answer(Self, options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::create_answer_with_success_callback(Self, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::create_data_channel(Self, String, ordered? : Bool, max_packet_life_time? : Int32, max_retransmits? : Int32, protocol? : String, negotiated? : Bool, id? : Int32) -> RTCDataChannel raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::create_offer(Self, ice_restart? : Bool, offer_to_receive_audio? : Bool, offer_to_receive_video? : Bool) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::create_offer_with_success_callback(Self, @JsRuntime.Any, @JsRuntime.Any, ice_restart? : Bool, offer_to_receive_audio? : Bool, offer_to_receive_video? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::current_local_description(Self) -> RTCSessionDescription?
+pub fn RTCPeerConnection::current_remote_description(Self) -> RTCSessionDescription?
+pub fn RTCPeerConnection::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn RTCPeerConnection::get_configuration(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn RTCPeerConnection::get_receivers(Self) -> Array[RTCRtpReceiver] raise @JsRuntime.JsError
+pub fn RTCPeerConnection::get_senders(Self) -> Array[RTCRtpSender] raise @JsRuntime.JsError
+pub fn RTCPeerConnection::get_transceivers(Self) -> Array[RTCRtpTransceiver] raise @JsRuntime.JsError
+pub fn RTCPeerConnection::ice_connection_state(Self) -> RTCIceConnectionState
+pub fn RTCPeerConnection::ice_gathering_state(Self) -> RTCIceGatheringState
+pub fn RTCPeerConnection::local_description(Self) -> RTCSessionDescription?
+pub fn RTCPeerConnection::new(ice_servers? : ArrayView[@JsRuntime.Any], ice_transport_policy? : RTCIceTransportPolicy, bundle_policy? : RTCBundlePolicy, rtcp_mux_policy? : RTCRtcpMuxPolicy, ice_candidate_pool_size? : Int32) -> Self raise @JsRuntime.JsError
+pub fn RTCPeerConnection::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn RTCPeerConnection::pending_local_description(Self) -> RTCSessionDescription?
+pub fn RTCPeerConnection::pending_remote_description(Self) -> RTCSessionDescription?
+pub fn RTCPeerConnection::remote_description(Self) -> RTCSessionDescription?
+pub fn RTCPeerConnection::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::remove_track(Self, RTCRtpSender) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::restart_ice(Self) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::set_configuration(Self, ice_servers? : ArrayView[@JsRuntime.Any], ice_transport_policy? : RTCIceTransportPolicy, bundle_policy? : RTCBundlePolicy, rtcp_mux_policy? : RTCRtcpMuxPolicy, ice_candidate_pool_size? : Int32) -> Unit raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::set_local_description(Self, type_? : RTCSdpType, sdp? : String) -> Unit raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::set_local_description_with_success_callback(Self, type_? : RTCSdpType, sdp? : String, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::set_onconnectionstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_ondatachannel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_onicecandidate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_onicecandidateerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_oniceconnectionstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_onicegatheringstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_onnegotiationneeded(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_onsignalingstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn RTCPeerConnection::set_ontrack(Self, (@Event.Event) -> Unit) -> Unit
+pub async fn RTCPeerConnection::set_remote_description(Self, type_~ : RTCSdpType, sdp? : String) -> Unit raise @JsRuntime.JsError
+pub async fn RTCPeerConnection::set_remote_description_with_success_callback(Self, type_~ : RTCSdpType, sdp? : String, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::signaling_state(Self) -> RTCSignalingState
+pub impl @JsRuntime.JsValue for RTCPeerConnection
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCPeerConnectionState {
+  Closed
+  Failed
+  Disconnected
+  New
+  Connecting
+  Connected
+}
+pub fn RTCPeerConnectionState::equal(Self, Self) -> Bool
+pub fn RTCPeerConnectionState::from_string(String) -> Self?
+pub fn RTCPeerConnectionState::not_equal(Self, Self) -> Bool
+pub fn RTCPeerConnectionState::output(Self, &Logger) -> Unit
+pub fn RTCPeerConnectionState::to_repr(Self) -> @debug.Repr
+pub fn RTCPeerConnectionState::to_string(Self) -> String
+pub impl Show for RTCPeerConnectionState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCRtcpMuxPolicy {
+  Require
+}
+pub fn RTCRtcpMuxPolicy::equal(Self, Self) -> Bool
+pub fn RTCRtcpMuxPolicy::from_string(String) -> Self?
+pub fn RTCRtcpMuxPolicy::not_equal(Self, Self) -> Bool
+pub fn RTCRtcpMuxPolicy::output(Self, &Logger) -> Unit
+pub fn RTCRtcpMuxPolicy::to_repr(Self) -> @debug.Repr
+pub fn RTCRtcpMuxPolicy::to_string(Self) -> String
+pub impl Show for RTCRtcpMuxPolicy
+
+#external
+pub type RTCRtpReceiver
+pub fn RTCRtpReceiver::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RTCRtpReceiver::cast(S) -> Self?
+pub fn RTCRtpReceiver::get_capabilities(String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn RTCRtpReceiver::get_contributing_sources(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn RTCRtpReceiver::get_parameters(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn RTCRtpReceiver::get_synchronization_sources(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn RTCRtpReceiver::jitter_buffer_target(Self) -> Double?
+pub fn RTCRtpReceiver::set_jitter_buffer_target(Self, Double) -> Unit
+pub fn RTCRtpReceiver::track(Self) -> MediaStreamTrack
+pub impl @JsRuntime.JsValue for RTCRtpReceiver
+
+#external
+pub type RTCRtpSender
+pub fn RTCRtpSender::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RTCRtpSender::cast(S) -> Self?
+pub fn RTCRtpSender::get_capabilities(String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn RTCRtpSender::get_parameters(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn RTCRtpSender::replace_track(Self, MediaStreamTrack) -> Unit raise @JsRuntime.JsError
+pub async fn RTCRtpSender::set_parameters(Self, header_extensions~ : ArrayView[@JsRuntime.Any], rtcp~ : @JsRuntime.Any, codecs~ : ArrayView[@JsRuntime.Any], transaction_id~ : String, encodings~ : ArrayView[@JsRuntime.Any], set_parameter_options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn RTCRtpSender::set_streams(Self, ArrayView[MediaStream]) -> Unit raise @JsRuntime.JsError
+pub fn RTCRtpSender::track(Self) -> MediaStreamTrack?
+pub impl @JsRuntime.JsValue for RTCRtpSender
+
+#external
+pub type RTCRtpTransceiver
+pub fn RTCRtpTransceiver::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RTCRtpTransceiver::cast(S) -> Self?
+pub fn RTCRtpTransceiver::current_direction(Self) -> RTCRtpTransceiverDirection?
+pub fn RTCRtpTransceiver::direction(Self) -> RTCRtpTransceiverDirection
+pub fn RTCRtpTransceiver::mid(Self) -> String?
+pub fn RTCRtpTransceiver::receiver(Self) -> RTCRtpReceiver
+pub fn RTCRtpTransceiver::sender(Self) -> RTCRtpSender
+pub fn RTCRtpTransceiver::set_codec_preferences(Self, ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn RTCRtpTransceiver::set_direction(Self, RTCRtpTransceiverDirection) -> Unit
+pub fn RTCRtpTransceiver::stop(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for RTCRtpTransceiver
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCRtpTransceiverDirection {
+  Sendrecv
+  Sendonly
+  Recvonly
+  Inactive
+  Stopped
+}
+pub fn RTCRtpTransceiverDirection::equal(Self, Self) -> Bool
+pub fn RTCRtpTransceiverDirection::from_string(String) -> Self?
+pub fn RTCRtpTransceiverDirection::not_equal(Self, Self) -> Bool
+pub fn RTCRtpTransceiverDirection::output(Self, &Logger) -> Unit
+pub fn RTCRtpTransceiverDirection::to_repr(Self) -> @debug.Repr
+pub fn RTCRtpTransceiverDirection::to_string(Self) -> String
+pub impl Show for RTCRtpTransceiverDirection
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCSdpType {
+  Offer
+  Pranswer
+  Answer
+  Rollback
+}
+pub fn RTCSdpType::equal(Self, Self) -> Bool
+pub fn RTCSdpType::from_string(String) -> Self?
+pub fn RTCSdpType::not_equal(Self, Self) -> Bool
+pub fn RTCSdpType::output(Self, &Logger) -> Unit
+pub fn RTCSdpType::to_repr(Self) -> @debug.Repr
+pub fn RTCSdpType::to_string(Self) -> String
+pub impl Show for RTCSdpType
+
+#external
+pub type RTCSessionDescription
+pub fn RTCSessionDescription::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RTCSessionDescription::cast(S) -> Self?
+pub fn RTCSessionDescription::new(type_~ : RTCSdpType, sdp? : String) -> Self raise @JsRuntime.JsError
+pub fn RTCSessionDescription::sdp(Self) -> String
+pub fn RTCSessionDescription::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn RTCSessionDescription::type_(Self) -> RTCSdpType
+pub impl @JsRuntime.JsValue for RTCSessionDescription
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RTCSignalingState {
+  Stable
+  HaveLocalOffer
+  HaveRemoteOffer
+  HaveLocalPranswer
+  HaveRemotePranswer
+  Closed
+}
+pub fn RTCSignalingState::equal(Self, Self) -> Bool
+pub fn RTCSignalingState::from_string(String) -> Self?
+pub fn RTCSignalingState::not_equal(Self, Self) -> Bool
+pub fn RTCSignalingState::output(Self, &Logger) -> Unit
+pub fn RTCSignalingState::to_repr(Self) -> @debug.Repr
+pub fn RTCSignalingState::to_string(Self) -> String
+pub impl Show for RTCSignalingState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReadyState {
+  Closed
+  Open
+  Ended
+}
+pub fn ReadyState::equal(Self, Self) -> Bool
+pub fn ReadyState::from_string(String) -> Self?
+pub fn ReadyState::not_equal(Self, Self) -> Bool
+pub fn ReadyState::output(Self, &Logger) -> Unit
+pub fn ReadyState::to_repr(Self) -> @debug.Repr
+pub fn ReadyState::to_string(Self) -> String
+pub impl Show for ReadyState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RecordingState {
+  Inactive
+  Recording
+  Paused
+}
+pub fn RecordingState::equal(Self, Self) -> Bool
+pub fn RecordingState::from_string(String) -> Self?
+pub fn RecordingState::not_equal(Self, Self) -> Bool
+pub fn RecordingState::output(Self, &Logger) -> Unit
+pub fn RecordingState::to_repr(Self) -> @debug.Repr
+pub fn RecordingState::to_string(Self) -> String
+pub impl Show for RecordingState
+
+#external
+pub type SourceBuffer
+pub fn SourceBuffer::abort(Self) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::append_buffer(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::append_window_end(Self) -> Double
+pub fn SourceBuffer::append_window_start(Self) -> Double
+pub fn SourceBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn SourceBuffer::as_event_target(Self) -> @Event.EventTarget
+pub fn SourceBuffer::buffered(Self) -> @Html.TimeRanges
+pub fn[S : @JsRuntime.JsValue] SourceBuffer::cast(S) -> Self?
+pub fn SourceBuffer::change_type(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn SourceBuffer::mode(Self) -> AppendMode
+pub fn SourceBuffer::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn SourceBuffer::remove(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::set_append_window_end(Self, Double) -> Unit
+pub fn SourceBuffer::set_append_window_start(Self, Double) -> Unit
+pub fn SourceBuffer::set_mode(Self, AppendMode) -> Unit
+pub fn SourceBuffer::set_onabort(Self, (@Event.Event) -> Unit) -> Unit
+pub fn SourceBuffer::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn SourceBuffer::set_onupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn SourceBuffer::set_onupdateend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn SourceBuffer::set_onupdatestart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn SourceBuffer::set_timestamp_offset(Self, Double) -> Unit
+pub fn SourceBuffer::timestamp_offset(Self) -> Double
+pub fn SourceBuffer::updating(Self) -> Bool
+pub impl @JsRuntime.JsValue for SourceBuffer
+
+#external
+pub type SourceBufferList
+pub fn SourceBufferList::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SourceBufferList::as_any(Self) -> @JsRuntime.Any
+pub fn SourceBufferList::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] SourceBufferList::cast(S) -> Self?
+pub fn SourceBufferList::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn SourceBufferList::item(Self, Int32) -> SourceBuffer
+pub fn SourceBufferList::length(Self) -> Int32
+pub fn SourceBufferList::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn SourceBufferList::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SourceBufferList::set_onaddsourcebuffer(Self, (@Event.Event) -> Unit) -> Unit
+pub fn SourceBufferList::set_onremovesourcebuffer(Self, (@Event.Event) -> Unit) -> Unit
+pub impl @JsRuntime.JsValue for SourceBufferList
+
+// Type aliases
+
+// Traits

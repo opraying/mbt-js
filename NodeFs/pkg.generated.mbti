@@ -1,0 +1,127 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeFs"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/NodeStream",
+}
+
+// Values
+pub fn access_sync(String) -> Unit raise @JsRuntime.JsError
+
+pub fn append_file_sync(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn append_file_sync_bytes(String, Bytes) -> Unit raise @JsRuntime.JsError
+
+pub fn chmod_sync(String, Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn close_sync(Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn constants() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn copy_file_sync(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn cp_sync(String, String, recursive? : Bool, force? : Bool, error_on_exist? : Bool, preserve_timestamps? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub fn create_read_stream(String) -> @NodeStream.Readable raise @JsRuntime.JsError
+
+pub fn exists_sync(String) -> Bool raise @JsRuntime.JsError
+
+pub fn fstat_sync(Int32) -> Stats raise @JsRuntime.JsError
+
+pub fn fsync_sync(Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn glob_sync(String, cwd? : String) -> Array[String] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn lstat_sync(String) -> Stats raise @JsRuntime.JsError
+
+pub fn lstat_sync_typed(String) -> Stats raise @JsRuntime.JsError
+
+pub fn mkdir_sync(String, recursive? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub fn mkdtemp_sync(String) -> String raise @JsRuntime.JsError
+
+pub fn open_sync(String, String) -> Int32 raise @JsRuntime.JsError
+
+pub fn read_file_sync(String) -> String raise @JsRuntime.JsError
+
+pub fn read_file_sync_bytes(String) -> Bytes raise @JsRuntime.JsError
+
+pub fn read_sync(Int32, FixedArray[Byte]) -> Int32 raise @JsRuntime.JsError
+
+pub fn readdir_entries_sync(String) -> Array[Dirent] raise @JsRuntime.JsError
+
+pub fn readdir_sync(String) -> Array[String] raise @JsRuntime.JsError
+
+pub fn readlink_sync(String) -> String raise @JsRuntime.JsError
+
+pub fn realpath_sync(String) -> String raise @JsRuntime.JsError
+
+pub fn rename_sync(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn rm_sync(String, recursive? : Bool, force? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub fn rmdir_sync(String) -> Unit raise @JsRuntime.JsError
+
+pub fn stat_sync(String) -> Stats raise @JsRuntime.JsError
+
+pub fn stat_sync_typed(String) -> Stats raise @JsRuntime.JsError
+
+pub fn symlink_sync(String, String, type_? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn truncate_sync(String, len? : Double) -> Unit raise @JsRuntime.JsError
+
+pub fn unlink_sync(String) -> Unit raise @JsRuntime.JsError
+
+pub fn utimes_sync(String, Double, Double) -> Unit raise @JsRuntime.JsError
+
+pub fn watch(String) -> FSWatcher raise @JsRuntime.JsError
+
+pub fn write_file_sync(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn write_file_sync_bytes(String, Bytes) -> Unit raise @JsRuntime.JsError
+
+pub fn write_sync(Int32, Bytes) -> Int32 raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Dirent
+pub fn Dirent::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Dirent::cast(S) -> Self?
+pub fn Dirent::is_directory(Self) -> Bool raise @JsRuntime.JsError
+pub fn Dirent::is_file(Self) -> Bool raise @JsRuntime.JsError
+pub fn Dirent::is_symbolic_link(Self) -> Bool raise @JsRuntime.JsError
+pub fn Dirent::name(Self) -> String
+pub impl @JsRuntime.JsValue for Dirent
+
+#external
+pub type FSWatcher
+pub fn FSWatcher::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] FSWatcher::cast(S) -> Self?
+pub fn FSWatcher::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn FSWatcher::on_change(Self, (String, String?) -> Unit) -> @JsRuntime.Subscription
+pub impl @JsRuntime.JsValue for FSWatcher
+
+#external
+pub type Stats
+pub fn Stats::as_any(Self) -> @JsRuntime.Any
+pub fn Stats::atime_ms(Self) -> Double
+pub fn Stats::birthtime_ms(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] Stats::cast(S) -> Self?
+pub fn Stats::ctime_ms(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] Stats::from_any(S) -> Self
+pub fn Stats::is_directory(Self) -> Bool raise @JsRuntime.JsError
+pub fn Stats::is_file(Self) -> Bool raise @JsRuntime.JsError
+pub fn Stats::is_symbolic_link(Self) -> Bool raise @JsRuntime.JsError
+pub fn Stats::mode(Self) -> Int32
+pub fn Stats::mtime_ms(Self) -> Double
+pub fn Stats::size(Self) -> Double
+pub impl @JsRuntime.JsValue for Stats
+
+// Type aliases
+
+// Traits

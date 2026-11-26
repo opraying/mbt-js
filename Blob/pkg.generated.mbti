@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Blob"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type Blob
+pub async fn Blob::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Blob::as_any(Self) -> @JsRuntime.Any
+pub fn Blob::as_blob(Self) -> Self
+pub async fn Blob::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Blob::cast(S) -> Self?
+pub fn Blob::new(blob_parts? : ArrayView[BlobPart], type_? : String, endings? : EndingType) -> Self raise @JsRuntime.JsError
+pub fn Blob::size(Self) -> Double
+pub fn Blob::slice(Self, start? : Double, end? : Double, content_type? : String) -> Self raise @JsRuntime.JsError
+pub fn Blob::stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub async fn Blob::text(Self) -> String raise @JsRuntime.JsError
+pub fn Blob::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn Blob::to_blob_part(Self) -> RawBlobPart
+pub fn Blob::type_(Self) -> String
+pub impl IsBlob for Blob
+pub impl ToBlobPart for Blob
+pub impl @JsRuntime.JsValue for Blob
+
+pub(all) enum BlobPart {
+  Text(String)
+  Bytes(Bytes)
+  Blob(Blob)
+  File(File)
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToBlobPart] BlobPart::from(T) -> Self
+pub fn BlobPart::to_blob_part(Self) -> RawBlobPart
+pub impl ToBlobPart for BlobPart
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EndingType {
+  Transparent
+  Native
+}
+pub fn EndingType::equal(Self, Self) -> Bool
+pub fn EndingType::from_string(String) -> Self?
+pub fn EndingType::not_equal(Self, Self) -> Bool
+pub fn EndingType::output(Self, &Logger) -> Unit
+pub fn EndingType::to_repr(Self) -> @debug.Repr
+pub fn EndingType::to_string(Self) -> String
+pub impl Show for EndingType
+
+#external
+pub type File
+pub async fn File::array_buffer(Self) -> Bytes raise @JsRuntime.JsError
+pub fn File::as_any(Self) -> @JsRuntime.Any
+pub fn File::as_blob(Self) -> Blob
+pub async fn File::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] File::cast(S) -> Self?
+pub fn File::last_modified(Self) -> Double
+pub fn File::name(Self) -> String
+pub fn File::new(ArrayView[BlobPart], String, type_? : String, endings? : EndingType, last_modified? : Double) -> Self raise @JsRuntime.JsError
+pub fn File::size(Self) -> Double
+pub fn File::slice(Self, start? : Double, end? : Double, content_type? : String) -> Blob raise @JsRuntime.JsError
+pub fn File::stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub async fn File::text(Self) -> String raise @JsRuntime.JsError
+pub fn File::text_stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub fn File::to_blob_part(Self) -> RawBlobPart
+pub fn File::type_(Self) -> String
+pub impl IsBlob for File
+pub impl ToBlobPart for File
+pub impl @JsRuntime.JsValue for File
+
+#external
+pub type RawBlobPart
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBlob {
+  fn as_blob(Self) -> Blob
+}
+
+pub(open) trait ToBlobPart {
+  fn to_blob_part(Self) -> RawBlobPart
+}
+pub impl ToBlobPart for String
+pub impl ToBlobPart for FixedArray[Byte]
+pub impl ToBlobPart for Bytes

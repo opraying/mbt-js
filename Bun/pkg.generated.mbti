@@ -1,0 +1,416 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Bun"
+
+import {
+  "opraying/js/ArrayBuffer",
+  "opraying/js/Blob",
+  "opraying/js/Fetch",
+  "opraying/js/JsRuntime",
+  "opraying/js/NodeFs",
+  "opraying/js/Streams",
+  "opraying/js/Url",
+}
+
+// Values
+pub fn argv() -> Array[String] raise @JsRuntime.JsError
+
+pub fn color(String, format? : String) -> String? raise @JsRuntime.JsError
+
+pub fn csrf_generate(String, encoding? : String, expires_in? : Double) -> String raise @JsRuntime.JsError
+
+pub fn csrf_verify(String, secret~ : String, encoding? : String, max_age? : Double) -> Bool raise @JsRuntime.JsError
+
+pub fn cwd() -> String raise @JsRuntime.JsError
+
+pub fn deep_equals(@JsRuntime.Any, @JsRuntime.Any, strict? : Bool) -> Bool raise @JsRuntime.JsError
+
+pub fn deep_match(@JsRuntime.Any, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn deflate_sync(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn dns_get_cache_stats() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn dns_get_servers() -> Array[String] raise @JsRuntime.JsError
+
+pub async fn dns_lookup(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn dns_prefetch(String, port? : Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn env() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn env_get(String) -> String? raise @JsRuntime.JsError
+
+pub fn env_set(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn escape_html(String) -> String raise @JsRuntime.JsError
+
+pub fn file(String, type_? : String) -> BunFile raise @JsRuntime.JsError
+
+pub fn file_url_to_path(String) -> String raise @JsRuntime.JsError
+
+pub fn gc(force? : Bool) -> Unit raise @JsRuntime.JsError
+
+pub fn gunzip_sync(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn gzip_sync(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn hash(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn hash_adler32(Bytes, seed? : Int32) -> Double raise @JsRuntime.JsError
+
+pub fn hash_city_hash32(Bytes) -> Double raise @JsRuntime.JsError
+
+pub fn hash_city_hash64(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn hash_crc32(Bytes, seed? : Int32) -> Double raise @JsRuntime.JsError
+
+pub fn hash_murmur32v3(Bytes, seed? : Int32) -> Double raise @JsRuntime.JsError
+
+pub fn hash_murmur64v2(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn hash_rapidhash(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn hash_wyhash(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn hash_xx_hash3(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn hash_xx_hash32(Bytes, seed? : Int32) -> Double raise @JsRuntime.JsError
+
+pub fn hash_xx_hash64(Bytes, seed? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn inflate_sync(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn is_main_thread() -> Bool raise @JsRuntime.JsError
+
+pub fn json5_parse(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn json5_stringify(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+
+pub fn jsonc_parse(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn main_script() -> String raise @JsRuntime.JsError
+
+pub fn mmap_bytes(String, offset? : Double, size? : Double) -> Bytes raise @JsRuntime.JsError
+
+pub fn nanoseconds() -> Double raise @JsRuntime.JsError
+
+pub fn origin() -> String? raise @JsRuntime.JsError
+
+pub async fn password_hash(String, algorithm? : String, cost? : Int32) -> String raise @JsRuntime.JsError
+
+pub fn password_hash_sync(String, algorithm? : String, cost? : Int32) -> String raise @JsRuntime.JsError
+
+pub async fn password_verify(String, String, algorithm? : String) -> Bool raise @JsRuntime.JsError
+
+pub fn password_verify_sync(String, String, algorithm? : String) -> Bool raise @JsRuntime.JsError
+
+pub fn path_to_file_url(String) -> @Url.URL raise @JsRuntime.JsError
+
+pub fn peek(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn random_uuid_v5(String, String) -> String raise @JsRuntime.JsError
+
+pub fn random_uuid_v7(encoding? : String, timestamp? : Double) -> String raise @JsRuntime.JsError
+
+pub async fn readable_stream_to_array(@Streams.ReadableStream) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub async fn readable_stream_to_blob(@Streams.ReadableStream) -> @Blob.Blob raise @JsRuntime.JsError
+
+pub async fn readable_stream_to_bytes(@Streams.ReadableStream) -> Bytes raise @JsRuntime.JsError
+
+pub async fn readable_stream_to_json(@Streams.ReadableStream) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub async fn readable_stream_to_text(@Streams.ReadableStream) -> String raise @JsRuntime.JsError
+
+pub async fn resolve(String, String) -> String raise @JsRuntime.JsError
+
+pub fn resolve_sync(String, String) -> String raise @JsRuntime.JsError
+
+pub fn revision() -> String raise @JsRuntime.JsError
+
+pub fn semver_order(String, String) -> Int32 raise @JsRuntime.JsError
+
+pub fn semver_satisfies(String, String) -> Bool raise @JsRuntime.JsError
+
+pub fn serve(@JsRuntime.Any) -> BunServer raise @JsRuntime.JsError
+
+pub fn serve_fetch((@Fetch.Request, BunServer) -> @Fetch.Response, port? : Int32, hostname? : String, development? : Bool, reuse_port? : Bool, idle_timeout? : Int32) -> BunServer raise @JsRuntime.JsError
+
+pub fn serve_fetch_async(async (@Fetch.Request, BunServer) -> @Fetch.Response, port? : Int32, hostname? : String, development? : Bool, reuse_port? : Bool, idle_timeout? : Int32) -> BunServer raise @JsRuntime.JsError
+
+pub fn serve_websocket((@Fetch.Request, BunServer) -> @Fetch.Response?, on_message~ : (ServerWebSocket, @JsRuntime.Any) -> Unit, on_open? : (ServerWebSocket) -> Unit, on_close? : (ServerWebSocket, Int32, String) -> Unit, port? : Int32, hostname? : String, idle_timeout? : Int32) -> BunServer raise @JsRuntime.JsError
+
+pub fn sha(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn shrink() -> Unit raise @JsRuntime.JsError
+
+pub async fn sleep(Double) -> Unit raise @JsRuntime.JsError
+
+pub fn sleep_sync(Double) -> Unit raise @JsRuntime.JsError
+
+pub fn spawn(ArrayView[String], cwd? : String, stdin? : String, stdout? : String, stderr? : String) -> Subprocess raise @JsRuntime.JsError
+
+pub fn spawn_sync(ArrayView[String], cwd? : String, stdin? : Bytes) -> SyncSubprocess raise @JsRuntime.JsError
+
+pub fn stderr() -> BunFile raise @JsRuntime.JsError
+
+pub fn stdin() -> BunFile raise @JsRuntime.JsError
+
+pub fn stdout() -> BunFile raise @JsRuntime.JsError
+
+pub fn string_width(String) -> Int32 raise @JsRuntime.JsError
+
+pub fn strip_ansi(String) -> String raise @JsRuntime.JsError
+
+pub fn toml_parse(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn toml_stringify(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+
+pub fn version() -> String raise @JsRuntime.JsError
+
+pub fn which(String, path? : String, cwd? : String) -> String? raise @JsRuntime.JsError
+
+pub async fn write(String, Bytes) -> Double raise @JsRuntime.JsError
+
+pub async fn write_file_bytes(BunFile, Bytes) -> Double raise @JsRuntime.JsError
+
+pub async fn write_file_text(BunFile, String) -> Double raise @JsRuntime.JsError
+
+pub async fn write_text(String, String) -> Double raise @JsRuntime.JsError
+
+pub fn yaml_parse(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn yaml_stringify(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+
+pub async fn zstd_compress(Bytes, level? : Int32) -> Bytes raise @JsRuntime.JsError
+
+pub fn zstd_compress_sync(Bytes, level? : Int32) -> Bytes raise @JsRuntime.JsError
+
+pub async fn zstd_decompress(Bytes) -> Bytes raise @JsRuntime.JsError
+
+pub fn zstd_decompress_sync(Bytes) -> Bytes raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Archive
+pub fn Archive::as_any(Self) -> @JsRuntime.Any
+pub async fn Archive::blob(Self) -> @Blob.Blob raise @JsRuntime.JsError
+pub async fn Archive::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Archive::cast(S) -> Self?
+pub async fn Archive::extract(Self, String) -> Double raise @JsRuntime.JsError
+pub fn Archive::new(@JsRuntime.Any, compress? : String, level? : Int32) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Archive
+
+#external
+pub type ArrayBufferSink
+pub fn ArrayBufferSink::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ArrayBufferSink::cast(S) -> Self?
+pub fn ArrayBufferSink::end(Self) -> Bytes raise @JsRuntime.JsError
+pub fn ArrayBufferSink::flush(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn ArrayBufferSink::new() -> Self raise @JsRuntime.JsError
+pub fn ArrayBufferSink::start(Self, high_water_mark? : Int32, stream? : Bool, as_uint8_array? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ArrayBufferSink::write(Self, Bytes) -> Int32 raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ArrayBufferSink
+
+#external
+pub type BunFile
+pub async fn BunFile::array_buffer(Self) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+pub fn BunFile::as_any(Self) -> @JsRuntime.Any
+pub fn BunFile::as_blob(Self) -> @Blob.Blob
+pub async fn BunFile::bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub async fn BunFile::delete_(Self) -> Unit raise @JsRuntime.JsError
+pub async fn BunFile::exists(Self) -> Bool raise @JsRuntime.JsError
+pub async fn BunFile::json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn BunFile::last_modified(Self) -> Double
+pub fn BunFile::name(Self) -> String?
+pub fn BunFile::size(Self) -> Double
+pub fn BunFile::slice(Self, begin? : Double, end? : Double, content_type? : String) -> Self raise @JsRuntime.JsError
+pub async fn BunFile::stat(Self) -> @NodeFs.Stats raise @JsRuntime.JsError
+pub fn BunFile::stream(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
+pub async fn BunFile::text(Self) -> String raise @JsRuntime.JsError
+pub fn BunFile::type_(Self) -> String
+pub async fn BunFile::unlink(Self) -> Unit raise @JsRuntime.JsError
+pub fn BunFile::writer(Self, high_water_mark? : Int32) -> FileSink raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for BunFile
+
+#external
+pub type BunServer
+pub fn BunServer::as_any(Self) -> @JsRuntime.Any
+pub fn BunServer::development(Self) -> Bool
+pub fn BunServer::hostname(Self) -> String
+pub fn BunServer::pending_requests(Self) -> Int32
+pub fn BunServer::pending_web_sockets(Self) -> Int32
+pub fn BunServer::port(Self) -> Int32
+pub fn BunServer::publish(Self, String, Bytes, compress? : Bool) -> Int32 raise @JsRuntime.JsError
+pub fn BunServer::ref_(Self) -> Unit raise @JsRuntime.JsError
+pub fn BunServer::reload(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn BunServer::request_ip(Self, @Fetch.Request) -> SocketAddress? raise @JsRuntime.JsError
+pub async fn BunServer::stop(Self, close_active_connections? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BunServer::subscriber_count(Self, String) -> Int32 raise @JsRuntime.JsError
+pub fn BunServer::timeout(Self, @Fetch.Request, Int32) -> Unit raise @JsRuntime.JsError
+pub fn BunServer::unref(Self) -> Unit raise @JsRuntime.JsError
+pub fn BunServer::upgrade(Self, @Fetch.Request, options? : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn BunServer::url(Self) -> @Url.URL
+pub impl @JsRuntime.JsValue for BunServer
+
+#external
+pub type Cookie
+pub fn Cookie::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Cookie::cast(S) -> Self?
+pub fn Cookie::domain(Self) -> String?
+pub fn Cookie::http_only(Self) -> Bool
+pub fn Cookie::is_expired(Self) -> Bool raise @JsRuntime.JsError
+pub fn Cookie::max_age(Self) -> Int32?
+pub fn Cookie::name(Self) -> String
+pub fn Cookie::new(String, String, domain? : String, path? : String, max_age? : Int32, http_only? : Bool, secure? : Bool, same_site? : String, partitioned? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Cookie::parse(String) -> Self raise @JsRuntime.JsError
+pub fn Cookie::partitioned(Self) -> Bool
+pub fn Cookie::path(Self) -> String
+pub fn Cookie::same_site(Self) -> String
+pub fn Cookie::secure(Self) -> Bool
+pub fn Cookie::serialize(Self) -> String raise @JsRuntime.JsError
+pub fn Cookie::to_string(Self) -> String raise @JsRuntime.JsError
+pub fn Cookie::value(Self) -> String
+pub impl @JsRuntime.JsValue for Cookie
+
+#external
+pub type CookieMap
+pub fn CookieMap::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CookieMap::cast(S) -> Self?
+pub fn CookieMap::delete_(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn CookieMap::get(Self, String) -> String? raise @JsRuntime.JsError
+pub fn CookieMap::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn CookieMap::new(init? : String) -> Self raise @JsRuntime.JsError
+pub fn CookieMap::set(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn CookieMap::size(Self) -> Int32
+pub fn CookieMap::to_set_cookie_headers(Self) -> Array[String] raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for CookieMap
+
+#external
+pub type CryptoHasher
+pub fn CryptoHasher::algorithm(Self) -> String
+pub fn CryptoHasher::as_any(Self) -> @JsRuntime.Any
+pub fn CryptoHasher::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] CryptoHasher::cast(S) -> Self?
+pub fn CryptoHasher::copy(Self) -> Self raise @JsRuntime.JsError
+pub fn CryptoHasher::digest(Self) -> Bytes raise @JsRuntime.JsError
+pub fn CryptoHasher::digest_encoding(Self, String) -> String raise @JsRuntime.JsError
+pub fn CryptoHasher::new(String, key? : Bytes) -> Self raise @JsRuntime.JsError
+pub fn CryptoHasher::update(Self, Bytes) -> Self raise @JsRuntime.JsError
+pub fn CryptoHasher::update_text(Self, String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for CryptoHasher
+
+#external
+pub type FileSink
+pub fn FileSink::as_any(Self) -> @JsRuntime.Any
+pub fn FileSink::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn FileSink::end(Self, error? : @JsRuntime.Any) -> Double raise @JsRuntime.JsError
+pub fn FileSink::flush(Self) -> Double raise @JsRuntime.JsError
+pub fn FileSink::ref_(Self) -> Unit raise @JsRuntime.JsError
+pub fn FileSink::unref(Self) -> Unit raise @JsRuntime.JsError
+pub fn FileSink::write(Self, Bytes) -> Double raise @JsRuntime.JsError
+pub fn FileSink::write_text(Self, String) -> Double raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for FileSink
+
+#external
+pub type FileSystemRouter
+pub fn FileSystemRouter::as_any(Self) -> @JsRuntime.Any
+pub fn FileSystemRouter::asset_prefix(Self) -> String?
+pub fn[S : @JsRuntime.JsValue] FileSystemRouter::cast(S) -> Self?
+pub fn FileSystemRouter::match_(Self, String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn FileSystemRouter::new(style~ : String, dir~ : String, origin? : String, asset_prefix? : String) -> Self raise @JsRuntime.JsError
+pub fn FileSystemRouter::origin(Self) -> String?
+pub fn FileSystemRouter::reload(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for FileSystemRouter
+
+#external
+pub type Glob
+pub fn Glob::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Glob::cast(S) -> Self?
+pub fn Glob::match_(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Glob::new(String) -> Self raise @JsRuntime.JsError
+pub fn Glob::scan_files_sync(Self, cwd? : String, dot? : Bool, absolute? : Bool, only_files? : Bool, follow_symlinks? : Bool) -> Array[String] raise @JsRuntime.JsError
+pub fn Glob::scan_sync(Self, cwd? : String, dot? : Bool, absolute? : Bool, only_files? : Bool, follow_symlinks? : Bool) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Glob
+
+#external
+pub type ServerWebSocket
+pub fn ServerWebSocket::as_any(Self) -> @JsRuntime.Any
+pub fn ServerWebSocket::close(Self, code? : Int32, reason? : String) -> Unit raise @JsRuntime.JsError
+pub fn ServerWebSocket::cork(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn ServerWebSocket::is_subscribed(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn ServerWebSocket::ping(Self) -> Int32 raise @JsRuntime.JsError
+pub fn ServerWebSocket::pong(Self) -> Int32 raise @JsRuntime.JsError
+pub fn ServerWebSocket::publish(Self, String, String, compress? : Bool) -> Int32 raise @JsRuntime.JsError
+pub fn ServerWebSocket::ready_state(Self) -> Int32
+pub fn ServerWebSocket::remote_address(Self) -> String
+pub fn ServerWebSocket::send(Self, String, compress? : Bool) -> Int32 raise @JsRuntime.JsError
+pub fn ServerWebSocket::send_binary(Self, Bytes, compress? : Bool) -> Int32 raise @JsRuntime.JsError
+pub fn ServerWebSocket::send_text(Self, String, compress? : Bool) -> Int32 raise @JsRuntime.JsError
+pub fn ServerWebSocket::subscribe(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn ServerWebSocket::unsubscribe(Self, String) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ServerWebSocket
+
+#external
+pub type SocketAddress
+pub fn SocketAddress::address(Self) -> String
+pub fn SocketAddress::as_any(Self) -> @JsRuntime.Any
+pub fn SocketAddress::family(Self) -> String
+pub fn SocketAddress::port(Self) -> Int32
+pub impl @JsRuntime.JsValue for SocketAddress
+
+#external
+pub type Subprocess
+pub fn Subprocess::as_any(Self) -> @JsRuntime.Any
+pub fn Subprocess::exit_code(Self) -> Int32?
+pub async fn Subprocess::exited(Self) -> Int32 raise @JsRuntime.JsError
+pub fn Subprocess::kill(Self, exit_code? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Subprocess::killed(Self) -> Bool
+pub fn Subprocess::pid(Self) -> Int32
+pub fn Subprocess::ref_(Self) -> Unit raise @JsRuntime.JsError
+pub fn Subprocess::signal_code(Self) -> String?
+pub fn Subprocess::stderr(Self) -> @Streams.ReadableStream?
+pub async fn Subprocess::stderr_text(Self) -> String raise @JsRuntime.JsError
+pub fn Subprocess::stdin(Self) -> FileSink?
+pub fn Subprocess::stdout(Self) -> @Streams.ReadableStream?
+pub async fn Subprocess::stdout_text(Self) -> String raise @JsRuntime.JsError
+pub fn Subprocess::unref(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Subprocess
+
+#external
+pub type SyncSubprocess
+pub fn SyncSubprocess::as_any(Self) -> @JsRuntime.Any
+pub fn SyncSubprocess::exit_code(Self) -> Int32
+pub fn SyncSubprocess::pid(Self) -> Int32
+pub fn SyncSubprocess::stderr(Self) -> Bytes
+pub fn SyncSubprocess::stderr_text(Self) -> String raise @JsRuntime.JsError
+pub fn SyncSubprocess::stdout(Self) -> Bytes
+pub fn SyncSubprocess::stdout_text(Self) -> String raise @JsRuntime.JsError
+pub fn SyncSubprocess::success(Self) -> Bool
+pub impl @JsRuntime.JsValue for SyncSubprocess
+
+#external
+pub type Transpiler
+pub fn Transpiler::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Transpiler::cast(S) -> Self?
+pub fn Transpiler::new(loader? : String, target? : String, minify_whitespace? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Transpiler::scan(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Transpiler::scan_imports(Self, String) -> Array[TranspilerImport] raise @JsRuntime.JsError
+pub async fn Transpiler::transform(Self, String, loader? : String) -> String raise @JsRuntime.JsError
+pub fn Transpiler::transform_sync(Self, String, loader? : String) -> String raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Transpiler
+
+#external
+pub type TranspilerImport
+pub fn TranspilerImport::as_any(Self) -> @JsRuntime.Any
+pub fn TranspilerImport::kind(Self) -> String
+pub fn TranspilerImport::path(Self) -> String
+pub impl @JsRuntime.JsValue for TranspilerImport
+
+// Type aliases
+
+// Traits

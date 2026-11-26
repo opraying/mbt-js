@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/BunJsc"
+
+import {
+  "opraying/js/ArrayBuffer",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn caller_source_origin() -> String? raise @JsRuntime.JsError
+
+pub fn describe(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+
+pub fn deserialize(@ArrayBuffer.ArrayBuffer) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn drain_microtasks() -> Unit raise @JsRuntime.JsError
+
+pub fn eden_gc() -> Double raise @JsRuntime.JsError
+
+pub fn estimate_shallow_memory_usage_of(@JsRuntime.Any) -> Double raise @JsRuntime.JsError
+
+pub fn full_gc() -> Double raise @JsRuntime.JsError
+
+pub fn gc_and_sweep() -> Double raise @JsRuntime.JsError
+
+pub fn heap_size() -> Double raise @JsRuntime.JsError
+
+pub fn heap_stats() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn memory_usage() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn serialize(@JsRuntime.Any) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

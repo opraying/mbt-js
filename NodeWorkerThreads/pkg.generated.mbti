@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeWorkerThreads"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub fn is_main_thread() -> Bool raise @JsRuntime.JsError
+
+pub fn parent_port() -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn thread_id() -> Int32 raise @JsRuntime.JsError
+
+pub fn worker_data() -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type ThreadWorker
+pub fn ThreadWorker::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ThreadWorker::cast(S) -> Self?
+pub fn ThreadWorker::new(String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn ThreadWorker::post_message(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ThreadWorker::terminate(Self) -> Unit raise @JsRuntime.JsError
+pub fn ThreadWorker::unref(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ThreadWorker
+
+// Type aliases
+
+// Traits

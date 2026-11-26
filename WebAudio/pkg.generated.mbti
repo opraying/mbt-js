@@ -1,0 +1,1119 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/WebAudio"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/ArrayBuffer",
+  "opraying/js/Event",
+  "opraying/js/Html",
+  "opraying/js/JsRuntime",
+  "opraying/js/Media",
+  "opraying/js/Message",
+}
+
+// Values
+pub fn[Src : IsAudioNode, Dst : IsAudioNode] connect_nodes(Src, Dst, output? : Int32, input? : Int32) -> Dst raise @JsRuntime.JsError
+
+pub fn[Src : IsAudioNode] connect_param(Src, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type AnalyserNode
+pub fn AnalyserNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::as_any(Self) -> @JsRuntime.Any
+pub fn AnalyserNode::as_audio_node(Self) -> AudioNode
+pub fn AnalyserNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] AnalyserNode::cast(S) -> Self?
+pub fn AnalyserNode::channel_count(Self) -> Int32
+pub fn AnalyserNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn AnalyserNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn AnalyserNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn AnalyserNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::context(Self) -> BaseAudioContext
+pub fn AnalyserNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn AnalyserNode::fft_size(Self) -> Int32
+pub fn AnalyserNode::frequency_bin_count(Self) -> Int32
+pub fn AnalyserNode::get_byte_frequency_data(Self, FixedArray[Byte]) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_byte_time_domain_data(Self, FixedArray[Byte]) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_frequency_data(Self, @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_frequency_data_doubles(Self, FixedArray[Double]) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_frequency_data_f32(Self, @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_frequency_data_floats(Self, FixedArray[Float]) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_time_domain_data(Self, @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_time_domain_data_doubles(Self, FixedArray[Double]) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_time_domain_data_f32(Self, @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::get_float_time_domain_data_floats(Self, FixedArray[Float]) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::max_decibels(Self) -> Double
+pub fn AnalyserNode::min_decibels(Self) -> Double
+pub fn AnalyserNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, fft_size? : Int32, max_decibels? : Double, min_decibels? : Double, smoothing_time_constant? : Double) -> Self raise @JsRuntime.JsError
+pub fn AnalyserNode::number_of_inputs(Self) -> Int32
+pub fn AnalyserNode::number_of_outputs(Self) -> Int32
+pub fn AnalyserNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn AnalyserNode::read_byte_frequency_data(Self) -> FixedArray[Byte] raise @JsRuntime.JsError
+pub fn AnalyserNode::read_byte_time_domain_data(Self) -> FixedArray[Byte] raise @JsRuntime.JsError
+pub fn AnalyserNode::read_float_frequency_data(Self) -> FixedArray[Double] raise @JsRuntime.JsError
+pub fn AnalyserNode::read_float_time_domain_data(Self) -> FixedArray[Double] raise @JsRuntime.JsError
+pub fn AnalyserNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::set_channel_count(Self, Int32) -> Unit
+pub fn AnalyserNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn AnalyserNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn AnalyserNode::set_fft_size(Self, Int32) -> Unit
+pub fn AnalyserNode::set_max_decibels(Self, Double) -> Unit
+pub fn AnalyserNode::set_min_decibels(Self, Double) -> Unit
+pub fn AnalyserNode::set_smoothing_time_constant(Self, Double) -> Unit
+pub fn AnalyserNode::smoothing_time_constant(Self) -> Double
+pub impl @JsRuntime.JsValue for AnalyserNode
+pub impl IsAudioNode for AnalyserNode
+
+#external
+pub type AudioBuffer
+pub fn AudioBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AudioBuffer::cast(S) -> Self?
+pub fn AudioBuffer::copy_from_channel(Self, @ArrayBuffer.Float32Array, Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_from_channel_doubles(Self, FixedArray[Double], Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_from_channel_float32(Self, @ArrayBuffer.Float32Array, Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_from_channel_floats(Self, FixedArray[Float], Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_to_channel(Self, @ArrayBuffer.Float32Array, Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_to_channel_doubles(Self, FixedArray[Double], Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_to_channel_float32(Self, @ArrayBuffer.Float32Array, Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::copy_to_channel_floats(Self, FixedArray[Float], Int32, buffer_offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBuffer::duration(Self) -> Double
+pub fn AudioBuffer::get_channel_data(Self, Int32) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError
+pub fn AudioBuffer::get_channel_doubles(Self, Int32) -> FixedArray[Double] raise @JsRuntime.JsError
+pub fn AudioBuffer::get_channel_float32(Self, Int32) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError
+pub fn AudioBuffer::get_channel_floats(Self, Int32) -> FixedArray[Float] raise @JsRuntime.JsError
+pub fn AudioBuffer::length(Self) -> Int32
+pub fn AudioBuffer::new(number_of_channels? : Int32, length~ : Int32, sample_rate~ : Double) -> Self raise @JsRuntime.JsError
+pub fn AudioBuffer::number_of_channels(Self) -> Int32
+pub fn AudioBuffer::sample_rate(Self) -> Double
+pub impl @JsRuntime.JsValue for AudioBuffer
+
+#external
+pub type AudioBufferSourceNode
+pub fn AudioBufferSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::as_any(Self) -> @JsRuntime.Any
+pub fn AudioBufferSourceNode::as_audio_node(Self) -> AudioNode
+pub fn AudioBufferSourceNode::as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
+pub fn AudioBufferSourceNode::as_event_target(Self) -> @Event.EventTarget
+pub fn AudioBufferSourceNode::buffer(Self) -> AudioBuffer?
+pub fn[S : @JsRuntime.JsValue] AudioBufferSourceNode::cast(S) -> Self?
+pub fn AudioBufferSourceNode::channel_count(Self) -> Int32
+pub fn AudioBufferSourceNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn AudioBufferSourceNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn AudioBufferSourceNode::configure_loop(Self, Bool, start? : Double, end? : Double) -> Unit
+pub fn AudioBufferSourceNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::context(Self) -> BaseAudioContext
+pub fn AudioBufferSourceNode::detune(Self) -> AudioParam
+pub fn AudioBufferSourceNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::is_looping(Self) -> Bool
+pub fn AudioBufferSourceNode::loop_(Self) -> Bool
+pub fn AudioBufferSourceNode::loop_end(Self) -> Double
+pub fn AudioBufferSourceNode::loop_start(Self) -> Double
+pub fn AudioBufferSourceNode::new(BaseAudioContext, buffer? : AudioBuffer, detune? : Double, loop_? : Bool, loop_end? : Double, loop_start? : Double, playback_rate? : Double) -> Self raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::number_of_inputs(Self) -> Int32
+pub fn AudioBufferSourceNode::number_of_outputs(Self) -> Int32
+pub fn AudioBufferSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn AudioBufferSourceNode::on_ended(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn AudioBufferSourceNode::playback_rate(Self) -> AudioParam
+pub fn AudioBufferSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::set_buffer(Self, AudioBuffer) -> Unit
+pub fn AudioBufferSourceNode::set_buffer_opt(Self, AudioBuffer?) -> Unit
+pub fn AudioBufferSourceNode::set_channel_count(Self, Int32) -> Unit
+pub fn AudioBufferSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn AudioBufferSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn AudioBufferSourceNode::set_loop_(Self, Bool) -> Unit
+pub fn AudioBufferSourceNode::set_loop_end(Self, Double) -> Unit
+pub fn AudioBufferSourceNode::set_loop_start(Self, Double) -> Unit
+pub fn AudioBufferSourceNode::set_looping(Self, Bool) -> Unit
+pub fn AudioBufferSourceNode::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn AudioBufferSourceNode::start(Self, when? : Double, offset? : Double, duration? : Double) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::stop(Self, when? : Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for AudioBufferSourceNode
+pub impl IsAudioNode for AudioBufferSourceNode
+pub impl IsAudioScheduledSourceNode for AudioBufferSourceNode
+
+#external
+pub type AudioContext
+pub fn AudioContext::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::as_any(Self) -> @JsRuntime.Any
+pub fn AudioContext::as_base_audio_context(Self) -> BaseAudioContext
+pub fn AudioContext::as_event_target(Self) -> @Event.EventTarget
+pub fn AudioContext::audio_worklet(Self) -> AudioWorklet?
+pub fn AudioContext::base_latency(Self) -> Double
+pub fn AudioContext::base_latency_opt(Self) -> Double?
+pub fn[S : @JsRuntime.JsValue] AudioContext::cast(S) -> Self?
+pub async fn AudioContext::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::create_analyser(Self) -> AnalyserNode raise @JsRuntime.JsError
+pub fn AudioContext::create_biquad_filter(Self) -> BiquadFilterNode raise @JsRuntime.JsError
+pub fn AudioContext::create_buffer(Self, Int32, Int32, Double) -> AudioBuffer raise @JsRuntime.JsError
+pub fn AudioContext::create_buffer_source(Self) -> AudioBufferSourceNode raise @JsRuntime.JsError
+pub fn AudioContext::create_channel_merger(Self, number_of_inputs? : Int32) -> ChannelMergerNode raise @JsRuntime.JsError
+pub fn AudioContext::create_channel_splitter(Self, number_of_outputs? : Int32) -> ChannelSplitterNode raise @JsRuntime.JsError
+pub fn AudioContext::create_convolver(Self) -> ConvolverNode raise @JsRuntime.JsError
+pub fn AudioContext::create_delay(Self, max_delay_time? : Double) -> DelayNode raise @JsRuntime.JsError
+pub fn AudioContext::create_dynamics_compressor(Self) -> DynamicsCompressorNode raise @JsRuntime.JsError
+pub fn AudioContext::create_gain(Self) -> GainNode raise @JsRuntime.JsError
+pub fn AudioContext::create_media_element_source(Self, @Html.HTMLMediaElement) -> MediaElementAudioSourceNode raise @JsRuntime.JsError
+pub fn AudioContext::create_media_stream_source(Self, @Media.MediaStream) -> MediaStreamAudioSourceNode raise @JsRuntime.JsError
+pub fn AudioContext::create_oscillator(Self) -> OscillatorNode raise @JsRuntime.JsError
+pub fn AudioContext::create_panner(Self) -> PannerNode raise @JsRuntime.JsError
+pub fn AudioContext::create_periodic_wave(Self, ArrayView[Double], ArrayView[Double], disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError
+pub fn AudioContext::create_periodic_wave_f32(Self, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array, disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError
+pub fn AudioContext::create_stereo_panner(Self) -> StereoPannerNode raise @JsRuntime.JsError
+pub fn AudioContext::create_wave_shaper(Self) -> WaveShaperNode raise @JsRuntime.JsError
+pub fn AudioContext::current_time(Self) -> Double
+pub async fn AudioContext::decode_audio_array_buffer(Self, @ArrayBuffer.ArrayBuffer) -> AudioBuffer raise @JsRuntime.JsError
+pub async fn AudioContext::decode_audio_bytes(Self, Bytes) -> AudioBuffer raise @JsRuntime.JsError
+pub async fn AudioContext::decode_audio_data(Self, Bytes, success_callback? : @JsRuntime.Any, error_callback? : @JsRuntime.Any) -> AudioBuffer raise @JsRuntime.JsError
+pub fn AudioContext::destination(Self) -> AudioDestinationNode
+pub fn AudioContext::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn AudioContext::get_output_timestamp(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn AudioContext::listener(Self) -> AudioListener
+pub fn AudioContext::new(latency_hint? : @JsRuntime.Any, sample_rate? : Double, sink_id? : @JsRuntime.Any, render_size_hint? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn AudioContext::new_with_options(AudioContextOptions) -> Self raise @JsRuntime.JsError
+pub fn AudioContext::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn AudioContext::on_state_change(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn AudioContext::output_latency(Self) -> Double
+pub fn AudioContext::output_latency_opt(Self) -> Double?
+pub fn AudioContext::output_timestamp(Self) -> AudioTimestamp raise @JsRuntime.JsError
+pub fn AudioContext::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::render_quantum_size(Self) -> Int32
+pub async fn AudioContext::resume_(Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::sample_rate(Self) -> Double
+pub fn AudioContext::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn AudioContext::set_onsinkchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn AudioContext::set_onstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub async fn AudioContext::set_sink_id(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn AudioContext::set_sink_id_none(Self) -> Unit raise @JsRuntime.JsError
+pub async fn AudioContext::set_sink_id_string(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::sink_id(Self) -> @JsRuntime.Any
+pub fn AudioContext::state(Self) -> AudioContextState
+pub fn AudioContext::state_enum(Self) -> AudioContextState
+pub async fn AudioContext::suspend(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for AudioContext
+pub impl IsBaseAudioContext for AudioContext
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AudioContextLatencyCategory {
+  Balanced
+  Interactive
+  Playback
+}
+pub fn AudioContextLatencyCategory::equal(Self, Self) -> Bool
+pub fn AudioContextLatencyCategory::from_string(String) -> Self?
+pub fn AudioContextLatencyCategory::not_equal(Self, Self) -> Bool
+pub fn AudioContextLatencyCategory::output(Self, &Logger) -> Unit
+pub fn AudioContextLatencyCategory::to_repr(Self) -> @debug.Repr
+pub fn AudioContextLatencyCategory::to_string(Self) -> String
+pub impl Show for AudioContextLatencyCategory
+
+#derive(Eq)
+pub(all) enum AudioContextLatencyHint {
+  Interactive
+  Balanced
+  Playback
+  Seconds(Double)
+}
+pub fn AudioContextLatencyHint::equal(Self, Self) -> Bool
+pub fn AudioContextLatencyHint::not_equal(Self, Self) -> Bool
+pub fn AudioContextLatencyHint::to_js_any(Self) -> @JsRuntime.Any
+
+#derive(Eq)
+pub(all) struct AudioContextOptions {
+  latency_hint : AudioContextLatencyHint?
+  sample_rate : Double?
+  sink_id : String?
+  render_size_hint : String?
+}
+pub fn AudioContextOptions::equal(Self, Self) -> Bool
+pub fn AudioContextOptions::new(latency_hint? : AudioContextLatencyHint, sample_rate? : Double, sink_id? : String, render_size_hint? : String) -> Self
+pub fn AudioContextOptions::not_equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AudioContextRenderSizeCategory {
+  Default
+  Hardware
+}
+pub fn AudioContextRenderSizeCategory::equal(Self, Self) -> Bool
+pub fn AudioContextRenderSizeCategory::from_string(String) -> Self?
+pub fn AudioContextRenderSizeCategory::not_equal(Self, Self) -> Bool
+pub fn AudioContextRenderSizeCategory::output(Self, &Logger) -> Unit
+pub fn AudioContextRenderSizeCategory::to_repr(Self) -> @debug.Repr
+pub fn AudioContextRenderSizeCategory::to_string(Self) -> String
+pub impl Show for AudioContextRenderSizeCategory
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AudioContextState {
+  Suspended
+  Running
+  Closed
+  Interrupted
+}
+pub fn AudioContextState::equal(Self, Self) -> Bool
+pub fn AudioContextState::from_string(String) -> Self?
+pub fn AudioContextState::not_equal(Self, Self) -> Bool
+pub fn AudioContextState::output(Self, &Logger) -> Unit
+pub fn AudioContextState::to_repr(Self) -> @debug.Repr
+pub fn AudioContextState::to_string(Self) -> String
+pub impl Show for AudioContextState
+
+#external
+pub type AudioDestinationNode
+pub fn AudioDestinationNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::as_any(Self) -> @JsRuntime.Any
+pub fn AudioDestinationNode::as_audio_node(Self) -> AudioNode
+pub fn AudioDestinationNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] AudioDestinationNode::cast(S) -> Self?
+pub fn AudioDestinationNode::channel_count(Self) -> Int32
+pub fn AudioDestinationNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn AudioDestinationNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn AudioDestinationNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn AudioDestinationNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::context(Self) -> BaseAudioContext
+pub fn AudioDestinationNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn AudioDestinationNode::max_channel_count(Self) -> Int32
+pub fn AudioDestinationNode::number_of_inputs(Self) -> Int32
+pub fn AudioDestinationNode::number_of_outputs(Self) -> Int32
+pub fn AudioDestinationNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn AudioDestinationNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::set_channel_count(Self, Int32) -> Unit
+pub fn AudioDestinationNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn AudioDestinationNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for AudioDestinationNode
+pub impl IsAudioNode for AudioDestinationNode
+
+#external
+pub type AudioListener
+pub fn AudioListener::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AudioListener::cast(S) -> Self?
+pub fn AudioListener::forward_x(Self) -> AudioParam
+pub fn AudioListener::forward_y(Self) -> AudioParam
+pub fn AudioListener::forward_z(Self) -> AudioParam
+pub fn AudioListener::position_x(Self) -> AudioParam
+pub fn AudioListener::position_y(Self) -> AudioParam
+pub fn AudioListener::position_z(Self) -> AudioParam
+pub fn AudioListener::set_orientation(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn AudioListener::set_position(Self, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn AudioListener::up_x(Self) -> AudioParam
+pub fn AudioListener::up_y(Self) -> AudioParam
+pub fn AudioListener::up_z(Self) -> AudioParam
+pub impl @JsRuntime.JsValue for AudioListener
+
+#external
+pub type AudioNode
+pub fn AudioNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::as_any(Self) -> @JsRuntime.Any
+pub fn AudioNode::as_audio_node(Self) -> Self
+pub fn AudioNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] AudioNode::cast(S) -> Self?
+pub fn AudioNode::channel_count(Self) -> Int32
+pub fn AudioNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn AudioNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn AudioNode::connect(Self, Self, output? : Int32, input? : Int32) -> Self raise @JsRuntime.JsError
+pub fn AudioNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn[T : IsAudioNode] AudioNode::connect_to(Self, T, output? : Int32, input? : Int32) -> T raise @JsRuntime.JsError
+pub fn AudioNode::context(Self) -> BaseAudioContext
+pub fn AudioNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::disconnect_audio_node(Self, Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::disconnect_audio_node_destination_node(Self, Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::disconnect_audio_node_destination_node_output(Self, Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn[T : IsAudioNode] AudioNode::disconnect_from(Self, T) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn AudioNode::number_of_inputs(Self) -> Int32
+pub fn AudioNode::number_of_outputs(Self) -> Int32
+pub fn AudioNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn AudioNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::set_channel_count(Self, Int32) -> Unit
+pub fn AudioNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn AudioNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for AudioNode
+pub impl IsAudioNode for AudioNode
+
+#external
+pub type AudioParam
+pub fn AudioParam::as_any(Self) -> @JsRuntime.Any
+pub fn AudioParam::automation_rate(Self) -> AutomationRate
+pub fn AudioParam::automation_rate_enum(Self) -> AutomationRate?
+pub fn AudioParam::cancel_and_hold_at_time(Self, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::cancel_scheduled_values(Self, Double) -> Self raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] AudioParam::cast(S) -> Self?
+pub fn AudioParam::default_value(Self) -> Double
+pub fn AudioParam::exponential_ramp_to_value_at_time(Self, Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::linear_ramp_to_value_at_time(Self, Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::max_value(Self) -> Double
+pub fn AudioParam::min_value(Self) -> Double
+pub fn AudioParam::set_automation_rate(Self, AutomationRate) -> Unit
+pub fn AudioParam::set_automation_rate_enum(Self, AutomationRate) -> Unit
+pub fn AudioParam::set_target_at_time(Self, Double, Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::set_value(Self, Double) -> Unit
+pub fn AudioParam::set_value_at_time(Self, Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::set_value_curve_at_time(Self, ArrayView[Double], Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::set_value_curve_f32(Self, @ArrayBuffer.Float32Array, Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::set_value_curve_floats(Self, FixedArray[Float], Double, Double) -> Self raise @JsRuntime.JsError
+pub fn AudioParam::value(Self) -> Double
+pub impl @JsRuntime.JsValue for AudioParam
+
+#external
+pub type AudioParamMap
+pub fn AudioParamMap::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AudioParamMap::cast(S) -> Self?
+pub fn AudioParamMap::get(Self, String) -> AudioParam? raise @JsRuntime.JsError
+pub fn AudioParamMap::has(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn AudioParamMap::keys(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn AudioParamMap::size(Self) -> Int32
+pub impl @JsRuntime.JsValue for AudioParamMap
+
+#external
+pub type AudioScheduledSourceNode
+pub fn AudioScheduledSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::as_any(Self) -> @JsRuntime.Any
+pub fn AudioScheduledSourceNode::as_audio_node(Self) -> AudioNode
+pub fn AudioScheduledSourceNode::as_audio_scheduled_source_node(Self) -> Self
+pub fn AudioScheduledSourceNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] AudioScheduledSourceNode::cast(S) -> Self?
+pub fn AudioScheduledSourceNode::channel_count(Self) -> Int32
+pub fn AudioScheduledSourceNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn AudioScheduledSourceNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn AudioScheduledSourceNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::context(Self) -> BaseAudioContext
+pub fn AudioScheduledSourceNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::number_of_inputs(Self) -> Int32
+pub fn AudioScheduledSourceNode::number_of_outputs(Self) -> Int32
+pub fn AudioScheduledSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn AudioScheduledSourceNode::on_ended(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn AudioScheduledSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::set_channel_count(Self, Int32) -> Unit
+pub fn AudioScheduledSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn AudioScheduledSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn AudioScheduledSourceNode::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn AudioScheduledSourceNode::start(Self, when? : Double) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::stop(Self, when? : Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for AudioScheduledSourceNode
+pub impl IsAudioNode for AudioScheduledSourceNode
+pub impl IsAudioScheduledSourceNode for AudioScheduledSourceNode
+
+#derive(Eq)
+pub(all) struct AudioTimestamp {
+  context_time : Double
+  performance_time : Double
+}
+pub fn AudioTimestamp::equal(Self, Self) -> Bool
+pub fn AudioTimestamp::not_equal(Self, Self) -> Bool
+
+#external
+pub type AudioWorklet
+pub async fn AudioWorklet::add_module(Self, String, credentials? : String) -> Unit raise @JsRuntime.JsError
+pub fn AudioWorklet::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AudioWorklet::cast(S) -> Self?
+pub fn AudioWorklet::port(Self) -> @Message.MessagePort?
+pub impl @JsRuntime.JsValue for AudioWorklet
+
+#external
+pub type AudioWorkletNode
+pub fn AudioWorkletNode::as_any(Self) -> @JsRuntime.Any
+pub fn AudioWorkletNode::as_audio_node(Self) -> AudioNode
+pub fn AudioWorkletNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] AudioWorkletNode::cast(S) -> Self?
+pub fn AudioWorkletNode::new(BaseAudioContext, String, number_of_inputs? : Int32, number_of_outputs? : Int32, output_channel_count? : ArrayView[Int32], parameter_data? : ArrayView[(String, Double)], processor_options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn AudioWorkletNode::new_with_options(BaseAudioContext, String, AudioWorkletNodeOptions) -> Self raise @JsRuntime.JsError
+pub fn AudioWorkletNode::on_processor_error(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn AudioWorkletNode::onprocessorerror(Self) -> @JsRuntime.Any?
+pub fn AudioWorkletNode::parameters(Self) -> AudioParamMap
+pub fn AudioWorkletNode::port(Self) -> @Message.MessagePort
+pub fn AudioWorkletNode::set_onprocessorerror(Self, @JsRuntime.Any) -> Unit
+pub impl @JsRuntime.JsValue for AudioWorkletNode
+pub impl IsAudioNode for AudioWorkletNode
+
+pub struct AudioWorkletNodeOptions {
+  // private fields
+}
+pub fn AudioWorkletNodeOptions::as_any(Self) -> @JsRuntime.Any
+pub fn AudioWorkletNodeOptions::new(number_of_inputs? : Int32, number_of_outputs? : Int32, output_channel_count? : ArrayView[Int32], parameter_data? : ArrayView[(String, Double)], processor_options? : @JsRuntime.Any, channel_count? : Int32, channel_count_mode? : String, channel_interpretation? : String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AutomationRate {
+  ARate
+  KRate
+}
+pub fn AutomationRate::equal(Self, Self) -> Bool
+pub fn AutomationRate::from_string(String) -> Self?
+pub fn AutomationRate::not_equal(Self, Self) -> Bool
+pub fn AutomationRate::output(Self, &Logger) -> Unit
+pub fn AutomationRate::to_repr(Self) -> @debug.Repr
+pub fn AutomationRate::to_string(Self) -> String
+pub impl Show for AutomationRate
+
+#external
+pub type BaseAudioContext
+pub fn BaseAudioContext::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn BaseAudioContext::as_any(Self) -> @JsRuntime.Any
+pub fn BaseAudioContext::as_base_audio_context(Self) -> Self
+pub fn BaseAudioContext::as_event_target(Self) -> @Event.EventTarget
+pub fn BaseAudioContext::audio_worklet(Self) -> AudioWorklet?
+pub fn[S : @JsRuntime.JsValue] BaseAudioContext::cast(S) -> Self?
+pub fn BaseAudioContext::create_analyser(Self) -> AnalyserNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_biquad_filter(Self) -> BiquadFilterNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_buffer(Self, Int32, Int32, Double) -> AudioBuffer raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_buffer_source(Self) -> AudioBufferSourceNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_channel_merger(Self, number_of_inputs? : Int32) -> ChannelMergerNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_channel_splitter(Self, number_of_outputs? : Int32) -> ChannelSplitterNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_convolver(Self) -> ConvolverNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_delay(Self, max_delay_time? : Double) -> DelayNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_dynamics_compressor(Self) -> DynamicsCompressorNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_gain(Self) -> GainNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_oscillator(Self) -> OscillatorNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_panner(Self) -> PannerNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_periodic_wave(Self, ArrayView[Double], ArrayView[Double], disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_periodic_wave_f32(Self, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array, disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_stereo_panner(Self) -> StereoPannerNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::create_wave_shaper(Self) -> WaveShaperNode raise @JsRuntime.JsError
+pub fn BaseAudioContext::current_time(Self) -> Double
+pub async fn BaseAudioContext::decode_audio_array_buffer(Self, @ArrayBuffer.ArrayBuffer) -> AudioBuffer raise @JsRuntime.JsError
+pub async fn BaseAudioContext::decode_audio_bytes(Self, Bytes) -> AudioBuffer raise @JsRuntime.JsError
+pub async fn BaseAudioContext::decode_audio_data(Self, Bytes, success_callback? : @JsRuntime.Any, error_callback? : @JsRuntime.Any) -> AudioBuffer raise @JsRuntime.JsError
+pub fn BaseAudioContext::destination(Self) -> AudioDestinationNode
+pub fn BaseAudioContext::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn BaseAudioContext::listener(Self) -> AudioListener
+pub fn BaseAudioContext::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn BaseAudioContext::on_state_change(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn BaseAudioContext::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BaseAudioContext::render_quantum_size(Self) -> Int32
+pub fn BaseAudioContext::sample_rate(Self) -> Double
+pub fn BaseAudioContext::set_onstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn BaseAudioContext::state(Self) -> AudioContextState
+pub fn BaseAudioContext::state_enum(Self) -> AudioContextState
+pub impl @JsRuntime.JsValue for BaseAudioContext
+pub impl IsBaseAudioContext for BaseAudioContext
+
+#external
+pub type BiquadFilterNode
+pub fn BiquadFilterNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::as_any(Self) -> @JsRuntime.Any
+pub fn BiquadFilterNode::as_audio_node(Self) -> AudioNode
+pub fn BiquadFilterNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] BiquadFilterNode::cast(S) -> Self?
+pub fn BiquadFilterNode::channel_count(Self) -> Int32
+pub fn BiquadFilterNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn BiquadFilterNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn BiquadFilterNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn BiquadFilterNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::context(Self) -> BaseAudioContext
+pub fn BiquadFilterNode::detune(Self) -> AudioParam
+pub fn BiquadFilterNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn BiquadFilterNode::filter_type(Self) -> BiquadFilterType?
+pub fn BiquadFilterNode::frequency(Self) -> AudioParam
+pub fn BiquadFilterNode::gain(Self) -> AudioParam
+pub fn BiquadFilterNode::get_frequency_response(Self, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::get_frequency_response_doubles(Self, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::get_frequency_response_f32(Self, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, type_? : BiquadFilterType, q? : Double, detune? : Double, frequency? : Double, gain? : Double) -> Self raise @JsRuntime.JsError
+pub fn BiquadFilterNode::number_of_inputs(Self) -> Int32
+pub fn BiquadFilterNode::number_of_outputs(Self) -> Int32
+pub fn BiquadFilterNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn BiquadFilterNode::q(Self) -> AudioParam
+pub fn BiquadFilterNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::set_channel_count(Self, Int32) -> Unit
+pub fn BiquadFilterNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn BiquadFilterNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn BiquadFilterNode::set_filter_type(Self, BiquadFilterType) -> Unit
+pub fn BiquadFilterNode::set_type_(Self, BiquadFilterType) -> Unit
+pub fn BiquadFilterNode::type_(Self) -> BiquadFilterType
+pub impl @JsRuntime.JsValue for BiquadFilterNode
+pub impl IsAudioNode for BiquadFilterNode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BiquadFilterType {
+  Lowpass
+  Highpass
+  Bandpass
+  Lowshelf
+  Highshelf
+  Peaking
+  Notch
+  Allpass
+}
+pub fn BiquadFilterType::equal(Self, Self) -> Bool
+pub fn BiquadFilterType::from_string(String) -> Self?
+pub fn BiquadFilterType::not_equal(Self, Self) -> Bool
+pub fn BiquadFilterType::output(Self, &Logger) -> Unit
+pub fn BiquadFilterType::to_repr(Self) -> @debug.Repr
+pub fn BiquadFilterType::to_string(Self) -> String
+pub impl Show for BiquadFilterType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ChannelCountMode {
+  Max
+  ClampedMax
+  Explicit
+}
+pub fn ChannelCountMode::equal(Self, Self) -> Bool
+pub fn ChannelCountMode::from_string(String) -> Self?
+pub fn ChannelCountMode::not_equal(Self, Self) -> Bool
+pub fn ChannelCountMode::output(Self, &Logger) -> Unit
+pub fn ChannelCountMode::to_repr(Self) -> @debug.Repr
+pub fn ChannelCountMode::to_string(Self) -> String
+pub impl Show for ChannelCountMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ChannelInterpretation {
+  Speakers
+  Discrete
+}
+pub fn ChannelInterpretation::equal(Self, Self) -> Bool
+pub fn ChannelInterpretation::from_string(String) -> Self?
+pub fn ChannelInterpretation::not_equal(Self, Self) -> Bool
+pub fn ChannelInterpretation::output(Self, &Logger) -> Unit
+pub fn ChannelInterpretation::to_repr(Self) -> @debug.Repr
+pub fn ChannelInterpretation::to_string(Self) -> String
+pub impl Show for ChannelInterpretation
+
+#external
+pub type ChannelMergerNode
+pub fn ChannelMergerNode::as_any(Self) -> @JsRuntime.Any
+pub fn ChannelMergerNode::as_audio_node(Self) -> AudioNode
+pub fn ChannelMergerNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] ChannelMergerNode::cast(S) -> Self?
+pub fn ChannelMergerNode::new(BaseAudioContext, number_of_inputs? : Int32) -> Self raise @JsRuntime.JsError
+pub fn ChannelMergerNode::number_of_inputs(Self) -> Int32
+pub impl @JsRuntime.JsValue for ChannelMergerNode
+pub impl IsAudioNode for ChannelMergerNode
+
+#external
+pub type ChannelSplitterNode
+pub fn ChannelSplitterNode::as_any(Self) -> @JsRuntime.Any
+pub fn ChannelSplitterNode::as_audio_node(Self) -> AudioNode
+pub fn ChannelSplitterNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] ChannelSplitterNode::cast(S) -> Self?
+pub fn ChannelSplitterNode::new(BaseAudioContext, number_of_outputs? : Int32) -> Self raise @JsRuntime.JsError
+pub fn ChannelSplitterNode::number_of_outputs(Self) -> Int32
+pub impl @JsRuntime.JsValue for ChannelSplitterNode
+pub impl IsAudioNode for ChannelSplitterNode
+
+#external
+pub type ConvolverNode
+pub fn ConvolverNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::as_any(Self) -> @JsRuntime.Any
+pub fn ConvolverNode::as_audio_node(Self) -> AudioNode
+pub fn ConvolverNode::as_event_target(Self) -> @Event.EventTarget
+pub fn ConvolverNode::buffer(Self) -> AudioBuffer?
+pub fn[S : @JsRuntime.JsValue] ConvolverNode::cast(S) -> Self?
+pub fn ConvolverNode::channel_count(Self) -> Int32
+pub fn ConvolverNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn ConvolverNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn ConvolverNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn ConvolverNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::context(Self) -> BaseAudioContext
+pub fn ConvolverNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn ConvolverNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, buffer? : AudioBuffer, disable_normalization? : Bool) -> Self raise @JsRuntime.JsError
+pub fn ConvolverNode::normalize(Self) -> Bool
+pub fn ConvolverNode::number_of_inputs(Self) -> Int32
+pub fn ConvolverNode::number_of_outputs(Self) -> Int32
+pub fn ConvolverNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn ConvolverNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::set_buffer(Self, AudioBuffer) -> Unit
+pub fn ConvolverNode::set_buffer_opt(Self, AudioBuffer?) -> Unit
+pub fn ConvolverNode::set_channel_count(Self, Int32) -> Unit
+pub fn ConvolverNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn ConvolverNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn ConvolverNode::set_normalize(Self, Bool) -> Unit
+pub impl @JsRuntime.JsValue for ConvolverNode
+pub impl IsAudioNode for ConvolverNode
+
+#external
+pub type DelayNode
+pub fn DelayNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::as_any(Self) -> @JsRuntime.Any
+pub fn DelayNode::as_audio_node(Self) -> AudioNode
+pub fn DelayNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] DelayNode::cast(S) -> Self?
+pub fn DelayNode::channel_count(Self) -> Int32
+pub fn DelayNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn DelayNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn DelayNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn DelayNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::context(Self) -> BaseAudioContext
+pub fn DelayNode::delay_time(Self) -> AudioParam
+pub fn DelayNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn DelayNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, max_delay_time? : Double, delay_time? : Double) -> Self raise @JsRuntime.JsError
+pub fn DelayNode::number_of_inputs(Self) -> Int32
+pub fn DelayNode::number_of_outputs(Self) -> Int32
+pub fn DelayNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn DelayNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::set_channel_count(Self, Int32) -> Unit
+pub fn DelayNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn DelayNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for DelayNode
+pub impl IsAudioNode for DelayNode
+
+#derive(Eq)
+pub(all) enum DistanceModelType {
+  Linear
+  Inverse
+  Exponential
+}
+pub fn DistanceModelType::equal(Self, Self) -> Bool
+pub fn DistanceModelType::from_string(String) -> Self?
+pub fn DistanceModelType::not_equal(Self, Self) -> Bool
+pub fn DistanceModelType::to_string(Self) -> String
+
+#external
+pub type DynamicsCompressorNode
+pub fn DynamicsCompressorNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::as_any(Self) -> @JsRuntime.Any
+pub fn DynamicsCompressorNode::as_audio_node(Self) -> AudioNode
+pub fn DynamicsCompressorNode::as_event_target(Self) -> @Event.EventTarget
+pub fn DynamicsCompressorNode::attack(Self) -> AudioParam
+pub fn[S : @JsRuntime.JsValue] DynamicsCompressorNode::cast(S) -> Self?
+pub fn DynamicsCompressorNode::channel_count(Self) -> Int32
+pub fn DynamicsCompressorNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn DynamicsCompressorNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn DynamicsCompressorNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::context(Self) -> BaseAudioContext
+pub fn DynamicsCompressorNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::knee(Self) -> AudioParam
+pub fn DynamicsCompressorNode::makeup_gain(Self) -> AudioParam
+pub fn DynamicsCompressorNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, attack? : Double, knee? : Double, makeup_gain? : @JsRuntime.Any, ratio? : Double, release? : Double, threshold? : Double) -> Self raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::number_of_inputs(Self) -> Int32
+pub fn DynamicsCompressorNode::number_of_outputs(Self) -> Int32
+pub fn DynamicsCompressorNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn DynamicsCompressorNode::ratio(Self) -> AudioParam
+pub fn DynamicsCompressorNode::reduction(Self) -> Double
+pub fn DynamicsCompressorNode::release(Self) -> AudioParam
+pub fn DynamicsCompressorNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::set_channel_count(Self, Int32) -> Unit
+pub fn DynamicsCompressorNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn DynamicsCompressorNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn DynamicsCompressorNode::threshold(Self) -> AudioParam
+pub impl @JsRuntime.JsValue for DynamicsCompressorNode
+pub impl IsAudioNode for DynamicsCompressorNode
+
+#external
+pub type GainNode
+pub fn GainNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::as_any(Self) -> @JsRuntime.Any
+pub fn GainNode::as_audio_node(Self) -> AudioNode
+pub fn GainNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] GainNode::cast(S) -> Self?
+pub fn GainNode::channel_count(Self) -> Int32
+pub fn GainNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn GainNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn GainNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn GainNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::context(Self) -> BaseAudioContext
+pub fn GainNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn GainNode::gain(Self) -> AudioParam
+pub fn GainNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, gain? : Double) -> Self raise @JsRuntime.JsError
+pub fn GainNode::number_of_inputs(Self) -> Int32
+pub fn GainNode::number_of_outputs(Self) -> Int32
+pub fn GainNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn GainNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::set_channel_count(Self, Int32) -> Unit
+pub fn GainNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn GainNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for GainNode
+pub impl IsAudioNode for GainNode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MakeupGainOptions {
+  Automatic
+}
+pub fn MakeupGainOptions::equal(Self, Self) -> Bool
+pub fn MakeupGainOptions::from_string(String) -> Self?
+pub fn MakeupGainOptions::not_equal(Self, Self) -> Bool
+pub fn MakeupGainOptions::output(Self, &Logger) -> Unit
+pub fn MakeupGainOptions::to_repr(Self) -> @debug.Repr
+pub fn MakeupGainOptions::to_string(Self) -> String
+pub impl Show for MakeupGainOptions
+
+#external
+pub type MediaElementAudioSourceNode
+pub fn MediaElementAudioSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::as_any(Self) -> @JsRuntime.Any
+pub fn MediaElementAudioSourceNode::as_audio_node(Self) -> AudioNode
+pub fn MediaElementAudioSourceNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] MediaElementAudioSourceNode::cast(S) -> Self?
+pub fn MediaElementAudioSourceNode::channel_count(Self) -> Int32
+pub fn MediaElementAudioSourceNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn MediaElementAudioSourceNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn MediaElementAudioSourceNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::context(Self) -> BaseAudioContext
+pub fn MediaElementAudioSourceNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::media_element(Self) -> @Html.HTMLMediaElement
+pub fn MediaElementAudioSourceNode::new(AudioContext, media_element~ : @Html.HTMLMediaElement) -> Self raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::number_of_inputs(Self) -> Int32
+pub fn MediaElementAudioSourceNode::number_of_outputs(Self) -> Int32
+pub fn MediaElementAudioSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaElementAudioSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::set_channel_count(Self, Int32) -> Unit
+pub fn MediaElementAudioSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn MediaElementAudioSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for MediaElementAudioSourceNode
+pub impl IsAudioNode for MediaElementAudioSourceNode
+
+#external
+pub type MediaStreamAudioSourceNode
+pub fn MediaStreamAudioSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::as_any(Self) -> @JsRuntime.Any
+pub fn MediaStreamAudioSourceNode::as_audio_node(Self) -> AudioNode
+pub fn MediaStreamAudioSourceNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] MediaStreamAudioSourceNode::cast(S) -> Self?
+pub fn MediaStreamAudioSourceNode::channel_count(Self) -> Int32
+pub fn MediaStreamAudioSourceNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn MediaStreamAudioSourceNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn MediaStreamAudioSourceNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::context(Self) -> BaseAudioContext
+pub fn MediaStreamAudioSourceNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::media_stream(Self) -> @Media.MediaStream
+pub fn MediaStreamAudioSourceNode::new(AudioContext, media_stream~ : @Media.MediaStream) -> Self raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::number_of_inputs(Self) -> Int32
+pub fn MediaStreamAudioSourceNode::number_of_outputs(Self) -> Int32
+pub fn MediaStreamAudioSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn MediaStreamAudioSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::set_channel_count(Self, Int32) -> Unit
+pub fn MediaStreamAudioSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn MediaStreamAudioSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for MediaStreamAudioSourceNode
+pub impl IsAudioNode for MediaStreamAudioSourceNode
+
+#external
+pub type OfflineAudioContext
+pub fn OfflineAudioContext::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn OfflineAudioContext::as_any(Self) -> @JsRuntime.Any
+pub fn OfflineAudioContext::as_base_audio_context(Self) -> BaseAudioContext
+pub fn OfflineAudioContext::as_event_target(Self) -> @Event.EventTarget
+pub fn OfflineAudioContext::audio_worklet(Self) -> AudioWorklet?
+pub fn[S : @JsRuntime.JsValue] OfflineAudioContext::cast(S) -> Self?
+pub async fn OfflineAudioContext::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create(Int32, Int32, Double) -> Self raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_analyser(Self) -> AnalyserNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_biquad_filter(Self) -> BiquadFilterNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_buffer(Self, Int32, Int32, Double) -> AudioBuffer raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_buffer_source(Self) -> AudioBufferSourceNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_channel_merger(Self, number_of_inputs? : Int32) -> ChannelMergerNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_channel_splitter(Self, number_of_outputs? : Int32) -> ChannelSplitterNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_convolver(Self) -> ConvolverNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_delay(Self, max_delay_time? : Double) -> DelayNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_dynamics_compressor(Self) -> DynamicsCompressorNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_gain(Self) -> GainNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_oscillator(Self) -> OscillatorNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_panner(Self) -> PannerNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_periodic_wave(Self, ArrayView[Double], ArrayView[Double], disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_periodic_wave_f32(Self, @ArrayBuffer.Float32Array, @ArrayBuffer.Float32Array, disable_normalization? : Bool) -> PeriodicWave raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_stereo_panner(Self) -> StereoPannerNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::create_wave_shaper(Self) -> WaveShaperNode raise @JsRuntime.JsError
+pub fn OfflineAudioContext::current_time(Self) -> Double
+pub async fn OfflineAudioContext::decode_audio_array_buffer(Self, @ArrayBuffer.ArrayBuffer) -> AudioBuffer raise @JsRuntime.JsError
+pub async fn OfflineAudioContext::decode_audio_bytes(Self, Bytes) -> AudioBuffer raise @JsRuntime.JsError
+pub async fn OfflineAudioContext::decode_audio_data(Self, Bytes, success_callback? : @JsRuntime.Any, error_callback? : @JsRuntime.Any) -> AudioBuffer raise @JsRuntime.JsError
+pub fn OfflineAudioContext::destination(Self) -> AudioDestinationNode
+pub fn OfflineAudioContext::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn OfflineAudioContext::from_int(Int32, Int32, Double) -> Self raise @JsRuntime.JsError
+pub fn OfflineAudioContext::length(Self) -> Int32?
+pub fn OfflineAudioContext::listener(Self) -> AudioListener
+pub fn OfflineAudioContext::new(number_of_channels? : Int32, length? : Int32, sample_rate~ : Double, render_size_hint? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn OfflineAudioContext::new_with_options(OfflineAudioContextOptions) -> Self raise @JsRuntime.JsError
+pub fn OfflineAudioContext::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn OfflineAudioContext::on_complete(Self, (AudioBuffer?) -> Unit) -> @JsRuntime.Subscription
+pub fn OfflineAudioContext::on_state_change(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn OfflineAudioContext::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OfflineAudioContext::render_quantum_size(Self) -> Int32
+pub async fn OfflineAudioContext::resume_(Self) -> Unit raise @JsRuntime.JsError
+pub fn OfflineAudioContext::sample_rate(Self) -> Double
+pub fn OfflineAudioContext::set_oncomplete(Self, (@Event.Event) -> Unit) -> Unit
+pub fn OfflineAudioContext::set_onstatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub async fn OfflineAudioContext::start_rendering(Self, chunk_size? : Int32) -> AudioBuffer raise @JsRuntime.JsError
+pub fn OfflineAudioContext::start_rendering_promise(Self, chunk_size? : Int32) -> @JsRuntime.Promise[AudioBuffer] raise @JsRuntime.JsError
+pub fn OfflineAudioContext::state(Self) -> AudioContextState
+pub fn OfflineAudioContext::state_enum(Self) -> AudioContextState
+pub async fn OfflineAudioContext::suspend(Self, Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for OfflineAudioContext
+pub impl IsBaseAudioContext for OfflineAudioContext
+
+#derive(Eq)
+pub(all) struct OfflineAudioContextOptions {
+  number_of_channels : Int32
+  length : Int32
+  sample_rate : Double
+}
+pub fn OfflineAudioContextOptions::equal(Self, Self) -> Bool
+pub fn OfflineAudioContextOptions::new(number_of_channels? : Int32, length~ : Int32, sample_rate~ : Double) -> Self
+pub fn OfflineAudioContextOptions::not_equal(Self, Self) -> Bool
+
+#external
+pub type OscillatorNode
+pub fn OscillatorNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::as_any(Self) -> @JsRuntime.Any
+pub fn OscillatorNode::as_audio_node(Self) -> AudioNode
+pub fn OscillatorNode::as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
+pub fn OscillatorNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] OscillatorNode::cast(S) -> Self?
+pub fn OscillatorNode::channel_count(Self) -> Int32
+pub fn OscillatorNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn OscillatorNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn OscillatorNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn OscillatorNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::context(Self) -> BaseAudioContext
+pub fn OscillatorNode::detune(Self) -> AudioParam
+pub fn OscillatorNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn OscillatorNode::frequency(Self) -> AudioParam
+pub fn OscillatorNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, type_? : OscillatorType, frequency? : Double, detune? : Double, periodic_wave? : PeriodicWave) -> Self raise @JsRuntime.JsError
+pub fn OscillatorNode::number_of_inputs(Self) -> Int32
+pub fn OscillatorNode::number_of_outputs(Self) -> Int32
+pub fn OscillatorNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn OscillatorNode::on_ended(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn OscillatorNode::oscillator_type(Self) -> OscillatorType?
+pub fn OscillatorNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::set_channel_count(Self, Int32) -> Unit
+pub fn OscillatorNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn OscillatorNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub fn OscillatorNode::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn OscillatorNode::set_oscillator_type(Self, OscillatorType) -> Unit
+pub fn OscillatorNode::set_periodic_wave(Self, PeriodicWave) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::set_type_(Self, OscillatorType) -> Unit
+pub fn OscillatorNode::start(Self, when? : Double) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::stop(Self, when? : Double) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::type_(Self) -> OscillatorType
+pub impl @JsRuntime.JsValue for OscillatorNode
+pub impl IsAudioNode for OscillatorNode
+pub impl IsAudioScheduledSourceNode for OscillatorNode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OscillatorType {
+  Sine
+  Square
+  Sawtooth
+  Triangle
+  Custom
+}
+pub fn OscillatorType::equal(Self, Self) -> Bool
+pub fn OscillatorType::from_string(String) -> Self?
+pub fn OscillatorType::not_equal(Self, Self) -> Bool
+pub fn OscillatorType::output(Self, &Logger) -> Unit
+pub fn OscillatorType::to_repr(Self) -> @debug.Repr
+pub fn OscillatorType::to_string(Self) -> String
+pub impl Show for OscillatorType
+
+#derive(Eq)
+pub(all) enum OverSampleType {
+  None_
+  TwoX
+  FourX
+}
+pub fn OverSampleType::equal(Self, Self) -> Bool
+pub fn OverSampleType::from_string(String) -> Self?
+pub fn OverSampleType::not_equal(Self, Self) -> Bool
+pub fn OverSampleType::to_string(Self) -> String
+
+#external
+pub type PannerNode
+pub fn PannerNode::as_any(Self) -> @JsRuntime.Any
+pub fn PannerNode::as_audio_node(Self) -> AudioNode
+pub fn PannerNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] PannerNode::cast(S) -> Self?
+pub fn PannerNode::cone_inner_angle(Self) -> Double
+pub fn PannerNode::cone_outer_angle(Self) -> Double
+pub fn PannerNode::cone_outer_gain(Self) -> Double
+pub fn PannerNode::distance_model(Self) -> DistanceModelType?
+pub fn PannerNode::max_distance(Self) -> Double
+pub fn PannerNode::new(BaseAudioContext, panning_model? : PanningModelType, distance_model? : DistanceModelType, position_x? : Double, position_y? : Double, position_z? : Double, orientation_x? : Double, orientation_y? : Double, orientation_z? : Double, ref_distance? : Double, max_distance? : Double, rolloff_factor? : Double, cone_inner_angle? : Double, cone_outer_angle? : Double, cone_outer_gain? : Double) -> Self raise @JsRuntime.JsError
+pub fn PannerNode::orientation_x(Self) -> AudioParam
+pub fn PannerNode::orientation_y(Self) -> AudioParam
+pub fn PannerNode::orientation_z(Self) -> AudioParam
+pub fn PannerNode::panning_model(Self) -> PanningModelType?
+pub fn PannerNode::position_x(Self) -> AudioParam
+pub fn PannerNode::position_y(Self) -> AudioParam
+pub fn PannerNode::position_z(Self) -> AudioParam
+pub fn PannerNode::ref_distance(Self) -> Double
+pub fn PannerNode::rolloff_factor(Self) -> Double
+pub fn PannerNode::set_cone_inner_angle(Self, Double) -> Unit
+pub fn PannerNode::set_cone_outer_angle(Self, Double) -> Unit
+pub fn PannerNode::set_cone_outer_gain(Self, Double) -> Unit
+pub fn PannerNode::set_distance_model(Self, DistanceModelType) -> Unit
+pub fn PannerNode::set_max_distance(Self, Double) -> Unit
+pub fn PannerNode::set_orientation(Self, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn PannerNode::set_panning_model(Self, PanningModelType) -> Unit
+pub fn PannerNode::set_position(Self, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn PannerNode::set_ref_distance(Self, Double) -> Unit
+pub fn PannerNode::set_rolloff_factor(Self, Double) -> Unit
+pub impl @JsRuntime.JsValue for PannerNode
+pub impl IsAudioNode for PannerNode
+
+#derive(Eq)
+pub(all) enum PanningModelType {
+  EqualPower
+  Hrtf
+}
+pub fn PanningModelType::equal(Self, Self) -> Bool
+pub fn PanningModelType::from_string(String) -> Self?
+pub fn PanningModelType::not_equal(Self, Self) -> Bool
+pub fn PanningModelType::to_string(Self) -> String
+
+#external
+pub type PeriodicWave
+pub fn PeriodicWave::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] PeriodicWave::cast(S) -> Self?
+pub fn PeriodicWave::from_f32(BaseAudioContext, real? : @ArrayBuffer.Float32Array, imag? : @ArrayBuffer.Float32Array, disable_normalization? : Bool) -> Self raise @JsRuntime.JsError
+pub fn PeriodicWave::new(BaseAudioContext, disable_normalization? : Bool, real? : ArrayView[Double], imag? : ArrayView[Double]) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for PeriodicWave
+
+#external
+pub type StereoPannerNode
+pub fn StereoPannerNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::as_any(Self) -> @JsRuntime.Any
+pub fn StereoPannerNode::as_audio_node(Self) -> AudioNode
+pub fn StereoPannerNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] StereoPannerNode::cast(S) -> Self?
+pub fn StereoPannerNode::channel_count(Self) -> Int32
+pub fn StereoPannerNode::channel_count_mode(Self) -> ChannelCountMode
+pub fn StereoPannerNode::channel_interpretation(Self) -> ChannelInterpretation
+pub fn StereoPannerNode::connect(Self, AudioNode, output? : Int32, input? : Int32) -> AudioNode raise @JsRuntime.JsError
+pub fn StereoPannerNode::connect_audio_param(Self, AudioParam, output? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::context(Self) -> BaseAudioContext
+pub fn StereoPannerNode::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::disconnect_audio_node(Self, AudioNode) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::disconnect_audio_node_destination_node(Self, AudioNode, Int32) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::disconnect_audio_node_destination_node_output(Self, AudioNode, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::disconnect_audio_param(Self, AudioParam) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::disconnect_audio_param_destination_param(Self, AudioParam, Int32) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::disconnect_int(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn StereoPannerNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mode? : ChannelCountMode, channel_interpretation? : ChannelInterpretation, pan? : Double) -> Self raise @JsRuntime.JsError
+pub fn StereoPannerNode::number_of_inputs(Self) -> Int32
+pub fn StereoPannerNode::number_of_outputs(Self) -> Int32
+pub fn StereoPannerNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn StereoPannerNode::pan(Self) -> AudioParam
+pub fn StereoPannerNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::set_channel_count(Self, Int32) -> Unit
+pub fn StereoPannerNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
+pub fn StereoPannerNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
+pub impl @JsRuntime.JsValue for StereoPannerNode
+pub impl IsAudioNode for StereoPannerNode
+
+#external
+pub type WaveShaperNode
+pub fn WaveShaperNode::as_any(Self) -> @JsRuntime.Any
+pub fn WaveShaperNode::as_audio_node(Self) -> AudioNode
+pub fn WaveShaperNode::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] WaveShaperNode::cast(S) -> Self?
+pub fn WaveShaperNode::curve_doubles(Self) -> FixedArray[Double]?
+pub fn WaveShaperNode::curve_f32(Self) -> @ArrayBuffer.Float32Array?
+pub fn WaveShaperNode::new(BaseAudioContext, curve? : FixedArray[Double], oversample? : OverSampleType) -> Self raise @JsRuntime.JsError
+pub fn WaveShaperNode::oversample(Self) -> OverSampleType?
+pub fn WaveShaperNode::set_curve_doubles(Self, FixedArray[Double]?) -> Unit raise @JsRuntime.JsError
+pub fn WaveShaperNode::set_curve_f32(Self, @ArrayBuffer.Float32Array?) -> Unit
+pub fn WaveShaperNode::set_curve_floats(Self, FixedArray[Float]?) -> Unit raise @JsRuntime.JsError
+pub fn WaveShaperNode::set_oversample(Self, OverSampleType) -> Unit
+pub impl @JsRuntime.JsValue for WaveShaperNode
+pub impl IsAudioNode for WaveShaperNode
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAudioNode {
+  fn as_audio_node(Self) -> AudioNode
+}
+
+pub(open) trait IsAudioScheduledSourceNode {
+  fn as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
+}
+
+pub(open) trait IsBaseAudioContext {
+  fn as_base_audio_context(Self) -> BaseAudioContext
+}

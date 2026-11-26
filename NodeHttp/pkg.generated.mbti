@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeHttp"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/NodeNet",
+}
+
+// Values
+pub fn create_server(listener? : @JsRuntime.Any) -> Server raise @JsRuntime.JsError
+
+pub fn create_typed_server((IncomingMessage, ServerResponse) -> Unit) -> Server raise @JsRuntime.JsError
+
+pub fn get(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn methods() -> Array[String] raise @JsRuntime.JsError
+
+pub fn request(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn status_codes() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type IncomingMessage
+pub fn IncomingMessage::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] IncomingMessage::cast(S) -> Self?
+pub fn IncomingMessage::header(Self, String) -> String?
+pub fn IncomingMessage::headers(Self) -> @JsRuntime.Any
+pub fn IncomingMessage::method_(Self) -> String?
+pub fn IncomingMessage::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IncomingMessage::on_close(Self, () -> Unit) -> @JsRuntime.Subscription
+pub fn IncomingMessage::pipe(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IncomingMessage::read(Self, size? : Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub async fn IncomingMessage::read_body_bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn IncomingMessage::status_code(Self) -> Int32
+pub fn IncomingMessage::status_code_opt(Self) -> Int32?
+pub fn IncomingMessage::url(Self) -> String?
+pub impl @JsRuntime.JsValue for IncomingMessage
+
+#external
+pub type Server
+pub fn Server::address(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Server::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Server::cast(S) -> Self?
+pub fn Server::close(Self) -> Unit raise @JsRuntime.JsError
+pub async fn Server::close_async(Self) -> Unit raise @JsRuntime.JsError
+pub fn Server::listen(Self, Int32, host? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn Server::listen_port(Self, Int32, host? : String) -> Int32 raise @JsRuntime.JsError
+pub fn Server::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Server::on_upgrade(Self, (IncomingMessage, @NodeNet.Socket, Bytes) -> Unit) -> @JsRuntime.Subscription
+pub impl @JsRuntime.JsValue for Server
+
+#external
+pub type ServerResponse
+pub fn ServerResponse::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ServerResponse::cast(S) -> Self?
+pub fn ServerResponse::end(Self, chunk? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn ServerResponse::end_bytes(Self, Bytes) -> Self raise @JsRuntime.JsError
+pub fn ServerResponse::get_header(Self, String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn ServerResponse::headers_sent(Self) -> Bool
+pub fn ServerResponse::on_close(Self, () -> Unit) -> @JsRuntime.Subscription
+pub fn ServerResponse::set_header(Self, String, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn ServerResponse::set_header_unit(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn ServerResponse::set_status_code(Self, Int32) -> Unit
+pub fn ServerResponse::status_code(Self) -> Int32
+pub fn ServerResponse::write(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn ServerResponse::write_bytes(Self, Bytes) -> Bool raise @JsRuntime.JsError
+pub fn ServerResponse::write_head(Self, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ServerResponse
+
+// Type aliases
+
+// Traits

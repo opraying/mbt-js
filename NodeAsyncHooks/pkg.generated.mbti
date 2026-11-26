@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeAsyncHooks"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type AsyncLocalStorage
+pub fn AsyncLocalStorage::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AsyncLocalStorage::cast(S) -> Self?
+pub fn AsyncLocalStorage::get_store(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn AsyncLocalStorage::new() -> Self raise @JsRuntime.JsError
+pub fn AsyncLocalStorage::run(Self, @JsRuntime.Any, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for AsyncLocalStorage
+
+// Type aliases
+
+// Traits

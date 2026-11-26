@@ -19,11 +19,9 @@ scratchpad/**
 /metadata/idl/
 /metadata/node/
 
-# Translator output, same policy as opraying/objc2 and opraying/jni: git tracks
-# neither the stubs nor the per-package symlinks nor the moon-written
-# interfaces. `./scripts/js-build.sh generate` recreates them; `moon package`
-# uses .moonignore (which replaces this file) and ships generated/ + symlinks.
-# The public-API review copy lives outside the repo (scripts/api-snapshot.sh).
+# `pkg.generated.mbti` is tracked: `moon check` writes the public interface.
+# Stubs and symlinks stay out of git. `./scripts/js-build.sh generate` recreates
+# them. `moon package` uses .moonignore and ships generated/ + symlinks.
+# The baseline copy also lives outside the repo (scripts/api-snapshot.sh).
 /generated/
 **/*.generated.mbt
-**/pkg.generated.mbti

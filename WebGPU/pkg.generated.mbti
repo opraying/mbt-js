@@ -1,0 +1,1194 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/WebGPU"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/ArrayBuffer",
+  "opraying/js/Canvas",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+  "opraying/js/Navigator",
+}
+
+// Values
+pub const BUFFER_USAGE_COPY_DST : Int32 = 0x0008
+
+pub const BUFFER_USAGE_COPY_SRC : Int32 = 0x0004
+
+pub const BUFFER_USAGE_INDEX : Int32 = 0x0010
+
+pub const BUFFER_USAGE_INDIRECT : Int32 = 0x0100
+
+pub const BUFFER_USAGE_MAP_READ : Int32 = 0x0001
+
+pub const BUFFER_USAGE_MAP_WRITE : Int32 = 0x0002
+
+pub const BUFFER_USAGE_QUERY_RESOLVE : Int32 = 0x0200
+
+pub const BUFFER_USAGE_STORAGE : Int32 = 0x0080
+
+pub const BUFFER_USAGE_UNIFORM : Int32 = 0x0040
+
+pub const BUFFER_USAGE_VERTEX : Int32 = 0x0020
+
+pub const COLOR_WRITE_ALL : Int32 = 0xF
+
+pub const COLOR_WRITE_ALPHA : Int32 = 0x8
+
+pub const COLOR_WRITE_BLUE : Int32 = 0x4
+
+pub const COLOR_WRITE_GREEN : Int32 = 0x2
+
+pub const COLOR_WRITE_RED : Int32 = 0x1
+
+pub const MAP_MODE_READ : Int32 = 0x0001
+
+pub const MAP_MODE_WRITE : Int32 = 0x0002
+
+pub const SHADER_STAGE_COMPUTE : Int32 = 0x4
+
+pub const SHADER_STAGE_FRAGMENT : Int32 = 0x2
+
+pub const SHADER_STAGE_VERTEX : Int32 = 0x1
+
+pub const TEXTURE_USAGE_COPY_DST : Int32 = 0x02
+
+pub const TEXTURE_USAGE_COPY_SRC : Int32 = 0x01
+
+pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int32 = 0x10
+
+pub const TEXTURE_USAGE_STORAGE_BINDING : Int32 = 0x08
+
+pub const TEXTURE_USAGE_TEXTURE_BINDING : Int32 = 0x04
+
+pub fn current_gpu() -> GPU? raise @JsRuntime.JsError
+
+pub fn get_context_webgpu(@Canvas.HTMLCanvasElement) -> GPUCanvasContext? raise @JsRuntime.JsError
+
+pub fn get_offscreen_context_webgpu(@Canvas.OffscreenCanvas) -> GPUCanvasContext? raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_copy_dst() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_copy_src() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_index() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_indirect() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_map_read() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_map_write() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_query_resolve() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_storage() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_uniform() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_buffer_usage_vertex() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_color_write_all() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_color_write_alpha() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_color_write_blue() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_color_write_green() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_color_write_red() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_map_mode_read() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_map_mode_write() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_shader_stage_compute() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_shader_stage_fragment() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_shader_stage_vertex() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_texture_usage_copy_dst() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_texture_usage_copy_src() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_texture_usage_render_attachment() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_texture_usage_storage_binding() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_texture_usage_texture_binding() -> Int32 raise @JsRuntime.JsError
+
+pub fn gpu_texture_usage_transient_attachment() -> Int32 raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn navigator_gpu(@Navigator.Navigator) -> GPU? raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type GPU
+pub fn GPU::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPU::cast(S) -> Self?
+pub fn GPU::get_preferred_canvas_format(Self) -> GPUTextureFormat raise @JsRuntime.JsError
+pub async fn GPU::request_adapter(Self, feature_level? : String, power_preference? : GPUPowerPreference, force_fallback_adapter? : Bool, xr_compatible? : Bool) -> GPUAdapter raise @JsRuntime.JsError
+pub async fn GPU::request_adapter_opt(Self, power_preference? : GPUPowerPreference, force_fallback_adapter? : Bool, feature_level? : String, xr_compatible? : Bool) -> GPUAdapter? raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPU
+
+#external
+pub type GPUAdapter
+pub fn GPUAdapter::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUAdapter::cast(S) -> Self?
+pub fn GPUAdapter::features(Self) -> GPUSupportedFeatures
+pub fn GPUAdapter::info(Self) -> GPUAdapterInfo
+pub fn GPUAdapter::limits(Self) -> GPUSupportedLimits
+pub async fn GPUAdapter::request_device(Self, label? : String, required_features? : ArrayView[GPUFeatureName], required_limits? : @JsRuntime.Any, default_queue? : @JsRuntime.Any) -> GPUDevice raise @JsRuntime.JsError
+pub async fn GPUAdapter::request_device_typed(Self, label? : String, required_features? : ArrayView[GPUFeatureName], required_limits? : ArrayView[(String, Double)], default_queue_label? : String) -> GPUDevice raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUAdapter
+
+#external
+pub type GPUAdapterInfo
+pub fn GPUAdapterInfo::architecture(Self) -> String
+pub fn GPUAdapterInfo::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUAdapterInfo::cast(S) -> Self?
+pub fn GPUAdapterInfo::description(Self) -> String
+pub fn GPUAdapterInfo::device(Self) -> String
+pub fn GPUAdapterInfo::is_fallback_adapter(Self) -> Bool
+pub fn GPUAdapterInfo::subgroup_max_size(Self) -> Int32
+pub fn GPUAdapterInfo::subgroup_min_size(Self) -> Int32
+pub fn GPUAdapterInfo::vendor(Self) -> String
+pub impl @JsRuntime.JsValue for GPUAdapterInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUAddressMode {
+  ClampToEdge
+  Repeat
+  MirrorRepeat
+}
+pub fn GPUAddressMode::equal(Self, Self) -> Bool
+pub fn GPUAddressMode::from_string(String) -> Self?
+pub fn GPUAddressMode::not_equal(Self, Self) -> Bool
+pub fn GPUAddressMode::output(Self, &Logger) -> Unit
+pub fn GPUAddressMode::to_repr(Self) -> @debug.Repr
+pub fn GPUAddressMode::to_string(Self) -> String
+pub impl Show for GPUAddressMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUAutoLayoutMode {
+  Auto
+}
+pub fn GPUAutoLayoutMode::equal(Self, Self) -> Bool
+pub fn GPUAutoLayoutMode::from_string(String) -> Self?
+pub fn GPUAutoLayoutMode::not_equal(Self, Self) -> Bool
+pub fn GPUAutoLayoutMode::output(Self, &Logger) -> Unit
+pub fn GPUAutoLayoutMode::to_repr(Self) -> @debug.Repr
+pub fn GPUAutoLayoutMode::to_string(Self) -> String
+pub impl Show for GPUAutoLayoutMode
+
+#external
+pub type GPUBindGroup
+pub fn GPUBindGroup::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUBindGroup::cast(S) -> Self?
+pub fn GPUBindGroup::label(Self) -> String
+pub fn GPUBindGroup::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUBindGroup
+
+pub struct GPUBindGroupEntry {
+  // private fields
+}
+pub fn GPUBindGroupEntry::as_any(Self) -> @JsRuntime.Any
+pub fn GPUBindGroupEntry::buffer(binding~ : Int32, buffer~ : GPUBuffer, offset? : Int32, size? : Int32) -> Self
+pub fn GPUBindGroupEntry::sampler(binding~ : Int32, sampler~ : GPUSampler) -> Self
+pub fn GPUBindGroupEntry::texture_view(binding~ : Int32, view~ : GPUTextureView) -> Self
+
+#external
+pub type GPUBindGroupLayout
+pub fn GPUBindGroupLayout::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUBindGroupLayout::cast(S) -> Self?
+pub fn GPUBindGroupLayout::label(Self) -> String
+pub fn GPUBindGroupLayout::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUBindGroupLayout
+
+pub struct GPUBindGroupLayoutEntry {
+  // private fields
+}
+pub fn GPUBindGroupLayoutEntry::as_any(Self) -> @JsRuntime.Any
+pub fn GPUBindGroupLayoutEntry::buffer(binding~ : Int32, visibility~ : Int32, type_? : String, has_dynamic_offset? : Bool, min_binding_size? : Int32) -> Self
+pub fn GPUBindGroupLayoutEntry::sampler(binding~ : Int32, visibility~ : Int32, type_? : String) -> Self
+pub fn GPUBindGroupLayoutEntry::storage_texture(binding~ : Int32, visibility~ : Int32, access? : String, format~ : String, view_dimension? : String) -> Self
+pub fn GPUBindGroupLayoutEntry::texture(binding~ : Int32, visibility~ : Int32, sample_type? : String, view_dimension? : String, multisampled? : Bool) -> Self
+
+pub struct GPUBlendComponent {
+  // private fields
+}
+pub fn GPUBlendComponent::as_any(Self) -> @JsRuntime.Any
+pub fn GPUBlendComponent::new(operation? : String, src_factor? : String, dst_factor? : String) -> Self
+
+pub struct GPUBlendState {
+  // private fields
+}
+pub fn GPUBlendState::alpha_blending() -> Self
+pub fn GPUBlendState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUBlendState::new(color~ : GPUBlendComponent, alpha~ : GPUBlendComponent) -> Self
+pub fn GPUBlendState::premultiplied_alpha() -> Self
+
+#external
+pub type GPUBuffer
+pub fn GPUBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUBuffer::cast(S) -> Self?
+pub fn GPUBuffer::destroy(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUBuffer::get_mapped_range(Self, offset? : Double, size? : Double) -> FixedArray[Byte] raise @JsRuntime.JsError
+pub fn GPUBuffer::get_mapped_range_bytes(Self, offset? : Int32, size? : Int32) -> Bytes raise @JsRuntime.JsError
+pub fn GPUBuffer::label(Self) -> String
+pub async fn GPUBuffer::map_async(Self, Int32, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUBuffer::map_state(Self) -> GPUBufferMapState
+pub async fn GPUBuffer::read_mapped_bytes(Self, offset? : Int32, size? : Int32) -> Bytes raise @JsRuntime.JsError
+pub fn GPUBuffer::set_label(Self, String) -> Unit
+pub fn GPUBuffer::size(Self) -> Double
+pub fn GPUBuffer::unmap(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUBuffer::usage(Self) -> Int32
+pub fn GPUBuffer::write_mapped_range(Self, Bytes, offset? : Int32, size? : Int32) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUBuffer
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUBufferMapState {
+  Unmapped
+  Pending
+  Mapped
+}
+pub fn GPUBufferMapState::equal(Self, Self) -> Bool
+pub fn GPUBufferMapState::from_string(String) -> Self?
+pub fn GPUBufferMapState::not_equal(Self, Self) -> Bool
+pub fn GPUBufferMapState::output(Self, &Logger) -> Unit
+pub fn GPUBufferMapState::to_repr(Self) -> @debug.Repr
+pub fn GPUBufferMapState::to_string(Self) -> String
+pub impl Show for GPUBufferMapState
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUCanvasAlphaMode {
+  Opaque
+  Premultiplied
+}
+pub fn GPUCanvasAlphaMode::equal(Self, Self) -> Bool
+pub fn GPUCanvasAlphaMode::from_string(String) -> Self?
+pub fn GPUCanvasAlphaMode::not_equal(Self, Self) -> Bool
+pub fn GPUCanvasAlphaMode::output(Self, &Logger) -> Unit
+pub fn GPUCanvasAlphaMode::to_repr(Self) -> @debug.Repr
+pub fn GPUCanvasAlphaMode::to_string(Self) -> String
+pub impl Show for GPUCanvasAlphaMode
+
+pub(all) struct GPUCanvasConfiguration {
+  device : GPUDevice
+  format : GPUTextureFormat
+  usage : Int32?
+  view_formats : ArrayView[GPUTextureFormat]?
+  color_space : @Canvas.PredefinedColorSpace?
+  tone_mapping_mode : String?
+  alpha_mode : GPUCanvasAlphaMode?
+}
+pub fn GPUCanvasConfiguration::new(device~ : GPUDevice, format~ : GPUTextureFormat, usage? : Int32, view_formats? : ArrayView[GPUTextureFormat], color_space? : @Canvas.PredefinedColorSpace, tone_mapping_mode? : String, alpha_mode? : GPUCanvasAlphaMode) -> Self
+
+#external
+pub type GPUCanvasContext
+pub fn GPUCanvasContext::as_any(Self) -> @JsRuntime.Any
+pub fn GPUCanvasContext::canvas(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUCanvasContext::cast(S) -> Self?
+pub fn GPUCanvasContext::configure(Self, device~ : GPUDevice, format~ : GPUTextureFormat, usage? : Int32, view_formats? : ArrayView[GPUTextureFormat], color_space? : @Canvas.PredefinedColorSpace, tone_mapping? : @JsRuntime.Any, alpha_mode? : GPUCanvasAlphaMode) -> Unit raise @JsRuntime.JsError
+pub fn GPUCanvasContext::configure_typed(Self, GPUCanvasConfiguration) -> Unit raise @JsRuntime.JsError
+pub fn GPUCanvasContext::current_texture_view(Self) -> GPUTextureView raise @JsRuntime.JsError
+pub fn GPUCanvasContext::get_configuration(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn GPUCanvasContext::get_current_texture(Self) -> GPUTexture raise @JsRuntime.JsError
+pub fn GPUCanvasContext::unconfigure(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUCanvasContext
+
+#derive(Eq)
+pub(all) struct GPUColor {
+  r : Double
+  g : Double
+  b : Double
+  a : Double
+}
+pub fn GPUColor::equal(Self, Self) -> Bool
+pub fn GPUColor::new(Double, Double, Double, Double) -> Self
+pub fn GPUColor::not_equal(Self, Self) -> Bool
+pub fn GPUColor::to_js_any(Self) -> @JsRuntime.Any
+
+pub struct GPUColorTargetState {
+  // private fields
+}
+pub fn GPUColorTargetState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUColorTargetState::new(format~ : GPUTextureFormat, blend? : GPUBlendState, write_mask? : Int32) -> Self
+
+#external
+pub type GPUCommandBuffer
+pub fn GPUCommandBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUCommandBuffer::cast(S) -> Self?
+pub fn GPUCommandBuffer::label(Self) -> String
+pub fn GPUCommandBuffer::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUCommandBuffer
+
+#external
+pub type GPUCommandEncoder
+pub fn GPUCommandEncoder::as_any(Self) -> @JsRuntime.Any
+pub fn GPUCommandEncoder::begin_compute_pass(Self, label? : String, timestamp_writes? : @JsRuntime.Any) -> GPUComputePassEncoder raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::begin_render_pass(Self, label? : String, color_attachments~ : ArrayView[@JsRuntime.Any?], depth_stencil_attachment? : @JsRuntime.Any, occlusion_query_set? : GPUQuerySet, timestamp_writes? : @JsRuntime.Any, max_draw_count? : Double) -> GPURenderPassEncoder raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::begin_render_pass_typed(Self, label? : String, color_attachments~ : ArrayView[GPURenderPassColorAttachment?], depth_stencil_attachment? : GPURenderPassDepthStencilAttachment, max_draw_count? : Double) -> GPURenderPassEncoder raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] GPUCommandEncoder::cast(S) -> Self?
+pub fn GPUCommandEncoder::clear_buffer(Self, GPUBuffer, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_buffer_to_buffer(Self, GPUBuffer, GPUBuffer, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_buffer_to_buffer_double(Self, GPUBuffer, Double, GPUBuffer, Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_buffer_to_texture(Self, offset? : Double, bytes_per_row? : Int32, rows_per_image? : Int32, buffer~ : GPUBuffer, texture~ : GPUTexture, mip_level? : Int32, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_buffer_to_texture_typed(Self, buffer~ : GPUBuffer, offset? : Double, bytes_per_row? : Int32, rows_per_image? : Int32, texture~ : GPUTexture, mip_level? : Int32, origin? : GPUOrigin3D, aspect? : GPUTextureAspect, copy_size~ : GPUExtent3D) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_texture_to_buffer(Self, texture~ : GPUTexture, mip_level? : Int32, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, offset? : Double, bytes_per_row? : Int32, rows_per_image? : Int32, buffer~ : GPUBuffer, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_texture_to_buffer_typed(Self, texture~ : GPUTexture, mip_level? : Int32, origin? : GPUOrigin3D, aspect? : GPUTextureAspect, buffer~ : GPUBuffer, offset? : Double, bytes_per_row? : Int32, rows_per_image? : Int32, copy_size~ : GPUExtent3D) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_texture_to_texture(Self, texture~ : GPUTexture, mip_level? : Int32, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, destination_texture~ : GPUTexture, destination_mip_level? : Int32, destination_origin? : @JsRuntime.Any, destination_aspect? : GPUTextureAspect, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::copy_texture_to_texture_typed(Self, source~ : GPUTexture, source_mip_level? : Int32, source_origin? : GPUOrigin3D, source_aspect? : GPUTextureAspect, destination~ : GPUTexture, destination_mip_level? : Int32, destination_origin? : GPUOrigin3D, destination_aspect? : GPUTextureAspect, copy_size~ : GPUExtent3D) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::finish(Self, label? : String) -> GPUCommandBuffer raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::insert_debug_marker(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::label(Self) -> String
+pub fn GPUCommandEncoder::pop_debug_group(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::push_debug_group(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::resolve_query_set(Self, GPUQuerySet, Int32, Int32, GPUBuffer, Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUCommandEncoder::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUCommandEncoder
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUCompareFunction {
+  Never
+  Less
+  Equal
+  LessEqual
+  Greater
+  NotEqual
+  GreaterEqual
+  Always
+}
+pub fn GPUCompareFunction::equal(Self, Self) -> Bool
+pub fn GPUCompareFunction::from_string(String) -> Self?
+pub fn GPUCompareFunction::not_equal(Self, Self) -> Bool
+pub fn GPUCompareFunction::output(Self, &Logger) -> Unit
+pub fn GPUCompareFunction::to_repr(Self) -> @debug.Repr
+pub fn GPUCompareFunction::to_string(Self) -> String
+pub impl Show for GPUCompareFunction
+
+#external
+pub type GPUCompilationInfo
+pub fn GPUCompilationInfo::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUCompilationInfo::cast(S) -> Self?
+pub fn GPUCompilationInfo::messages(Self) -> Array[GPUCompilationMessage]
+pub impl @JsRuntime.JsValue for GPUCompilationInfo
+
+#external
+pub type GPUCompilationMessage
+pub fn GPUCompilationMessage::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUCompilationMessage::cast(S) -> Self?
+pub fn GPUCompilationMessage::length(Self) -> Double
+pub fn GPUCompilationMessage::line_num(Self) -> Double
+pub fn GPUCompilationMessage::line_pos(Self) -> Double
+pub fn GPUCompilationMessage::message(Self) -> String
+pub fn GPUCompilationMessage::offset(Self) -> Double
+pub fn GPUCompilationMessage::type_(Self) -> GPUCompilationMessageType
+pub impl @JsRuntime.JsValue for GPUCompilationMessage
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUCompilationMessageType {
+  Error
+  Warning
+  Info
+}
+pub fn GPUCompilationMessageType::equal(Self, Self) -> Bool
+pub fn GPUCompilationMessageType::from_string(String) -> Self?
+pub fn GPUCompilationMessageType::not_equal(Self, Self) -> Bool
+pub fn GPUCompilationMessageType::output(Self, &Logger) -> Unit
+pub fn GPUCompilationMessageType::to_repr(Self) -> @debug.Repr
+pub fn GPUCompilationMessageType::to_string(Self) -> String
+pub impl Show for GPUCompilationMessageType
+
+#external
+pub type GPUComputePassEncoder
+pub fn GPUComputePassEncoder::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUComputePassEncoder::cast(S) -> Self?
+pub fn GPUComputePassEncoder::dispatch_workgroups(Self, Int32, workgroup_count_y? : Int32, workgroup_count_z? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::dispatch_workgroups_indirect(Self, GPUBuffer, Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::end(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::insert_debug_marker(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::label(Self) -> String
+pub fn GPUComputePassEncoder::pop_debug_group(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::push_debug_group(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::set_bind_group(Self, Int32, GPUBindGroup, dynamic_offsets? : ArrayView[Int32]) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::set_bind_group_uint32_array(Self, Int32, GPUBindGroup, @ArrayBuffer.Uint32Array, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::set_immediates(Self, Int32, Bytes, data_offset? : Double, data_size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUComputePassEncoder::set_label(Self, String) -> Unit
+pub fn GPUComputePassEncoder::set_pipeline(Self, GPUComputePipeline) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUComputePassEncoder
+
+#external
+pub type GPUComputePipeline
+pub fn GPUComputePipeline::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUComputePipeline::cast(S) -> Self?
+pub fn GPUComputePipeline::get_bind_group_layout(Self, Int32) -> GPUBindGroupLayout raise @JsRuntime.JsError
+pub fn GPUComputePipeline::label(Self) -> String
+pub fn GPUComputePipeline::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUComputePipeline
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUCullMode {
+  None
+  Front
+  Back
+}
+pub fn GPUCullMode::equal(Self, Self) -> Bool
+pub fn GPUCullMode::from_string(String) -> Self?
+pub fn GPUCullMode::not_equal(Self, Self) -> Bool
+pub fn GPUCullMode::output(Self, &Logger) -> Unit
+pub fn GPUCullMode::to_repr(Self) -> @debug.Repr
+pub fn GPUCullMode::to_string(Self) -> String
+pub impl Show for GPUCullMode
+
+pub struct GPUDepthStencilState {
+  // private fields
+}
+pub fn GPUDepthStencilState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUDepthStencilState::new(format~ : GPUTextureFormat, depth_write_enabled? : Bool, depth_compare? : GPUCompareFunction, depth_bias? : Int32, depth_bias_slope_scale? : Double, depth_bias_clamp? : Double) -> Self
+
+#external
+pub type GPUDevice
+pub fn GPUDevice::adapter_info(Self) -> GPUAdapterInfo
+pub fn GPUDevice::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn GPUDevice::as_any(Self) -> @JsRuntime.Any
+pub fn GPUDevice::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] GPUDevice::cast(S) -> Self?
+pub fn GPUDevice::create_bind_group(Self, label? : String, layout~ : GPUBindGroupLayout, entries~ : ArrayView[@JsRuntime.Any]) -> GPUBindGroup raise @JsRuntime.JsError
+pub fn GPUDevice::create_bind_group_layout(Self, label? : String, entries~ : ArrayView[@JsRuntime.Any]) -> GPUBindGroupLayout raise @JsRuntime.JsError
+pub fn GPUDevice::create_bind_group_layout_typed(Self, label? : String, entries~ : ArrayView[GPUBindGroupLayoutEntry]) -> GPUBindGroupLayout raise @JsRuntime.JsError
+pub fn GPUDevice::create_bind_group_typed(Self, label? : String, layout~ : GPUBindGroupLayout, entries~ : ArrayView[GPUBindGroupEntry]) -> GPUBindGroup raise @JsRuntime.JsError
+pub fn GPUDevice::create_buffer(Self, label? : String, size~ : Double, usage~ : Int32, mapped_at_creation? : Bool) -> GPUBuffer raise @JsRuntime.JsError
+pub fn GPUDevice::create_buffer_init(Self, label? : String, usage~ : Int32, data~ : Bytes) -> GPUBuffer raise @JsRuntime.JsError
+pub fn GPUDevice::create_command_encoder(Self, label? : String) -> GPUCommandEncoder raise @JsRuntime.JsError
+pub fn GPUDevice::create_compute_pipeline(Self, label? : String, layout~ : @JsRuntime.Any, compute~ : @JsRuntime.Any) -> GPUComputePipeline raise @JsRuntime.JsError
+pub async fn GPUDevice::create_compute_pipeline_async(Self, label? : String, layout~ : @JsRuntime.Any, compute~ : @JsRuntime.Any) -> GPUComputePipeline raise @JsRuntime.JsError
+pub async fn GPUDevice::create_compute_pipeline_async_typed(Self, label? : String, layout? : GPUPipelineLayoutMode, shader~ : GPUShaderModule, entry_point? : String, constants? : ArrayView[(String, Double)]) -> GPUComputePipeline raise @JsRuntime.JsError
+pub fn GPUDevice::create_compute_pipeline_typed(Self, label? : String, layout? : GPUPipelineLayoutMode, shader~ : GPUShaderModule, entry_point? : String, constants? : ArrayView[(String, Double)]) -> GPUComputePipeline raise @JsRuntime.JsError
+pub fn GPUDevice::create_pipeline_layout(Self, label? : String, bind_group_layouts~ : ArrayView[GPUBindGroupLayout], immediate_size? : Int32) -> GPUPipelineLayout raise @JsRuntime.JsError
+pub fn GPUDevice::create_query_set(Self, label? : String, type_~ : GPUQueryType, count~ : Int32) -> GPUQuerySet raise @JsRuntime.JsError
+pub fn GPUDevice::create_render_bundle_encoder(Self, label? : String, color_formats~ : ArrayView[GPUTextureFormat?], depth_stencil_format? : GPUTextureFormat, sample_count? : Int32, depth_read_only? : Bool, stencil_read_only? : Bool) -> GPURenderBundleEncoder raise @JsRuntime.JsError
+pub fn GPUDevice::create_render_pipeline(Self, label? : String, layout~ : @JsRuntime.Any, vertex~ : @JsRuntime.Any, primitive? : @JsRuntime.Any, depth_stencil? : @JsRuntime.Any, multisample? : @JsRuntime.Any, fragment? : @JsRuntime.Any) -> GPURenderPipeline raise @JsRuntime.JsError
+pub async fn GPUDevice::create_render_pipeline_async(Self, label? : String, layout~ : @JsRuntime.Any, vertex~ : @JsRuntime.Any, primitive? : @JsRuntime.Any, depth_stencil? : @JsRuntime.Any, multisample? : @JsRuntime.Any, fragment? : @JsRuntime.Any) -> GPURenderPipeline raise @JsRuntime.JsError
+pub async fn GPUDevice::create_render_pipeline_async_typed(Self, label? : String, layout? : GPUPipelineLayoutMode, vertex~ : GPUVertexState, primitive? : GPUPrimitiveState, depth_stencil? : GPUDepthStencilState, multisample? : GPUMultisampleState, fragment? : GPUFragmentState) -> GPURenderPipeline raise @JsRuntime.JsError
+pub fn GPUDevice::create_render_pipeline_typed(Self, label? : String, layout? : GPUPipelineLayoutMode, vertex~ : GPUVertexState, primitive? : GPUPrimitiveState, depth_stencil? : GPUDepthStencilState, multisample? : GPUMultisampleState, fragment? : GPUFragmentState) -> GPURenderPipeline raise @JsRuntime.JsError
+pub fn GPUDevice::create_sampler(Self, label? : String, address_mode_u? : GPUAddressMode, address_mode_v? : GPUAddressMode, address_mode_w? : GPUAddressMode, mag_filter? : GPUFilterMode, min_filter? : GPUFilterMode, mipmap_filter? : GPUMipmapFilterMode, lod_min_clamp? : Double, lod_max_clamp? : Double, compare? : GPUCompareFunction, max_anisotropy? : Int32) -> GPUSampler raise @JsRuntime.JsError
+pub fn GPUDevice::create_shader_module(Self, label? : String, code~ : String, compilation_hints? : ArrayView[@JsRuntime.Any]) -> GPUShaderModule raise @JsRuntime.JsError
+pub fn GPUDevice::create_texture(Self, label? : String, size~ : @JsRuntime.Any, mip_level_count? : Int32, sample_count? : Int32, dimension? : GPUTextureDimension, format~ : GPUTextureFormat, usage~ : Int32, view_formats? : ArrayView[GPUTextureFormat], texture_binding_view_dimension? : GPUTextureViewDimension) -> GPUTexture raise @JsRuntime.JsError
+pub fn GPUDevice::create_texture_2d(Self, label? : String, width~ : Int32, height~ : Int32, depth_or_array_layers? : Int32, mip_level_count? : Int32, sample_count? : Int32, dimension? : GPUTextureDimension, format~ : GPUTextureFormat, usage~ : Int32, view_formats? : ArrayView[GPUTextureFormat]) -> GPUTexture raise @JsRuntime.JsError
+pub fn GPUDevice::destroy(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUDevice::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn GPUDevice::features(Self) -> GPUSupportedFeatures
+pub fn GPUDevice::import_external_texture(Self, label? : String, source~ : @JsRuntime.Any, color_space? : @Canvas.PredefinedColorSpace) -> GPUExternalTexture raise @JsRuntime.JsError
+pub fn GPUDevice::label(Self) -> String
+pub fn GPUDevice::limits(Self) -> GPUSupportedLimits
+pub async fn GPUDevice::lost(Self) -> GPUDeviceLostInfo raise @JsRuntime.JsError
+pub fn GPUDevice::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn GPUDevice::on_uncaptured_error(Self, (GPUError?) -> Unit) -> @JsRuntime.Subscription
+pub async fn GPUDevice::pop_error_scope(Self) -> GPUError raise @JsRuntime.JsError
+pub async fn GPUDevice::pop_error_scope_opt(Self) -> GPUError? raise @JsRuntime.JsError
+pub fn GPUDevice::push_error_scope(Self, GPUErrorFilter) -> Unit raise @JsRuntime.JsError
+pub fn GPUDevice::queue(Self) -> GPUQueue
+pub fn GPUDevice::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn GPUDevice::set_label(Self, String) -> Unit
+pub fn GPUDevice::set_onuncapturederror(Self, (@Event.Event) -> Unit) -> Unit
+pub impl @JsRuntime.JsValue for GPUDevice
+
+#external
+pub type GPUDeviceLostInfo
+pub fn GPUDeviceLostInfo::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUDeviceLostInfo::cast(S) -> Self?
+pub fn GPUDeviceLostInfo::message(Self) -> String
+pub fn GPUDeviceLostInfo::reason(Self) -> GPUDeviceLostReason
+pub impl @JsRuntime.JsValue for GPUDeviceLostInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUDeviceLostReason {
+  Unknown
+  Destroyed
+}
+pub fn GPUDeviceLostReason::equal(Self, Self) -> Bool
+pub fn GPUDeviceLostReason::from_string(String) -> Self?
+pub fn GPUDeviceLostReason::not_equal(Self, Self) -> Bool
+pub fn GPUDeviceLostReason::output(Self, &Logger) -> Unit
+pub fn GPUDeviceLostReason::to_repr(Self) -> @debug.Repr
+pub fn GPUDeviceLostReason::to_string(Self) -> String
+pub impl Show for GPUDeviceLostReason
+
+#external
+pub type GPUError
+pub fn GPUError::as_any(Self) -> @JsRuntime.Any
+pub fn GPUError::as_gpu_error(Self) -> Self
+pub fn[S : @JsRuntime.JsValue] GPUError::cast(S) -> Self?
+pub fn GPUError::message(Self) -> String
+pub impl @JsRuntime.JsValue for GPUError
+pub impl IsGPUError for GPUError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUErrorFilter {
+  Validation
+  OutOfMemory
+  Internal
+}
+pub fn GPUErrorFilter::equal(Self, Self) -> Bool
+pub fn GPUErrorFilter::from_string(String) -> Self?
+pub fn GPUErrorFilter::not_equal(Self, Self) -> Bool
+pub fn GPUErrorFilter::output(Self, &Logger) -> Unit
+pub fn GPUErrorFilter::to_repr(Self) -> @debug.Repr
+pub fn GPUErrorFilter::to_string(Self) -> String
+pub impl Show for GPUErrorFilter
+
+#derive(Eq)
+pub(all) struct GPUExtent3D {
+  width : Int32
+  height : Int32
+  depth_or_array_layers : Int32
+}
+pub fn GPUExtent3D::equal(Self, Self) -> Bool
+pub fn GPUExtent3D::new(width~ : Int32, height? : Int32, depth_or_array_layers? : Int32) -> Self
+pub fn GPUExtent3D::not_equal(Self, Self) -> Bool
+pub fn GPUExtent3D::to_js_any(Self) -> @JsRuntime.Any
+
+#external
+pub type GPUExternalTexture
+pub fn GPUExternalTexture::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUExternalTexture::cast(S) -> Self?
+pub fn GPUExternalTexture::label(Self) -> String
+pub fn GPUExternalTexture::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUExternalTexture
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUFeatureName {
+  CoreFeaturesAndLimits
+  DepthClipControl
+  Depth32floatStencil8
+  TextureCompressionBc
+  TextureCompressionBcSliced3d
+  TextureCompressionEtc2
+  TextureCompressionAstc
+  TextureCompressionAstcSliced3d
+  TimestampQuery
+  IndirectFirstInstance
+  ShaderF16
+  Rg11b10ufloatRenderable
+  Bgra8unormStorage
+  Float32Filterable
+  Float32Blendable
+  ClipDistances
+  DualSourceBlending
+  Subgroups
+  TextureFormatsTier1
+  TextureFormatsTier2
+  PrimitiveIndex
+  TextureComponentSwizzle
+  SubgroupSizeControl
+  TextureCompressionUnaligned
+  AtomicVec2uMinMax
+}
+pub fn GPUFeatureName::equal(Self, Self) -> Bool
+pub fn GPUFeatureName::from_string(String) -> Self?
+pub fn GPUFeatureName::not_equal(Self, Self) -> Bool
+pub fn GPUFeatureName::output(Self, &Logger) -> Unit
+pub fn GPUFeatureName::to_repr(Self) -> @debug.Repr
+pub fn GPUFeatureName::to_string(Self) -> String
+pub impl Show for GPUFeatureName
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUFilterMode {
+  Nearest
+  Linear
+}
+pub fn GPUFilterMode::equal(Self, Self) -> Bool
+pub fn GPUFilterMode::from_string(String) -> Self?
+pub fn GPUFilterMode::not_equal(Self, Self) -> Bool
+pub fn GPUFilterMode::output(Self, &Logger) -> Unit
+pub fn GPUFilterMode::to_repr(Self) -> @debug.Repr
+pub fn GPUFilterMode::to_string(Self) -> String
+pub impl Show for GPUFilterMode
+
+pub struct GPUFragmentState {
+  // private fields
+}
+pub fn GPUFragmentState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUFragmentState::new(shader~ : GPUShaderModule, entry_point? : String, targets~ : ArrayView[GPUColorTargetState?], constants? : ArrayView[(String, Double)]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUFrontFace {
+  Ccw
+  Cw
+}
+pub fn GPUFrontFace::equal(Self, Self) -> Bool
+pub fn GPUFrontFace::from_string(String) -> Self?
+pub fn GPUFrontFace::not_equal(Self, Self) -> Bool
+pub fn GPUFrontFace::output(Self, &Logger) -> Unit
+pub fn GPUFrontFace::to_repr(Self) -> @debug.Repr
+pub fn GPUFrontFace::to_string(Self) -> String
+pub impl Show for GPUFrontFace
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUIndexFormat {
+  Uint16
+  Uint32
+}
+pub fn GPUIndexFormat::equal(Self, Self) -> Bool
+pub fn GPUIndexFormat::from_string(String) -> Self?
+pub fn GPUIndexFormat::not_equal(Self, Self) -> Bool
+pub fn GPUIndexFormat::output(Self, &Logger) -> Unit
+pub fn GPUIndexFormat::to_repr(Self) -> @debug.Repr
+pub fn GPUIndexFormat::to_string(Self) -> String
+pub impl Show for GPUIndexFormat
+
+#external
+pub type GPUInternalError
+pub fn GPUInternalError::as_any(Self) -> @JsRuntime.Any
+pub fn GPUInternalError::as_gpu_error(Self) -> GPUError
+pub fn[S : @JsRuntime.JsValue] GPUInternalError::cast(S) -> Self?
+pub fn GPUInternalError::message(Self) -> String
+pub fn GPUInternalError::new(String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUInternalError
+pub impl IsGPUError for GPUInternalError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPULoadOp {
+  Load
+  Clear
+}
+pub fn GPULoadOp::equal(Self, Self) -> Bool
+pub fn GPULoadOp::from_string(String) -> Self?
+pub fn GPULoadOp::not_equal(Self, Self) -> Bool
+pub fn GPULoadOp::output(Self, &Logger) -> Unit
+pub fn GPULoadOp::to_repr(Self) -> @debug.Repr
+pub fn GPULoadOp::to_string(Self) -> String
+pub impl Show for GPULoadOp
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUMipmapFilterMode {
+  Nearest
+  Linear
+}
+pub fn GPUMipmapFilterMode::equal(Self, Self) -> Bool
+pub fn GPUMipmapFilterMode::from_string(String) -> Self?
+pub fn GPUMipmapFilterMode::not_equal(Self, Self) -> Bool
+pub fn GPUMipmapFilterMode::output(Self, &Logger) -> Unit
+pub fn GPUMipmapFilterMode::to_repr(Self) -> @debug.Repr
+pub fn GPUMipmapFilterMode::to_string(Self) -> String
+pub impl Show for GPUMipmapFilterMode
+
+pub struct GPUMultisampleState {
+  // private fields
+}
+pub fn GPUMultisampleState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUMultisampleState::new(count? : Int32, mask? : Int32, alpha_to_coverage_enabled? : Bool) -> Self
+
+#derive(Eq)
+pub(all) struct GPUOrigin3D {
+  x : Int32
+  y : Int32
+  z : Int32
+}
+pub fn GPUOrigin3D::equal(Self, Self) -> Bool
+pub fn GPUOrigin3D::new(x? : Int32, y? : Int32, z? : Int32) -> Self
+pub fn GPUOrigin3D::not_equal(Self, Self) -> Bool
+pub fn GPUOrigin3D::to_js_any(Self) -> @JsRuntime.Any
+
+#external
+pub type GPUOutOfMemoryError
+pub fn GPUOutOfMemoryError::as_any(Self) -> @JsRuntime.Any
+pub fn GPUOutOfMemoryError::as_gpu_error(Self) -> GPUError
+pub fn[S : @JsRuntime.JsValue] GPUOutOfMemoryError::cast(S) -> Self?
+pub fn GPUOutOfMemoryError::message(Self) -> String
+pub fn GPUOutOfMemoryError::new(String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUOutOfMemoryError
+pub impl IsGPUError for GPUOutOfMemoryError
+
+#external
+pub type GPUPipelineLayout
+pub fn GPUPipelineLayout::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUPipelineLayout::cast(S) -> Self?
+pub fn GPUPipelineLayout::label(Self) -> String
+pub fn GPUPipelineLayout::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUPipelineLayout
+
+pub(all) enum GPUPipelineLayoutMode {
+  Auto
+  Explicit(GPUPipelineLayout)
+}
+pub fn GPUPipelineLayoutMode::to_js_any(Self) -> @JsRuntime.Any
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUPowerPreference {
+  LowPower
+  HighPerformance
+}
+pub fn GPUPowerPreference::equal(Self, Self) -> Bool
+pub fn GPUPowerPreference::from_string(String) -> Self?
+pub fn GPUPowerPreference::not_equal(Self, Self) -> Bool
+pub fn GPUPowerPreference::output(Self, &Logger) -> Unit
+pub fn GPUPowerPreference::to_repr(Self) -> @debug.Repr
+pub fn GPUPowerPreference::to_string(Self) -> String
+pub impl Show for GPUPowerPreference
+
+pub struct GPUPrimitiveState {
+  // private fields
+}
+pub fn GPUPrimitiveState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUPrimitiveState::new(topology? : GPUPrimitiveTopology, strip_index_format? : GPUIndexFormat, front_face? : GPUFrontFace, cull_mode? : GPUCullMode, unclipped_depth? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUPrimitiveTopology {
+  PointList
+  LineList
+  LineStrip
+  TriangleList
+  TriangleStrip
+}
+pub fn GPUPrimitiveTopology::equal(Self, Self) -> Bool
+pub fn GPUPrimitiveTopology::from_string(String) -> Self?
+pub fn GPUPrimitiveTopology::not_equal(Self, Self) -> Bool
+pub fn GPUPrimitiveTopology::output(Self, &Logger) -> Unit
+pub fn GPUPrimitiveTopology::to_repr(Self) -> @debug.Repr
+pub fn GPUPrimitiveTopology::to_string(Self) -> String
+pub impl Show for GPUPrimitiveTopology
+
+#external
+pub type GPUQuerySet
+pub fn GPUQuerySet::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUQuerySet::cast(S) -> Self?
+pub fn GPUQuerySet::count(Self) -> Int32
+pub fn GPUQuerySet::destroy(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUQuerySet::label(Self) -> String
+pub fn GPUQuerySet::set_label(Self, String) -> Unit
+pub fn GPUQuerySet::type_(Self) -> GPUQueryType
+pub impl @JsRuntime.JsValue for GPUQuerySet
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUQueryType {
+  Occlusion
+  Timestamp
+}
+pub fn GPUQueryType::equal(Self, Self) -> Bool
+pub fn GPUQueryType::from_string(String) -> Self?
+pub fn GPUQueryType::not_equal(Self, Self) -> Bool
+pub fn GPUQueryType::output(Self, &Logger) -> Unit
+pub fn GPUQueryType::to_repr(Self) -> @debug.Repr
+pub fn GPUQueryType::to_string(Self) -> String
+pub impl Show for GPUQueryType
+
+#external
+pub type GPUQueue
+pub fn GPUQueue::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUQueue::cast(S) -> Self?
+pub fn GPUQueue::copy_external_image_to_texture(Self, source~ : @JsRuntime.Any, origin? : @JsRuntime.Any, flip_y? : Bool, texture~ : GPUTexture, mip_level? : Int32, destination_origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, color_space? : @Canvas.PredefinedColorSpace, premultiplied_alpha? : Bool, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::label(Self) -> String
+pub async fn GPUQueue::on_submitted_work_done(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::set_label(Self, String) -> Unit
+pub fn GPUQueue::submit(Self, ArrayView[GPUCommandBuffer]) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::submit_one(Self, GPUCommandBuffer) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::write_buffer(Self, GPUBuffer, Double, Bytes, data_offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::write_buffer_bytes(Self, GPUBuffer, Double, Bytes, data_offset? : Int32, size? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::write_texture(Self, texture~ : GPUTexture, mip_level? : Int32, origin? : @JsRuntime.Any, aspect? : GPUTextureAspect, Bytes, offset? : Double, bytes_per_row? : Int32, rows_per_image? : Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn GPUQueue::write_texture_bytes(Self, texture~ : GPUTexture, data~ : Bytes, width~ : Int32, height~ : Int32, depth_or_array_layers? : Int32, bytes_per_row~ : Int32, rows_per_image? : Int32, data_offset? : Int32, mip_level? : Int32, origin? : GPUOrigin3D, aspect? : GPUTextureAspect) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUQueue
+
+#external
+pub type GPURenderBundleEncoder
+pub fn GPURenderBundleEncoder::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPURenderBundleEncoder::cast(S) -> Self?
+pub fn GPURenderBundleEncoder::draw(Self, Int32, instance_count? : Int32, first_vertex? : Int32, first_instance? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::draw_indexed(Self, Int32, instance_count? : Int32, first_index? : Int32, base_vertex? : Int32, first_instance? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::draw_indexed_indirect(Self, GPUBuffer, Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::draw_indirect(Self, GPUBuffer, Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::insert_debug_marker(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::label(Self) -> String
+pub fn GPURenderBundleEncoder::pop_debug_group(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::push_debug_group(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::set_bind_group(Self, Int32, GPUBindGroup, dynamic_offsets? : ArrayView[Int32]) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::set_bind_group_uint32_array(Self, Int32, GPUBindGroup, @ArrayBuffer.Uint32Array, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::set_immediates(Self, Int32, Bytes, data_offset? : Double, data_size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::set_index_buffer(Self, GPUBuffer, GPUIndexFormat, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::set_label(Self, String) -> Unit
+pub fn GPURenderBundleEncoder::set_pipeline(Self, GPURenderPipeline) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderBundleEncoder::set_vertex_buffer(Self, Int32, GPUBuffer, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPURenderBundleEncoder
+
+pub struct GPURenderPassColorAttachment {
+  // private fields
+}
+pub fn GPURenderPassColorAttachment::as_any(Self) -> @JsRuntime.Any
+pub fn GPURenderPassColorAttachment::new(view~ : GPUTextureView, resolve_target? : GPUTextureView, clear_value? : GPUColor, load_op~ : GPULoadOp, store_op~ : GPUStoreOp, depth_slice? : Int32) -> Self
+
+pub struct GPURenderPassDepthStencilAttachment {
+  // private fields
+}
+pub fn GPURenderPassDepthStencilAttachment::as_any(Self) -> @JsRuntime.Any
+pub fn GPURenderPassDepthStencilAttachment::new(view~ : GPUTextureView, depth_clear_value? : Double, depth_load_op? : GPULoadOp, depth_store_op? : GPUStoreOp, depth_read_only? : Bool, stencil_clear_value? : Int32, stencil_load_op? : GPULoadOp, stencil_store_op? : GPUStoreOp, stencil_read_only? : Bool) -> Self
+
+#external
+pub type GPURenderPassEncoder
+pub fn GPURenderPassEncoder::as_any(Self) -> @JsRuntime.Any
+pub fn GPURenderPassEncoder::begin_occlusion_query(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] GPURenderPassEncoder::cast(S) -> Self?
+pub fn GPURenderPassEncoder::draw(Self, Int32, instance_count? : Int32, first_vertex? : Int32, first_instance? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::draw_indexed(Self, Int32, instance_count? : Int32, first_index? : Int32, base_vertex? : Int32, first_instance? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::draw_indexed_indirect(Self, GPUBuffer, Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::draw_indirect(Self, GPUBuffer, Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::end(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::end_occlusion_query(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::insert_debug_marker(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::label(Self) -> String
+pub fn GPURenderPassEncoder::pop_debug_group(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::push_debug_group(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_bind_group(Self, Int32, GPUBindGroup, dynamic_offsets? : ArrayView[Int32]) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_bind_group_uint32_array(Self, Int32, GPUBindGroup, @ArrayBuffer.Uint32Array, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_blend_constant(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_blend_constant_color(Self, GPUColor) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_immediates(Self, Int32, Bytes, data_offset? : Double, data_size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_index_buffer(Self, GPUBuffer, GPUIndexFormat, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_label(Self, String) -> Unit
+pub fn GPURenderPassEncoder::set_pipeline(Self, GPURenderPipeline) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_scissor_rect(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_stencil_reference(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_vertex_buffer(Self, Int32, GPUBuffer, offset? : Double, size? : Double) -> Unit raise @JsRuntime.JsError
+pub fn GPURenderPassEncoder::set_viewport(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPURenderPassEncoder
+
+#external
+pub type GPURenderPipeline
+pub fn GPURenderPipeline::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPURenderPipeline::cast(S) -> Self?
+pub fn GPURenderPipeline::get_bind_group_layout(Self, Int32) -> GPUBindGroupLayout raise @JsRuntime.JsError
+pub fn GPURenderPipeline::label(Self) -> String
+pub fn GPURenderPipeline::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPURenderPipeline
+
+#external
+pub type GPUSampler
+pub fn GPUSampler::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUSampler::cast(S) -> Self?
+pub fn GPUSampler::label(Self) -> String
+pub fn GPUSampler::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUSampler
+
+#external
+pub type GPUShaderModule
+pub fn GPUShaderModule::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUShaderModule::cast(S) -> Self?
+pub async fn GPUShaderModule::get_compilation_info(Self) -> GPUCompilationInfo raise @JsRuntime.JsError
+pub fn GPUShaderModule::label(Self) -> String
+pub fn GPUShaderModule::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUShaderModule
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUStoreOp {
+  Store
+  Discard
+}
+pub fn GPUStoreOp::equal(Self, Self) -> Bool
+pub fn GPUStoreOp::from_string(String) -> Self?
+pub fn GPUStoreOp::not_equal(Self, Self) -> Bool
+pub fn GPUStoreOp::output(Self, &Logger) -> Unit
+pub fn GPUStoreOp::to_repr(Self) -> @debug.Repr
+pub fn GPUStoreOp::to_string(Self) -> String
+pub impl Show for GPUStoreOp
+
+#external
+pub type GPUSupportedFeatures
+pub fn GPUSupportedFeatures::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUSupportedFeatures::cast(S) -> Self?
+pub fn GPUSupportedFeatures::iter(Self) -> Iter[String]
+pub impl @JsRuntime.JsValue for GPUSupportedFeatures
+
+#external
+pub type GPUSupportedLimits
+pub fn GPUSupportedLimits::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUSupportedLimits::cast(S) -> Self?
+pub fn GPUSupportedLimits::max_bind_groups(Self) -> Int32
+pub fn GPUSupportedLimits::max_bind_groups_plus_vertex_buffers(Self) -> Int32
+pub fn GPUSupportedLimits::max_bindings_per_bind_group(Self) -> Int32
+pub fn GPUSupportedLimits::max_buffer_size(Self) -> Double
+pub fn GPUSupportedLimits::max_color_attachment_bytes_per_sample(Self) -> Int32
+pub fn GPUSupportedLimits::max_color_attachments(Self) -> Int32
+pub fn GPUSupportedLimits::max_compute_invocations_per_workgroup(Self) -> Int32
+pub fn GPUSupportedLimits::max_compute_workgroup_size_x(Self) -> Int32
+pub fn GPUSupportedLimits::max_compute_workgroup_size_y(Self) -> Int32
+pub fn GPUSupportedLimits::max_compute_workgroup_size_z(Self) -> Int32
+pub fn GPUSupportedLimits::max_compute_workgroup_storage_size(Self) -> Int32
+pub fn GPUSupportedLimits::max_compute_workgroups_per_dimension(Self) -> Int32
+pub fn GPUSupportedLimits::max_dynamic_storage_buffers_per_pipeline_layout(Self) -> Int32
+pub fn GPUSupportedLimits::max_dynamic_uniform_buffers_per_pipeline_layout(Self) -> Int32
+pub fn GPUSupportedLimits::max_immediate_size(Self) -> Int32
+pub fn GPUSupportedLimits::max_inter_stage_shader_variables(Self) -> Int32
+pub fn GPUSupportedLimits::max_sampled_textures_per_shader_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_samplers_per_shader_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_storage_buffer_binding_size(Self) -> Double
+pub fn GPUSupportedLimits::max_storage_buffers_in_fragment_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_storage_buffers_in_vertex_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_storage_buffers_per_shader_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_storage_textures_in_fragment_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_storage_textures_in_vertex_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_storage_textures_per_shader_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_texture_array_layers(Self) -> Int32
+pub fn GPUSupportedLimits::max_texture_dimension1d(Self) -> Int32
+pub fn GPUSupportedLimits::max_texture_dimension2d(Self) -> Int32
+pub fn GPUSupportedLimits::max_texture_dimension3d(Self) -> Int32
+pub fn GPUSupportedLimits::max_uniform_buffer_binding_size(Self) -> Double
+pub fn GPUSupportedLimits::max_uniform_buffers_per_shader_stage(Self) -> Int32
+pub fn GPUSupportedLimits::max_vertex_attributes(Self) -> Int32
+pub fn GPUSupportedLimits::max_vertex_buffer_array_stride(Self) -> Int32
+pub fn GPUSupportedLimits::max_vertex_buffers(Self) -> Int32
+pub fn GPUSupportedLimits::min_storage_buffer_offset_alignment(Self) -> Int32
+pub fn GPUSupportedLimits::min_uniform_buffer_offset_alignment(Self) -> Int32
+pub impl @JsRuntime.JsValue for GPUSupportedLimits
+
+#external
+pub type GPUTexture
+pub fn GPUTexture::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUTexture::cast(S) -> Self?
+pub fn GPUTexture::create_view(Self, label? : String, format? : GPUTextureFormat, dimension? : GPUTextureViewDimension, usage? : Int32, aspect? : GPUTextureAspect, base_mip_level? : Int32, mip_level_count? : Int32, base_array_layer? : Int32, array_layer_count? : Int32, swizzle? : String) -> GPUTextureView raise @JsRuntime.JsError
+pub fn GPUTexture::depth_or_array_layers(Self) -> Int32
+pub fn GPUTexture::destroy(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUTexture::dimension(Self) -> GPUTextureDimension
+pub fn GPUTexture::format(Self) -> GPUTextureFormat
+pub fn GPUTexture::height(Self) -> Int32
+pub fn GPUTexture::label(Self) -> String
+pub fn GPUTexture::mip_level_count(Self) -> Int32
+pub fn GPUTexture::sample_count(Self) -> Int32
+pub fn GPUTexture::set_label(Self, String) -> Unit
+pub fn GPUTexture::texture_binding_view_dimension(Self) -> GPUTextureViewDimension?
+pub fn GPUTexture::usage(Self) -> Int32
+pub fn GPUTexture::width(Self) -> Int32
+pub impl @JsRuntime.JsValue for GPUTexture
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUTextureAspect {
+  All
+  StencilOnly
+  DepthOnly
+}
+pub fn GPUTextureAspect::equal(Self, Self) -> Bool
+pub fn GPUTextureAspect::from_string(String) -> Self?
+pub fn GPUTextureAspect::not_equal(Self, Self) -> Bool
+pub fn GPUTextureAspect::output(Self, &Logger) -> Unit
+pub fn GPUTextureAspect::to_repr(Self) -> @debug.Repr
+pub fn GPUTextureAspect::to_string(Self) -> String
+pub impl Show for GPUTextureAspect
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUTextureDimension {
+  V1d
+  V2d
+  V3d
+}
+pub fn GPUTextureDimension::equal(Self, Self) -> Bool
+pub fn GPUTextureDimension::from_string(String) -> Self?
+pub fn GPUTextureDimension::not_equal(Self, Self) -> Bool
+pub fn GPUTextureDimension::output(Self, &Logger) -> Unit
+pub fn GPUTextureDimension::to_repr(Self) -> @debug.Repr
+pub fn GPUTextureDimension::to_string(Self) -> String
+pub impl Show for GPUTextureDimension
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUTextureFormat {
+  R8unorm
+  R8snorm
+  R8uint
+  R8sint
+  R16unorm
+  R16snorm
+  R16uint
+  R16sint
+  R16float
+  Rg8unorm
+  Rg8snorm
+  Rg8uint
+  Rg8sint
+  R32uint
+  R32sint
+  R32float
+  Rg16unorm
+  Rg16snorm
+  Rg16uint
+  Rg16sint
+  Rg16float
+  Rgba8unorm
+  Rgba8unormSrgb
+  Rgba8snorm
+  Rgba8uint
+  Rgba8sint
+  Bgra8unorm
+  Bgra8unormSrgb
+  Rgb9e5ufloat
+  Rgb10a2uint
+  Rgb10a2unorm
+  Rg11b10ufloat
+  Rg32uint
+  Rg32sint
+  Rg32float
+  Rgba16unorm
+  Rgba16snorm
+  Rgba16uint
+  Rgba16sint
+  Rgba16float
+  Rgba32uint
+  Rgba32sint
+  Rgba32float
+  Stencil8
+  Depth16unorm
+  Depth24plus
+  Depth24plusStencil8
+  Depth32float
+  Depth32floatStencil8
+  Bc1RgbaUnorm
+  Bc1RgbaUnormSrgb
+  Bc2RgbaUnorm
+  Bc2RgbaUnormSrgb
+  Bc3RgbaUnorm
+  Bc3RgbaUnormSrgb
+  Bc4RUnorm
+  Bc4RSnorm
+  Bc5RgUnorm
+  Bc5RgSnorm
+  Bc6hRgbUfloat
+  Bc6hRgbFloat
+  Bc7RgbaUnorm
+  Bc7RgbaUnormSrgb
+  Etc2Rgb8unorm
+  Etc2Rgb8unormSrgb
+  Etc2Rgb8a1unorm
+  Etc2Rgb8a1unormSrgb
+  Etc2Rgba8unorm
+  Etc2Rgba8unormSrgb
+  EacR11unorm
+  EacR11snorm
+  EacRg11unorm
+  EacRg11snorm
+  Astc4x4Unorm
+  Astc4x4UnormSrgb
+  Astc5x4Unorm
+  Astc5x4UnormSrgb
+  Astc5x5Unorm
+  Astc5x5UnormSrgb
+  Astc6x5Unorm
+  Astc6x5UnormSrgb
+  Astc6x6Unorm
+  Astc6x6UnormSrgb
+  Astc8x5Unorm
+  Astc8x5UnormSrgb
+  Astc8x6Unorm
+  Astc8x6UnormSrgb
+  Astc8x8Unorm
+  Astc8x8UnormSrgb
+  Astc10x5Unorm
+  Astc10x5UnormSrgb
+  Astc10x6Unorm
+  Astc10x6UnormSrgb
+  Astc10x8Unorm
+  Astc10x8UnormSrgb
+  Astc10x10Unorm
+  Astc10x10UnormSrgb
+  Astc12x10Unorm
+  Astc12x10UnormSrgb
+  Astc12x12Unorm
+  Astc12x12UnormSrgb
+}
+pub fn GPUTextureFormat::equal(Self, Self) -> Bool
+pub fn GPUTextureFormat::from_string(String) -> Self?
+pub fn GPUTextureFormat::not_equal(Self, Self) -> Bool
+pub fn GPUTextureFormat::output(Self, &Logger) -> Unit
+pub fn GPUTextureFormat::to_repr(Self) -> @debug.Repr
+pub fn GPUTextureFormat::to_string(Self) -> String
+pub impl Show for GPUTextureFormat
+
+#external
+pub type GPUTextureView
+pub fn GPUTextureView::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] GPUTextureView::cast(S) -> Self?
+pub fn GPUTextureView::label(Self) -> String
+pub fn GPUTextureView::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for GPUTextureView
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GPUTextureViewDimension {
+  V1d
+  V2d
+  V2dArray
+  Cube
+  CubeArray
+  V3d
+}
+pub fn GPUTextureViewDimension::equal(Self, Self) -> Bool
+pub fn GPUTextureViewDimension::from_string(String) -> Self?
+pub fn GPUTextureViewDimension::not_equal(Self, Self) -> Bool
+pub fn GPUTextureViewDimension::output(Self, &Logger) -> Unit
+pub fn GPUTextureViewDimension::to_repr(Self) -> @debug.Repr
+pub fn GPUTextureViewDimension::to_string(Self) -> String
+pub impl Show for GPUTextureViewDimension
+
+#external
+pub type GPUUncapturedErrorEvent
+pub fn GPUUncapturedErrorEvent::as_any(Self) -> @JsRuntime.Any
+pub fn GPUUncapturedErrorEvent::as_event(Self) -> @Event.Event
+pub fn GPUUncapturedErrorEvent::bubbles(Self) -> Bool
+pub fn GPUUncapturedErrorEvent::cancel_bubble(Self) -> Bool
+pub fn GPUUncapturedErrorEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] GPUUncapturedErrorEvent::cast(S) -> Self?
+pub fn GPUUncapturedErrorEvent::composed(Self) -> Bool
+pub fn GPUUncapturedErrorEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn GPUUncapturedErrorEvent::current_target(Self) -> @Event.EventTarget?
+pub fn GPUUncapturedErrorEvent::default_prevented(Self) -> Bool
+pub fn GPUUncapturedErrorEvent::error(Self) -> GPUError
+pub fn GPUUncapturedErrorEvent::event_phase(Self) -> Int32
+pub fn GPUUncapturedErrorEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn GPUUncapturedErrorEvent::is_trusted(Self) -> Bool
+pub fn GPUUncapturedErrorEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, error~ : GPUError) -> Self raise @JsRuntime.JsError
+pub fn GPUUncapturedErrorEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUUncapturedErrorEvent::return_value(Self) -> Bool
+pub fn GPUUncapturedErrorEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn GPUUncapturedErrorEvent::set_return_value(Self, Bool) -> Unit
+pub fn GPUUncapturedErrorEvent::src_element(Self) -> @Event.EventTarget?
+pub fn GPUUncapturedErrorEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUUncapturedErrorEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn GPUUncapturedErrorEvent::target(Self) -> @Event.EventTarget?
+pub fn GPUUncapturedErrorEvent::time_stamp(Self) -> Double
+pub fn GPUUncapturedErrorEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for GPUUncapturedErrorEvent
+
+#external
+pub type GPUValidationError
+pub fn GPUValidationError::as_any(Self) -> @JsRuntime.Any
+pub fn GPUValidationError::as_gpu_error(Self) -> GPUError
+pub fn[S : @JsRuntime.JsValue] GPUValidationError::cast(S) -> Self?
+pub fn GPUValidationError::message(Self) -> String
+pub fn GPUValidationError::new(String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for GPUValidationError
+pub impl IsGPUError for GPUValidationError
+
+pub struct GPUVertexAttribute {
+  // private fields
+}
+pub fn GPUVertexAttribute::as_any(Self) -> @JsRuntime.Any
+pub fn GPUVertexAttribute::new(format~ : String, offset~ : Int32, shader_location~ : Int32) -> Self
+
+pub struct GPUVertexBufferLayout {
+  // private fields
+}
+pub fn GPUVertexBufferLayout::as_any(Self) -> @JsRuntime.Any
+pub fn GPUVertexBufferLayout::new(array_stride~ : Int32, step_mode? : String, attributes~ : ArrayView[GPUVertexAttribute]) -> Self
+
+pub struct GPUVertexState {
+  // private fields
+}
+pub fn GPUVertexState::as_any(Self) -> @JsRuntime.Any
+pub fn GPUVertexState::new(shader~ : GPUShaderModule, entry_point? : String, buffers? : ArrayView[GPUVertexBufferLayout], constants? : ArrayView[(String, Double)]) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait IsGPUError {
+  fn as_gpu_error(Self) -> GPUError
+}

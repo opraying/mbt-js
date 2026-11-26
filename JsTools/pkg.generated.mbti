@@ -1,0 +1,263 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/JsTools"
+
+// Values
+pub const EMIT_SCHEMA : String = "13"
+
+pub const SINCE_LINE : String = "Since: outside the WinterTC baseline; check is_available()."
+
+pub fn all_browser_idl_specs() -> Array[String]
+
+pub fn all_host_apis() -> Array[HostApi]
+
+pub fn apply_feature_guards(String) -> (String, Int32)
+
+pub fn browser_dom_apis() -> Array[HostApi]
+
+pub fn browser_dom_packages() -> Array[String]
+
+pub fn browser_non_dom() -> Array[HostApi]
+
+pub fn build_ir_world() -> IrWorld
+
+pub fn build_ir_world_for_targets(Array[String]) -> IrWorld
+
+pub fn bun_apis() -> Array[HostApi]
+
+pub fn collect_cross_imports(IrPackage) -> Array[String]
+
+pub fn compute_stamp(String, Array[String]) -> String
+
+pub fn config_skips(PackageConfig, String) -> Bool
+
+pub fn default_config(String) -> PackageConfig
+
+pub fn doc_block(String, String) -> String
+
+pub fn ecma_builtins() -> Array[HostApi]
+
+pub fn emit_feature_detection(StringBuilder, String, Int32) -> Unit
+
+pub fn emit_moon_pkg(String, String, Array[String], Bool, uses_debug? : Bool) -> String
+
+pub fn emit_package_sources(IrPackage) -> String
+
+pub fn enum_def_by_name(String) -> IdlEnumDef?
+
+pub fn enum_names_for_pkg(String) -> Array[String]
+
+pub fn enum_owner_for(String) -> String
+
+pub fn enum_variant_name(String) -> String
+
+pub fn escape_mbt_ident(String) -> String
+
+pub fn feature_probe(String) -> String
+
+pub fn file_exists(String) -> Bool
+
+pub fn file_fingerprint(String) -> String
+
+pub fn fmt_ms(Double) -> String
+
+pub fn forbidden() -> Array[String]
+
+pub fn iface_docs_url(IrIface) -> String
+
+pub fn ir_dict_param(String, IrType) -> IrParam
+
+pub fn ir_ok(String, Bool) -> IrType
+
+pub fn ir_param(String, IrType, Bool) -> IrParam
+
+pub fn ir_req_dict_param(String, IrType) -> IrParam
+
+pub fn ir_skip(String) -> IrType
+
+pub fn ir_variadic_param(String, IrType) -> IrParam
+
+pub fn is_forbidden(String) -> Bool
+
+pub fn is_guarded_pkg(String) -> Bool
+
+pub fn known_package_set() -> Map[String, Bool]
+
+pub fn list_dir(String) -> Array[String]
+
+pub fn load_ecma_ir(IrWorld, String) -> IrWorld
+
+pub fn load_idl_file(String, IrWorld) -> IrWorld
+
+pub fn mbt_type_name(String) -> String
+
+pub fn member_docs_url(IrIface, String, Bool) -> String
+
+pub fn member_skipped(IrMember) -> Bool
+
+pub fn mkdir_p(String) -> Unit
+
+pub fn name(HostApi) -> String
+
+pub fn node_apis() -> Array[HostApi]
+
+pub fn now_us() -> Double
+
+pub fn package_readme(PackageConfig, Array[String]) -> String
+
+pub fn packages_with_ifaces(IrWorld) -> Array[String]
+
+pub fn phase(HostApi) -> Int32
+
+pub fn phase1() -> Array[HostApi]
+
+pub fn phase1_packages() -> Array[String]
+
+pub fn phase2_packages() -> Array[String]
+
+pub fn pkg(HostApi) -> String
+
+pub fn pkg_for_iface(IrWorld, String) -> String
+
+pub fn pkg_rank(String) -> Int32
+
+pub fn promote_inherited_members(IrWorld) -> Unit
+
+pub fn read_config(String) -> PackageConfig
+
+pub fn read_utf8_file(String) -> Result[String, String]
+
+pub fn resolve_package(IrWorld, String) -> IrPackage
+
+pub fn spec(HostApi) -> String
+
+pub fn stamp_matches(String, String) -> Bool
+
+pub fn symlink(String, String) -> Result[Unit, String]
+
+pub fn to_snake_case(String) -> String
+
+pub fn type_imports(IrPackage) -> Array[String]
+
+pub fn uniquify_param_names(Array[IrParam]) -> Array[IrParam]
+
+pub fn unlink(String) -> Unit
+
+pub fn wintercg_globals() -> Array[HostApi]
+
+pub fn wintercg_interfaces() -> Array[HostApi]
+
+pub fn world_iface(IrWorld, String) -> IrIface?
+
+pub fn write_package_readme(PackageConfig, Array[String]) -> Unit
+
+pub fn write_stamp(String, String) -> Unit
+
+pub fn write_utf8_file(String, String) -> Result[Unit, String]
+
+// Errors
+
+// Types and methods
+pub(all) struct HostApi {
+  spec : String
+  name : String
+  pkg : String
+  phase : Int32
+}
+
+pub(all) struct IdlEnumDef {
+  name : String
+  values : Array[String]
+  owner_pkg : String
+}
+
+pub(all) struct IrIface {
+  name : String
+  kind : IrIfaceKind
+  pkg : String
+  inheritance : String
+  members : Array[IrMember]
+  docs_url : String
+}
+
+pub(all) enum IrIfaceKind {
+  Interface
+  Namespace
+  Mixin
+  Global
+}
+
+pub(all) struct IrMember {
+  kind : IrMemberKind
+  name : String
+  params : Array[IrParam]
+  ret : IrType
+  read_only : Bool
+  skip_reason : String
+}
+
+pub(all) enum IrMemberKind {
+  Constructor
+  Method
+  StaticMethod
+  Getter
+  Setter
+  Attribute
+  Constant
+  Iterable
+  IndexedGetter
+}
+
+pub(all) struct IrPackage {
+  name : String
+  ifaces : Array[IrIface]
+  docs_url : String
+}
+
+pub(all) struct IrParam {
+  name : String
+  ty : IrType
+  optional : Bool
+  variadic : Bool
+  js_prop : String
+  dict_group : Int32
+}
+
+pub(all) struct IrType {
+  mbt : String
+  nullable : Bool
+  skip_reason : String
+}
+pub fn IrType::ir_skipped(Self) -> Bool
+
+pub(all) struct IrWorld {
+  ifaces : Map[String, IrIface]
+}
+
+pub(all) struct PackageConfig {
+  pkg : String
+  stem : String
+  docs_url : String
+  skip : Array[String]
+  skip_ifaces : Array[String]
+  rename : Map[String, String]
+  overload : Map[String, String]
+  js_module : String
+}
+
+pub(all) struct TypedBagDef {
+  name : String
+  pkg : String
+  docs_url : String
+  fields : Array[TypedBagField]
+}
+
+pub(all) struct TypedBagField {
+  js_name : String
+  mbt_name : String
+  mbt_ty : String
+  optional : Bool
+}
+
+// Type aliases
+
+// Traits

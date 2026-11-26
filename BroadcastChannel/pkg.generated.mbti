@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/BroadcastChannel"
+
+import {
+  "opraying/js/Abort",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type BroadcastChannel
+pub fn BroadcastChannel::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn BroadcastChannel::as_any(Self) -> @JsRuntime.Any
+pub fn BroadcastChannel::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] BroadcastChannel::cast(S) -> Self?
+pub fn BroadcastChannel::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn BroadcastChannel::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn BroadcastChannel::name(Self) -> String
+pub fn BroadcastChannel::new(String) -> Self raise @JsRuntime.JsError
+pub fn BroadcastChannel::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn BroadcastChannel::on_error(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn BroadcastChannel::on_message(Self, (@Event.MessageEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn BroadcastChannel::onmessage(Self) -> @JsRuntime.Any
+pub fn BroadcastChannel::onmessageerror(Self) -> @JsRuntime.Any
+pub fn BroadcastChannel::post_message(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn BroadcastChannel::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BroadcastChannel::set_onmessage(Self, @JsRuntime.Any) -> Unit
+pub fn BroadcastChannel::set_onmessageerror(Self, @JsRuntime.Any) -> Unit
+pub impl @JsRuntime.JsValue for BroadcastChannel
+
+// Type aliases
+
+// Traits

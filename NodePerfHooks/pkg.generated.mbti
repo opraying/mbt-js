@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodePerfHooks"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Performance",
+}
+
+// Values
+pub fn create_histogram(lowest? : Double, highest? : Double, figures? : Int32) -> IntervalHistogram raise @JsRuntime.JsError
+
+pub fn event_loop_utilization(utilization1? : EventLoopUtilization, utilization2? : EventLoopUtilization) -> EventLoopUtilization raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn monitor_event_loop_delay(resolution? : Int32) -> IntervalHistogram raise @JsRuntime.JsError
+
+pub fn performance() -> @Performance.Performance raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type EventLoopUtilization
+pub fn EventLoopUtilization::active(Self) -> Double
+pub fn EventLoopUtilization::as_any(Self) -> @JsRuntime.Any
+pub fn EventLoopUtilization::idle(Self) -> Double
+pub fn EventLoopUtilization::utilization(Self) -> Double
+pub impl @JsRuntime.JsValue for EventLoopUtilization
+
+#external
+pub type IntervalHistogram
+pub fn IntervalHistogram::as_any(Self) -> @JsRuntime.Any
+pub fn IntervalHistogram::count(Self) -> Double
+pub fn IntervalHistogram::disable(Self) -> Bool raise @JsRuntime.JsError
+pub fn IntervalHistogram::enable(Self) -> Bool raise @JsRuntime.JsError
+pub fn IntervalHistogram::max(Self) -> Double
+pub fn IntervalHistogram::mean(Self) -> Double
+pub fn IntervalHistogram::min(Self) -> Double
+pub fn IntervalHistogram::percentile(Self, Double) -> Double raise @JsRuntime.JsError
+pub fn IntervalHistogram::reset(Self) -> Unit raise @JsRuntime.JsError
+pub fn IntervalHistogram::stddev(Self) -> Double
+pub impl @JsRuntime.JsValue for IntervalHistogram
+
+// Type aliases
+
+// Traits

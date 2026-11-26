@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/BunSqlite"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type Database
+pub fn Database::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Database::cast(S) -> Self?
+pub fn Database::clear_query_cache(Self) -> Unit raise @JsRuntime.JsError
+pub fn Database::close(Self, throw_on_error? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Database::deserialize(Bytes, read_only? : Bool, strict? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Database::exec(Self, String) -> Self raise @JsRuntime.JsError
+pub fn Database::filename(Self) -> String
+pub fn Database::handle(Self) -> Double
+pub fn Database::in_memory(strict? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Database::in_transaction(Self) -> Bool
+pub fn Database::load_extension(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Database::new(filename? : String, read_only? : Bool, create? : Bool, readwrite? : Bool, safe_integers? : Bool, strict? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Database::open(String) -> Self raise @JsRuntime.JsError
+pub fn Database::prepare(Self, String) -> Statement raise @JsRuntime.JsError
+pub fn Database::query(Self, String) -> Statement raise @JsRuntime.JsError
+pub fn Database::run(Self, String) -> SqliteChanges raise @JsRuntime.JsError
+pub fn Database::serialize(Self, name? : String) -> Bytes raise @JsRuntime.JsError
+pub fn[T] Database::transaction(Self, () -> T raise) -> T raise
+pub impl @JsRuntime.JsValue for Database
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SqlParam {
+  Null
+  Bool(Bool)
+  Int(Int32)
+  Int64(Int64)
+  Float(Double)
+  Text(String)
+  Blob(Bytes)
+}
+
+#external
+pub type SqliteChanges
+pub fn SqliteChanges::as_any(Self) -> @JsRuntime.Any
+pub fn SqliteChanges::changes(Self) -> Double
+pub fn SqliteChanges::changes_i64(Self) -> Int64
+pub fn SqliteChanges::last_insert_rowid(Self) -> Double
+pub fn SqliteChanges::last_insert_rowid_i64(Self) -> Int64
+pub impl @JsRuntime.JsValue for SqliteChanges
+
+#external
+pub type Statement
+pub fn Statement::all(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Statement::all_params(Self, ArrayView[SqlParam]) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Statement::all_raw_params(Self, ArrayView[@JsRuntime.Any]) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Statement::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Statement::cast(S) -> Self?
+pub fn Statement::column_names(Self) -> Array[String]
+pub fn Statement::column_types(Self) -> Array[String]
+pub fn Statement::declared_types(Self) -> Array[String]
+pub fn Statement::finalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Statement::get(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Statement::get_params(Self, ArrayView[SqlParam]) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Statement::get_raw_params(Self, ArrayView[@JsRuntime.Any]) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Statement::native(Self) -> @JsRuntime.Any
+pub fn Statement::params_count(Self) -> Int32
+pub fn Statement::raw(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Statement::run(Self) -> SqliteChanges raise @JsRuntime.JsError
+pub fn Statement::run_params(Self, ArrayView[SqlParam]) -> SqliteChanges raise @JsRuntime.JsError
+pub fn Statement::run_raw_params(Self, ArrayView[@JsRuntime.Any]) -> SqliteChanges raise @JsRuntime.JsError
+pub fn Statement::to_string(Self) -> String raise @JsRuntime.JsError
+pub fn Statement::values(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Statement
+
+// Type aliases
+
+// Traits

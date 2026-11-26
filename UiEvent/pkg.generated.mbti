@@ -1,0 +1,640 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/UiEvent"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Blob",
+  "opraying/js/Dom",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+  "opraying/js/StorageManager",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type ClipboardEvent
+pub fn ClipboardEvent::as_any(Self) -> @JsRuntime.Any
+pub fn ClipboardEvent::as_event(Self) -> @Event.Event
+pub fn ClipboardEvent::bubbles(Self) -> Bool
+pub fn ClipboardEvent::cancel_bubble(Self) -> Bool
+pub fn ClipboardEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] ClipboardEvent::cast(S) -> Self?
+pub fn ClipboardEvent::clipboard_data(Self) -> DataTransfer?
+pub fn ClipboardEvent::composed(Self) -> Bool
+pub fn ClipboardEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn ClipboardEvent::current_target(Self) -> @Event.EventTarget?
+pub fn ClipboardEvent::default_prevented(Self) -> Bool
+pub fn ClipboardEvent::event_phase(Self) -> Int32
+pub fn ClipboardEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ClipboardEvent::is_trusted(Self) -> Bool
+pub fn ClipboardEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, clipboard_data? : DataTransfer) -> Self raise @JsRuntime.JsError
+pub fn ClipboardEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn ClipboardEvent::return_value(Self) -> Bool
+pub fn ClipboardEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn ClipboardEvent::set_return_value(Self, Bool) -> Unit
+pub fn ClipboardEvent::src_element(Self) -> @Event.EventTarget?
+pub fn ClipboardEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn ClipboardEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn ClipboardEvent::target(Self) -> @Event.EventTarget?
+pub fn ClipboardEvent::time_stamp(Self) -> Double
+pub fn ClipboardEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for ClipboardEvent
+
+#external
+pub type CompositionEvent
+pub fn CompositionEvent::as_any(Self) -> @JsRuntime.Any
+pub fn CompositionEvent::as_event(Self) -> @Event.Event
+pub fn CompositionEvent::as_ui_event(Self) -> UIEvent
+pub fn CompositionEvent::bubbles(Self) -> Bool
+pub fn CompositionEvent::cancel_bubble(Self) -> Bool
+pub fn CompositionEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] CompositionEvent::cast(S) -> Self?
+pub fn CompositionEvent::composed(Self) -> Bool
+pub fn CompositionEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn CompositionEvent::current_target(Self) -> @Event.EventTarget?
+pub fn CompositionEvent::data(Self) -> String
+pub fn CompositionEvent::default_prevented(Self) -> Bool
+pub fn CompositionEvent::detail(Self) -> Int32
+pub fn CompositionEvent::event_phase(Self) -> Int32
+pub fn CompositionEvent::init_composition_event(Self, String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, data_arg? : String) -> Unit raise @JsRuntime.JsError
+pub fn CompositionEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn CompositionEvent::is_trusted(Self) -> Bool
+pub fn CompositionEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, data? : String) -> Self raise @JsRuntime.JsError
+pub fn CompositionEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn CompositionEvent::return_value(Self) -> Bool
+pub fn CompositionEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn CompositionEvent::set_return_value(Self, Bool) -> Unit
+pub fn CompositionEvent::src_element(Self) -> @Event.EventTarget?
+pub fn CompositionEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn CompositionEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn CompositionEvent::target(Self) -> @Event.EventTarget?
+pub fn CompositionEvent::time_stamp(Self) -> Double
+pub fn CompositionEvent::type_(Self) -> String
+pub fn CompositionEvent::which(Self) -> Int32
+pub impl @JsRuntime.JsValue for CompositionEvent
+pub impl IsUIEvent for CompositionEvent
+
+#external
+pub type DataTransfer
+pub fn DataTransfer::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DataTransfer::cast(S) -> Self?
+pub fn DataTransfer::clear_data(Self, format? : String) -> Unit raise @JsRuntime.JsError
+pub fn DataTransfer::drop_effect(Self) -> String
+pub fn DataTransfer::effect_allowed(Self) -> String
+pub fn DataTransfer::files(Self) -> @Dom.FileList
+pub fn DataTransfer::get_data(Self, String) -> String raise @JsRuntime.JsError
+pub fn DataTransfer::items(Self) -> DataTransferItemList
+pub fn DataTransfer::new() -> Self raise @JsRuntime.JsError
+pub fn DataTransfer::set_data(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn DataTransfer::set_drag_image(Self, @Dom.Element, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DataTransfer::set_drop_effect(Self, String) -> Unit
+pub fn DataTransfer::set_effect_allowed(Self, String) -> Unit
+pub fn DataTransfer::types(Self) -> Array[String]
+pub impl @JsRuntime.JsValue for DataTransfer
+
+#external
+pub type DataTransferItem
+pub fn DataTransferItem::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DataTransferItem::cast(S) -> Self?
+pub fn DataTransferItem::get_as_file(Self) -> @Blob.File? raise @JsRuntime.JsError
+pub async fn DataTransferItem::get_as_file_system_handle(Self) -> @StorageManager.FileSystemHandle raise @JsRuntime.JsError
+pub fn DataTransferItem::get_as_string(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn DataTransferItem::kind(Self) -> String
+pub fn DataTransferItem::type_(Self) -> String
+pub impl @JsRuntime.JsValue for DataTransferItem
+
+#external
+pub type DataTransferItemList
+pub fn DataTransferItemList::add(Self, String, String) -> DataTransferItem? raise @JsRuntime.JsError
+pub fn DataTransferItemList::add_file(Self, @Blob.File) -> DataTransferItem? raise @JsRuntime.JsError
+pub fn DataTransferItemList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DataTransferItemList::cast(S) -> Self?
+pub fn DataTransferItemList::clear(Self) -> Unit raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn DataTransferItemList::item(Self, Int32) -> DataTransferItem
+pub fn DataTransferItemList::length(Self) -> Int32
+pub fn DataTransferItemList::remove(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DataTransferItemList
+
+#external
+pub type DragEvent
+pub fn DragEvent::alt_key(Self) -> Bool
+pub fn DragEvent::as_any(Self) -> @JsRuntime.Any
+pub fn DragEvent::as_event(Self) -> @Event.Event
+pub fn DragEvent::as_mouse_event(Self) -> MouseEvent
+pub fn DragEvent::as_ui_event(Self) -> UIEvent
+pub fn DragEvent::bubbles(Self) -> Bool
+pub fn DragEvent::button(Self) -> Int32
+pub fn DragEvent::buttons(Self) -> Int32
+pub fn DragEvent::cancel_bubble(Self) -> Bool
+pub fn DragEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] DragEvent::cast(S) -> Self?
+pub fn DragEvent::client_x(Self) -> Int32
+pub fn DragEvent::client_y(Self) -> Int32
+pub fn DragEvent::composed(Self) -> Bool
+pub fn DragEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn DragEvent::ctrl_key(Self) -> Bool
+pub fn DragEvent::current_target(Self) -> @Event.EventTarget?
+pub fn DragEvent::data_transfer(Self) -> DataTransfer?
+pub fn DragEvent::default_prevented(Self) -> Bool
+pub fn DragEvent::detail(Self) -> Int32
+pub fn DragEvent::event_phase(Self) -> Int32
+pub fn DragEvent::get_modifier_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn DragEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DragEvent::is_trusted(Self) -> Bool
+pub fn DragEvent::layer_x(Self) -> Int32
+pub fn DragEvent::layer_y(Self) -> Int32
+pub fn DragEvent::meta_key(Self) -> Bool
+pub fn DragEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, screen_x? : Int32, screen_y? : Int32, client_x? : Int32, client_y? : Int32, button? : Int32, buttons? : Int32, related_target? : @Event.EventTarget, data_transfer? : DataTransfer) -> Self raise @JsRuntime.JsError
+pub fn DragEvent::offset_x(Self) -> Double
+pub fn DragEvent::offset_y(Self) -> Double
+pub fn DragEvent::page_x(Self) -> Double
+pub fn DragEvent::page_y(Self) -> Double
+pub fn DragEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn DragEvent::related_target(Self) -> @Event.EventTarget?
+pub fn DragEvent::return_value(Self) -> Bool
+pub fn DragEvent::screen_x(Self) -> Int32
+pub fn DragEvent::screen_y(Self) -> Int32
+pub fn DragEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn DragEvent::set_return_value(Self, Bool) -> Unit
+pub fn DragEvent::shift_key(Self) -> Bool
+pub fn DragEvent::src_element(Self) -> @Event.EventTarget?
+pub fn DragEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn DragEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn DragEvent::target(Self) -> @Event.EventTarget?
+pub fn DragEvent::time_stamp(Self) -> Double
+pub fn DragEvent::type_(Self) -> String
+pub fn DragEvent::which(Self) -> Int32
+pub fn DragEvent::x(Self) -> Double
+pub fn DragEvent::y(Self) -> Double
+pub impl @JsRuntime.JsValue for DragEvent
+pub impl IsMouseEvent for DragEvent
+pub impl IsUIEvent for DragEvent
+
+#external
+pub type FocusEvent
+pub fn FocusEvent::as_any(Self) -> @JsRuntime.Any
+pub fn FocusEvent::as_event(Self) -> @Event.Event
+pub fn FocusEvent::as_ui_event(Self) -> UIEvent
+pub fn FocusEvent::bubbles(Self) -> Bool
+pub fn FocusEvent::cancel_bubble(Self) -> Bool
+pub fn FocusEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] FocusEvent::cast(S) -> Self?
+pub fn FocusEvent::composed(Self) -> Bool
+pub fn FocusEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn FocusEvent::current_target(Self) -> @Event.EventTarget?
+pub fn FocusEvent::default_prevented(Self) -> Bool
+pub fn FocusEvent::detail(Self) -> Int32
+pub fn FocusEvent::event_phase(Self) -> Int32
+pub fn FocusEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn FocusEvent::is_trusted(Self) -> Bool
+pub fn FocusEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, related_target? : @Event.EventTarget) -> Self raise @JsRuntime.JsError
+pub fn FocusEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn FocusEvent::related_target(Self) -> @Event.EventTarget?
+pub fn FocusEvent::return_value(Self) -> Bool
+pub fn FocusEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn FocusEvent::set_return_value(Self, Bool) -> Unit
+pub fn FocusEvent::src_element(Self) -> @Event.EventTarget?
+pub fn FocusEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn FocusEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn FocusEvent::target(Self) -> @Event.EventTarget?
+pub fn FocusEvent::time_stamp(Self) -> Double
+pub fn FocusEvent::type_(Self) -> String
+pub fn FocusEvent::which(Self) -> Int32
+pub impl @JsRuntime.JsValue for FocusEvent
+pub impl IsUIEvent for FocusEvent
+
+#external
+pub type InputEvent
+pub fn InputEvent::as_any(Self) -> @JsRuntime.Any
+pub fn InputEvent::as_event(Self) -> @Event.Event
+pub fn InputEvent::as_ui_event(Self) -> UIEvent
+pub fn InputEvent::bubbles(Self) -> Bool
+pub fn InputEvent::cancel_bubble(Self) -> Bool
+pub fn InputEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] InputEvent::cast(S) -> Self?
+pub fn InputEvent::composed(Self) -> Bool
+pub fn InputEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn InputEvent::current_target(Self) -> @Event.EventTarget?
+pub fn InputEvent::data(Self) -> String?
+pub fn InputEvent::data_transfer(Self) -> DataTransfer?
+pub fn InputEvent::default_prevented(Self) -> Bool
+pub fn InputEvent::detail(Self) -> Int32
+pub fn InputEvent::event_phase(Self) -> Int32
+pub fn InputEvent::get_target_ranges(Self) -> Array[@Dom.StaticRange] raise @JsRuntime.JsError
+pub fn InputEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn InputEvent::input_type(Self) -> String
+pub fn InputEvent::is_composing(Self) -> Bool
+pub fn InputEvent::is_trusted(Self) -> Bool
+pub fn InputEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, data? : String, is_composing? : Bool, input_type? : String, data_transfer? : DataTransfer, target_ranges? : ArrayView[@Dom.StaticRange]) -> Self raise @JsRuntime.JsError
+pub fn InputEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn InputEvent::return_value(Self) -> Bool
+pub fn InputEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn InputEvent::set_return_value(Self, Bool) -> Unit
+pub fn InputEvent::src_element(Self) -> @Event.EventTarget?
+pub fn InputEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn InputEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn InputEvent::target(Self) -> @Event.EventTarget?
+pub fn InputEvent::time_stamp(Self) -> Double
+pub fn InputEvent::type_(Self) -> String
+pub fn InputEvent::which(Self) -> Int32
+pub impl @JsRuntime.JsValue for InputEvent
+pub impl IsUIEvent for InputEvent
+
+#external
+pub type KeyboardEvent
+pub fn KeyboardEvent::alt_key(Self) -> Bool
+pub fn KeyboardEvent::as_any(Self) -> @JsRuntime.Any
+pub fn KeyboardEvent::as_event(Self) -> @Event.Event
+pub fn KeyboardEvent::as_ui_event(Self) -> UIEvent
+pub fn KeyboardEvent::bubbles(Self) -> Bool
+pub fn KeyboardEvent::cancel_bubble(Self) -> Bool
+pub fn KeyboardEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] KeyboardEvent::cast(S) -> Self?
+pub fn KeyboardEvent::char_code(Self) -> Int32
+pub fn KeyboardEvent::code(Self) -> String
+pub fn KeyboardEvent::composed(Self) -> Bool
+pub fn KeyboardEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn KeyboardEvent::ctrl_key(Self) -> Bool
+pub fn KeyboardEvent::current_target(Self) -> @Event.EventTarget?
+pub fn KeyboardEvent::default_prevented(Self) -> Bool
+pub fn KeyboardEvent::detail(Self) -> Int32
+pub fn KeyboardEvent::dom_key_location_left() -> Int32 raise @JsRuntime.JsError
+pub fn KeyboardEvent::dom_key_location_numpad() -> Int32 raise @JsRuntime.JsError
+pub fn KeyboardEvent::dom_key_location_right() -> Int32 raise @JsRuntime.JsError
+pub fn KeyboardEvent::dom_key_location_standard() -> Int32 raise @JsRuntime.JsError
+pub fn KeyboardEvent::event_phase(Self) -> Int32
+pub fn KeyboardEvent::get_modifier_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn KeyboardEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn KeyboardEvent::init_keyboard_event(Self, String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, key_arg? : String, location_arg? : Int32, ctrl_key? : Bool, alt_key? : Bool, shift_key? : Bool, meta_key? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn KeyboardEvent::is_composing(Self) -> Bool
+pub fn KeyboardEvent::is_trusted(Self) -> Bool
+pub fn KeyboardEvent::key(Self) -> String
+pub fn KeyboardEvent::key_code(Self) -> Int32
+pub fn KeyboardEvent::location(Self) -> Int32
+pub fn KeyboardEvent::meta_key(Self) -> Bool
+pub fn KeyboardEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, key? : String, code? : String, location? : Int32, repeat? : Bool, is_composing? : Bool, char_code? : Int32, key_code? : Int32) -> Self raise @JsRuntime.JsError
+pub fn KeyboardEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn KeyboardEvent::repeat(Self) -> Bool
+pub fn KeyboardEvent::return_value(Self) -> Bool
+pub fn KeyboardEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn KeyboardEvent::set_return_value(Self, Bool) -> Unit
+pub fn KeyboardEvent::shift_key(Self) -> Bool
+pub fn KeyboardEvent::src_element(Self) -> @Event.EventTarget?
+pub fn KeyboardEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn KeyboardEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn KeyboardEvent::target(Self) -> @Event.EventTarget?
+pub fn KeyboardEvent::time_stamp(Self) -> Double
+pub fn KeyboardEvent::type_(Self) -> String
+pub fn KeyboardEvent::which(Self) -> Int32
+pub impl @JsRuntime.JsValue for KeyboardEvent
+pub impl IsUIEvent for KeyboardEvent
+
+#external
+pub type MouseEvent
+pub fn MouseEvent::alt_key(Self) -> Bool
+pub fn MouseEvent::as_any(Self) -> @JsRuntime.Any
+pub fn MouseEvent::as_event(Self) -> @Event.Event
+pub fn MouseEvent::as_mouse_event(Self) -> Self
+pub fn MouseEvent::as_ui_event(Self) -> UIEvent
+pub fn MouseEvent::bubbles(Self) -> Bool
+pub fn MouseEvent::button(Self) -> Int32
+pub fn MouseEvent::buttons(Self) -> Int32
+pub fn MouseEvent::cancel_bubble(Self) -> Bool
+pub fn MouseEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] MouseEvent::cast(S) -> Self?
+pub fn MouseEvent::client_x(Self) -> Int32
+pub fn MouseEvent::client_y(Self) -> Int32
+pub fn MouseEvent::composed(Self) -> Bool
+pub fn MouseEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn MouseEvent::ctrl_key(Self) -> Bool
+pub fn MouseEvent::current_target(Self) -> @Event.EventTarget?
+pub fn MouseEvent::default_prevented(Self) -> Bool
+pub fn MouseEvent::detail(Self) -> Int32
+pub fn MouseEvent::event_phase(Self) -> Int32
+pub fn MouseEvent::get_modifier_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn MouseEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MouseEvent::init_mouse_event(Self, String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, detail_arg? : Int32, screen_x_arg? : Int32, screen_y_arg? : Int32, client_x_arg? : Int32, client_y_arg? : Int32, ctrl_key_arg? : Bool, alt_key_arg? : Bool, shift_key_arg? : Bool, meta_key_arg? : Bool, button_arg? : Int32, related_target_arg? : @Event.EventTarget) -> Unit raise @JsRuntime.JsError
+pub fn MouseEvent::is_trusted(Self) -> Bool
+pub fn MouseEvent::layer_x(Self) -> Int32
+pub fn MouseEvent::layer_y(Self) -> Int32
+pub fn MouseEvent::meta_key(Self) -> Bool
+pub fn MouseEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, screen_x? : Int32, screen_y? : Int32, client_x? : Int32, client_y? : Int32, button? : Int32, buttons? : Int32, related_target? : @Event.EventTarget) -> Self raise @JsRuntime.JsError
+pub fn MouseEvent::offset_x(Self) -> Double
+pub fn MouseEvent::offset_y(Self) -> Double
+pub fn MouseEvent::page_x(Self) -> Double
+pub fn MouseEvent::page_y(Self) -> Double
+pub fn MouseEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn MouseEvent::related_target(Self) -> @Event.EventTarget?
+pub fn MouseEvent::return_value(Self) -> Bool
+pub fn MouseEvent::screen_x(Self) -> Int32
+pub fn MouseEvent::screen_y(Self) -> Int32
+pub fn MouseEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn MouseEvent::set_return_value(Self, Bool) -> Unit
+pub fn MouseEvent::shift_key(Self) -> Bool
+pub fn MouseEvent::src_element(Self) -> @Event.EventTarget?
+pub fn MouseEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn MouseEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn MouseEvent::target(Self) -> @Event.EventTarget?
+pub fn MouseEvent::time_stamp(Self) -> Double
+pub fn MouseEvent::type_(Self) -> String
+pub fn MouseEvent::which(Self) -> Int32
+pub fn MouseEvent::x(Self) -> Double
+pub fn MouseEvent::y(Self) -> Double
+pub impl @JsRuntime.JsValue for MouseEvent
+pub impl IsMouseEvent for MouseEvent
+pub impl IsUIEvent for MouseEvent
+
+#external
+pub type PointerEvent
+pub fn PointerEvent::alt_key(Self) -> Bool
+pub fn PointerEvent::altitude_angle(Self) -> Double
+pub fn PointerEvent::as_any(Self) -> @JsRuntime.Any
+pub fn PointerEvent::as_event(Self) -> @Event.Event
+pub fn PointerEvent::as_mouse_event(Self) -> MouseEvent
+pub fn PointerEvent::as_ui_event(Self) -> UIEvent
+pub fn PointerEvent::azimuth_angle(Self) -> Double
+pub fn PointerEvent::bubbles(Self) -> Bool
+pub fn PointerEvent::button(Self) -> Int32
+pub fn PointerEvent::buttons(Self) -> Int32
+pub fn PointerEvent::cancel_bubble(Self) -> Bool
+pub fn PointerEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] PointerEvent::cast(S) -> Self?
+pub fn PointerEvent::client_x(Self) -> Int32
+pub fn PointerEvent::client_y(Self) -> Int32
+pub fn PointerEvent::composed(Self) -> Bool
+pub fn PointerEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn PointerEvent::ctrl_key(Self) -> Bool
+pub fn PointerEvent::current_target(Self) -> @Event.EventTarget?
+pub fn PointerEvent::default_prevented(Self) -> Bool
+pub fn PointerEvent::detail(Self) -> Int32
+pub fn PointerEvent::event_phase(Self) -> Int32
+pub fn PointerEvent::get_coalesced_events(Self) -> Array[Self] raise @JsRuntime.JsError
+pub fn PointerEvent::get_modifier_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn PointerEvent::get_predicted_events(Self) -> Array[Self] raise @JsRuntime.JsError
+pub fn PointerEvent::height(Self) -> Double
+pub fn PointerEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn PointerEvent::is_primary(Self) -> Bool
+pub fn PointerEvent::is_trusted(Self) -> Bool
+pub fn PointerEvent::layer_x(Self) -> Int32
+pub fn PointerEvent::layer_y(Self) -> Int32
+pub fn PointerEvent::meta_key(Self) -> Bool
+pub fn PointerEvent::new(String, event_init_dict? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn PointerEvent::offset_x(Self) -> Double
+pub fn PointerEvent::offset_y(Self) -> Double
+pub fn PointerEvent::page_x(Self) -> Double
+pub fn PointerEvent::page_y(Self) -> Double
+pub fn PointerEvent::persistent_device_id(Self) -> Int32
+pub fn PointerEvent::pointer_id(Self) -> Int32
+pub fn PointerEvent::pointer_type(Self) -> String
+pub fn PointerEvent::pressure(Self) -> Double
+pub fn PointerEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn PointerEvent::related_target(Self) -> @Event.EventTarget?
+pub fn PointerEvent::return_value(Self) -> Bool
+pub fn PointerEvent::screen_x(Self) -> Int32
+pub fn PointerEvent::screen_y(Self) -> Int32
+pub fn PointerEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn PointerEvent::set_return_value(Self, Bool) -> Unit
+pub fn PointerEvent::shift_key(Self) -> Bool
+pub fn PointerEvent::src_element(Self) -> @Event.EventTarget?
+pub fn PointerEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn PointerEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn PointerEvent::tangential_pressure(Self) -> Double
+pub fn PointerEvent::target(Self) -> @Event.EventTarget?
+pub fn PointerEvent::tilt_x(Self) -> Int32
+pub fn PointerEvent::tilt_y(Self) -> Int32
+pub fn PointerEvent::time_stamp(Self) -> Double
+pub fn PointerEvent::twist(Self) -> Int32
+pub fn PointerEvent::type_(Self) -> String
+pub fn PointerEvent::which(Self) -> Int32
+pub fn PointerEvent::width(Self) -> Double
+pub fn PointerEvent::x(Self) -> Double
+pub fn PointerEvent::y(Self) -> Double
+pub impl @JsRuntime.JsValue for PointerEvent
+pub impl IsMouseEvent for PointerEvent
+pub impl IsUIEvent for PointerEvent
+
+#external
+pub type SubmitEvent
+pub fn SubmitEvent::as_any(Self) -> @JsRuntime.Any
+pub fn SubmitEvent::as_event(Self) -> @Event.Event
+pub fn SubmitEvent::bubbles(Self) -> Bool
+pub fn SubmitEvent::cancel_bubble(Self) -> Bool
+pub fn SubmitEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] SubmitEvent::cast(S) -> Self?
+pub fn SubmitEvent::composed(Self) -> Bool
+pub fn SubmitEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn SubmitEvent::current_target(Self) -> @Event.EventTarget?
+pub fn SubmitEvent::default_prevented(Self) -> Bool
+pub fn SubmitEvent::event_phase(Self) -> Int32
+pub fn SubmitEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SubmitEvent::is_trusted(Self) -> Bool
+pub fn SubmitEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, submitter? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn SubmitEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn SubmitEvent::return_value(Self) -> Bool
+pub fn SubmitEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn SubmitEvent::set_return_value(Self, Bool) -> Unit
+pub fn SubmitEvent::src_element(Self) -> @Event.EventTarget?
+pub fn SubmitEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn SubmitEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn SubmitEvent::submitter(Self) -> @JsRuntime.Any?
+pub fn SubmitEvent::target(Self) -> @Event.EventTarget?
+pub fn SubmitEvent::time_stamp(Self) -> Double
+pub fn SubmitEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for SubmitEvent
+
+#external
+pub type Touch
+pub fn Touch::altitude_angle(Self) -> Double
+pub fn Touch::as_any(Self) -> @JsRuntime.Any
+pub fn Touch::azimuth_angle(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] Touch::cast(S) -> Self?
+pub fn Touch::client_x(Self) -> Double
+pub fn Touch::client_y(Self) -> Double
+pub fn Touch::force(Self) -> Double
+pub fn Touch::identifier(Self) -> Int32
+pub fn Touch::new(identifier~ : Int32, target~ : @Event.EventTarget, client_x? : Double, client_y? : Double, screen_x? : Double, screen_y? : Double, page_x? : Double, page_y? : Double, radius_x? : Double, radius_y? : Double, rotation_angle? : Double, force? : Double, altitude_angle? : Double, azimuth_angle? : Double, touch_type? : TouchType) -> Self raise @JsRuntime.JsError
+pub fn Touch::page_x(Self) -> Double
+pub fn Touch::page_y(Self) -> Double
+pub fn Touch::radius_x(Self) -> Double
+pub fn Touch::radius_y(Self) -> Double
+pub fn Touch::rotation_angle(Self) -> Double
+pub fn Touch::screen_x(Self) -> Double
+pub fn Touch::screen_y(Self) -> Double
+pub fn Touch::target(Self) -> @Event.EventTarget
+pub fn Touch::touch_type(Self) -> TouchType
+pub impl @JsRuntime.JsValue for Touch
+
+#external
+pub type TouchEvent
+pub fn TouchEvent::alt_key(Self) -> Bool
+pub fn TouchEvent::as_any(Self) -> @JsRuntime.Any
+pub fn TouchEvent::as_event(Self) -> @Event.Event
+pub fn TouchEvent::as_ui_event(Self) -> UIEvent
+pub fn TouchEvent::bubbles(Self) -> Bool
+pub fn TouchEvent::cancel_bubble(Self) -> Bool
+pub fn TouchEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] TouchEvent::cast(S) -> Self?
+pub fn TouchEvent::changed_touches(Self) -> TouchList
+pub fn TouchEvent::composed(Self) -> Bool
+pub fn TouchEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn TouchEvent::ctrl_key(Self) -> Bool
+pub fn TouchEvent::current_target(Self) -> @Event.EventTarget?
+pub fn TouchEvent::default_prevented(Self) -> Bool
+pub fn TouchEvent::detail(Self) -> Int32
+pub fn TouchEvent::event_phase(Self) -> Int32
+pub fn TouchEvent::get_modifier_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn TouchEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn TouchEvent::is_trusted(Self) -> Bool
+pub fn TouchEvent::meta_key(Self) -> Bool
+pub fn TouchEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, touches? : ArrayView[Touch], target_touches? : ArrayView[Touch], changed_touches? : ArrayView[Touch]) -> Self raise @JsRuntime.JsError
+pub fn TouchEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn TouchEvent::return_value(Self) -> Bool
+pub fn TouchEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn TouchEvent::set_return_value(Self, Bool) -> Unit
+pub fn TouchEvent::shift_key(Self) -> Bool
+pub fn TouchEvent::src_element(Self) -> @Event.EventTarget?
+pub fn TouchEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn TouchEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn TouchEvent::target(Self) -> @Event.EventTarget?
+pub fn TouchEvent::target_touches(Self) -> TouchList
+pub fn TouchEvent::time_stamp(Self) -> Double
+pub fn TouchEvent::touches(Self) -> TouchList
+pub fn TouchEvent::type_(Self) -> String
+pub fn TouchEvent::which(Self) -> Int32
+pub impl @JsRuntime.JsValue for TouchEvent
+pub impl IsUIEvent for TouchEvent
+
+#external
+pub type TouchList
+pub fn TouchList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TouchList::cast(S) -> Self?
+#alias("_[_]")
+pub fn TouchList::item(Self, Int32) -> Touch?
+pub fn TouchList::length(Self) -> Int32
+pub impl @JsRuntime.JsValue for TouchList
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TouchType {
+  Direct
+  Stylus
+}
+pub fn TouchType::equal(Self, Self) -> Bool
+pub fn TouchType::from_string(String) -> Self?
+pub fn TouchType::not_equal(Self, Self) -> Bool
+pub fn TouchType::output(Self, &Logger) -> Unit
+pub fn TouchType::to_repr(Self) -> @debug.Repr
+pub fn TouchType::to_string(Self) -> String
+pub impl Show for TouchType
+
+#external
+pub type UIEvent
+pub fn UIEvent::as_any(Self) -> @JsRuntime.Any
+pub fn UIEvent::as_event(Self) -> @Event.Event
+pub fn UIEvent::as_ui_event(Self) -> Self
+pub fn UIEvent::bubbles(Self) -> Bool
+pub fn UIEvent::cancel_bubble(Self) -> Bool
+pub fn UIEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] UIEvent::cast(S) -> Self?
+pub fn UIEvent::composed(Self) -> Bool
+pub fn UIEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn UIEvent::current_target(Self) -> @Event.EventTarget?
+pub fn UIEvent::default_prevented(Self) -> Bool
+pub fn UIEvent::detail(Self) -> Int32
+pub fn UIEvent::event_phase(Self) -> Int32
+pub fn UIEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn UIEvent::init_ui_event(Self, String, bubbles_arg? : Bool, cancelable_arg? : Bool, view_arg? : @JsRuntime.Any, detail_arg? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn UIEvent::is_trusted(Self) -> Bool
+pub fn UIEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32) -> Self raise @JsRuntime.JsError
+pub fn UIEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn UIEvent::return_value(Self) -> Bool
+pub fn UIEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn UIEvent::set_return_value(Self, Bool) -> Unit
+pub fn UIEvent::src_element(Self) -> @Event.EventTarget?
+pub fn UIEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn UIEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn UIEvent::target(Self) -> @Event.EventTarget?
+pub fn UIEvent::time_stamp(Self) -> Double
+pub fn UIEvent::type_(Self) -> String
+pub fn UIEvent::view(Self) -> @JsRuntime.Any?
+pub fn UIEvent::which(Self) -> Int32
+pub impl @JsRuntime.JsValue for UIEvent
+pub impl IsUIEvent for UIEvent
+
+#external
+pub type WheelEvent
+pub fn WheelEvent::alt_key(Self) -> Bool
+pub fn WheelEvent::as_any(Self) -> @JsRuntime.Any
+pub fn WheelEvent::as_event(Self) -> @Event.Event
+pub fn WheelEvent::as_mouse_event(Self) -> MouseEvent
+pub fn WheelEvent::as_ui_event(Self) -> UIEvent
+pub fn WheelEvent::bubbles(Self) -> Bool
+pub fn WheelEvent::button(Self) -> Int32
+pub fn WheelEvent::buttons(Self) -> Int32
+pub fn WheelEvent::cancel_bubble(Self) -> Bool
+pub fn WheelEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] WheelEvent::cast(S) -> Self?
+pub fn WheelEvent::client_x(Self) -> Int32
+pub fn WheelEvent::client_y(Self) -> Int32
+pub fn WheelEvent::composed(Self) -> Bool
+pub fn WheelEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn WheelEvent::ctrl_key(Self) -> Bool
+pub fn WheelEvent::current_target(Self) -> @Event.EventTarget?
+pub fn WheelEvent::default_prevented(Self) -> Bool
+pub fn WheelEvent::delta_mode(Self) -> Int32
+pub fn WheelEvent::delta_x(Self) -> Double
+pub fn WheelEvent::delta_y(Self) -> Double
+pub fn WheelEvent::delta_z(Self) -> Double
+pub fn WheelEvent::detail(Self) -> Int32
+pub fn WheelEvent::dom_delta_line() -> Int32 raise @JsRuntime.JsError
+pub fn WheelEvent::dom_delta_page() -> Int32 raise @JsRuntime.JsError
+pub fn WheelEvent::dom_delta_pixel() -> Int32 raise @JsRuntime.JsError
+pub fn WheelEvent::event_phase(Self) -> Int32
+pub fn WheelEvent::get_modifier_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn WheelEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn WheelEvent::is_trusted(Self) -> Bool
+pub fn WheelEvent::layer_x(Self) -> Int32
+pub fn WheelEvent::layer_y(Self) -> Int32
+pub fn WheelEvent::meta_key(Self) -> Bool
+pub fn WheelEvent::momentum(Self) -> Bool
+pub fn WheelEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, view? : @JsRuntime.Any, detail? : Int32, which? : Int32, ctrl_key? : Bool, shift_key? : Bool, alt_key? : Bool, meta_key? : Bool, modifier_alt_graph? : Bool, modifier_caps_lock? : Bool, modifier_fn? : Bool, modifier_fn_lock? : Bool, modifier_hyper? : Bool, modifier_num_lock? : Bool, modifier_scroll_lock? : Bool, modifier_super? : Bool, modifier_symbol? : Bool, modifier_symbol_lock? : Bool, screen_x? : Int32, screen_y? : Int32, client_x? : Int32, client_y? : Int32, button? : Int32, buttons? : Int32, related_target? : @Event.EventTarget, delta_x? : Double, delta_y? : Double, delta_z? : Double, delta_mode? : Int32, momentum? : Bool) -> Self raise @JsRuntime.JsError
+pub fn WheelEvent::offset_x(Self) -> Double
+pub fn WheelEvent::offset_y(Self) -> Double
+pub fn WheelEvent::page_x(Self) -> Double
+pub fn WheelEvent::page_y(Self) -> Double
+pub fn WheelEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn WheelEvent::related_target(Self) -> @Event.EventTarget?
+pub fn WheelEvent::return_value(Self) -> Bool
+pub fn WheelEvent::screen_x(Self) -> Int32
+pub fn WheelEvent::screen_y(Self) -> Int32
+pub fn WheelEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn WheelEvent::set_return_value(Self, Bool) -> Unit
+pub fn WheelEvent::shift_key(Self) -> Bool
+pub fn WheelEvent::src_element(Self) -> @Event.EventTarget?
+pub fn WheelEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn WheelEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn WheelEvent::target(Self) -> @Event.EventTarget?
+pub fn WheelEvent::time_stamp(Self) -> Double
+pub fn WheelEvent::type_(Self) -> String
+pub fn WheelEvent::which(Self) -> Int32
+pub fn WheelEvent::x(Self) -> Double
+pub fn WheelEvent::y(Self) -> Double
+pub impl @JsRuntime.JsValue for WheelEvent
+pub impl IsMouseEvent for WheelEvent
+pub impl IsUIEvent for WheelEvent
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMouseEvent {
+  fn as_mouse_event(Self) -> MouseEvent
+}
+
+pub(open) trait IsUIEvent {
+  fn as_ui_event(Self) -> UIEvent
+}

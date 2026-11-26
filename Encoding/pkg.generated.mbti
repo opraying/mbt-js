@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Encoding"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct EncodeIntoResult {
+  read : Int32
+  written : Int32
+}
+
+#external
+pub type TextDecoder
+pub fn TextDecoder::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TextDecoder::cast(S) -> Self?
+pub fn TextDecoder::decode(Self, input? : Bytes, stream? : Bool) -> String raise @JsRuntime.JsError
+pub fn TextDecoder::encoding(Self) -> String
+pub fn TextDecoder::fatal(Self) -> Bool
+pub fn TextDecoder::ignore_bom(Self) -> Bool
+pub fn TextDecoder::new(label? : String, fatal? : Bool, ignore_bom? : Bool) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for TextDecoder
+
+#external
+pub type TextDecoderStream
+pub fn TextDecoderStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TextDecoderStream::cast(S) -> Self?
+pub fn TextDecoderStream::encoding(Self) -> String
+pub fn TextDecoderStream::fatal(Self) -> Bool
+pub fn TextDecoderStream::ignore_bom(Self) -> Bool
+pub fn TextDecoderStream::new(label? : String, fatal? : Bool, ignore_bom? : Bool) -> Self raise @JsRuntime.JsError
+pub fn TextDecoderStream::readable(Self) -> @Streams.ReadableStream
+pub fn TextDecoderStream::writable(Self) -> @Streams.WritableStream
+pub impl @JsRuntime.JsValue for TextDecoderStream
+
+#external
+pub type TextEncoder
+pub fn TextEncoder::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TextEncoder::cast(S) -> Self?
+pub fn TextEncoder::encode(Self, input? : String) -> Bytes raise @JsRuntime.JsError
+pub fn TextEncoder::encode_into(Self, String, FixedArray[Byte]) -> TextEncoderEncodeIntoResult raise @JsRuntime.JsError
+pub fn TextEncoder::encode_into_stats(Self, String, FixedArray[Byte]) -> EncodeIntoResult raise @JsRuntime.JsError
+pub fn TextEncoder::encoding(Self) -> String
+pub fn TextEncoder::new() -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for TextEncoder
+
+#external
+pub type TextEncoderEncodeIntoResult
+pub fn TextEncoderEncodeIntoResult::as_any(Self) -> @JsRuntime.Any
+pub fn TextEncoderEncodeIntoResult::read(Self) -> Double
+pub fn TextEncoderEncodeIntoResult::written(Self) -> Double
+pub impl @JsRuntime.JsValue for TextEncoderEncodeIntoResult
+
+#external
+pub type TextEncoderStream
+pub fn TextEncoderStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TextEncoderStream::cast(S) -> Self?
+pub fn TextEncoderStream::encoding(Self) -> String
+pub fn TextEncoderStream::new() -> Self raise @JsRuntime.JsError
+pub fn TextEncoderStream::readable(Self) -> @Streams.ReadableStream
+pub fn TextEncoderStream::writable(Self) -> @Streams.WritableStream
+pub impl @JsRuntime.JsValue for TextEncoderStream
+
+// Type aliases
+
+// Traits

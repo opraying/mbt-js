@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeUrl"
+
+import {
+  "opraying/js/JsRuntime",
+  "opraying/js/Url",
+}
+
+// Values
+pub fn domain_to_ascii(String) -> String raise @JsRuntime.JsError
+
+pub fn domain_to_unicode(String) -> String raise @JsRuntime.JsError
+
+pub fn file_url_to_path(String) -> String raise @JsRuntime.JsError
+
+pub fn file_url_to_path_buffer(String) -> Bytes raise @JsRuntime.JsError
+
+pub fn file_url_to_path_url(@Url.URL) -> String raise @JsRuntime.JsError
+
+pub fn format(@Url.URL, auth? : Bool, fragment? : Bool, search? : Bool, unicode? : Bool) -> String raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn path_to_file_url(String) -> @Url.URL raise @JsRuntime.JsError
+
+pub fn url_to_http_options(@Url.URL) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

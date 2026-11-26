@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Message"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type MessageChannel
+pub fn MessageChannel::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] MessageChannel::cast(S) -> Self?
+pub fn MessageChannel::new() -> Self raise @JsRuntime.JsError
+pub fn MessageChannel::port1(Self) -> MessagePort
+pub fn MessageChannel::port2(Self) -> MessagePort
+pub impl @JsRuntime.JsValue for MessageChannel
+
+#external
+pub type MessagePort
+pub fn MessagePort::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] MessagePort::cast(S) -> Self?
+pub fn MessagePort::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn MessagePort::on_error(Self, (MessagePortEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn MessagePort::on_message(Self, (MessagePortEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn MessagePort::onmessage(Self) -> @JsRuntime.Any
+pub fn MessagePort::onmessageerror(Self) -> @JsRuntime.Any
+pub fn MessagePort::post_message(Self, @JsRuntime.Any, ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn MessagePort::post_message_with_options(Self, @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn MessagePort::set_onmessage(Self, @JsRuntime.Any) -> Unit
+pub fn MessagePort::set_onmessageerror(Self, @JsRuntime.Any) -> Unit
+pub fn MessagePort::start(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for MessagePort
+
+pub struct MessagePortEvent {
+  // private fields
+}
+pub fn MessagePortEvent::as_any(Self) -> @JsRuntime.Any
+pub fn MessagePortEvent::data(Self) -> @JsRuntime.Any
+pub fn MessagePortEvent::last_event_id(Self) -> String
+pub fn MessagePortEvent::origin(Self) -> String
+pub impl @JsRuntime.JsValue for MessagePortEvent
+
+// Type aliases
+
+// Traits

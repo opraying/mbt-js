@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeBuffer"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn alloc(Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn alloc_unsafe(Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn byte_length(String) -> Int32 raise @JsRuntime.JsError
+
+pub fn concat(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn from(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn from_bytes(Bytes) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn from_string(String, encoding? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn is_buffer(@JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn is_encoding(String) -> Bool raise @JsRuntime.JsError
+
+pub fn[T : @JsRuntime.JsValue] to_bytes(T) -> Bytes raise @JsRuntime.JsError
+
+pub fn[T : @JsRuntime.JsValue] to_string(T, encoding? : String) -> String raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

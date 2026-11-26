@@ -1,0 +1,1484 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/WebGL"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Canvas",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn get_context_webgl(@Canvas.HTMLCanvasElement) -> WebGLRenderingContext? raise @JsRuntime.JsError
+
+pub fn get_context_webgl2(@Canvas.HTMLCanvasElement) -> WebGL2RenderingContext? raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type WebGL2RenderingContext
+pub fn WebGL2RenderingContext::active_attributes() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::active_texture() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::active_texture_with_texture(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::active_uniform_blocks() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::active_uniforms() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::aliased_line_width_range() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::aliased_point_size_range() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::alpha_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::already_signaled() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::always() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::any_samples_passed() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::any_samples_passed_conservative() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::array_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::array_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::as_any(Self) -> @JsRuntime.Any
+pub fn WebGL2RenderingContext::attach_shader(Self, WebGLProgram, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::attached_shaders() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::back() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::begin_query(Self, Int32, WebGLQuery) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::begin_transform_feedback(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_attrib_location(Self, WebGLProgram, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_buffer(Self, Int32, WebGLBuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_buffer_base(Self, Int32, Int32, WebGLBuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_buffer_range(Self, Int32, Int32, WebGLBuffer, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_framebuffer(Self, Int32, WebGLFramebuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_renderbuffer(Self, Int32, WebGLRenderbuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_sampler(Self, Int32, WebGLSampler) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_texture(Self, Int32, WebGLTexture) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_transform_feedback(Self, Int32, WebGLTransformFeedback) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bind_vertex_array(Self, WebGLVertexArrayObject) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_color_with_red(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_dst_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_dst_rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_equation() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_equation_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_equation_rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_equation_separate(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_equation_with_mode(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_func(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_func_separate(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_src_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blend_src_rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blit_framebuffer(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::blue_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bool() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bool_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bool_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::bool_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::browser_default_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_data(Self, Int32, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_data_bytes(Self, Int32, Bytes, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_data_bytes_src_data(Self, Int32, Bytes, Int32, Double, length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_sub_data(Self, Int32, Double, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_sub_data_double(Self, Int32, Double, Bytes, Double, length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::buffer_usage() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::byte() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::canvas(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WebGL2RenderingContext::cast(S) -> Self?
+pub fn WebGL2RenderingContext::ccw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::check_framebuffer_status(Self, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clamp_to_edge() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_bufferfi(Self, Int32, Int32, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_bufferfv(Self, Int32, Int32, @JsRuntime.Any, src_offset? : Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_bufferiv(Self, Int32, Int32, @JsRuntime.Any, src_offset? : Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_bufferuiv(Self, Int32, Int32, @JsRuntime.Any, src_offset? : Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_color(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_depth(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::clear_stencil(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::client_wait_sync(Self, WebGLSync, Int32, Double) -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment0() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment10() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment11() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment12() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment13() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment14() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment15() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment6() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment7() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_attachment9() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_buffer_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_clear_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_mask(Self, Bool, Bool, Bool, Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::color_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compare_ref_to_texture() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compile_shader(Self, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compile_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_image2d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, src_offset? : Double, src_length_override? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_image3d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_image3d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, src_offset? : Double, src_length_override? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_sub_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_sub_image2d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, src_offset? : Double, src_length_override? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_sub_image3d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_tex_sub_image3d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, src_offset? : Double, src_length_override? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::compressed_texture_formats() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::condition_satisfied() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::constant_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::constant_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::context_lost_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_buffer_sub_data(Self, Int32, Int32, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_read_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_read_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_tex_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_tex_sub_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_tex_sub_image3d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_write_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::copy_write_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_buffer(Self) -> WebGLBuffer raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_framebuffer(Self) -> WebGLFramebuffer raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_program(Self) -> WebGLProgram raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_query(Self) -> WebGLQuery raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_renderbuffer(Self) -> WebGLRenderbuffer raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_sampler(Self) -> WebGLSampler raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_shader(Self, Int32) -> WebGLShader? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_texture(Self) -> WebGLTexture raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_transform_feedback(Self) -> WebGLTransformFeedback raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::create_vertex_array(Self) -> WebGLVertexArrayObject raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::cull_face() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::cull_face_mode() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::cull_face_with_mode(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::current_program() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::current_query() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::current_vertex_attrib() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::cw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::decr() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::decr_wrap() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_buffer(Self, WebGLBuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_framebuffer(Self, WebGLFramebuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_query(Self, WebGLQuery) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_renderbuffer(Self, WebGLRenderbuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_sampler(Self, WebGLSampler) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_shader(Self, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_sync(Self, WebGLSync) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_texture(Self, WebGLTexture) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_transform_feedback(Self, WebGLTransformFeedback) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::delete_vertex_array(Self, WebGLVertexArrayObject) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth24_stencil8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth32f_stencil8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_buffer_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_clear_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_component() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_component16() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_component24() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_component32f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_func_with_func(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_mask(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_range() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_range_with_z_near(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_stencil() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_stencil_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_test() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::depth_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::detach_shader(Self, WebGLProgram, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::disable(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::disable_vertex_attrib_array(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::dither() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::dont_care() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_arrays(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_arrays_instanced(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer0() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer10() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer11() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer12() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer13() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer14() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer15() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer6() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer7() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffer9() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_buffers(Self, ArrayView[Int32]) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_elements(Self, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_elements_instanced(Self, Int32, Int32, Int32, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_framebuffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_framebuffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::draw_range_elements(Self, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::drawing_buffer_color_space(Self) -> @Canvas.PredefinedColorSpace
+pub fn WebGL2RenderingContext::drawing_buffer_format(Self) -> Int32
+pub fn WebGL2RenderingContext::drawing_buffer_height(Self) -> Int32
+pub fn WebGL2RenderingContext::drawing_buffer_storage(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::drawing_buffer_width(Self) -> Int32
+pub fn WebGL2RenderingContext::dst_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::dst_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::dynamic_copy() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::dynamic_draw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::dynamic_read() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::element_array_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::element_array_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::enable(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::enable_vertex_attrib_array(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::end_query(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::end_transform_feedback(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::equal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::fastest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::fence_sync(Self, Int32, Int32) -> WebGLSync? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::finish(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_32_unsigned_int_24_8_rev() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat2x3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat2x4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat3x2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat3x4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat4x2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_mat4x3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::float_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::flush(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::fragment_shader() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::fragment_shader_derivative_hint() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_alpha_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_blue_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_color_encoding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_component_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_depth_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_green_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_object_name() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_object_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_red_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_stencil_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_texture_cube_map_face() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_texture_layer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_attachment_texture_level() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_complete() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_default() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_incomplete_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_incomplete_dimensions() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_incomplete_missing_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_incomplete_multisample() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_renderbuffer(Self, Int32, Int32, Int32, WebGLRenderbuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_texture2d(Self, Int32, Int32, Int32, WebGLTexture, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_texture_layer(Self, Int32, Int32, WebGLTexture, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::framebuffer_unsupported() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::front() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::front_and_back() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::front_face() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::front_face_with_mode(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::func_add() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::func_reverse_subtract() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::func_subtract() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::generate_mipmap(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::generate_mipmap_hint() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::gequal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_active_attrib(Self, WebGLProgram, Int32) -> WebGLActiveInfo? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_active_uniform(Self, WebGLProgram, Int32) -> WebGLActiveInfo? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_active_uniform_block_name(Self, WebGLProgram, Int32) -> String? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_active_uniform_block_parameter(Self, WebGLProgram, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_active_uniforms(Self, WebGLProgram, ArrayView[Int32], Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_attached_shaders(Self, WebGLProgram) -> Array[WebGLShader]? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_attrib_location(Self, WebGLProgram, String) -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_buffer_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_buffer_sub_data(Self, Int32, Double, FixedArray[Byte], dst_offset? : Double, length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_context_attributes(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_error(Self) -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_extension(Self, String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_frag_data_location(Self, WebGLProgram, String) -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_framebuffer_attachment_parameter(Self, Int32, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_indexed_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_internalformat_parameter(Self, Int32, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_parameter(Self, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_program_info_log(Self, WebGLProgram) -> String? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_program_parameter(Self, WebGLProgram, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_query(Self, Int32, Int32) -> WebGLQuery? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_query_parameter(Self, WebGLQuery, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_renderbuffer_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_sampler_parameter(Self, WebGLSampler, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_shader_info_log(Self, WebGLShader) -> String? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_shader_parameter(Self, WebGLShader, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_shader_precision_format(Self, Int32, Int32) -> WebGLShaderPrecisionFormat? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_shader_source(Self, WebGLShader) -> String? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_supported_extensions(Self) -> Array[String]? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_sync_parameter(Self, WebGLSync, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_tex_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_transform_feedback_varying(Self, WebGLProgram, Int32) -> WebGLActiveInfo? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_uniform(Self, WebGLProgram, WebGLUniformLocation) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_uniform_block_index(Self, WebGLProgram, String) -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_uniform_indices(Self, WebGLProgram, ArrayView[String]) -> Array[Int32]? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_uniform_location(Self, WebGLProgram, String) -> WebGLUniformLocation? raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_vertex_attrib(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::get_vertex_attrib_offset(Self, Int32, Int32) -> Double raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::greater() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::green_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::half_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::high_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::high_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::hint(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::implementation_color_read_format() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::implementation_color_read_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::incr() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::incr_wrap() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_2_10_10_10_rev() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_sampler_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_sampler_2d_array() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_sampler_3d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_sampler_cube() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::int_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::interleaved_attribs() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalid_enum() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalid_framebuffer_operation() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalid_index() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalid_operation() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalid_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalidate_framebuffer(Self, Int32, ArrayView[Int32]) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invalidate_sub_framebuffer(Self, Int32, ArrayView[Int32], Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::invert() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_buffer(Self, WebGLBuffer) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_context_lost(Self) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_enabled(Self, Int32) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_framebuffer(Self, WebGLFramebuffer) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_program(Self, WebGLProgram) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_query(Self, WebGLQuery) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_renderbuffer(Self, WebGLRenderbuffer) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_sampler(Self, WebGLSampler) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_shader(Self, WebGLShader) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_sync(Self, WebGLSync) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_texture(Self, WebGLTexture) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_transform_feedback(Self, WebGLTransformFeedback) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::is_vertex_array(Self, WebGLVertexArrayObject) -> Bool raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::keep() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::lequal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::less() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::line_loop() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::line_strip() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::line_width() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::line_width_with_width(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::linear() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::linear_mipmap_linear() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::linear_mipmap_nearest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::lines() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::link_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::link_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::low_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::low_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::luminance() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::luminance_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_3d_texture_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_array_texture_layers() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_client_wait_timeout_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_color_attachments() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_combined_fragment_uniform_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_combined_texture_image_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_combined_uniform_blocks() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_combined_vertex_uniform_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_cube_map_texture_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_draw_buffers() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_element_index() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_elements_indices() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_elements_vertices() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_fragment_input_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_fragment_uniform_blocks() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_fragment_uniform_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_fragment_uniform_vectors() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_program_texel_offset() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_renderbuffer_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_samples() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_server_wait_timeout() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_texture_image_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_texture_lod_bias() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_texture_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_transform_feedback_interleaved_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_transform_feedback_separate_attribs() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_transform_feedback_separate_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_uniform_block_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_uniform_buffer_bindings() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_varying_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_varying_vectors() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_vertex_attribs() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_vertex_output_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_vertex_texture_image_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_vertex_uniform_blocks() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_vertex_uniform_components() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_vertex_uniform_vectors() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::max_viewport_dims() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::medium_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::medium_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::min() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::min_program_texel_offset() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::mirrored_repeat() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::nearest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::nearest_mipmap_linear() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::nearest_mipmap_nearest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::never() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::nicest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::no_error() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::none() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::notequal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::object_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one_minus_constant_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one_minus_constant_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one_minus_dst_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one_minus_dst_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one_minus_src_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::one_minus_src_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::out_of_memory() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pack_alignment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pack_row_length() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pack_skip_pixels() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pack_skip_rows() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pause_transform_feedback(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pixel_pack_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pixel_pack_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pixel_storei(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pixel_unpack_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::pixel_unpack_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::points() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::polygon_offset(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::polygon_offset_factor() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::polygon_offset_fill() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::polygon_offset_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::query_result() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::query_result_available() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r11f_g11f_b10f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r16f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r16i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r16ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r32f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r32i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r32ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r8_snorm() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r8i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::r8ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rasterizer_discard() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_buffer_with_src(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_framebuffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_framebuffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_pixels(Self, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Byte]) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_pixels_double(Self, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::read_pixels_double_dst_offset(Self, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Byte], Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::red() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::red_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::red_integer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_alpha_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_blue_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_depth_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_green_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_height() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_internal_format() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_red_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_samples() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_stencil_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_storage(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_storage_multisample(Self, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderbuffer_width() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::renderer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::repeat() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::replace() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::resume_transform_feedback(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg16f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg16i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg16ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg32f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg32i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg32ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg8_snorm() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg8i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg8ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rg_integer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb10_a2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb10_a2ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb16f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb16i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb16ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb32f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb32i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb32ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb565() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb5_a1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb8_snorm() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb8i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb8ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb9_e5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgb_integer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba16f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba16i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba16ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba32f() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba32i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba32ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba8_snorm() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba8i() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba8ui() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::rgba_integer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sample_alpha_to_coverage() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sample_buffers() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sample_coverage() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sample_coverage_invert() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sample_coverage_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sample_coverage_with_value(Self, Double, Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_2d_array() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_2d_array_shadow() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_2d_shadow() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_3d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_cube() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_cube_shadow() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_parameterf(Self, WebGLSampler, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sampler_parameteri(Self, WebGLSampler, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::samples() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::scissor(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::scissor_box() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::scissor_test() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::separate_attribs() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::set_drawing_buffer_color_space(Self, @Canvas.PredefinedColorSpace) -> Unit
+pub fn WebGL2RenderingContext::set_unpack_color_space(Self, @Canvas.PredefinedColorSpace) -> Unit
+pub fn WebGL2RenderingContext::shader_source(Self, WebGLShader, String) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::shader_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::shading_language_version() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::short() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::signaled() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::signed_normalized() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::src_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::src_alpha_saturate() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::src_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::srgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::srgb8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::srgb8_alpha8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::static_copy() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::static_draw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::static_read() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_pass_depth_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_pass_depth_pass() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_ref() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_value_mask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_back_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_buffer_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_clear_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_func_separate(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_func_with_func(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_index8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_mask(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_mask_separate(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_op(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_op_separate(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_pass_depth_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_pass_depth_pass() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_ref() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_test() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_value_mask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stencil_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stream_copy() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stream_draw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::stream_read() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::subpixel_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sync_condition() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sync_fence() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sync_flags() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sync_flush_commands_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sync_gpu_commands_complete() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::sync_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image2d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image2d_double(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image2d_int(Self, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image2d_with_source(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image3d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image3d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image3d_bytes_src_data(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_image3d_with_source(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_parameterf(Self, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_parameteri(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_storage2d(Self, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_storage3d(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image2d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image2d_double(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image2d_int(Self, Int32, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image2d_with_source(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image3d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image3d_bytes(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes, src_offset? : Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::tex_sub_image3d_with_source(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture0() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture10() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture11() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture12() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture13() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture14() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture15() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture16() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture17() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture18() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture19() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture20() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture21() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture22() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture23() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture24() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture25() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture26() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture27() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture28() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture29() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture30() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture31() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture6() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture7() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture9() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_2d_array() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_3d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_base_level() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_binding_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_binding_2d_array() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_binding_3d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_binding_cube_map() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_compare_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_compare_mode() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map_negative_x() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map_negative_y() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map_negative_z() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map_positive_x() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map_positive_y() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_cube_map_positive_z() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_immutable_format() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_immutable_levels() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_mag_filter() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_max_level() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_max_lod() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_min_filter() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_min_lod() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_wrap_r() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_wrap_s() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::texture_wrap_t() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::timeout_expired() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::timeout_ignored() -> Double raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_active() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_buffer_mode() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_buffer_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_buffer_start() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_paused() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_primitives_written() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_varyings() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::transform_feedback_varyings_with_program(Self, WebGLProgram, ArrayView[String], Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::triangle_fan() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::triangle_strip() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::triangles() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform1f(Self, WebGLUniformLocation, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform1fv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform1i(Self, WebGLUniformLocation, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform1iv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform1ui(Self, WebGLUniformLocation, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform1uiv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform2f(Self, WebGLUniformLocation, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform2fv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform2i(Self, WebGLUniformLocation, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform2iv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform2ui(Self, WebGLUniformLocation, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform2uiv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform3f(Self, WebGLUniformLocation, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform3fv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform3i(Self, WebGLUniformLocation, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform3iv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform3ui(Self, WebGLUniformLocation, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform3uiv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform4f(Self, WebGLUniformLocation, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform4fv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform4i(Self, WebGLUniformLocation, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform4iv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform4ui(Self, WebGLUniformLocation, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform4uiv(Self, WebGLUniformLocation, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_array_stride() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_active_uniform_indices() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_active_uniforms() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_binding_with_program(Self, WebGLProgram, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_data_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_index() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_referenced_by_fragment_shader() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_block_referenced_by_vertex_shader() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_buffer_offset_alignment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_buffer_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_buffer_start() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_is_row_major() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix2fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix2x3fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix2x4fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix3fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix3x2fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix3x4fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix4fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix4x2fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix4x3fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any, src_offset? : Double, src_length? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_matrix_stride() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_offset() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::uniform_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_alignment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_color_space(Self) -> @Canvas.PredefinedColorSpace
+pub fn WebGL2RenderingContext::unpack_colorspace_conversion_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_flip_y_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_image_height() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_premultiply_alpha_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_row_length() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_skip_images() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_skip_pixels() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unpack_skip_rows() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsignaled() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_byte() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_10f_11f_11f_rev() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_24_8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_2_10_10_10_rev() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_5_9_9_9_rev() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_sampler_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_sampler_2d_array() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_sampler_3d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_sampler_cube() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_int_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_normalized() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_short() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_short_4_4_4_4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_short_5_5_5_1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::unsigned_short_5_6_5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::use_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::validate_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::validate_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vendor() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::version() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_array_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib1f(Self, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib1fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib2f(Self, Int32, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib2fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib3f(Self, Int32, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib3fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib4f(Self, Int32, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib4fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_divisor() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_enabled() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_integer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_normalized() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_pointer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_stride() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_array_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_divisor(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_i4i(Self, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_i4iv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_i4ui(Self, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_i4uiv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_i_pointer(Self, Int32, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_attrib_pointer(Self, Int32, Int32, Int32, Bool, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::vertex_shader() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::viewport() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::viewport_with_x(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::wait_failed() -> Int32 raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::wait_sync(Self, WebGLSync, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGL2RenderingContext::zero() -> Int32 raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for WebGL2RenderingContext
+
+#external
+pub type WebGLActiveInfo
+pub fn WebGLActiveInfo::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WebGLActiveInfo::cast(S) -> Self?
+pub fn WebGLActiveInfo::name(Self) -> String
+pub fn WebGLActiveInfo::size(Self) -> Int32
+pub fn WebGLActiveInfo::type_(Self) -> Int32
+pub impl @JsRuntime.JsValue for WebGLActiveInfo
+
+#external
+pub type WebGLBuffer
+pub fn WebGLBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLBuffer::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLBuffer::cast(S) -> Self?
+pub fn WebGLBuffer::label(Self) -> String
+pub fn WebGLBuffer::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLBuffer
+pub impl IsWebGLObject for WebGLBuffer
+
+#external
+pub type WebGLContextEvent
+pub fn WebGLContextEvent::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLContextEvent::as_event(Self) -> @Event.Event
+pub fn WebGLContextEvent::bubbles(Self) -> Bool
+pub fn WebGLContextEvent::cancel_bubble(Self) -> Bool
+pub fn WebGLContextEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] WebGLContextEvent::cast(S) -> Self?
+pub fn WebGLContextEvent::composed(Self) -> Bool
+pub fn WebGLContextEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn WebGLContextEvent::current_target(Self) -> @Event.EventTarget?
+pub fn WebGLContextEvent::default_prevented(Self) -> Bool
+pub fn WebGLContextEvent::event_phase(Self) -> Int32
+pub fn WebGLContextEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGLContextEvent::is_trusted(Self) -> Bool
+pub fn WebGLContextEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, status_message? : String) -> Self raise @JsRuntime.JsError
+pub fn WebGLContextEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGLContextEvent::return_value(Self) -> Bool
+pub fn WebGLContextEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn WebGLContextEvent::set_return_value(Self, Bool) -> Unit
+pub fn WebGLContextEvent::src_element(Self) -> @Event.EventTarget?
+pub fn WebGLContextEvent::status_message(Self) -> String
+pub fn WebGLContextEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGLContextEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGLContextEvent::target(Self) -> @Event.EventTarget?
+pub fn WebGLContextEvent::time_stamp(Self) -> Double
+pub fn WebGLContextEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for WebGLContextEvent
+
+#external
+pub type WebGLFramebuffer
+pub fn WebGLFramebuffer::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLFramebuffer::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLFramebuffer::cast(S) -> Self?
+pub fn WebGLFramebuffer::label(Self) -> String
+pub fn WebGLFramebuffer::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLFramebuffer
+pub impl IsWebGLObject for WebGLFramebuffer
+
+#external
+pub type WebGLObject
+pub fn WebGLObject::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLObject::as_web_gl_object(Self) -> Self
+pub fn[S : @JsRuntime.JsValue] WebGLObject::cast(S) -> Self?
+pub fn WebGLObject::label(Self) -> String
+pub fn WebGLObject::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLObject
+pub impl IsWebGLObject for WebGLObject
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WebGLPowerPreference {
+  Default
+  LowPower
+  HighPerformance
+}
+pub fn WebGLPowerPreference::equal(Self, Self) -> Bool
+pub fn WebGLPowerPreference::from_string(String) -> Self?
+pub fn WebGLPowerPreference::not_equal(Self, Self) -> Bool
+pub fn WebGLPowerPreference::output(Self, &Logger) -> Unit
+pub fn WebGLPowerPreference::to_repr(Self) -> @debug.Repr
+pub fn WebGLPowerPreference::to_string(Self) -> String
+pub impl Show for WebGLPowerPreference
+
+#external
+pub type WebGLProgram
+pub fn WebGLProgram::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLProgram::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLProgram::cast(S) -> Self?
+pub fn WebGLProgram::label(Self) -> String
+pub fn WebGLProgram::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLProgram
+pub impl IsWebGLObject for WebGLProgram
+
+#external
+pub type WebGLQuery
+pub fn WebGLQuery::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLQuery::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLQuery::cast(S) -> Self?
+pub fn WebGLQuery::label(Self) -> String
+pub fn WebGLQuery::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLQuery
+pub impl IsWebGLObject for WebGLQuery
+
+#external
+pub type WebGLRenderbuffer
+pub fn WebGLRenderbuffer::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLRenderbuffer::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLRenderbuffer::cast(S) -> Self?
+pub fn WebGLRenderbuffer::label(Self) -> String
+pub fn WebGLRenderbuffer::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLRenderbuffer
+pub impl IsWebGLObject for WebGLRenderbuffer
+
+#external
+pub type WebGLRenderingContext
+pub fn WebGLRenderingContext::active_attributes() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::active_texture() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::active_texture_with_texture(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::active_uniforms() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::aliased_line_width_range() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::aliased_point_size_range() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::alpha_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::always() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::array_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::array_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLRenderingContext::attach_shader(Self, WebGLProgram, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::attached_shaders() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::back() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bind_attrib_location(Self, WebGLProgram, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bind_buffer(Self, Int32, WebGLBuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bind_framebuffer(Self, Int32, WebGLFramebuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bind_renderbuffer(Self, Int32, WebGLRenderbuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bind_texture(Self, Int32, WebGLTexture) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_color_with_red(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_dst_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_dst_rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_equation() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_equation_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_equation_rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_equation_separate(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_equation_with_mode(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_func(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_func_separate(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_src_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blend_src_rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::blue_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bool() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bool_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bool_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::bool_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::browser_default_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::buffer_data(Self, Int32, Double, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::buffer_data_bytes(Self, Int32, Bytes, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::buffer_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::buffer_sub_data(Self, Int32, Double, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::buffer_usage() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::byte() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::canvas(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WebGLRenderingContext::cast(S) -> Self?
+pub fn WebGLRenderingContext::ccw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::check_framebuffer_status(Self, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::clamp_to_edge() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::clear(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::clear_color(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::clear_depth(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::clear_stencil(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::color_attachment0() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::color_buffer_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::color_clear_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::color_mask(Self, Bool, Bool, Bool, Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::color_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::compile_shader(Self, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::compile_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::compressed_tex_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::compressed_tex_sub_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::compressed_texture_formats() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::constant_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::constant_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::context_lost_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::copy_tex_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::copy_tex_sub_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::create_buffer(Self) -> WebGLBuffer raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::create_framebuffer(Self) -> WebGLFramebuffer raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::create_program(Self) -> WebGLProgram raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::create_renderbuffer(Self) -> WebGLRenderbuffer raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::create_shader(Self, Int32) -> WebGLShader? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::create_texture(Self) -> WebGLTexture raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::cull_face() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::cull_face_mode() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::cull_face_with_mode(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::current_program() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::current_vertex_attrib() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::cw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::decr() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::decr_wrap() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_buffer(Self, WebGLBuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_framebuffer(Self, WebGLFramebuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_renderbuffer(Self, WebGLRenderbuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_shader(Self, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::delete_texture(Self, WebGLTexture) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_buffer_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_clear_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_component() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_component16() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_func_with_func(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_mask(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_range() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_range_with_z_near(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_stencil() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_stencil_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_test() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::depth_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::detach_shader(Self, WebGLProgram, WebGLShader) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::disable(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::disable_vertex_attrib_array(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::dither() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::dont_care() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::draw_arrays(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::draw_elements(Self, Int32, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::drawing_buffer_color_space(Self) -> @Canvas.PredefinedColorSpace
+pub fn WebGLRenderingContext::drawing_buffer_format(Self) -> Int32
+pub fn WebGLRenderingContext::drawing_buffer_height(Self) -> Int32
+pub fn WebGLRenderingContext::drawing_buffer_storage(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::drawing_buffer_width(Self) -> Int32
+pub fn WebGLRenderingContext::dst_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::dst_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::dynamic_draw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::element_array_buffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::element_array_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::enable(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::enable_vertex_attrib_array(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::equal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::fastest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::finish(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float_mat2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float_mat3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float_mat4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::float_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::flush(Self) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::fragment_shader() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_attachment_object_name() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_attachment_object_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_attachment_texture_cube_map_face() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_attachment_texture_level() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_complete() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_incomplete_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_incomplete_dimensions() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_incomplete_missing_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_renderbuffer(Self, Int32, Int32, Int32, WebGLRenderbuffer) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_texture2d(Self, Int32, Int32, Int32, WebGLTexture, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::framebuffer_unsupported() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::front() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::front_and_back() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::front_face() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::front_face_with_mode(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::func_add() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::func_reverse_subtract() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::func_subtract() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::generate_mipmap(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::generate_mipmap_hint() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::gequal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_active_attrib(Self, WebGLProgram, Int32) -> WebGLActiveInfo? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_active_uniform(Self, WebGLProgram, Int32) -> WebGLActiveInfo? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_attached_shaders(Self, WebGLProgram) -> Array[WebGLShader]? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_attrib_location(Self, WebGLProgram, String) -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_buffer_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_context_attributes(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_error(Self) -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_extension(Self, String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_framebuffer_attachment_parameter(Self, Int32, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_parameter(Self, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_program_info_log(Self, WebGLProgram) -> String? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_program_parameter(Self, WebGLProgram, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_renderbuffer_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_shader_info_log(Self, WebGLShader) -> String? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_shader_parameter(Self, WebGLShader, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_shader_precision_format(Self, Int32, Int32) -> WebGLShaderPrecisionFormat? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_shader_source(Self, WebGLShader) -> String? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_supported_extensions(Self) -> Array[String]? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_tex_parameter(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_uniform(Self, WebGLProgram, WebGLUniformLocation) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_uniform_location(Self, WebGLProgram, String) -> WebGLUniformLocation? raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_vertex_attrib(Self, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::get_vertex_attrib_offset(Self, Int32, Int32) -> Double raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::greater() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::green_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::high_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::high_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::hint(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::implementation_color_read_format() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::implementation_color_read_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::incr() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::incr_wrap() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::int_vec2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::int_vec3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::int_vec4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::invalid_enum() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::invalid_framebuffer_operation() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::invalid_operation() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::invalid_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::invert() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_buffer(Self, WebGLBuffer) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_context_lost(Self) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_enabled(Self, Int32) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_framebuffer(Self, WebGLFramebuffer) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_program(Self, WebGLProgram) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_renderbuffer(Self, WebGLRenderbuffer) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_shader(Self, WebGLShader) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::is_texture(Self, WebGLTexture) -> Bool raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::keep() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::lequal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::less() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::line_loop() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::line_strip() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::line_width() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::line_width_with_width(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::linear() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::linear_mipmap_linear() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::linear_mipmap_nearest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::lines() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::link_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::link_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::low_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::low_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::luminance() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::luminance_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_combined_texture_image_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_cube_map_texture_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_fragment_uniform_vectors() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_renderbuffer_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_texture_image_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_texture_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_varying_vectors() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_vertex_attribs() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_vertex_texture_image_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_vertex_uniform_vectors() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::max_viewport_dims() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::medium_float() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::medium_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::mirrored_repeat() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::nearest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::nearest_mipmap_linear() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::nearest_mipmap_nearest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::never() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::nicest() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::no_error() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::none() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::notequal() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one_minus_constant_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one_minus_constant_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one_minus_dst_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one_minus_dst_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one_minus_src_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::one_minus_src_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::out_of_memory() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::pack_alignment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::pixel_storei(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::points() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::polygon_offset(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::polygon_offset_factor() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::polygon_offset_fill() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::polygon_offset_units() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::read_pixels(Self, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Byte]) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::red_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_alpha_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_blue_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_depth_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_green_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_height() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_internal_format() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_red_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_stencil_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_storage(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderbuffer_width() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::renderer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::repeat() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::replace() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::rgb() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::rgb565() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::rgb5_a1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::rgba() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::rgba4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::rgba8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sample_alpha_to_coverage() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sample_buffers() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sample_coverage() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sample_coverage_invert() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sample_coverage_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sample_coverage_with_value(Self, Double, Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sampler_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::sampler_cube() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::samples() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::scissor(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::scissor_box() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::scissor_test() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::set_drawing_buffer_color_space(Self, @Canvas.PredefinedColorSpace) -> Unit
+pub fn WebGLRenderingContext::set_unpack_color_space(Self, @Canvas.PredefinedColorSpace) -> Unit
+pub fn WebGLRenderingContext::shader_source(Self, WebGLShader, String) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::shader_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::shading_language_version() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::short() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::src_alpha() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::src_alpha_saturate() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::src_color() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::static_draw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_attachment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_pass_depth_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_pass_depth_pass() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_ref() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_value_mask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_back_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_buffer_bit() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_clear_value() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_func() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_func_separate(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_func_with_func(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_index8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_mask(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_mask_separate(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_op(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_op_separate(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_pass_depth_fail() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_pass_depth_pass() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_ref() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_test() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_value_mask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stencil_writemask() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::stream_draw() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::subpixel_bits() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::tex_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::tex_image2d_int(Self, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::tex_parameterf(Self, Int32, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::tex_parameteri(Self, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::tex_sub_image2d(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::tex_sub_image2d_int(Self, Int32, Int32, Int32, Int32, Int32, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture0() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture10() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture11() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture12() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture13() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture14() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture15() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture16() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture17() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture18() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture19() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture2() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture20() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture21() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture22() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture23() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture24() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture25() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture26() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture27() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture28() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture29() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture3() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture30() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture31() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture6() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture7() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture8() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture9() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_binding_2d() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_binding_cube_map() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map_negative_x() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map_negative_y() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map_negative_z() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map_positive_x() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map_positive_y() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_cube_map_positive_z() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_mag_filter() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_min_filter() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_wrap_s() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::texture_wrap_t() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::triangle_fan() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::triangle_strip() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::triangles() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform1f(Self, WebGLUniformLocation, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform1fv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform1i(Self, WebGLUniformLocation, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform1iv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform2f(Self, WebGLUniformLocation, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform2fv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform2i(Self, WebGLUniformLocation, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform2iv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform3f(Self, WebGLUniformLocation, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform3fv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform3i(Self, WebGLUniformLocation, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform3iv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform4f(Self, WebGLUniformLocation, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform4fv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform4i(Self, WebGLUniformLocation, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform4iv(Self, WebGLUniformLocation, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform_matrix2fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform_matrix3fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::uniform_matrix4fv(Self, WebGLUniformLocation, Bool, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unpack_alignment() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unpack_color_space(Self) -> @Canvas.PredefinedColorSpace
+pub fn WebGLRenderingContext::unpack_colorspace_conversion_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unpack_flip_y_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unpack_premultiply_alpha_webgl() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unsigned_byte() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unsigned_int() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unsigned_short() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unsigned_short_4_4_4_4() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unsigned_short_5_5_5_1() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::unsigned_short_5_6_5() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::use_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::validate_program(Self, WebGLProgram) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::validate_status() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vendor() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::version() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib1f(Self, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib1fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib2f(Self, Int32, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib2fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib3f(Self, Int32, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib3fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib4f(Self, Int32, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib4fv(Self, Int32, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_buffer_binding() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_enabled() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_normalized() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_pointer() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_size() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_stride() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_array_type() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_attrib_pointer(Self, Int32, Int32, Int32, Bool, Int32, Double) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::vertex_shader() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::viewport() -> Int32 raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::viewport_with_x(Self, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn WebGLRenderingContext::zero() -> Int32 raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for WebGLRenderingContext
+
+#external
+pub type WebGLSampler
+pub fn WebGLSampler::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLSampler::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLSampler::cast(S) -> Self?
+pub fn WebGLSampler::label(Self) -> String
+pub fn WebGLSampler::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLSampler
+pub impl IsWebGLObject for WebGLSampler
+
+#external
+pub type WebGLShader
+pub fn WebGLShader::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLShader::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLShader::cast(S) -> Self?
+pub fn WebGLShader::label(Self) -> String
+pub fn WebGLShader::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLShader
+pub impl IsWebGLObject for WebGLShader
+
+#external
+pub type WebGLShaderPrecisionFormat
+pub fn WebGLShaderPrecisionFormat::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WebGLShaderPrecisionFormat::cast(S) -> Self?
+pub fn WebGLShaderPrecisionFormat::precision(Self) -> Int32
+pub fn WebGLShaderPrecisionFormat::range_max(Self) -> Int32
+pub fn WebGLShaderPrecisionFormat::range_min(Self) -> Int32
+pub impl @JsRuntime.JsValue for WebGLShaderPrecisionFormat
+
+#external
+pub type WebGLSync
+pub fn WebGLSync::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLSync::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLSync::cast(S) -> Self?
+pub fn WebGLSync::label(Self) -> String
+pub fn WebGLSync::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLSync
+pub impl IsWebGLObject for WebGLSync
+
+#external
+pub type WebGLTexture
+pub fn WebGLTexture::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLTexture::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLTexture::cast(S) -> Self?
+pub fn WebGLTexture::label(Self) -> String
+pub fn WebGLTexture::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLTexture
+pub impl IsWebGLObject for WebGLTexture
+
+#external
+pub type WebGLTransformFeedback
+pub fn WebGLTransformFeedback::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLTransformFeedback::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLTransformFeedback::cast(S) -> Self?
+pub fn WebGLTransformFeedback::label(Self) -> String
+pub fn WebGLTransformFeedback::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLTransformFeedback
+pub impl IsWebGLObject for WebGLTransformFeedback
+
+#external
+pub type WebGLUniformLocation
+pub fn WebGLUniformLocation::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WebGLUniformLocation::cast(S) -> Self?
+pub impl @JsRuntime.JsValue for WebGLUniformLocation
+
+#external
+pub type WebGLVertexArrayObject
+pub fn WebGLVertexArrayObject::as_any(Self) -> @JsRuntime.Any
+pub fn WebGLVertexArrayObject::as_web_gl_object(Self) -> WebGLObject
+pub fn[S : @JsRuntime.JsValue] WebGLVertexArrayObject::cast(S) -> Self?
+pub fn WebGLVertexArrayObject::label(Self) -> String
+pub fn WebGLVertexArrayObject::set_label(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for WebGLVertexArrayObject
+pub impl IsWebGLObject for WebGLVertexArrayObject
+
+// Type aliases
+
+// Traits
+pub(open) trait IsWebGLObject {
+  fn as_web_gl_object(Self) -> WebGLObject
+}

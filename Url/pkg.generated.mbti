@@ -1,0 +1,121 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Url"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type RawURLPatternInput
+
+#external
+pub type URL
+pub fn URL::as_any(Self) -> @JsRuntime.Any
+pub fn URL::can_parse(String, base? : String) -> Bool raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] URL::cast(S) -> Self?
+pub fn URL::create_object_url(@JsRuntime.Any) -> String raise @JsRuntime.JsError
+pub fn URL::hash(Self) -> String
+pub fn URL::host(Self) -> String
+pub fn URL::hostname(Self) -> String
+pub fn URL::href(Self) -> String
+pub fn URL::new(String, base? : String) -> Self raise @JsRuntime.JsError
+pub fn URL::origin(Self) -> String
+pub fn URL::parse(String, base? : String) -> Self? raise @JsRuntime.JsError
+pub fn URL::password(Self) -> String
+pub fn URL::pathname(Self) -> String
+pub fn URL::port(Self) -> String
+pub fn URL::protocol(Self) -> String
+pub fn URL::revoke_object_url(String) -> Unit raise @JsRuntime.JsError
+pub fn URL::search(Self) -> String
+pub fn URL::search_params(Self) -> URLSearchParams
+pub fn URL::set_hash(Self, String) -> Unit
+pub fn URL::set_host(Self, String) -> Unit
+pub fn URL::set_hostname(Self, String) -> Unit
+pub fn URL::set_href(Self, String) -> Unit
+pub fn URL::set_password(Self, String) -> Unit
+pub fn URL::set_pathname(Self, String) -> Unit
+pub fn URL::set_port(Self, String) -> Unit
+pub fn URL::set_protocol(Self, String) -> Unit
+pub fn URL::set_search(Self, String) -> Unit
+pub fn URL::set_username(Self, String) -> Unit
+pub fn URL::to_json(Self) -> String raise @JsRuntime.JsError
+pub fn URL::username(Self) -> String
+pub impl @JsRuntime.JsValue for URL
+
+#external
+pub type URLPattern
+pub fn URLPattern::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] URLPattern::cast(S) -> Self?
+pub fn URLPattern::exec(Self, input? : URLPatternInput, base_url? : String) -> URLPatternResult? raise @JsRuntime.JsError
+pub fn URLPattern::from_init(input? : URLPatternInput, ignore_case? : Bool) -> Self raise @JsRuntime.JsError
+pub fn URLPattern::has_reg_exp_groups(Self) -> Bool
+pub fn URLPattern::hash(Self) -> String
+pub fn URLPattern::hostname(Self) -> String
+pub fn[U : ToURLPatternInput] URLPattern::new(U, base_url? : String, ignore_case? : Bool) -> Self raise @JsRuntime.JsError
+pub fn URLPattern::password(Self) -> String
+pub fn URLPattern::pathname(Self) -> String
+pub fn URLPattern::port(Self) -> String
+pub fn URLPattern::protocol(Self) -> String
+pub fn URLPattern::search(Self) -> String
+pub fn URLPattern::test_(Self, input? : URLPatternInput, base_url? : String) -> Bool raise @JsRuntime.JsError
+pub fn URLPattern::username(Self) -> String
+pub impl @JsRuntime.JsValue for URLPattern
+
+#external
+pub type URLPatternComponentResult
+pub fn URLPatternComponentResult::as_any(Self) -> @JsRuntime.Any
+pub fn URLPatternComponentResult::get_group(Self, String) -> String?
+pub fn URLPatternComponentResult::groups(Self) -> @JsRuntime.Any
+pub fn URLPatternComponentResult::input(Self) -> String
+pub impl @JsRuntime.JsValue for URLPatternComponentResult
+
+pub(all) enum URLPatternInput {
+  Pattern(String)
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToURLPatternInput] URLPatternInput::from(T) -> Self
+pub fn URLPatternInput::to_url_pattern_input(Self) -> RawURLPatternInput
+pub impl ToURLPatternInput for URLPatternInput
+
+#external
+pub type URLPatternResult
+pub fn URLPatternResult::as_any(Self) -> @JsRuntime.Any
+pub fn URLPatternResult::hash(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::hostname(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::inputs(Self) -> Array[@JsRuntime.Any]
+pub fn URLPatternResult::password(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::pathname(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::port(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::protocol(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::search(Self) -> URLPatternComponentResult
+pub fn URLPatternResult::username(Self) -> URLPatternComponentResult
+pub impl @JsRuntime.JsValue for URLPatternResult
+
+#external
+pub type URLSearchParams
+pub fn URLSearchParams::append(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn URLSearchParams::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] URLSearchParams::cast(S) -> Self?
+pub fn URLSearchParams::delete_(Self, String, value? : String) -> Unit raise @JsRuntime.JsError
+pub fn URLSearchParams::get(Self, String) -> String? raise @JsRuntime.JsError
+pub fn URLSearchParams::get_all(Self, String) -> Array[String] raise @JsRuntime.JsError
+pub fn URLSearchParams::has(Self, String, value? : String) -> Bool raise @JsRuntime.JsError
+pub fn URLSearchParams::iter2(Self) -> Iter2[String, String]
+pub fn URLSearchParams::new(init? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn URLSearchParams::set(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn URLSearchParams::size(Self) -> Int32
+pub fn URLSearchParams::sort(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for URLSearchParams
+
+// Type aliases
+
+// Traits
+pub(open) trait ToURLPatternInput {
+  fn to_url_pattern_input(Self) -> RawURLPatternInput
+}
+pub impl ToURLPatternInput for String

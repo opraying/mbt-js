@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/BigInt"
+
+import {
+  "moonbitlang/core/bigint",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn as_int_n(Int32, @bigint.BigInt) -> @bigint.BigInt raise @JsRuntime.JsError
+
+pub fn as_uint_n(Int32, @bigint.BigInt) -> @bigint.BigInt raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

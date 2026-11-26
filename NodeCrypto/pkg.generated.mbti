@@ -1,0 +1,98 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeCrypto"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn create_cipheriv(String, Bytes, Bytes) -> Cipheriv raise @JsRuntime.JsError
+
+pub fn create_decipheriv(String, Bytes, Bytes) -> Decipheriv raise @JsRuntime.JsError
+
+pub fn create_hash(String) -> Hash raise @JsRuntime.JsError
+
+pub fn create_hmac(String, String) -> Hash raise @JsRuntime.JsError
+
+pub fn create_hmac_bytes(String, Bytes) -> Hash raise @JsRuntime.JsError
+
+pub fn generate_ec_key_pair_pem(named_curve? : String) -> PemKeyPair raise @JsRuntime.JsError
+
+pub fn generate_ed25519_key_pair_pem() -> PemKeyPair raise @JsRuntime.JsError
+
+pub fn generate_key_pair_sync(String, options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn get_ciphers() -> Array[String] raise @JsRuntime.JsError
+
+pub fn get_hashes() -> Array[String] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn pbkdf2_sync(String, String, Int32, Int32, String) -> Bytes raise @JsRuntime.JsError
+
+pub fn random_bytes(Int32) -> Bytes raise @JsRuntime.JsError
+
+pub fn random_fill_sync(FixedArray[Byte]) -> FixedArray[Byte] raise @JsRuntime.JsError
+
+pub fn random_int(Int32) -> Int32 raise @JsRuntime.JsError
+
+pub fn random_uuid() -> String raise @JsRuntime.JsError
+
+pub fn scrypt_sync(String, String, Int32) -> Bytes raise @JsRuntime.JsError
+
+pub fn sign_one_shot(algorithm? : String, Bytes, @JsRuntime.Any) -> Bytes raise @JsRuntime.JsError
+
+pub fn sign_pem(Bytes, String, algorithm? : String) -> Bytes raise @JsRuntime.JsError
+
+pub fn timing_safe_equal(Bytes, Bytes) -> Bool raise @JsRuntime.JsError
+
+pub fn verify_one_shot(algorithm? : String, Bytes, @JsRuntime.Any, Bytes) -> Bool raise @JsRuntime.JsError
+
+pub fn verify_pem(Bytes, String, Bytes, algorithm? : String) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Cipheriv
+pub fn Cipheriv::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Cipheriv::cast(S) -> Self?
+pub fn Cipheriv::final_bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Cipheriv::get_auth_tag(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Cipheriv::set_aad(Self, Bytes) -> Self raise @JsRuntime.JsError
+pub fn Cipheriv::update_bytes(Self, Bytes) -> Bytes raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Cipheriv
+
+#external
+pub type Decipheriv
+pub fn Decipheriv::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Decipheriv::cast(S) -> Self?
+pub fn Decipheriv::final_bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Decipheriv::set_aad(Self, Bytes) -> Self raise @JsRuntime.JsError
+pub fn Decipheriv::set_auth_tag(Self, Bytes) -> Self raise @JsRuntime.JsError
+pub fn Decipheriv::update_bytes(Self, Bytes) -> Bytes raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Decipheriv
+
+#external
+pub type Hash
+pub fn Hash::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Hash::cast(S) -> Self?
+pub fn Hash::digest(Self) -> Bytes raise @JsRuntime.JsError
+pub fn Hash::update(Self, String) -> Self raise @JsRuntime.JsError
+pub fn Hash::update_bytes(Self, Bytes) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Hash
+
+#derive(Eq)
+pub(all) struct PemKeyPair {
+  public_key : String
+  private_key : String
+}
+pub fn PemKeyPair::equal(Self, Self) -> Bool
+pub fn PemKeyPair::not_equal(Self, Self) -> Bool
+pub fn PemKeyPair::output(Self, &Logger) -> Unit
+pub fn PemKeyPair::to_string(Self) -> String
+pub impl Show for PemKeyPair
+
+// Type aliases
+
+// Traits

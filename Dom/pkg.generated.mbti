@@ -1,0 +1,1697 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Dom"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Blob",
+  "opraying/js/Event",
+  "opraying/js/Geometry",
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type AbstractRange
+pub fn AbstractRange::as_abstract_range(Self) -> Self
+pub fn AbstractRange::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AbstractRange::cast(S) -> Self?
+pub fn AbstractRange::collapsed(Self) -> Bool
+pub fn AbstractRange::end_offset(Self) -> Int32
+pub fn AbstractRange::start_offset(Self) -> Int32
+pub impl IsAbstractRange for AbstractRange
+pub impl @JsRuntime.JsValue for AbstractRange
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AriaNotifyPriority {
+  Normal
+  High
+}
+pub fn AriaNotifyPriority::equal(Self, Self) -> Bool
+pub fn AriaNotifyPriority::from_string(String) -> Self?
+pub fn AriaNotifyPriority::not_equal(Self, Self) -> Bool
+pub fn AriaNotifyPriority::output(Self, &Logger) -> Unit
+pub fn AriaNotifyPriority::to_repr(Self) -> @debug.Repr
+pub fn AriaNotifyPriority::to_string(Self) -> String
+pub impl Show for AriaNotifyPriority
+
+#external
+pub type Attr
+pub fn Attr::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Attr::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Attr::as_any(Self) -> @JsRuntime.Any
+pub fn Attr::as_event_target(Self) -> @Event.EventTarget
+pub fn Attr::as_node(Self) -> Node
+pub fn Attr::base_uri(Self) -> String
+pub fn[S : @JsRuntime.JsValue] Attr::cast(S) -> Self?
+pub fn Attr::child_nodes(Self) -> NodeList
+pub fn Attr::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Attr::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn Attr::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Attr::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Attr::first_child(Self) -> Node?
+pub fn Attr::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Attr::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Attr::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Attr::is_connected(Self) -> Bool
+pub fn Attr::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Attr::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Attr::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Attr::last_child(Self) -> Node?
+pub fn Attr::local_name(Self) -> String
+pub fn Attr::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Attr::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Attr::name(Self) -> String
+pub fn Attr::namespace_uri(Self) -> String?
+pub fn Attr::next_sibling(Self) -> Node?
+pub fn Attr::node_name(Self) -> String
+pub fn Attr::node_type(Self) -> Int32
+pub fn Attr::node_value(Self) -> String?
+pub fn Attr::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Attr::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Attr::owner_document(Self) -> Document?
+pub fn Attr::owner_element(Self) -> Element?
+pub fn Attr::parent_element(Self) -> Element?
+pub fn Attr::parent_node(Self) -> Node?
+pub fn Attr::prefix(Self) -> String?
+pub fn Attr::previous_sibling(Self) -> Node?
+pub fn Attr::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Attr::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Attr::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Attr::set_node_value(Self, String) -> Unit
+pub fn Attr::set_text_content(Self, String) -> Unit
+pub fn Attr::set_value(Self, String) -> Unit
+pub fn Attr::specified(Self) -> Bool
+pub fn Attr::text_content(Self) -> String?
+pub fn Attr::value(Self) -> String
+pub impl IsNode for Attr
+pub impl @JsRuntime.JsValue for Attr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CSSBoxType {
+  Margin
+  Border
+  Padding
+  Content
+}
+pub fn CSSBoxType::equal(Self, Self) -> Bool
+pub fn CSSBoxType::from_string(String) -> Self?
+pub fn CSSBoxType::not_equal(Self, Self) -> Bool
+pub fn CSSBoxType::output(Self, &Logger) -> Unit
+pub fn CSSBoxType::to_repr(Self) -> @debug.Repr
+pub fn CSSBoxType::to_string(Self) -> String
+pub impl Show for CSSBoxType
+
+#external
+pub type CharacterData
+pub fn CharacterData::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn CharacterData::append_data(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::as_any(Self) -> @JsRuntime.Any
+pub fn CharacterData::as_character_data(Self) -> Self
+pub fn CharacterData::as_event_target(Self) -> @Event.EventTarget
+pub fn CharacterData::as_node(Self) -> Node
+pub fn CharacterData::base_uri(Self) -> String
+pub fn CharacterData::before(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::before_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::before_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] CharacterData::cast(S) -> Self?
+pub fn CharacterData::child_nodes(Self) -> NodeList
+pub fn CharacterData::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn CharacterData::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn CharacterData::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn CharacterData::data(Self) -> String
+pub fn CharacterData::delete_data(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn CharacterData::first_child(Self) -> Node?
+pub fn CharacterData::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn CharacterData::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn CharacterData::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn CharacterData::insert_data(Self, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::is_connected(Self) -> Bool
+pub fn CharacterData::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn CharacterData::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn CharacterData::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn CharacterData::last_child(Self) -> Node?
+pub fn CharacterData::length(Self) -> Int32
+pub fn CharacterData::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn CharacterData::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn CharacterData::next_element_sibling(Self) -> Element?
+pub fn CharacterData::next_sibling(Self) -> Node?
+pub fn CharacterData::node_name(Self) -> String
+pub fn CharacterData::node_type(Self) -> Int32
+pub fn CharacterData::node_value(Self) -> String?
+pub fn CharacterData::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn CharacterData::owner_document(Self) -> Document?
+pub fn CharacterData::parent_element(Self) -> Element?
+pub fn CharacterData::parent_node(Self) -> Node?
+pub fn CharacterData::previous_element_sibling(Self) -> Element?
+pub fn CharacterData::previous_sibling(Self) -> Node?
+pub fn CharacterData::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn CharacterData::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn CharacterData::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::replace_with_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::replace_with_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::set_data(Self, String) -> Unit
+pub fn CharacterData::set_node_value(Self, String) -> Unit
+pub fn CharacterData::set_text_content(Self, String) -> Unit
+pub fn CharacterData::stream_after_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn CharacterData::stream_after_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn CharacterData::stream_before_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn CharacterData::stream_before_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn CharacterData::stream_replace_with_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn CharacterData::stream_replace_with_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn CharacterData::substring_data(Self, Int32, Int32) -> String raise @JsRuntime.JsError
+pub fn CharacterData::text_content(Self) -> String?
+pub impl IsCharacterData for CharacterData
+pub impl IsNode for CharacterData
+pub impl @JsRuntime.JsValue for CharacterData
+
+#external
+pub type Comment
+pub fn Comment::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Comment::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Comment::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Comment::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Comment::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Comment::append_data(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Comment::as_any(Self) -> @JsRuntime.Any
+pub fn Comment::as_character_data(Self) -> CharacterData
+pub fn Comment::as_event_target(Self) -> @Event.EventTarget
+pub fn Comment::as_node(Self) -> Node
+pub fn Comment::base_uri(Self) -> String
+pub fn Comment::before(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Comment::before_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Comment::before_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Comment::cast(S) -> Self?
+pub fn Comment::child_nodes(Self) -> NodeList
+pub fn Comment::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Comment::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn Comment::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Comment::data(Self) -> String
+pub fn Comment::delete_data(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Comment::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Comment::first_child(Self) -> Node?
+pub fn Comment::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Comment::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Comment::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Comment::insert_data(Self, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn Comment::is_connected(Self) -> Bool
+pub fn Comment::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Comment::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Comment::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Comment::last_child(Self) -> Node?
+pub fn Comment::length(Self) -> Int32
+pub fn Comment::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Comment::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Comment::new(data? : String) -> Self raise @JsRuntime.JsError
+pub fn Comment::next_element_sibling(Self) -> Element?
+pub fn Comment::next_sibling(Self) -> Node?
+pub fn Comment::node_name(Self) -> String
+pub fn Comment::node_type(Self) -> Int32
+pub fn Comment::node_value(Self) -> String?
+pub fn Comment::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Comment::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Comment::owner_document(Self) -> Document?
+pub fn Comment::parent_element(Self) -> Element?
+pub fn Comment::parent_node(Self) -> Node?
+pub fn Comment::previous_element_sibling(Self) -> Element?
+pub fn Comment::previous_sibling(Self) -> Node?
+pub fn Comment::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn Comment::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Comment::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Comment::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Comment::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn Comment::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Comment::replace_with_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Comment::replace_with_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Comment::set_data(Self, String) -> Unit
+pub fn Comment::set_node_value(Self, String) -> Unit
+pub fn Comment::set_text_content(Self, String) -> Unit
+pub fn Comment::stream_after_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Comment::stream_after_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Comment::stream_before_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Comment::stream_before_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Comment::stream_replace_with_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Comment::stream_replace_with_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Comment::substring_data(Self, Int32, Int32) -> String raise @JsRuntime.JsError
+pub fn Comment::text_content(Self) -> String?
+pub fn Comment::to_dom_node(Self) -> RawDomNode
+pub impl IsCharacterData for Comment
+pub impl IsNode for Comment
+pub impl ToDomNode for Comment
+pub impl @JsRuntime.JsValue for Comment
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CompositeOperation {
+  Replace
+  Add
+  Accumulate
+}
+pub fn CompositeOperation::equal(Self, Self) -> Bool
+pub fn CompositeOperation::from_string(String) -> Self?
+pub fn CompositeOperation::not_equal(Self, Self) -> Bool
+pub fn CompositeOperation::output(Self, &Logger) -> Unit
+pub fn CompositeOperation::to_repr(Self) -> @debug.Repr
+pub fn CompositeOperation::to_string(Self) -> String
+pub impl Show for CompositeOperation
+
+#external
+pub type DOMParser
+pub fn DOMParser::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DOMParser::cast(S) -> Self?
+pub fn DOMParser::new() -> Self raise @JsRuntime.JsError
+pub fn DOMParser::parse_from_string(Self, String, DOMParserSupportedType) -> Document raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DOMParser
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DOMParserSupportedType {
+  TextHtml
+  TextXml
+  ApplicationXml
+  ApplicationXhtmlXml
+  ImageSvgXml
+}
+pub fn DOMParserSupportedType::equal(Self, Self) -> Bool
+pub fn DOMParserSupportedType::from_string(String) -> Self?
+pub fn DOMParserSupportedType::not_equal(Self, Self) -> Bool
+pub fn DOMParserSupportedType::output(Self, &Logger) -> Unit
+pub fn DOMParserSupportedType::to_repr(Self) -> @debug.Repr
+pub fn DOMParserSupportedType::to_string(Self) -> String
+pub impl Show for DOMParserSupportedType
+
+#external
+pub type DOMStringList
+pub fn DOMStringList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DOMStringList::cast(S) -> Self?
+pub fn DOMStringList::contains(Self, String) -> Bool raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn DOMStringList::item(Self, Int32) -> String?
+pub fn DOMStringList::length(Self) -> Int32
+pub impl @JsRuntime.JsValue for DOMStringList
+
+#external
+pub type DOMTokenList
+pub fn DOMTokenList::add(Self, ArrayView[String]) -> Unit raise @JsRuntime.JsError
+pub fn DOMTokenList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DOMTokenList::cast(S) -> Self?
+pub fn DOMTokenList::contains(Self, String) -> Bool raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn DOMTokenList::item(Self, Int32) -> String?
+pub fn DOMTokenList::iter(Self) -> Iter[String]
+pub fn DOMTokenList::length(Self) -> Int32
+pub fn DOMTokenList::remove(Self, ArrayView[String]) -> Unit raise @JsRuntime.JsError
+pub fn DOMTokenList::replace(Self, String, String) -> Bool raise @JsRuntime.JsError
+pub fn DOMTokenList::set_value(Self, String) -> Unit
+pub fn DOMTokenList::supports(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn DOMTokenList::toggle(Self, String, force? : Bool) -> Bool raise @JsRuntime.JsError
+pub fn DOMTokenList::value(Self) -> String
+pub impl @JsRuntime.JsValue for DOMTokenList
+
+#external
+pub type Document
+pub fn Document::active_element(Self) -> Element?
+pub fn Document::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Document::adopt_node(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Document::adopted_style_sheets(Self) -> Array[@JsRuntime.Any]
+pub fn Document::alink_color(Self) -> String
+pub fn Document::anchors(Self) -> HTMLCollection
+pub fn Document::append(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Document::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Document::applets(Self) -> HTMLCollection
+pub fn Document::aria_notify(Self, String, priority? : AriaNotifyPriority) -> Unit raise @JsRuntime.JsError
+pub fn Document::as_any(Self) -> @JsRuntime.Any
+pub fn Document::as_event_target(Self) -> @Event.EventTarget
+pub fn Document::as_node(Self) -> Node
+pub fn Document::base_uri(Self) -> String
+pub fn Document::bg_color(Self) -> String
+pub fn Document::body(Self) -> @JsRuntime.Any?
+pub fn Document::capture_events(Self) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Document::cast(S) -> Self?
+pub fn Document::character_set(Self) -> String
+pub fn Document::charset(Self) -> String
+pub fn Document::child_element_count(Self) -> Int32
+pub fn Document::child_nodes(Self) -> NodeList
+pub fn Document::children(Self) -> HTMLCollection
+pub fn Document::clear(Self) -> Unit raise @JsRuntime.JsError
+pub fn Document::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Document::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn Document::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn Document::compat_mode(Self) -> String
+pub fn Document::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Document::content_type(Self) -> String
+pub fn Document::convert_point_from_node(Self, x? : Double, y? : Double, z? : Double, w? : Double, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError
+pub fn Document::convert_quad_from_node(Self, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn Document::convert_rect_from_node(Self, @Geometry.DOMRectReadOnly, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn Document::cookie(Self) -> String
+pub fn Document::create_attribute(Self, String) -> Attr raise @JsRuntime.JsError
+pub fn Document::create_attribute_ns(Self, String, String) -> Attr raise @JsRuntime.JsError
+pub fn Document::create_comment(Self, String) -> Comment raise @JsRuntime.JsError
+pub fn Document::create_document_fragment(Self) -> DocumentFragment raise @JsRuntime.JsError
+pub fn Document::create_element(Self, String, options? : @JsRuntime.Any) -> Element raise @JsRuntime.JsError
+pub fn Document::create_element_ns(Self, String, String, options? : @JsRuntime.Any) -> Element raise @JsRuntime.JsError
+pub fn Document::create_event(Self, String) -> @Event.Event raise @JsRuntime.JsError
+pub fn Document::create_node_iterator(Self, Node, what_to_show? : Int32, filter? : NodeFilter) -> NodeIterator raise @JsRuntime.JsError
+pub fn Document::create_ns_resolver(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Document::create_processing_instruction(Self, String, String) -> ProcessingInstruction raise @JsRuntime.JsError
+pub fn Document::create_range(Self) -> Range raise @JsRuntime.JsError
+pub fn Document::create_text_node(Self, String) -> Text raise @JsRuntime.JsError
+pub fn Document::create_tree_walker(Self, Node, what_to_show? : Int32, filter? : NodeFilter) -> TreeWalker raise @JsRuntime.JsError
+pub fn Document::current_script(Self) -> @JsRuntime.Any?
+pub fn Document::custom_element_registry(Self) -> @JsRuntime.Any?
+pub fn Document::default_view(Self) -> @JsRuntime.Any?
+pub fn Document::design_mode(Self) -> String
+pub fn Document::dir(Self) -> String
+pub fn Document::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Document::doctype(Self) -> DocumentType?
+pub fn Document::document_element(Self) -> Element?
+pub fn Document::document_uri(Self) -> String
+pub fn Document::domain(Self) -> String
+pub fn Document::element_from_point(Self, Double, Double) -> Element? raise @JsRuntime.JsError
+pub fn Document::elements_from_point(Self, Double, Double) -> Array[Element] raise @JsRuntime.JsError
+pub fn Document::embeds(Self) -> HTMLCollection
+pub fn Document::exec_command(Self, String, show_ui? : Bool, value? : String) -> Bool raise @JsRuntime.JsError
+pub async fn Document::exit_fullscreen(Self) -> Unit raise @JsRuntime.JsError
+pub fn Document::fg_color(Self) -> String
+pub fn Document::first_child(Self) -> Node?
+pub fn Document::first_element_child(Self) -> Element?
+pub fn Document::fonts(Self) -> @JsRuntime.Any
+pub fn Document::forms(Self) -> HTMLCollection
+pub fn Document::fullscreen(Self) -> Bool
+pub fn Document::fullscreen_element(Self) -> Element?
+pub fn Document::fullscreen_enabled(Self) -> Bool
+pub fn Document::get_animations(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Document::get_box_quads(Self, box? : CSSBoxType, relative_to? : Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError
+pub fn Document::get_element_by_id(Self, String) -> Element? raise @JsRuntime.JsError
+pub fn Document::get_elements_by_class_name(Self, String) -> HTMLCollection raise @JsRuntime.JsError
+pub fn Document::get_elements_by_name(Self, String) -> NodeList raise @JsRuntime.JsError
+pub fn Document::get_elements_by_tag_name(Self, String) -> HTMLCollection raise @JsRuntime.JsError
+pub fn Document::get_elements_by_tag_name_ns(Self, String, String) -> HTMLCollection raise @JsRuntime.JsError
+pub fn Document::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Document::get_selection(Self) -> Selection? raise @JsRuntime.JsError
+pub fn Document::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Document::has_focus(Self) -> Bool raise @JsRuntime.JsError
+pub fn Document::hidden(Self) -> Bool
+pub fn Document::images(Self) -> HTMLCollection
+pub fn Document::import_node(Self, Node, options? : @JsRuntime.Any) -> Node raise @JsRuntime.JsError
+pub fn Document::input_encoding(Self) -> String
+pub fn Document::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Document::is_connected(Self) -> Bool
+pub fn Document::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Document::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Document::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Document::last_child(Self) -> Node?
+pub fn Document::last_element_child(Self) -> Element?
+pub fn Document::last_modified(Self) -> String
+pub fn Document::link_color(Self) -> String
+pub fn Document::links(Self) -> HTMLCollection
+pub fn Document::location(Self) -> @JsRuntime.Any?
+pub fn Document::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Document::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Document::move_before(Self, Node, Node) -> Unit raise @JsRuntime.JsError
+pub fn Document::new() -> Self raise @JsRuntime.JsError
+pub fn Document::next_sibling(Self) -> Node?
+pub fn Document::node_name(Self) -> String
+pub fn Document::node_type(Self) -> Int32
+pub fn Document::node_value(Self) -> String?
+pub fn Document::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Document::on(Self, String, (@Event.Event) -> Unit, once? : Bool, capture? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Document::open(Self, unused1? : String, unused2? : String) -> Self raise @JsRuntime.JsError
+pub fn Document::open_string(Self, String, String, String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Document::owner_document(Self) -> Self?
+pub fn Document::parent_element(Self) -> Element?
+pub fn Document::parent_node(Self) -> Node?
+pub fn Document::parse_html(String, sanitizer? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Document::parse_html_unsafe(String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Document::plugins(Self) -> HTMLCollection
+pub fn Document::prepend(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Document::previous_sibling(Self) -> Node?
+pub fn Document::query_command_enabled(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Document::query_command_indeterm(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Document::query_command_state(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Document::query_command_supported(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Document::query_command_value(Self, String) -> String raise @JsRuntime.JsError
+pub fn Document::query_selector(Self, String) -> Element? raise @JsRuntime.JsError
+pub fn Document::query_selector_all(Self, String) -> NodeList raise @JsRuntime.JsError
+pub fn Document::ready_state(Self) -> DocumentReadyState
+pub fn Document::referrer(Self) -> String
+pub fn Document::release_events(Self) -> Unit raise @JsRuntime.JsError
+pub fn Document::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Document::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Document::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Document::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Document::root_element(Self) -> @JsRuntime.Any?
+pub fn Document::scripts(Self) -> HTMLCollection
+pub fn Document::scrolling_element(Self) -> Element?
+pub fn Document::set_adopted_style_sheets(Self, ArrayView[@JsRuntime.Any]) -> Unit
+pub fn Document::set_alink_color(Self, String) -> Unit
+pub fn Document::set_bg_color(Self, String) -> Unit
+pub fn Document::set_body(Self, @JsRuntime.Any) -> Unit
+pub fn Document::set_cookie(Self, String) -> Unit
+pub fn Document::set_design_mode(Self, String) -> Unit
+pub fn Document::set_dir(Self, String) -> Unit
+pub fn Document::set_domain(Self, String) -> Unit
+pub fn Document::set_fg_color(Self, String) -> Unit
+pub fn Document::set_link_color(Self, String) -> Unit
+pub fn Document::set_node_value(Self, String) -> Unit
+pub fn Document::set_onabort(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onanimationcancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onanimationend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onanimationiteration(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onanimationstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onauxclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onbeforeinput(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onbeforematch(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onbeforetoggle(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onblur(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncanplay(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncanplaythrough(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onclose(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncommand(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncontextlost(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncontextmenu(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncontextrestored(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncopy(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncuechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oncut(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondblclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondrag(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondragend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondragenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondragleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondragover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondragstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondrop(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ondurationchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onemptied(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn Document::set_onfocus(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onformdata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onfullscreenchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onfullscreenerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ongotpointercapture(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oninput(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_oninvalid(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onkeydown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onkeypress(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onkeyup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onload(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onloadeddata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onloadedmetadata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onloadstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onlostpointercapture(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmousedown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmouseenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmouseleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmousemove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmouseout(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmouseover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onmouseup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpaste(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpause(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onplay(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onplaying(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointercancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerdown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointermove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerout(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerrawupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onpointerup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onprogress(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onratechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onreadystatechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onreset(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onresize(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onscroll(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onscrollend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onsecuritypolicyviolation(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onseeked(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onseeking(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onselect(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onselectionchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onselectstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onslotchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onstalled(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onsubmit(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onsuspend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontimeupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontoggle(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontouchcancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontouchend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontouchmove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontouchstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontransitioncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontransitionend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontransitionrun(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_ontransitionstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onvisibilitychange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onvolumechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onwaiting(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onwebkitanimationend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onwebkitanimationiteration(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onwebkitanimationstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onwebkittransitionend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_onwheel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Document::set_text_content(Self, String) -> Unit
+pub fn Document::set_title(Self, String) -> Unit
+pub fn Document::set_vlink_color(Self, String) -> Unit
+pub fn Document::style_sheets(Self) -> @JsRuntime.Any
+pub fn Document::text_content(Self) -> String?
+pub fn Document::timeline(Self) -> @JsRuntime.Any
+pub fn Document::title(Self) -> String
+pub fn Document::to_dom_node(Self) -> RawDomNode
+pub fn Document::url(Self) -> String
+pub fn Document::visibility_state(Self) -> DocumentVisibilityState
+pub fn Document::vlink_color(Self) -> String
+pub fn Document::write(Self, ArrayView[String]) -> Unit raise @JsRuntime.JsError
+pub fn Document::writeln(Self, ArrayView[String]) -> Unit raise @JsRuntime.JsError
+pub impl IsNode for Document
+pub impl ToDomNode for Document
+pub impl @JsRuntime.JsValue for Document
+
+#external
+pub type DocumentFragment
+pub fn DocumentFragment::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::append(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentFragment::as_any(Self) -> @JsRuntime.Any
+pub fn DocumentFragment::as_document_fragment(Self) -> Self
+pub fn DocumentFragment::as_event_target(Self) -> @Event.EventTarget
+pub fn DocumentFragment::as_node(Self) -> Node
+pub fn DocumentFragment::base_uri(Self) -> String
+pub fn[S : @JsRuntime.JsValue] DocumentFragment::cast(S) -> Self?
+pub fn DocumentFragment::child_element_count(Self) -> Int32
+pub fn DocumentFragment::child_nodes(Self) -> NodeList
+pub fn DocumentFragment::children(Self) -> HTMLCollection
+pub fn DocumentFragment::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn DocumentFragment::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn DocumentFragment::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn DocumentFragment::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn DocumentFragment::first_child(Self) -> Node?
+pub fn DocumentFragment::first_element_child(Self) -> Element?
+pub fn DocumentFragment::get_element_by_id(Self, String) -> Element? raise @JsRuntime.JsError
+pub fn DocumentFragment::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn DocumentFragment::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn DocumentFragment::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentFragment::is_connected(Self) -> Bool
+pub fn DocumentFragment::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn DocumentFragment::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn DocumentFragment::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn DocumentFragment::last_child(Self) -> Node?
+pub fn DocumentFragment::last_element_child(Self) -> Element?
+pub fn DocumentFragment::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn DocumentFragment::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn DocumentFragment::move_before(Self, Node, Node) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::new() -> Self raise @JsRuntime.JsError
+pub fn DocumentFragment::next_sibling(Self) -> Node?
+pub fn DocumentFragment::node_name(Self) -> String
+pub fn DocumentFragment::node_type(Self) -> Int32
+pub fn DocumentFragment::node_value(Self) -> String?
+pub fn DocumentFragment::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn DocumentFragment::owner_document(Self) -> Document?
+pub fn DocumentFragment::parent_element(Self) -> Element?
+pub fn DocumentFragment::parent_node(Self) -> Node?
+pub fn DocumentFragment::prepend(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::previous_sibling(Self) -> Node?
+pub fn DocumentFragment::query_selector(Self, String) -> Element? raise @JsRuntime.JsError
+pub fn DocumentFragment::query_selector_all(Self, String) -> NodeList raise @JsRuntime.JsError
+pub fn DocumentFragment::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentFragment::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentFragment::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::set_node_value(Self, String) -> Unit
+pub fn DocumentFragment::set_text_content(Self, String) -> Unit
+pub fn DocumentFragment::text_content(Self) -> String?
+pub fn DocumentFragment::to_dom_node(Self) -> RawDomNode
+pub impl IsDocumentFragment for DocumentFragment
+pub impl IsNode for DocumentFragment
+pub impl ToDomNode for DocumentFragment
+pub impl @JsRuntime.JsValue for DocumentFragment
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DocumentReadyState {
+  Loading
+  Interactive
+  Complete
+}
+pub fn DocumentReadyState::equal(Self, Self) -> Bool
+pub fn DocumentReadyState::from_string(String) -> Self?
+pub fn DocumentReadyState::not_equal(Self, Self) -> Bool
+pub fn DocumentReadyState::output(Self, &Logger) -> Unit
+pub fn DocumentReadyState::to_repr(Self) -> @debug.Repr
+pub fn DocumentReadyState::to_string(Self) -> String
+pub impl Show for DocumentReadyState
+
+#external
+pub type DocumentType
+pub fn DocumentType::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentType::as_any(Self) -> @JsRuntime.Any
+pub fn DocumentType::as_event_target(Self) -> @Event.EventTarget
+pub fn DocumentType::as_node(Self) -> Node
+pub fn DocumentType::base_uri(Self) -> String
+pub fn DocumentType::before(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] DocumentType::cast(S) -> Self?
+pub fn DocumentType::child_nodes(Self) -> NodeList
+pub fn DocumentType::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn DocumentType::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn DocumentType::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn DocumentType::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn DocumentType::first_child(Self) -> Node?
+pub fn DocumentType::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn DocumentType::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn DocumentType::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentType::is_connected(Self) -> Bool
+pub fn DocumentType::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn DocumentType::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn DocumentType::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn DocumentType::last_child(Self) -> Node?
+pub fn DocumentType::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn DocumentType::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn DocumentType::name(Self) -> String
+pub fn DocumentType::next_sibling(Self) -> Node?
+pub fn DocumentType::node_name(Self) -> String
+pub fn DocumentType::node_type(Self) -> Int32
+pub fn DocumentType::node_value(Self) -> String?
+pub fn DocumentType::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn DocumentType::owner_document(Self) -> Document?
+pub fn DocumentType::parent_element(Self) -> Element?
+pub fn DocumentType::parent_node(Self) -> Node?
+pub fn DocumentType::previous_sibling(Self) -> Node?
+pub fn DocumentType::public_id(Self) -> String
+pub fn DocumentType::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentType::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn DocumentType::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::set_node_value(Self, String) -> Unit
+pub fn DocumentType::set_text_content(Self, String) -> Unit
+pub fn DocumentType::system_id(Self) -> String
+pub fn DocumentType::text_content(Self) -> String?
+pub impl IsNode for DocumentType
+pub impl @JsRuntime.JsValue for DocumentType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DocumentVisibilityState {
+  Visible
+  Hidden
+}
+pub fn DocumentVisibilityState::equal(Self, Self) -> Bool
+pub fn DocumentVisibilityState::from_string(String) -> Self?
+pub fn DocumentVisibilityState::not_equal(Self, Self) -> Bool
+pub fn DocumentVisibilityState::output(Self, &Logger) -> Unit
+pub fn DocumentVisibilityState::to_repr(Self) -> @debug.Repr
+pub fn DocumentVisibilityState::to_string(Self) -> String
+pub impl Show for DocumentVisibilityState
+
+pub(all) enum DomNodeArg {
+  Text(String)
+  Node(Node)
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToDomNode] DomNodeArg::from(T) -> Self
+pub fn DomNodeArg::to_dom_node(Self) -> RawDomNode
+pub impl ToDomNode for DomNodeArg
+
+#external
+pub type Element
+pub fn Element::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Element::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Element::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::animate(Self, @JsRuntime.Any, options? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Element::append(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Element::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Element::append_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::append_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[T : IsNode] Element::append_node(Self, T) -> T raise @JsRuntime.JsError
+pub fn Element::aria_active_descendant_element(Self) -> Self?
+pub fn Element::aria_atomic(Self) -> String?
+pub fn Element::aria_auto_complete(Self) -> String?
+pub fn Element::aria_braille_label(Self) -> String?
+pub fn Element::aria_braille_role_description(Self) -> String?
+pub fn Element::aria_busy(Self) -> String?
+pub fn Element::aria_checked(Self) -> String?
+pub fn Element::aria_col_count(Self) -> String?
+pub fn Element::aria_col_index(Self) -> String?
+pub fn Element::aria_col_index_text(Self) -> String?
+pub fn Element::aria_col_span(Self) -> String?
+pub fn Element::aria_controls_elements(Self) -> Array[Self]?
+pub fn Element::aria_current(Self) -> String?
+pub fn Element::aria_described_by_elements(Self) -> Array[Self]?
+pub fn Element::aria_description(Self) -> String?
+pub fn Element::aria_details_elements(Self) -> Array[Self]?
+pub fn Element::aria_disabled(Self) -> String?
+pub fn Element::aria_error_message_elements(Self) -> Array[Self]?
+pub fn Element::aria_expanded(Self) -> String?
+pub fn Element::aria_flow_to_elements(Self) -> Array[Self]?
+pub fn Element::aria_has_popup(Self) -> String?
+pub fn Element::aria_hidden(Self) -> String?
+pub fn Element::aria_invalid(Self) -> String?
+pub fn Element::aria_key_shortcuts(Self) -> String?
+pub fn Element::aria_label(Self) -> String?
+pub fn Element::aria_labelled_by_elements(Self) -> Array[Self]?
+pub fn Element::aria_level(Self) -> String?
+pub fn Element::aria_live(Self) -> String?
+pub fn Element::aria_modal(Self) -> String?
+pub fn Element::aria_multi_line(Self) -> String?
+pub fn Element::aria_multi_selectable(Self) -> String?
+pub fn Element::aria_notify(Self, String, priority? : AriaNotifyPriority) -> Unit raise @JsRuntime.JsError
+pub fn Element::aria_orientation(Self) -> String?
+pub fn Element::aria_owns_elements(Self) -> Array[Self]?
+pub fn Element::aria_placeholder(Self) -> String?
+pub fn Element::aria_pos_in_set(Self) -> String?
+pub fn Element::aria_pressed(Self) -> String?
+pub fn Element::aria_read_only(Self) -> String?
+pub fn Element::aria_relevant(Self) -> String?
+pub fn Element::aria_required(Self) -> String?
+pub fn Element::aria_role_description(Self) -> String?
+pub fn Element::aria_row_count(Self) -> String?
+pub fn Element::aria_row_index(Self) -> String?
+pub fn Element::aria_row_index_text(Self) -> String?
+pub fn Element::aria_row_span(Self) -> String?
+pub fn Element::aria_selected(Self) -> String?
+pub fn Element::aria_set_size(Self) -> String?
+pub fn Element::aria_sort(Self) -> String?
+pub fn Element::aria_value_max(Self) -> String?
+pub fn Element::aria_value_min(Self) -> String?
+pub fn Element::aria_value_now(Self) -> String?
+pub fn Element::aria_value_text(Self) -> String?
+pub fn Element::as_any(Self) -> @JsRuntime.Any
+pub fn Element::as_event_target(Self) -> @Event.EventTarget
+pub fn Element::as_node(Self) -> Node
+pub fn Element::assigned_slot(Self) -> @JsRuntime.Any?
+pub fn Element::attach_shadow(Self, mode~ : ShadowRootMode, delegates_focus? : Bool, serializable? : Bool, slot_assignment? : SlotAssignmentMode, clonable? : Bool, custom_element_registry? : @JsRuntime.Any) -> ShadowRoot raise @JsRuntime.JsError
+pub fn Element::attributes(Self) -> NamedNodeMap
+pub fn Element::base_uri(Self) -> String
+pub fn Element::before(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Element::before_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::before_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::bounding_rect_xywh(Self) -> (Double, Double, Double, Double)
+pub fn[S : @JsRuntime.JsValue] Element::cast(S) -> Self?
+pub fn Element::check_visibility(Self, check_opacity? : Bool, check_visibility_css? : Bool, content_visibility_auto? : Bool, opacity_property? : Bool, visibility_property? : Bool) -> Bool raise @JsRuntime.JsError
+pub fn Element::child_element_count(Self) -> Int32
+pub fn Element::child_nodes(Self) -> NodeList
+pub fn Element::children(Self) -> HTMLCollection
+pub fn Element::class_list(Self) -> DOMTokenList
+pub fn Element::class_name(Self) -> String
+pub fn Element::client_height(Self) -> Int32
+pub fn Element::client_left(Self) -> Int32
+pub fn Element::client_top(Self) -> Int32
+pub fn Element::client_width(Self) -> Int32
+pub fn Element::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Element::closest(Self, String) -> Self? raise @JsRuntime.JsError
+pub fn Element::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn Element::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Element::convert_point_from_node(Self, x? : Double, y? : Double, z? : Double, w? : Double, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError
+pub fn Element::convert_quad_from_node(Self, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn Element::convert_rect_from_node(Self, @Geometry.DOMRectReadOnly, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn Element::current_css_zoom(Self) -> Double
+pub fn Element::custom_element_registry(Self) -> @JsRuntime.Any?
+pub fn Element::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Element::first_child(Self) -> Node?
+pub fn Element::first_element_child(Self) -> Self?
+pub fn Element::get_animations(Self, subtree? : Bool, pseudo_element? : String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Element::get_attribute(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Element::get_attribute_names(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn Element::get_attribute_node(Self, String) -> Attr? raise @JsRuntime.JsError
+pub fn Element::get_attribute_node_ns(Self, String, String) -> Attr? raise @JsRuntime.JsError
+pub fn Element::get_attribute_ns(Self, String, String) -> String? raise @JsRuntime.JsError
+pub fn Element::get_bounding_client_rect(Self) -> @Geometry.DOMRect raise @JsRuntime.JsError
+pub fn Element::get_box_quads(Self, box? : CSSBoxType, relative_to? : Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError
+pub fn Element::get_client_rects(Self) -> @Geometry.DOMRectList raise @JsRuntime.JsError
+pub fn Element::get_elements_by_class_name(Self, String) -> HTMLCollection raise @JsRuntime.JsError
+pub fn Element::get_elements_by_tag_name(Self, String) -> HTMLCollection raise @JsRuntime.JsError
+pub fn Element::get_elements_by_tag_name_ns(Self, String, String) -> HTMLCollection raise @JsRuntime.JsError
+pub fn Element::get_html(Self, serializable_shadow_roots? : Bool, shadow_roots? : ArrayView[ShadowRoot]) -> String raise @JsRuntime.JsError
+pub fn Element::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Element::has_attribute(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Element::has_attribute_ns(Self, String, String) -> Bool raise @JsRuntime.JsError
+pub fn Element::has_attributes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Element::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Element::has_pointer_capture(Self, Int32) -> Bool raise @JsRuntime.JsError
+pub fn Element::id(Self) -> String
+pub fn Element::inner_html(Self) -> String
+pub fn Element::insert_adjacent_element(Self, String, Self) -> Self? raise @JsRuntime.JsError
+pub fn Element::insert_adjacent_html(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Element::insert_adjacent_text(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Element::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Element::is_connected(Self) -> Bool
+pub fn Element::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Element::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Element::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Element::last_child(Self) -> Node?
+pub fn Element::last_element_child(Self) -> Self?
+pub fn Element::local_name(Self) -> String
+pub fn Element::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Element::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Element::matches(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Element::move_before(Self, Node, Node) -> Unit raise @JsRuntime.JsError
+pub fn Element::namespace_uri(Self) -> String?
+pub fn Element::next_element_sibling(Self) -> Self?
+pub fn Element::next_sibling(Self) -> Node?
+pub fn Element::node_name(Self) -> String
+pub fn Element::node_type(Self) -> Int32
+pub fn Element::node_value(Self) -> String?
+pub fn Element::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Element::on(Self, String, (@Event.Event) -> Unit, once? : Bool, capture? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Element::on_context_menu(Self, (Double, Double) -> Bool) -> @JsRuntime.Subscription
+pub fn Element::on_drag_lifecycle(Self, on_enter? : (Double, Double) -> Unit, on_over? : (Double, Double) -> Bool, on_leave? : () -> Unit, on_drop? : (Array[@Blob.File], Double, Double) -> Unit) -> @JsRuntime.Subscription
+pub fn Element::on_file_drop(Self, (Array[@Blob.File], Double, Double) -> Unit) -> @JsRuntime.Subscription
+pub fn Element::outer_html(Self) -> String
+pub fn Element::owner_document(Self) -> Document?
+pub fn Element::parent_element(Self) -> Self?
+pub fn Element::parent_node(Self) -> Node?
+pub fn Element::prefix(Self) -> String?
+pub fn Element::prepend(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Element::prepend_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::prepend_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::previous_element_sibling(Self) -> Self?
+pub fn Element::previous_sibling(Self) -> Node?
+pub fn Element::query_selector(Self, String) -> Self? raise @JsRuntime.JsError
+pub fn Element::query_selector_all(Self, String) -> NodeList raise @JsRuntime.JsError
+pub fn Element::release_pointer_capture(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Element::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn Element::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Element::remove_attribute_node(Self, Attr) -> Attr raise @JsRuntime.JsError
+pub fn Element::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Element::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Element::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Element::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Element::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Element::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Element::replace_with_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::replace_with_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn Element::request_fullscreen(Self, keyboard_lock? : FullscreenKeyboardLock, navigation_ui? : FullscreenNavigationUI) -> Unit raise @JsRuntime.JsError
+pub fn Element::role(Self) -> String?
+pub fn Element::scroll(Self, behavior? : ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_by(Self, behavior? : ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_by_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_by_xy(Self, Double, Double) -> Unit
+pub fn Element::scroll_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_height(Self) -> Int32
+pub fn Element::scroll_into_view(Self, arg? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_left(Self) -> Double
+pub fn Element::scroll_to(Self, behavior? : ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_to_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Element::scroll_top(Self) -> Double
+pub fn Element::scroll_width(Self) -> Int32
+pub fn Element::set_aria_active_descendant_element(Self, Self) -> Unit
+pub fn Element::set_aria_atomic(Self, String) -> Unit
+pub fn Element::set_aria_auto_complete(Self, String) -> Unit
+pub fn Element::set_aria_braille_label(Self, String) -> Unit
+pub fn Element::set_aria_braille_role_description(Self, String) -> Unit
+pub fn Element::set_aria_busy(Self, String) -> Unit
+pub fn Element::set_aria_checked(Self, String) -> Unit
+pub fn Element::set_aria_col_count(Self, String) -> Unit
+pub fn Element::set_aria_col_index(Self, String) -> Unit
+pub fn Element::set_aria_col_index_text(Self, String) -> Unit
+pub fn Element::set_aria_col_span(Self, String) -> Unit
+pub fn Element::set_aria_controls_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_current(Self, String) -> Unit
+pub fn Element::set_aria_described_by_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_description(Self, String) -> Unit
+pub fn Element::set_aria_details_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_disabled(Self, String) -> Unit
+pub fn Element::set_aria_error_message_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_expanded(Self, String) -> Unit
+pub fn Element::set_aria_flow_to_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_has_popup(Self, String) -> Unit
+pub fn Element::set_aria_hidden(Self, String) -> Unit
+pub fn Element::set_aria_invalid(Self, String) -> Unit
+pub fn Element::set_aria_key_shortcuts(Self, String) -> Unit
+pub fn Element::set_aria_label(Self, String) -> Unit
+pub fn Element::set_aria_labelled_by_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_level(Self, String) -> Unit
+pub fn Element::set_aria_live(Self, String) -> Unit
+pub fn Element::set_aria_modal(Self, String) -> Unit
+pub fn Element::set_aria_multi_line(Self, String) -> Unit
+pub fn Element::set_aria_multi_selectable(Self, String) -> Unit
+pub fn Element::set_aria_orientation(Self, String) -> Unit
+pub fn Element::set_aria_owns_elements(Self, ArrayView[Self]) -> Unit
+pub fn Element::set_aria_placeholder(Self, String) -> Unit
+pub fn Element::set_aria_pos_in_set(Self, String) -> Unit
+pub fn Element::set_aria_pressed(Self, String) -> Unit
+pub fn Element::set_aria_read_only(Self, String) -> Unit
+pub fn Element::set_aria_relevant(Self, String) -> Unit
+pub fn Element::set_aria_required(Self, String) -> Unit
+pub fn Element::set_aria_role_description(Self, String) -> Unit
+pub fn Element::set_aria_row_count(Self, String) -> Unit
+pub fn Element::set_aria_row_index(Self, String) -> Unit
+pub fn Element::set_aria_row_index_text(Self, String) -> Unit
+pub fn Element::set_aria_row_span(Self, String) -> Unit
+pub fn Element::set_aria_selected(Self, String) -> Unit
+pub fn Element::set_aria_set_size(Self, String) -> Unit
+pub fn Element::set_aria_sort(Self, String) -> Unit
+pub fn Element::set_aria_value_max(Self, String) -> Unit
+pub fn Element::set_aria_value_min(Self, String) -> Unit
+pub fn Element::set_aria_value_now(Self, String) -> Unit
+pub fn Element::set_aria_value_text(Self, String) -> Unit
+pub fn Element::set_attribute(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Element::set_attribute_node(Self, Attr) -> Attr? raise @JsRuntime.JsError
+pub fn Element::set_attribute_node_ns(Self, Attr) -> Attr? raise @JsRuntime.JsError
+pub fn Element::set_attribute_ns(Self, String, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Element::set_class_name(Self, String) -> Unit
+pub fn Element::set_cursor(Self, String) -> Unit
+pub fn Element::set_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::set_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Element::set_id(Self, String) -> Unit
+pub fn Element::set_inner_html(Self, String) -> Unit
+pub fn Element::set_node_value(Self, String) -> Unit
+pub fn Element::set_onfullscreenchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Element::set_onfullscreenerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Element::set_outer_html(Self, String) -> Unit
+pub fn Element::set_pointer_capture(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Element::set_role(Self, String) -> Unit
+pub fn Element::set_scroll_left(Self, Double) -> Unit
+pub fn Element::set_scroll_top(Self, Double) -> Unit
+pub fn Element::set_slot(Self, String) -> Unit
+pub fn Element::set_style_property(Self, String, String) -> Unit
+pub fn Element::set_text_content(Self, String) -> Unit
+pub fn Element::shadow_root(Self) -> ShadowRoot?
+pub fn Element::slot(Self) -> String
+pub fn Element::stream_after_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_after_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_append_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_append_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_before_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_before_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_prepend_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_prepend_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_replace_with_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::stream_replace_with_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Element::tag_name(Self) -> String
+pub fn Element::text_content(Self) -> String?
+pub fn Element::to_dom_node(Self) -> RawDomNode
+pub fn Element::toggle_attribute(Self, String, force? : Bool) -> Bool raise @JsRuntime.JsError
+pub fn Element::webkit_matches_selector(Self, String) -> Bool raise @JsRuntime.JsError
+pub impl IsNode for Element
+pub impl ToDomNode for Element
+pub impl @JsRuntime.JsValue for Element
+
+#external
+pub type FileList
+pub fn FileList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] FileList::cast(S) -> Self?
+#alias("_[_]")
+pub fn FileList::item(Self, Int32) -> @Blob.File?
+pub fn FileList::length(Self) -> Int32
+pub impl @JsRuntime.JsValue for FileList
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FullscreenKeyboardLock {
+  Browser
+  None
+}
+pub fn FullscreenKeyboardLock::equal(Self, Self) -> Bool
+pub fn FullscreenKeyboardLock::from_string(String) -> Self?
+pub fn FullscreenKeyboardLock::not_equal(Self, Self) -> Bool
+pub fn FullscreenKeyboardLock::output(Self, &Logger) -> Unit
+pub fn FullscreenKeyboardLock::to_repr(Self) -> @debug.Repr
+pub fn FullscreenKeyboardLock::to_string(Self) -> String
+pub impl Show for FullscreenKeyboardLock
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FullscreenNavigationUI {
+  Auto
+  Show
+  Hide
+}
+pub fn FullscreenNavigationUI::equal(Self, Self) -> Bool
+pub fn FullscreenNavigationUI::from_string(String) -> Self?
+pub fn FullscreenNavigationUI::not_equal(Self, Self) -> Bool
+pub fn FullscreenNavigationUI::output(Self, &Logger) -> Unit
+pub fn FullscreenNavigationUI::to_repr(Self) -> @debug.Repr
+pub fn FullscreenNavigationUI::to_string(Self) -> String
+pub impl Show for FullscreenNavigationUI
+
+#external
+pub type HTMLCollection
+pub fn HTMLCollection::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] HTMLCollection::cast(S) -> Self?
+#alias("_[_]")
+pub fn HTMLCollection::item(Self, Int32) -> Element?
+pub fn HTMLCollection::length(Self) -> Int32
+pub fn HTMLCollection::named_item(Self, String) -> Element? raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for HTMLCollection
+
+#external
+pub type MutationObserver
+pub fn MutationObserver::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] MutationObserver::cast(S) -> Self?
+pub fn MutationObserver::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn MutationObserver::new(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn MutationObserver::observe(Self, Node, child_list? : Bool, attributes? : Bool, character_data? : Bool, subtree? : Bool, attribute_old_value? : Bool, character_data_old_value? : Bool, attribute_filter? : ArrayView[String]) -> Unit raise @JsRuntime.JsError
+pub fn MutationObserver::take_records(Self) -> Array[MutationRecord] raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for MutationObserver
+
+#external
+pub type MutationRecord
+pub fn MutationRecord::added_nodes(Self) -> NodeList
+pub fn MutationRecord::as_any(Self) -> @JsRuntime.Any
+pub fn MutationRecord::attribute_name(Self) -> String?
+pub fn MutationRecord::attribute_namespace(Self) -> String?
+pub fn[S : @JsRuntime.JsValue] MutationRecord::cast(S) -> Self?
+pub fn MutationRecord::next_sibling(Self) -> Node?
+pub fn MutationRecord::old_value(Self) -> String?
+pub fn MutationRecord::previous_sibling(Self) -> Node?
+pub fn MutationRecord::removed_nodes(Self) -> NodeList
+pub fn MutationRecord::target(Self) -> Node
+pub fn MutationRecord::type_(Self) -> String
+pub impl @JsRuntime.JsValue for MutationRecord
+
+#external
+pub type NamedNodeMap
+pub fn NamedNodeMap::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] NamedNodeMap::cast(S) -> Self?
+pub fn NamedNodeMap::get_named_item(Self, String) -> Attr? raise @JsRuntime.JsError
+pub fn NamedNodeMap::get_named_item_ns(Self, String, String) -> Attr? raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn NamedNodeMap::item(Self, Int32) -> Attr?
+pub fn NamedNodeMap::length(Self) -> Int32
+pub fn NamedNodeMap::remove_named_item(Self, String) -> Attr raise @JsRuntime.JsError
+pub fn NamedNodeMap::remove_named_item_ns(Self, String, String) -> Attr raise @JsRuntime.JsError
+pub fn NamedNodeMap::set_named_item(Self, Attr) -> Attr? raise @JsRuntime.JsError
+pub fn NamedNodeMap::set_named_item_ns(Self, Attr) -> Attr? raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for NamedNodeMap
+
+#external
+pub type Node
+pub fn Node::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Node::append_child(Self, Self) -> Self raise @JsRuntime.JsError
+pub fn[T : IsNode] Node::append_node(Self, T) -> T raise @JsRuntime.JsError
+pub fn Node::as_any(Self) -> @JsRuntime.Any
+pub fn Node::as_event_target(Self) -> @Event.EventTarget
+pub fn Node::as_node(Self) -> Self
+pub fn Node::attribute_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::base_uri(Self) -> String
+pub fn[S : @JsRuntime.JsValue] Node::cast(S) -> Self?
+pub fn Node::cdata_section_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::child_nodes(Self) -> NodeList
+pub fn Node::clone_node(Self, subtree? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Node::comment_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::compare_document_position(Self, Self) -> Int32 raise @JsRuntime.JsError
+pub fn Node::contains(Self, Self) -> Bool raise @JsRuntime.JsError
+pub fn Node::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Node::document_fragment_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_position_contained_by() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_position_contains() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_position_disconnected() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_position_following() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_position_implementation_specific() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_position_preceding() -> Int32 raise @JsRuntime.JsError
+pub fn Node::document_type_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::element_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::entity_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::entity_reference_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::first_child(Self) -> Self?
+pub fn Node::get_root_node(Self, composed? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Node::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Node::insert_before(Self, Self, Self) -> Self raise @JsRuntime.JsError
+pub fn Node::is_connected(Self) -> Bool
+pub fn Node::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Node::is_equal_node(Self, Self) -> Bool raise @JsRuntime.JsError
+pub fn Node::is_same_node(Self, Self) -> Bool raise @JsRuntime.JsError
+pub fn Node::last_child(Self) -> Self?
+pub fn Node::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Node::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Node::next_sibling(Self) -> Self?
+pub fn Node::node_name(Self) -> String
+pub fn Node::node_type(Self) -> Int32
+pub fn Node::node_value(Self) -> String?
+pub fn Node::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Node::notation_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::on(Self, String, (@Event.Event) -> Unit, once? : Bool, capture? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Node::owner_document(Self) -> Document?
+pub fn Node::parent_element(Self) -> Element?
+pub fn Node::parent_node(Self) -> Self?
+pub fn Node::previous_sibling(Self) -> Self?
+pub fn Node::processing_instruction_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::remove_child(Self, Self) -> Self raise @JsRuntime.JsError
+pub fn Node::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Node::replace_child(Self, Self, Self) -> Self raise @JsRuntime.JsError
+pub fn Node::set_node_value(Self, String) -> Unit
+pub fn Node::set_text_content(Self, String) -> Unit
+pub fn Node::text_content(Self) -> String?
+pub fn Node::text_node() -> Int32 raise @JsRuntime.JsError
+pub fn Node::to_dom_node(Self) -> RawDomNode
+pub impl IsNode for Node
+pub impl ToDomNode for Node
+pub impl @JsRuntime.JsValue for Node
+
+#external
+pub type NodeFilter
+pub fn NodeFilter::accept_node(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] NodeFilter::cast(S) -> Self?
+pub fn NodeFilter::filter_accept() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::filter_reject() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::filter_skip() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_all() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_attribute() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_cdata_section() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_comment() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_document() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_document_fragment() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_document_type() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_element() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_entity() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_entity_reference() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_notation() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_processing_instruction() -> Int32 raise @JsRuntime.JsError
+pub fn NodeFilter::show_text() -> Int32 raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for NodeFilter
+
+#external
+pub type NodeIterator
+pub fn NodeIterator::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] NodeIterator::cast(S) -> Self?
+pub fn NodeIterator::detach(Self) -> Unit raise @JsRuntime.JsError
+pub fn NodeIterator::filter(Self) -> NodeFilter?
+pub fn NodeIterator::next_node(Self) -> Node? raise @JsRuntime.JsError
+pub fn NodeIterator::pointer_before_reference_node(Self) -> Bool
+pub fn NodeIterator::previous_node(Self) -> Node? raise @JsRuntime.JsError
+pub fn NodeIterator::reference_node(Self) -> Node
+pub fn NodeIterator::root(Self) -> Node
+pub fn NodeIterator::what_to_show(Self) -> Int32
+pub impl @JsRuntime.JsValue for NodeIterator
+
+#external
+pub type NodeList
+pub fn NodeList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] NodeList::cast(S) -> Self?
+#alias("_[_]")
+pub fn NodeList::item(Self, Int32) -> Node?
+pub fn NodeList::iter(Self) -> Iter[Node]
+pub fn NodeList::length(Self) -> Int32
+pub impl @JsRuntime.JsValue for NodeList
+
+#external
+pub type NodeRange
+pub fn NodeRange::as_abstract_range(Self) -> AbstractRange
+pub fn NodeRange::as_any(Self) -> @JsRuntime.Any
+pub fn NodeRange::as_node_range(Self) -> Self
+pub fn[S : @JsRuntime.JsValue] NodeRange::cast(S) -> Self?
+pub fn NodeRange::collapsed(Self) -> Bool
+pub fn NodeRange::end_container(Self) -> Node
+pub fn NodeRange::end_offset(Self) -> Int32
+pub fn NodeRange::start_container(Self) -> Node
+pub fn NodeRange::start_offset(Self) -> Int32
+pub impl IsAbstractRange for NodeRange
+pub impl IsNodeRange for NodeRange
+pub impl @JsRuntime.JsValue for NodeRange
+
+#external
+pub type ProcessingInstruction
+pub fn ProcessingInstruction::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn ProcessingInstruction::append_data(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::as_any(Self) -> @JsRuntime.Any
+pub fn ProcessingInstruction::as_character_data(Self) -> CharacterData
+pub fn ProcessingInstruction::as_event_target(Self) -> @Event.EventTarget
+pub fn ProcessingInstruction::as_node(Self) -> Node
+pub fn ProcessingInstruction::base_uri(Self) -> String
+pub fn ProcessingInstruction::before(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::before_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::before_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] ProcessingInstruction::cast(S) -> Self?
+pub fn ProcessingInstruction::child_nodes(Self) -> NodeList
+pub fn ProcessingInstruction::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn ProcessingInstruction::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn ProcessingInstruction::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::data(Self) -> String
+pub fn ProcessingInstruction::delete_data(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::first_child(Self) -> Node?
+pub fn ProcessingInstruction::get_attribute(Self, String) -> String? raise @JsRuntime.JsError
+pub fn ProcessingInstruction::get_attribute_names(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn ProcessingInstruction::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn ProcessingInstruction::has_attribute(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::has_attributes(Self) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn ProcessingInstruction::insert_data(Self, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::is_connected(Self) -> Bool
+pub fn ProcessingInstruction::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn ProcessingInstruction::last_child(Self) -> Node?
+pub fn ProcessingInstruction::length(Self) -> Int32
+pub fn ProcessingInstruction::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn ProcessingInstruction::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn ProcessingInstruction::new(String, data? : String) -> Self raise @JsRuntime.JsError
+pub fn ProcessingInstruction::next_element_sibling(Self) -> Element?
+pub fn ProcessingInstruction::next_sibling(Self) -> Node?
+pub fn ProcessingInstruction::node_name(Self) -> String
+pub fn ProcessingInstruction::node_type(Self) -> Int32
+pub fn ProcessingInstruction::node_value(Self) -> String?
+pub fn ProcessingInstruction::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn ProcessingInstruction::owner_document(Self) -> Document?
+pub fn ProcessingInstruction::parent_element(Self) -> Element?
+pub fn ProcessingInstruction::parent_node(Self) -> Node?
+pub fn ProcessingInstruction::previous_element_sibling(Self) -> Element?
+pub fn ProcessingInstruction::previous_sibling(Self) -> Node?
+pub fn ProcessingInstruction::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn ProcessingInstruction::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn ProcessingInstruction::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::replace_with_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::replace_with_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::set_attribute(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::set_data(Self, String) -> Unit
+pub fn ProcessingInstruction::set_node_value(Self, String) -> Unit
+pub fn ProcessingInstruction::set_text_content(Self, String) -> Unit
+pub fn ProcessingInstruction::sheet(Self) -> @JsRuntime.Any?
+pub fn ProcessingInstruction::stream_after_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ProcessingInstruction::stream_after_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ProcessingInstruction::stream_before_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ProcessingInstruction::stream_before_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ProcessingInstruction::stream_replace_with_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ProcessingInstruction::stream_replace_with_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ProcessingInstruction::substring_data(Self, Int32, Int32) -> String raise @JsRuntime.JsError
+pub fn ProcessingInstruction::target(Self) -> String
+pub fn ProcessingInstruction::text_content(Self) -> String?
+pub fn ProcessingInstruction::toggle_attribute(Self, String, force? : Bool) -> Bool raise @JsRuntime.JsError
+pub impl IsCharacterData for ProcessingInstruction
+pub impl IsNode for ProcessingInstruction
+pub impl @JsRuntime.JsValue for ProcessingInstruction
+
+#external
+pub type Range
+pub fn Range::as_abstract_range(Self) -> AbstractRange
+pub fn Range::as_any(Self) -> @JsRuntime.Any
+pub fn Range::as_node_range(Self) -> NodeRange
+pub fn[S : @JsRuntime.JsValue] Range::cast(S) -> Self?
+pub fn Range::clone_contents(Self) -> DocumentFragment raise @JsRuntime.JsError
+pub fn Range::clone_range(Self) -> Self raise @JsRuntime.JsError
+pub fn Range::collapse(Self, to_start? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Range::collapsed(Self) -> Bool
+pub fn Range::common_ancestor_container(Self) -> Node
+pub fn Range::compare_boundary_points(Self, Int32, Self) -> Int32 raise @JsRuntime.JsError
+pub fn Range::compare_point(Self, Node, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn Range::create_contextual_fragment(Self, String) -> DocumentFragment raise @JsRuntime.JsError
+pub fn Range::delete_contents(Self) -> Unit raise @JsRuntime.JsError
+pub fn Range::detach(Self) -> Unit raise @JsRuntime.JsError
+pub fn Range::end_container(Self) -> Node
+pub fn Range::end_offset(Self) -> Int32
+pub fn Range::end_to_end() -> Int32 raise @JsRuntime.JsError
+pub fn Range::end_to_start() -> Int32 raise @JsRuntime.JsError
+pub fn Range::extract_contents(Self) -> DocumentFragment raise @JsRuntime.JsError
+pub fn Range::get_bounding_client_rect(Self) -> @Geometry.DOMRect raise @JsRuntime.JsError
+pub fn Range::get_client_rects(Self) -> @Geometry.DOMRectList raise @JsRuntime.JsError
+pub fn Range::insert_node(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::intersects_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Range::is_point_in_range(Self, Node, Int32) -> Bool raise @JsRuntime.JsError
+pub fn Range::new() -> Self raise @JsRuntime.JsError
+pub fn Range::select_node(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::select_node_contents(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::set_end(Self, Node, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Range::set_end_after(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::set_end_before(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::set_start(Self, Node, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Range::set_start_after(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::set_start_before(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Range::start_container(Self) -> Node
+pub fn Range::start_offset(Self) -> Int32
+pub fn Range::start_to_end() -> Int32 raise @JsRuntime.JsError
+pub fn Range::start_to_start() -> Int32 raise @JsRuntime.JsError
+pub fn Range::surround_contents(Self, Node) -> Unit raise @JsRuntime.JsError
+pub impl IsAbstractRange for Range
+pub impl IsNodeRange for Range
+pub impl @JsRuntime.JsValue for Range
+
+#external
+pub type RawDomNode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SanitizerPresets {
+  Default
+}
+pub fn SanitizerPresets::equal(Self, Self) -> Bool
+pub fn SanitizerPresets::from_string(String) -> Self?
+pub fn SanitizerPresets::not_equal(Self, Self) -> Bool
+pub fn SanitizerPresets::output(Self, &Logger) -> Unit
+pub fn SanitizerPresets::to_repr(Self) -> @debug.Repr
+pub fn SanitizerPresets::to_string(Self) -> String
+pub impl Show for SanitizerPresets
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScrollBehavior {
+  Auto
+  Instant
+  Smooth
+}
+pub fn ScrollBehavior::equal(Self, Self) -> Bool
+pub fn ScrollBehavior::from_string(String) -> Self?
+pub fn ScrollBehavior::not_equal(Self, Self) -> Bool
+pub fn ScrollBehavior::output(Self, &Logger) -> Unit
+pub fn ScrollBehavior::to_repr(Self) -> @debug.Repr
+pub fn ScrollBehavior::to_string(Self) -> String
+pub impl Show for ScrollBehavior
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScrollIntoViewContainer {
+  All
+  Nearest
+}
+pub fn ScrollIntoViewContainer::equal(Self, Self) -> Bool
+pub fn ScrollIntoViewContainer::from_string(String) -> Self?
+pub fn ScrollIntoViewContainer::not_equal(Self, Self) -> Bool
+pub fn ScrollIntoViewContainer::output(Self, &Logger) -> Unit
+pub fn ScrollIntoViewContainer::to_repr(Self) -> @debug.Repr
+pub fn ScrollIntoViewContainer::to_string(Self) -> String
+pub impl Show for ScrollIntoViewContainer
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScrollLogicalPosition {
+  Start
+  Center
+  End
+  Nearest
+}
+pub fn ScrollLogicalPosition::equal(Self, Self) -> Bool
+pub fn ScrollLogicalPosition::from_string(String) -> Self?
+pub fn ScrollLogicalPosition::not_equal(Self, Self) -> Bool
+pub fn ScrollLogicalPosition::output(Self, &Logger) -> Unit
+pub fn ScrollLogicalPosition::to_repr(Self) -> @debug.Repr
+pub fn ScrollLogicalPosition::to_string(Self) -> String
+pub impl Show for ScrollLogicalPosition
+
+#external
+pub type Selection
+pub fn Selection::add_range(Self, Range) -> Unit raise @JsRuntime.JsError
+pub fn Selection::anchor_node(Self) -> Node?
+pub fn Selection::anchor_offset(Self) -> Int32
+pub fn Selection::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Selection::cast(S) -> Self?
+pub fn Selection::collapse(Self, Node, offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Selection::collapse_to_end(Self) -> Unit raise @JsRuntime.JsError
+pub fn Selection::collapse_to_start(Self) -> Unit raise @JsRuntime.JsError
+pub fn Selection::contains_node(Self, Node, allow_partial_containment? : Bool) -> Bool raise @JsRuntime.JsError
+pub fn Selection::delete_from_document(Self) -> Unit raise @JsRuntime.JsError
+pub fn Selection::direction(Self) -> String
+pub fn Selection::empty(Self) -> Unit raise @JsRuntime.JsError
+pub fn Selection::extend_(Self, Node, offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Selection::focus_node(Self) -> Node?
+pub fn Selection::focus_offset(Self) -> Int32
+pub fn Selection::get_composed_ranges(Self, shadow_roots? : ArrayView[ShadowRoot]) -> Array[StaticRange] raise @JsRuntime.JsError
+pub fn Selection::get_range_at(Self, Int32) -> Range raise @JsRuntime.JsError
+pub fn Selection::is_collapsed(Self) -> Bool
+pub fn Selection::modify(Self, alter? : String, direction? : String, granularity? : String) -> Unit raise @JsRuntime.JsError
+pub fn Selection::range_count(Self) -> Int32
+pub fn Selection::remove_all_ranges(Self) -> Unit raise @JsRuntime.JsError
+pub fn Selection::remove_range(Self, Range) -> Unit raise @JsRuntime.JsError
+pub fn Selection::select_all_children(Self, Node) -> Unit raise @JsRuntime.JsError
+pub fn Selection::set_base_and_extent(Self, Node, Int32, Node, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Selection::set_position(Self, Node, offset? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Selection::type_(Self) -> String
+pub impl @JsRuntime.JsValue for Selection
+
+#external
+pub type ShadowRoot
+pub fn ShadowRoot::active_element(Self) -> Element?
+pub fn ShadowRoot::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::adopted_style_sheets(Self) -> Array[@JsRuntime.Any]
+pub fn ShadowRoot::append(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn ShadowRoot::append_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::append_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::as_any(Self) -> @JsRuntime.Any
+pub fn ShadowRoot::as_document_fragment(Self) -> DocumentFragment
+pub fn ShadowRoot::as_event_target(Self) -> @Event.EventTarget
+pub fn ShadowRoot::as_node(Self) -> Node
+pub fn ShadowRoot::base_uri(Self) -> String
+pub fn[S : @JsRuntime.JsValue] ShadowRoot::cast(S) -> Self?
+pub fn ShadowRoot::child_element_count(Self) -> Int32
+pub fn ShadowRoot::child_nodes(Self) -> NodeList
+pub fn ShadowRoot::children(Self) -> HTMLCollection
+pub fn ShadowRoot::clonable(Self) -> Bool
+pub fn ShadowRoot::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn ShadowRoot::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn ShadowRoot::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn ShadowRoot::custom_element_registry(Self) -> @JsRuntime.Any?
+pub fn ShadowRoot::delegates_focus(Self) -> Bool
+pub fn ShadowRoot::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn ShadowRoot::first_child(Self) -> Node?
+pub fn ShadowRoot::first_element_child(Self) -> Element?
+pub fn ShadowRoot::fullscreen_element(Self) -> Element?
+pub fn ShadowRoot::get_animations(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn ShadowRoot::get_element_by_id(Self, String) -> Element? raise @JsRuntime.JsError
+pub fn ShadowRoot::get_html(Self, serializable_shadow_roots? : Bool, shadow_roots? : ArrayView[Self]) -> String raise @JsRuntime.JsError
+pub fn ShadowRoot::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn ShadowRoot::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn ShadowRoot::host(Self) -> Element
+pub fn ShadowRoot::inner_html(Self) -> String
+pub fn ShadowRoot::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn ShadowRoot::is_connected(Self) -> Bool
+pub fn ShadowRoot::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn ShadowRoot::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn ShadowRoot::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn ShadowRoot::last_child(Self) -> Node?
+pub fn ShadowRoot::last_element_child(Self) -> Element?
+pub fn ShadowRoot::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn ShadowRoot::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn ShadowRoot::mode(Self) -> ShadowRootMode
+pub fn ShadowRoot::move_before(Self, Node, Node) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::next_sibling(Self) -> Node?
+pub fn ShadowRoot::node_name(Self) -> String
+pub fn ShadowRoot::node_type(Self) -> Int32
+pub fn ShadowRoot::node_value(Self) -> String?
+pub fn ShadowRoot::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn ShadowRoot::owner_document(Self) -> Document?
+pub fn ShadowRoot::parent_element(Self) -> Element?
+pub fn ShadowRoot::parent_node(Self) -> Node?
+pub fn ShadowRoot::prepend(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::prepend_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::prepend_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::previous_sibling(Self) -> Node?
+pub fn ShadowRoot::query_selector(Self, String) -> Element? raise @JsRuntime.JsError
+pub fn ShadowRoot::query_selector_all(Self, String) -> NodeList raise @JsRuntime.JsError
+pub fn ShadowRoot::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn ShadowRoot::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn ShadowRoot::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::serializable(Self) -> Bool
+pub fn ShadowRoot::set_adopted_style_sheets(Self, ArrayView[@JsRuntime.Any]) -> Unit
+pub fn ShadowRoot::set_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::set_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::set_inner_html(Self, String) -> Unit
+pub fn ShadowRoot::set_node_value(Self, String) -> Unit
+pub fn ShadowRoot::set_onslotchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn ShadowRoot::set_text_content(Self, String) -> Unit
+pub fn ShadowRoot::slot_assignment(Self) -> SlotAssignmentMode
+pub fn ShadowRoot::stream_append_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ShadowRoot::stream_append_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ShadowRoot::stream_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ShadowRoot::stream_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ShadowRoot::stream_prepend_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ShadowRoot::stream_prepend_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn ShadowRoot::style_sheets(Self) -> @JsRuntime.Any
+pub fn ShadowRoot::text_content(Self) -> String?
+pub impl IsDocumentFragment for ShadowRoot
+pub impl IsNode for ShadowRoot
+pub impl @JsRuntime.JsValue for ShadowRoot
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ShadowRootMode {
+  Open
+  Closed
+}
+pub fn ShadowRootMode::equal(Self, Self) -> Bool
+pub fn ShadowRootMode::from_string(String) -> Self?
+pub fn ShadowRootMode::not_equal(Self, Self) -> Bool
+pub fn ShadowRootMode::output(Self, &Logger) -> Unit
+pub fn ShadowRootMode::to_repr(Self) -> @debug.Repr
+pub fn ShadowRootMode::to_string(Self) -> String
+pub impl Show for ShadowRootMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SlotAssignmentMode {
+  Manual
+  Named
+}
+pub fn SlotAssignmentMode::equal(Self, Self) -> Bool
+pub fn SlotAssignmentMode::from_string(String) -> Self?
+pub fn SlotAssignmentMode::not_equal(Self, Self) -> Bool
+pub fn SlotAssignmentMode::output(Self, &Logger) -> Unit
+pub fn SlotAssignmentMode::to_repr(Self) -> @debug.Repr
+pub fn SlotAssignmentMode::to_string(Self) -> String
+pub impl Show for SlotAssignmentMode
+
+#external
+pub type StaticRange
+pub fn StaticRange::as_abstract_range(Self) -> AbstractRange
+pub fn StaticRange::as_any(Self) -> @JsRuntime.Any
+pub fn StaticRange::as_node_range(Self) -> NodeRange
+pub fn[S : @JsRuntime.JsValue] StaticRange::cast(S) -> Self?
+pub fn StaticRange::collapsed(Self) -> Bool
+pub fn StaticRange::end_container(Self) -> Node
+pub fn StaticRange::end_offset(Self) -> Int32
+pub fn StaticRange::new(start_container~ : Node, start_offset~ : Int32, end_container~ : Node, end_offset~ : Int32) -> Self raise @JsRuntime.JsError
+pub fn StaticRange::start_container(Self) -> Node
+pub fn StaticRange::start_offset(Self) -> Int32
+pub impl IsAbstractRange for StaticRange
+pub impl IsNodeRange for StaticRange
+pub impl @JsRuntime.JsValue for StaticRange
+
+#external
+pub type Text
+pub fn Text::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Text::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Text::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Text::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Text::append_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Text::append_data(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Text::as_any(Self) -> @JsRuntime.Any
+pub fn Text::as_character_data(Self) -> CharacterData
+pub fn Text::as_event_target(Self) -> @Event.EventTarget
+pub fn Text::as_node(Self) -> Node
+pub fn Text::assigned_slot(Self) -> @JsRuntime.Any?
+pub fn Text::base_uri(Self) -> String
+pub fn Text::before(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Text::before_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Text::before_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Text::cast(S) -> Self?
+pub fn Text::child_nodes(Self) -> NodeList
+pub fn Text::clone_node(Self, subtree? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Text::compare_document_position(Self, Node) -> Int32 raise @JsRuntime.JsError
+pub fn Text::contains(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Text::convert_point_from_node(Self, x? : Double, y? : Double, z? : Double, w? : Double, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError
+pub fn Text::convert_quad_from_node(Self, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn Text::convert_rect_from_node(Self, @Geometry.DOMRectReadOnly, Node, from_box? : CSSBoxType, to_box? : CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn Text::data(Self) -> String
+pub fn Text::delete_data(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Text::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Text::first_child(Self) -> Node?
+pub fn Text::get_box_quads(Self, box? : CSSBoxType, relative_to? : Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError
+pub fn Text::get_root_node(Self, composed? : Bool) -> Node raise @JsRuntime.JsError
+pub fn Text::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn Text::insert_before(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Text::insert_data(Self, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn Text::is_connected(Self) -> Bool
+pub fn Text::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn Text::is_equal_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Text::is_same_node(Self, Node) -> Bool raise @JsRuntime.JsError
+pub fn Text::last_child(Self) -> Node?
+pub fn Text::length(Self) -> Int32
+pub fn Text::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Text::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn Text::new(data? : String) -> Self raise @JsRuntime.JsError
+pub fn Text::next_element_sibling(Self) -> Element?
+pub fn Text::next_sibling(Self) -> Node?
+pub fn Text::node_name(Self) -> String
+pub fn Text::node_type(Self) -> Int32
+pub fn Text::node_value(Self) -> String?
+pub fn Text::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn Text::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Text::owner_document(Self) -> Document?
+pub fn Text::parent_element(Self) -> Element?
+pub fn Text::parent_node(Self) -> Node?
+pub fn Text::previous_element_sibling(Self) -> Element?
+pub fn Text::previous_sibling(Self) -> Node?
+pub fn Text::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn Text::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
+pub fn Text::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Text::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
+pub fn Text::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
+pub fn Text::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn Text::replace_with_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Text::replace_with_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Text::set_data(Self, String) -> Unit
+pub fn Text::set_node_value(Self, String) -> Unit
+pub fn Text::set_text_content(Self, String) -> Unit
+pub fn Text::split_text(Self, Int32) -> Self raise @JsRuntime.JsError
+pub fn Text::stream_after_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Text::stream_after_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Text::stream_before_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Text::stream_before_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Text::stream_replace_with_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Text::stream_replace_with_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn Text::substring_data(Self, Int32, Int32) -> String raise @JsRuntime.JsError
+pub fn Text::text_content(Self) -> String?
+pub fn Text::to_dom_node(Self) -> RawDomNode
+pub fn Text::whole_text(Self) -> String
+pub impl IsCharacterData for Text
+pub impl IsNode for Text
+pub impl ToDomNode for Text
+pub impl @JsRuntime.JsValue for Text
+
+#external
+pub type TreeWalker
+pub fn TreeWalker::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TreeWalker::cast(S) -> Self?
+pub fn TreeWalker::current_node(Self) -> Node
+pub fn TreeWalker::filter(Self) -> NodeFilter?
+pub fn TreeWalker::first_child(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::last_child(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::next_node(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::next_sibling(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::parent_node(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::previous_node(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::previous_sibling(Self) -> Node? raise @JsRuntime.JsError
+pub fn TreeWalker::root(Self) -> Node
+pub fn TreeWalker::set_current_node(Self, Node) -> Unit
+pub fn TreeWalker::what_to_show(Self) -> Int32
+pub impl @JsRuntime.JsValue for TreeWalker
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAbstractRange {
+  fn as_abstract_range(Self) -> AbstractRange
+}
+
+pub(open) trait IsCharacterData {
+  fn as_character_data(Self) -> CharacterData
+}
+
+pub(open) trait IsDocumentFragment {
+  fn as_document_fragment(Self) -> DocumentFragment
+}
+
+pub(open) trait IsNode {
+  fn as_node(Self) -> Node
+}
+
+pub(open) trait IsNodeRange {
+  fn as_node_range(Self) -> NodeRange
+}
+
+pub(open) trait ToDomNode {
+  fn to_dom_node(Self) -> RawDomNode
+}
+pub impl ToDomNode for String

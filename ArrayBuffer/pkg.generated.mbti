@@ -1,0 +1,267 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/ArrayBuffer"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type ArrayBuffer
+pub fn ArrayBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn ArrayBuffer::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] ArrayBuffer::cast(S) -> Self?
+pub fn ArrayBuffer::new(Int32) -> Self raise @JsRuntime.JsError
+pub fn ArrayBuffer::slice(Self, Int32, end? : Int32) -> Self raise @JsRuntime.JsError
+pub fn ArrayBuffer::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for ArrayBuffer
+pub impl @JsRuntime.JsValue for ArrayBuffer
+
+#external
+pub type BigInt64Array
+pub fn BigInt64Array::as_any(Self) -> @JsRuntime.Any
+pub fn BigInt64Array::buffer(Self) -> ArrayBuffer
+pub fn BigInt64Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] BigInt64Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn BigInt64Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn BigInt64Array::from_array(ArrayView[Int64]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] BigInt64Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn BigInt64Array::get(Self, Int32) -> Int64
+pub fn BigInt64Array::length(Self) -> Int32
+pub fn BigInt64Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn BigInt64Array::set(Self, Int32, Int64) -> Unit
+pub fn BigInt64Array::to_array(Self) -> Array[Int64]
+pub fn BigInt64Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for BigInt64Array
+pub impl @JsRuntime.JsValue for BigInt64Array
+
+#external
+pub type BigUint64Array
+pub fn BigUint64Array::as_any(Self) -> @JsRuntime.Any
+pub fn BigUint64Array::buffer(Self) -> ArrayBuffer
+pub fn BigUint64Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] BigUint64Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn BigUint64Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn BigUint64Array::from_array(ArrayView[UInt64]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] BigUint64Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn BigUint64Array::get(Self, Int32) -> UInt64
+pub fn BigUint64Array::length(Self) -> Int32
+pub fn BigUint64Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn BigUint64Array::set(Self, Int32, UInt64) -> Unit
+pub fn BigUint64Array::to_array(Self) -> Array[UInt64]
+pub fn BigUint64Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for BigUint64Array
+pub impl @JsRuntime.JsValue for BigUint64Array
+
+#external
+pub type DataView
+pub fn DataView::as_any(Self) -> @JsRuntime.Any
+pub fn DataView::buffer(Self) -> ArrayBuffer
+pub fn DataView::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] DataView::cast(S) -> Self?
+pub fn DataView::get_uint8(Self, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn DataView::new(ArrayBuffer) -> Self raise @JsRuntime.JsError
+pub fn DataView::set_uint8(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn DataView::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for DataView
+pub impl @JsRuntime.JsValue for DataView
+
+#external
+pub type Float32Array
+pub fn Float32Array::as_any(Self) -> @JsRuntime.Any
+pub fn Float32Array::buffer(Self) -> ArrayBuffer
+pub fn Float32Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Float32Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Float32Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Float32Array::from_array(ArrayView[Double]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Float32Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Float32Array::get(Self, Int32) -> Double
+pub fn Float32Array::length(Self) -> Int32
+pub fn Float32Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Float32Array::set(Self, Int32, Double) -> Unit
+pub fn Float32Array::to_array(Self) -> Array[Double]
+pub fn Float32Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Float32Array
+pub impl @JsRuntime.JsValue for Float32Array
+
+#external
+pub type Float64Array
+pub fn Float64Array::as_any(Self) -> @JsRuntime.Any
+pub fn Float64Array::buffer(Self) -> ArrayBuffer
+pub fn Float64Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Float64Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Float64Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Float64Array::from_array(ArrayView[Double]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Float64Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Float64Array::get(Self, Int32) -> Double
+pub fn Float64Array::length(Self) -> Int32
+pub fn Float64Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Float64Array::set(Self, Int32, Double) -> Unit
+pub fn Float64Array::to_array(Self) -> Array[Double]
+pub fn Float64Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Float64Array
+pub impl @JsRuntime.JsValue for Float64Array
+
+#external
+pub type Int16Array
+pub fn Int16Array::as_any(Self) -> @JsRuntime.Any
+pub fn Int16Array::buffer(Self) -> ArrayBuffer
+pub fn Int16Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Int16Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Int16Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Int16Array::from_array(ArrayView[Int32]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Int16Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Int16Array::get(Self, Int32) -> Int32
+pub fn Int16Array::length(Self) -> Int32
+pub fn Int16Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Int16Array::set(Self, Int32, Int32) -> Unit
+pub fn Int16Array::to_array(Self) -> Array[Int32]
+pub fn Int16Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Int16Array
+pub impl @JsRuntime.JsValue for Int16Array
+
+#external
+pub type Int32Array
+pub fn Int32Array::as_any(Self) -> @JsRuntime.Any
+pub fn Int32Array::buffer(Self) -> ArrayBuffer
+pub fn Int32Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Int32Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Int32Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Int32Array::from_array(ArrayView[Int32]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Int32Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Int32Array::get(Self, Int32) -> Int32
+pub fn Int32Array::length(Self) -> Int32
+pub fn Int32Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Int32Array::set(Self, Int32, Int32) -> Unit
+pub fn Int32Array::to_array(Self) -> Array[Int32]
+pub fn Int32Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Int32Array
+pub impl @JsRuntime.JsValue for Int32Array
+
+#external
+pub type Int8Array
+pub fn Int8Array::as_any(Self) -> @JsRuntime.Any
+pub fn Int8Array::buffer(Self) -> ArrayBuffer
+pub fn Int8Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Int8Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Int8Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Int8Array::from_array(ArrayView[Int32]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Int8Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Int8Array::get(Self, Int32) -> Int32
+pub fn Int8Array::length(Self) -> Int32
+pub fn Int8Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Int8Array::set(Self, Int32, Int32) -> Unit
+pub fn Int8Array::to_array(Self) -> Array[Int32]
+pub fn Int8Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Int8Array
+pub impl @JsRuntime.JsValue for Int8Array
+
+#external
+pub type RawBufferSource
+
+#external
+pub type SharedArrayBuffer
+pub fn SharedArrayBuffer::as_any(Self) -> @JsRuntime.Any
+pub fn SharedArrayBuffer::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] SharedArrayBuffer::cast(S) -> Self?
+pub fn SharedArrayBuffer::new(Int32) -> Self raise @JsRuntime.JsError
+pub fn SharedArrayBuffer::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for SharedArrayBuffer
+pub impl @JsRuntime.JsValue for SharedArrayBuffer
+
+#external
+pub type Uint16Array
+pub fn Uint16Array::as_any(Self) -> @JsRuntime.Any
+pub fn Uint16Array::buffer(Self) -> ArrayBuffer
+pub fn Uint16Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Uint16Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Uint16Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Uint16Array::from_array(ArrayView[Int32]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Uint16Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Uint16Array::get(Self, Int32) -> Int32
+pub fn Uint16Array::length(Self) -> Int32
+pub fn Uint16Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Uint16Array::set(Self, Int32, Int32) -> Unit
+pub fn Uint16Array::to_array(Self) -> Array[Int32]
+pub fn Uint16Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Uint16Array
+pub impl @JsRuntime.JsValue for Uint16Array
+
+#external
+pub type Uint32Array
+pub fn Uint32Array::as_any(Self) -> @JsRuntime.Any
+pub fn Uint32Array::buffer(Self) -> ArrayBuffer
+pub fn Uint32Array::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Uint32Array::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Uint32Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Uint32Array::from_array(ArrayView[UInt32]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Uint32Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Uint32Array::get(Self, Int32) -> UInt32
+pub fn Uint32Array::length(Self) -> Int32
+pub fn Uint32Array::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Uint32Array::set(Self, Int32, UInt32) -> Unit
+pub fn Uint32Array::to_array(Self) -> Array[UInt32]
+pub fn Uint32Array::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Uint32Array
+pub impl @JsRuntime.JsValue for Uint32Array
+
+#external
+pub type Uint8ClampedArray
+pub fn Uint8ClampedArray::as_any(Self) -> @JsRuntime.Any
+pub fn Uint8ClampedArray::buffer(Self) -> ArrayBuffer
+pub fn Uint8ClampedArray::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Uint8ClampedArray::cast(S) -> Self?
+#alias("_[_:_]")
+pub fn Uint8ClampedArray::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Uint8ClampedArray::from_array(ArrayView[Int32]) -> Self raise @JsRuntime.JsError
+pub fn[B : ToBufferSource] Uint8ClampedArray::from_buffer(B) -> Self raise @JsRuntime.JsError
+#alias("_[_]")
+pub fn Uint8ClampedArray::get(Self, Int32) -> Int32
+pub fn Uint8ClampedArray::length(Self) -> Int32
+pub fn Uint8ClampedArray::new(Int32) -> Self raise @JsRuntime.JsError
+#alias("_[_]=_")
+pub fn Uint8ClampedArray::set(Self, Int32, Int32) -> Unit
+pub fn Uint8ClampedArray::to_array(Self) -> Array[Int32]
+pub fn Uint8ClampedArray::to_buffer_source(Self) -> RawBufferSource
+pub impl ToBufferSource for Uint8ClampedArray
+pub impl @JsRuntime.JsValue for Uint8ClampedArray
+
+// Type aliases
+
+// Traits
+pub(open) trait ToBufferSource {
+  fn to_buffer_source(Self) -> RawBufferSource
+}
+pub impl ToBufferSource for FixedArray[Byte]
+pub impl ToBufferSource for Bytes

@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Array"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn at(@JsRuntime.Any, Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn concat(@JsRuntime.Any, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn copy_within(@JsRuntime.Any, Int32, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn every(@JsRuntime.Any, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn fill(@JsRuntime.Any, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn filter(@JsRuntime.Any, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn find(@JsRuntime.Any, @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn find_index(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+
+pub fn find_last(@JsRuntime.Any, @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn find_last_index(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+
+pub fn flat(@JsRuntime.Any, depth? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn flat_map(@JsRuntime.Any, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn for_each(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn from(@JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn includes(@JsRuntime.Any, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn index_of(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+
+pub fn is_array(@JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn join(@JsRuntime.Any, sep? : String) -> String raise @JsRuntime.JsError
+
+pub fn last_index_of(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+
+pub fn map(@JsRuntime.Any, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn of(ArrayView[@JsRuntime.Any]) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn pop(@JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn push(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+
+pub fn reduce(@JsRuntime.Any, @JsRuntime.Any, initial? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn reduce_right(@JsRuntime.Any, @JsRuntime.Any, initial? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn reverse(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn shift(@JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn slice(@JsRuntime.Any, Int32, end? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn some(@JsRuntime.Any, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+
+pub fn sort(@JsRuntime.Any, compare_fn? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn splice(@JsRuntime.Any, Int32, delete_count? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn to_reversed(@JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn to_sorted(@JsRuntime.Any, compare_fn? : @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn to_spliced(@JsRuntime.Any, Int32, delete_count? : Int32) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn unshift(@JsRuntime.Any, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+
+pub fn with_(@JsRuntime.Any, Int32, @JsRuntime.Any) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

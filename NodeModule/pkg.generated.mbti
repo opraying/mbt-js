@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeModule"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn builtin_modules() -> Array[String] raise @JsRuntime.JsError
+
+pub fn enable_compile_cache(cache_dir? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn find_package_json(String, base? : String) -> String? raise @JsRuntime.JsError
+
+pub fn find_source_map(String) -> SourceMap? raise @JsRuntime.JsError
+
+pub fn flush_compile_cache() -> Unit raise @JsRuntime.JsError
+
+pub fn get_compile_cache_dir() -> String? raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn is_builtin(String) -> Bool raise @JsRuntime.JsError
+
+pub fn register(String, parent_url? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn strip_typescript_types(String, mode? : String, source_map? : Bool, source_url? : String) -> String raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type SourceMap
+pub fn SourceMap::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] SourceMap::cast(S) -> Self?
+pub fn SourceMap::find_entry(Self, Int32, Int32) -> SourceMapEntry? raise @JsRuntime.JsError
+pub fn SourceMap::find_origin(Self, Int32, Int32) -> SourceMapOrigin? raise @JsRuntime.JsError
+pub fn SourceMap::line_lengths(Self) -> Array[Int32]
+pub fn SourceMap::new(@JsRuntime.Any, line_lengths? : ArrayView[Int32]) -> Self raise @JsRuntime.JsError
+pub fn SourceMap::payload(Self) -> @JsRuntime.Any
+pub impl @JsRuntime.JsValue for SourceMap
+
+#external
+pub type SourceMapEntry
+pub fn SourceMapEntry::as_any(Self) -> @JsRuntime.Any
+pub fn SourceMapEntry::generated_column(Self) -> Int32
+pub fn SourceMapEntry::generated_line(Self) -> Int32
+pub fn SourceMapEntry::name(Self) -> String?
+pub fn SourceMapEntry::original_column(Self) -> Int32?
+pub fn SourceMapEntry::original_line(Self) -> Int32?
+pub fn SourceMapEntry::original_source(Self) -> String?
+pub impl @JsRuntime.JsValue for SourceMapEntry
+
+#external
+pub type SourceMapOrigin
+pub fn SourceMapOrigin::as_any(Self) -> @JsRuntime.Any
+pub fn SourceMapOrigin::column_number(Self) -> Int32
+pub fn SourceMapOrigin::file_name(Self) -> String
+pub fn SourceMapOrigin::line_number(Self) -> Int32
+pub fn SourceMapOrigin::name(Self) -> String?
+pub impl @JsRuntime.JsValue for SourceMapOrigin
+
+// Type aliases
+
+// Traits

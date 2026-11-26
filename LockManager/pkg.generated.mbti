@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/LockManager"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub async fn query() -> LockManagerSnapshot raise @JsRuntime.JsError
+
+pub async fn request(String, @JsRuntime.Any) -> Lock raise @JsRuntime.JsError
+
+pub async fn request_with_options(String, @JsRuntime.Any, @JsRuntime.Any) -> Lock raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Lock
+pub fn Lock::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Lock::cast(S) -> Self?
+pub fn Lock::mode(Self) -> String
+pub fn Lock::name(Self) -> String
+pub impl @JsRuntime.JsValue for Lock
+
+#external
+pub type LockInfo
+pub fn LockInfo::as_any(Self) -> @JsRuntime.Any
+pub fn LockInfo::client_id(Self) -> String?
+pub fn LockInfo::mode(Self) -> String?
+pub fn LockInfo::name(Self) -> String?
+pub impl @JsRuntime.JsValue for LockInfo
+
+#external
+pub type LockManagerSnapshot
+pub fn LockManagerSnapshot::as_any(Self) -> @JsRuntime.Any
+pub fn LockManagerSnapshot::held(Self) -> Array[LockInfo]
+pub fn LockManagerSnapshot::pending(Self) -> Array[LockInfo]
+pub impl @JsRuntime.JsValue for LockManagerSnapshot
+
+// Type aliases
+
+// Traits

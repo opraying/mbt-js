@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/BunFfi"
+
+import {
+  "opraying/js/ArrayBuffer",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn dlopen(String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn ffi_type() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn link_symbols(@JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn[B : ToFfiBuffer] ptr(B, byte_offset? : Double) -> Double raise @JsRuntime.JsError
+
+pub fn ptr_raw(@JsRuntime.Any, byte_offset? : Double) -> Double raise @JsRuntime.JsError
+
+pub fn read_f32(Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError
+
+pub fn read_f64(Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError
+
+pub fn read_i16(Double, byte_offset? : Double) -> Int32 raise @JsRuntime.JsError
+
+pub fn read_i32(Double, byte_offset? : Double) -> Int32 raise @JsRuntime.JsError
+
+pub fn read_i64(Double, byte_offset? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn read_i8(Double, byte_offset? : Double) -> Int32 raise @JsRuntime.JsError
+
+pub fn read_intptr(Double, byte_offset? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn read_ptr(Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError
+
+pub fn read_u16(Double, byte_offset? : Double) -> Int32 raise @JsRuntime.JsError
+
+pub fn read_u32(Double, byte_offset? : Double) -> Double raise @JsRuntime.JsError
+
+pub fn read_u64(Double, byte_offset? : Double) -> Int64 raise @JsRuntime.JsError
+
+pub fn read_u8(Double, byte_offset? : Double) -> Int32 raise @JsRuntime.JsError
+
+pub fn suffix() -> String raise @JsRuntime.JsError
+
+pub fn to_array_buffer(Double, byte_offset? : Double, byte_length? : Double) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+
+pub fn to_buffer(Double, byte_offset? : Double, byte_length? : Double) -> Bytes raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type CString
+pub fn CString::as_any(Self) -> @JsRuntime.Any
+pub fn CString::byte_length(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] CString::cast(S) -> Self?
+pub fn CString::new(Double, byte_offset? : Double, byte_length? : Double) -> Self raise @JsRuntime.JsError
+pub fn CString::ptr(Self) -> Double
+pub fn CString::to_string(Self) -> String raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for CString
+
+// Type aliases
+
+// Traits
+pub(open) trait ToFfiBuffer {
+  fn to_ffi_buffer_any(Self) -> @JsRuntime.Any
+}
+pub impl ToFfiBuffer for @ArrayBuffer.ArrayBuffer
+pub impl ToFfiBuffer for @ArrayBuffer.BigInt64Array
+pub impl ToFfiBuffer for @ArrayBuffer.BigUint64Array
+pub impl ToFfiBuffer for @ArrayBuffer.DataView
+pub impl ToFfiBuffer for @ArrayBuffer.Float32Array
+pub impl ToFfiBuffer for @ArrayBuffer.Float64Array
+pub impl ToFfiBuffer for @ArrayBuffer.Int16Array
+pub impl ToFfiBuffer for @ArrayBuffer.Int32Array
+pub impl ToFfiBuffer for @ArrayBuffer.Int8Array
+pub impl ToFfiBuffer for @ArrayBuffer.SharedArrayBuffer
+pub impl ToFfiBuffer for @ArrayBuffer.Uint16Array
+pub impl ToFfiBuffer for @ArrayBuffer.Uint32Array
+pub impl ToFfiBuffer for @ArrayBuffer.Uint8ClampedArray

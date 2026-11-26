@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Navigator"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn hardware_concurrency() -> Int32 raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn language() -> String raise @JsRuntime.JsError
+
+pub fn languages() -> Array[String] raise @JsRuntime.JsError
+
+pub fn max_touch_points() -> Int32 raise @JsRuntime.JsError
+
+pub fn on_line() -> Bool raise @JsRuntime.JsError
+
+pub fn user_agent() -> String raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type Navigator
+pub fn Navigator::as_any(Self) -> @JsRuntime.Any
+pub fn Navigator::can_share(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] Navigator::cast(S) -> Self?
+pub fn Navigator::cookie_enabled(Self) -> Bool
+pub fn Navigator::get_gamepads(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Navigator::hardware_concurrency(Self) -> Double
+pub fn Navigator::java_enabled(Self) -> Bool raise @JsRuntime.JsError
+pub fn Navigator::language(Self) -> String
+pub fn Navigator::languages(Self) -> Array[String]
+pub fn Navigator::max_touch_points(Self) -> Int32
+pub fn Navigator::on_line(Self) -> Bool
+pub fn Navigator::oscpu(Self) -> String
+pub fn Navigator::pdf_viewer_enabled(Self) -> Bool
+pub fn Navigator::register_protocol_handler(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Navigator::send_beacon(Self, String, data? : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub async fn Navigator::share_text(Self, title? : String, text? : String, url? : String) -> Unit raise @JsRuntime.JsError
+pub fn Navigator::taint_enabled(Self) -> Bool raise @JsRuntime.JsError
+pub fn Navigator::unregister_protocol_handler(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn Navigator::user_agent(Self) -> String
+pub fn Navigator::vibrate(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn Navigator::webdriver(Self) -> Bool
+pub impl @JsRuntime.JsValue for Navigator
+
+// Type aliases
+
+// Traits

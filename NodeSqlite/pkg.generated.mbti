@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeSqlite"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn backup(DatabaseSync, String) -> Double raise @JsRuntime.JsError
+
+pub fn constants() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type DatabaseSync
+pub fn DatabaseSync::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DatabaseSync::cast(S) -> Self?
+pub fn DatabaseSync::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::deserialize(Self, Bytes, db_name? : String) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::enable_defensive(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::enable_load_extension(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::exec(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::in_memory(enable_foreign_key_constraints? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DatabaseSync::is_open(Self) -> Bool
+pub fn DatabaseSync::is_transaction(Self) -> Bool
+pub fn DatabaseSync::load_extension(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::location(Self, db_name? : String) -> String? raise @JsRuntime.JsError
+pub fn DatabaseSync::new(String, open? : Bool, read_only? : Bool, enable_foreign_key_constraints? : Bool, enable_double_quoted_string_literals? : Bool, allow_extension? : Bool, timeout? : Int32) -> Self raise @JsRuntime.JsError
+pub fn DatabaseSync::open(Self) -> Unit raise @JsRuntime.JsError
+pub fn DatabaseSync::prepare(Self, String) -> StatementSync raise @JsRuntime.JsError
+pub fn DatabaseSync::serialize(Self, db_name? : String) -> Bytes raise @JsRuntime.JsError
+pub fn[T] DatabaseSync::transaction(Self, () -> T raise) -> T raise
+pub impl @JsRuntime.JsValue for DatabaseSync
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SqlParam {
+  Null
+  Bool(Bool)
+  Int(Int32)
+  Int64(Int64)
+  Float(Double)
+  Text(String)
+  Blob(Bytes)
+}
+
+#external
+pub type StatementColumnMetadata
+pub fn StatementColumnMetadata::as_any(Self) -> @JsRuntime.Any
+pub fn StatementColumnMetadata::column(Self) -> String?
+pub fn StatementColumnMetadata::database(Self) -> String?
+pub fn StatementColumnMetadata::name(Self) -> String
+pub fn StatementColumnMetadata::origin(Self) -> String?
+pub fn StatementColumnMetadata::table(Self) -> String?
+pub impl @JsRuntime.JsValue for StatementColumnMetadata
+
+#external
+pub type StatementResultingChanges
+pub fn StatementResultingChanges::as_any(Self) -> @JsRuntime.Any
+pub fn StatementResultingChanges::changes(Self) -> Double
+pub fn StatementResultingChanges::changes_i64(Self) -> Int64
+pub fn StatementResultingChanges::last_insert_rowid(Self) -> Double
+pub fn StatementResultingChanges::last_insert_rowid_i64(Self) -> Int64
+pub impl @JsRuntime.JsValue for StatementResultingChanges
+
+#external
+pub type StatementSync
+pub fn StatementSync::all(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn StatementSync::all_params(Self, ArrayView[SqlParam]) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn StatementSync::all_raw_params(Self, ArrayView[@JsRuntime.Any]) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn StatementSync::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] StatementSync::cast(S) -> Self?
+pub fn StatementSync::columns(Self) -> Array[StatementColumnMetadata] raise @JsRuntime.JsError
+pub fn StatementSync::expanded_sql(Self) -> String
+pub fn StatementSync::get(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn StatementSync::get_params(Self, ArrayView[SqlParam]) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn StatementSync::get_raw_params(Self, ArrayView[@JsRuntime.Any]) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn StatementSync::iterate(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn StatementSync::iterate_params(Self, ArrayView[SqlParam]) -> Iter[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn StatementSync::iterate_raw_params(Self, ArrayView[@JsRuntime.Any]) -> Iter[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn StatementSync::run(Self) -> StatementResultingChanges raise @JsRuntime.JsError
+pub fn StatementSync::run_params(Self, ArrayView[SqlParam]) -> StatementResultingChanges raise @JsRuntime.JsError
+pub fn StatementSync::run_raw_params(Self, ArrayView[@JsRuntime.Any]) -> StatementResultingChanges raise @JsRuntime.JsError
+pub fn StatementSync::set_allow_bare_named_parameters(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn StatementSync::set_allow_unknown_named_parameters(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn StatementSync::set_read_big_ints(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn StatementSync::set_return_arrays(Self, Bool) -> Unit raise @JsRuntime.JsError
+pub fn StatementSync::source_sql(Self) -> String
+pub impl @JsRuntime.JsValue for StatementSync
+
+// Type aliases
+
+// Traits

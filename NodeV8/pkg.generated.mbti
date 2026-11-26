@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeV8"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn cached_data_version_tag() -> Int32 raise @JsRuntime.JsError
+
+pub fn deserialize(Bytes) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn get_heap_code_statistics() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn get_heap_space_statistics() -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+
+pub fn get_heap_statistics() -> HeapInfo raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn serialize(@JsRuntime.Any) -> Bytes raise @JsRuntime.JsError
+
+pub fn set_flags_from_string(String) -> Unit raise @JsRuntime.JsError
+
+pub fn stop_coverage() -> Unit raise @JsRuntime.JsError
+
+pub fn take_coverage() -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type HeapInfo
+pub fn HeapInfo::as_any(Self) -> @JsRuntime.Any
+pub fn HeapInfo::external_memory(Self) -> Double
+pub fn HeapInfo::heap_size_limit(Self) -> Double
+pub fn HeapInfo::malloced_memory(Self) -> Double
+pub fn HeapInfo::total_heap_size(Self) -> Double
+pub fn HeapInfo::used_heap_size(Self) -> Double
+pub impl @JsRuntime.JsValue for HeapInfo
+
+// Type aliases
+
+// Traits

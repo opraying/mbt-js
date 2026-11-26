@@ -1,0 +1,1227 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Canvas"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Animation",
+  "opraying/js/Blob",
+  "opraying/js/Css",
+  "opraying/js/Dom",
+  "opraying/js/Event",
+  "opraying/js/Geometry",
+  "opraying/js/Html",
+  "opraying/js/JsRuntime",
+  "opraying/js/Streams",
+}
+
+// Values
+pub const OP_ARC : Int32 = 32
+
+pub const OP_BEGIN_PATH : Int32 = 26
+
+pub const OP_BEZIER_CURVE_TO : Int32 = 31
+
+pub const OP_CLEAR_RECT : Int32 = 23
+
+pub const OP_CLIP : Int32 = 39
+
+pub const OP_CLIP_EVENODD : Int32 = 40
+
+pub const OP_CLOSE_PATH : Int32 = 27
+
+pub const OP_ELLIPSE : Int32 = 33
+
+pub const OP_FILL : Int32 = 36
+
+pub const OP_FILL_EVENODD : Int32 = 37
+
+pub const OP_FILL_RECT : Int32 = 24
+
+pub const OP_FILL_TEXT : Int32 = 41
+
+pub const OP_FILL_TEXT_MAX : Int32 = 42
+
+pub const OP_LINE_TO : Int32 = 29
+
+pub const OP_MOVE_TO : Int32 = 28
+
+pub const OP_QUADRATIC_CURVE_TO : Int32 = 30
+
+pub const OP_RECT : Int32 = 34
+
+pub const OP_RESET_TRANSFORM : Int32 = 3
+
+pub const OP_RESTORE : Int32 = 2
+
+pub const OP_ROTATE : Int32 = 6
+
+pub const OP_ROUND_RECT : Int32 = 35
+
+pub const OP_SAVE : Int32 = 1
+
+pub const OP_SCALE : Int32 = 5
+
+pub const OP_SET_COMPOSITE_OP : Int32 = 12
+
+pub const OP_SET_FILL_COLOR : Int32 = 9
+
+pub const OP_SET_FONT : Int32 = 20
+
+pub const OP_SET_GLOBAL_ALPHA : Int32 = 11
+
+pub const OP_SET_LINE_CAP : Int32 = 14
+
+pub const OP_SET_LINE_DASH : Int32 = 17
+
+pub const OP_SET_LINE_DASH_OFFSET : Int32 = 18
+
+pub const OP_SET_LINE_JOIN : Int32 = 15
+
+pub const OP_SET_LINE_WIDTH : Int32 = 13
+
+pub const OP_SET_MITER_LIMIT : Int32 = 16
+
+pub const OP_SET_SHADOW : Int32 = 19
+
+pub const OP_SET_STROKE_COLOR : Int32 = 10
+
+pub const OP_SET_TEXT_ALIGN : Int32 = 21
+
+pub const OP_SET_TEXT_BASELINE : Int32 = 22
+
+pub const OP_SET_TRANSFORM : Int32 = 8
+
+pub const OP_STROKE : Int32 = 38
+
+pub const OP_STROKE_RECT : Int32 = 25
+
+pub const OP_STROKE_TEXT : Int32 = 43
+
+pub const OP_STROKE_TEXT_MAX : Int32 = 44
+
+pub const OP_TRANSFORM : Int32 = 7
+
+pub const OP_TRANSLATE : Int32 = 4
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasColorType {
+  Unorm8
+  Float16
+}
+pub fn CanvasColorType::equal(Self, Self) -> Bool
+pub fn CanvasColorType::from_string(String) -> Self?
+pub fn CanvasColorType::not_equal(Self, Self) -> Bool
+pub fn CanvasColorType::output(Self, &Logger) -> Unit
+pub fn CanvasColorType::to_repr(Self) -> @debug.Repr
+pub fn CanvasColorType::to_string(Self) -> String
+pub impl Show for CanvasColorType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasDirection {
+  Ltr
+  Rtl
+  Inherit
+}
+pub fn CanvasDirection::equal(Self, Self) -> Bool
+pub fn CanvasDirection::from_string(String) -> Self?
+pub fn CanvasDirection::not_equal(Self, Self) -> Bool
+pub fn CanvasDirection::output(Self, &Logger) -> Unit
+pub fn CanvasDirection::to_repr(Self) -> @debug.Repr
+pub fn CanvasDirection::to_string(Self) -> String
+pub impl Show for CanvasDirection
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasFillRule {
+  Nonzero
+  Evenodd
+}
+pub fn CanvasFillRule::equal(Self, Self) -> Bool
+pub fn CanvasFillRule::from_string(String) -> Self?
+pub fn CanvasFillRule::not_equal(Self, Self) -> Bool
+pub fn CanvasFillRule::output(Self, &Logger) -> Unit
+pub fn CanvasFillRule::to_repr(Self) -> @debug.Repr
+pub fn CanvasFillRule::to_string(Self) -> String
+pub impl Show for CanvasFillRule
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasFontKerning {
+  Auto
+  Normal
+  None
+}
+pub fn CanvasFontKerning::equal(Self, Self) -> Bool
+pub fn CanvasFontKerning::from_string(String) -> Self?
+pub fn CanvasFontKerning::not_equal(Self, Self) -> Bool
+pub fn CanvasFontKerning::output(Self, &Logger) -> Unit
+pub fn CanvasFontKerning::to_repr(Self) -> @debug.Repr
+pub fn CanvasFontKerning::to_string(Self) -> String
+pub impl Show for CanvasFontKerning
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasFontStretch {
+  UltraCondensed
+  ExtraCondensed
+  Condensed
+  SemiCondensed
+  Normal
+  SemiExpanded
+  Expanded
+  ExtraExpanded
+  UltraExpanded
+}
+pub fn CanvasFontStretch::equal(Self, Self) -> Bool
+pub fn CanvasFontStretch::from_string(String) -> Self?
+pub fn CanvasFontStretch::not_equal(Self, Self) -> Bool
+pub fn CanvasFontStretch::output(Self, &Logger) -> Unit
+pub fn CanvasFontStretch::to_repr(Self) -> @debug.Repr
+pub fn CanvasFontStretch::to_string(Self) -> String
+pub impl Show for CanvasFontStretch
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasFontVariantCaps {
+  Normal
+  SmallCaps
+  AllSmallCaps
+  PetiteCaps
+  AllPetiteCaps
+  Unicase
+  TitlingCaps
+}
+pub fn CanvasFontVariantCaps::equal(Self, Self) -> Bool
+pub fn CanvasFontVariantCaps::from_string(String) -> Self?
+pub fn CanvasFontVariantCaps::not_equal(Self, Self) -> Bool
+pub fn CanvasFontVariantCaps::output(Self, &Logger) -> Unit
+pub fn CanvasFontVariantCaps::to_repr(Self) -> @debug.Repr
+pub fn CanvasFontVariantCaps::to_string(Self) -> String
+pub impl Show for CanvasFontVariantCaps
+
+#external
+pub type CanvasGradient
+pub fn CanvasGradient::add_color_stop(Self, Double, String) -> Unit raise @JsRuntime.JsError
+pub fn CanvasGradient::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CanvasGradient::cast(S) -> Self?
+pub impl @JsRuntime.JsValue for CanvasGradient
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasLineCap {
+  Butt
+  Round
+  Square
+}
+pub fn CanvasLineCap::equal(Self, Self) -> Bool
+pub fn CanvasLineCap::from_string(String) -> Self?
+pub fn CanvasLineCap::not_equal(Self, Self) -> Bool
+pub fn CanvasLineCap::output(Self, &Logger) -> Unit
+pub fn CanvasLineCap::to_repr(Self) -> @debug.Repr
+pub fn CanvasLineCap::to_string(Self) -> String
+pub impl Show for CanvasLineCap
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasLineJoin {
+  Round
+  Bevel
+  Miter
+}
+pub fn CanvasLineJoin::equal(Self, Self) -> Bool
+pub fn CanvasLineJoin::from_string(String) -> Self?
+pub fn CanvasLineJoin::not_equal(Self, Self) -> Bool
+pub fn CanvasLineJoin::output(Self, &Logger) -> Unit
+pub fn CanvasLineJoin::to_repr(Self) -> @debug.Repr
+pub fn CanvasLineJoin::to_string(Self) -> String
+pub impl Show for CanvasLineJoin
+
+#external
+pub type CanvasPattern
+pub fn CanvasPattern::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CanvasPattern::cast(S) -> Self?
+pub fn CanvasPattern::set_transform(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for CanvasPattern
+
+#external
+pub type CanvasRenderingContext2D
+pub fn CanvasRenderingContext2D::arc(Self, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::arc_to(Self, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::as_any(Self) -> @JsRuntime.Any
+pub fn CanvasRenderingContext2D::begin_path(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::bezier_curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::canvas(Self) -> HTMLCanvasElement
+pub fn[S : @JsRuntime.JsValue] CanvasRenderingContext2D::cast(S) -> Self?
+pub fn CanvasRenderingContext2D::clear_rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::clip(Self, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::clip_path2d(Self, Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::close_path(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::create_conic_gradient(Self, Double, Double, Double) -> CanvasGradient raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::create_image_data(Self, Int32, Int32, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::create_image_data_image_data(Self, ImageData) -> ImageData raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::create_linear_gradient(Self, Double, Double, Double, Double) -> CanvasGradient raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::create_pattern(Self, @JsRuntime.Any, String) -> CanvasPattern? raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::create_radial_gradient(Self, Double, Double, Double, Double, Double, Double) -> CanvasGradient raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::direction(Self) -> CanvasDirection
+pub fn CanvasRenderingContext2D::draw_focus_if_needed(Self, @Dom.Element) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::draw_focus_if_needed_path2d(Self, Path2D, @Dom.Element) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::draw_image(Self, @JsRuntime.Any, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::draw_image_double(Self, @JsRuntime.Any, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::draw_image_double_sx(Self, @JsRuntime.Any, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::ellipse(Self, Double, Double, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::fill(Self, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::fill_path2d(Self, Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::fill_rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::fill_style(Self) -> @JsRuntime.Any
+pub fn CanvasRenderingContext2D::fill_text(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::filter(Self) -> String
+pub fn CanvasRenderingContext2D::font(Self) -> String
+pub fn CanvasRenderingContext2D::font_kerning(Self) -> CanvasFontKerning
+pub fn CanvasRenderingContext2D::font_stretch(Self) -> CanvasFontStretch
+pub fn CanvasRenderingContext2D::font_variant_caps(Self) -> CanvasFontVariantCaps
+pub fn CanvasRenderingContext2D::get_context_attributes(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::get_image_data(Self, Int32, Int32, Int32, Int32, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::get_line_dash(Self) -> Array[Double] raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::get_transform(Self) -> @Geometry.DOMMatrix raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::global_alpha(Self) -> Double
+pub fn CanvasRenderingContext2D::global_composite_operation(Self) -> String
+pub fn CanvasRenderingContext2D::image_smoothing_enabled(Self) -> Bool
+pub fn CanvasRenderingContext2D::image_smoothing_quality(Self) -> ImageSmoothingQuality
+pub fn CanvasRenderingContext2D::is_context_lost(Self) -> Bool raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::is_point_in_path(Self, Double, Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::is_point_in_path_path2d(Self, Path2D, Double, Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::is_point_in_stroke(Self, Double, Double) -> Bool raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::is_point_in_stroke_path2d(Self, Path2D, Double, Double) -> Bool raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::lang(Self) -> String
+pub fn CanvasRenderingContext2D::letter_spacing(Self) -> String
+pub fn CanvasRenderingContext2D::line_cap(Self) -> CanvasLineCap
+pub fn CanvasRenderingContext2D::line_dash_offset(Self) -> Double
+pub fn CanvasRenderingContext2D::line_join(Self) -> CanvasLineJoin
+pub fn CanvasRenderingContext2D::line_to(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::line_width(Self) -> Double
+pub fn CanvasRenderingContext2D::measure_text(Self, String) -> TextMetrics raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::measure_text_box(Self, String) -> (Double, Double, Double) raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::measure_text_metrics(Self, String) -> MeasuredText raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::miter_limit(Self) -> Double
+pub fn CanvasRenderingContext2D::move_to(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::put_image_data(Self, ImageData, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::put_image_data_int(Self, ImageData, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::put_image_data_rgba(Self, Bytes, Int32, Int32, dx? : Int32, dy? : Int32, dirty_x? : Int32, dirty_y? : Int32, dirty_width? : Int32, dirty_height? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::put_rgba_bytes(Self, Bytes, Int32, Int32, dx? : Double, dy? : Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::quadratic_curve_to(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::replay_batch(Self, DrawBatch) -> Int32 raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::replay_opcodes(Self, ArrayView[Int32], ArrayView[Double], ArrayView[String]) -> Int32 raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::reset(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::reset_transform(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::restore(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::rotate(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::round_rect(Self, Double, Double, Double, Double, radii? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::save(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::scale(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::set_direction(Self, CanvasDirection) -> Unit
+pub fn CanvasRenderingContext2D::set_fill_color(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_fill_gradient(Self, CanvasGradient) -> Unit
+pub fn CanvasRenderingContext2D::set_fill_pattern(Self, CanvasPattern) -> Unit
+pub fn CanvasRenderingContext2D::set_fill_style(Self, @JsRuntime.Any) -> Unit
+pub fn CanvasRenderingContext2D::set_filter(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_font(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_font_kerning(Self, CanvasFontKerning) -> Unit
+pub fn CanvasRenderingContext2D::set_font_stretch(Self, CanvasFontStretch) -> Unit
+pub fn CanvasRenderingContext2D::set_font_variant_caps(Self, CanvasFontVariantCaps) -> Unit
+pub fn CanvasRenderingContext2D::set_global_alpha(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_global_composite_operation(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_image_smoothing_enabled(Self, Bool) -> Unit
+pub fn CanvasRenderingContext2D::set_image_smoothing_quality(Self, ImageSmoothingQuality) -> Unit
+pub fn CanvasRenderingContext2D::set_lang(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_letter_spacing(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_line_cap(Self, CanvasLineCap) -> Unit
+pub fn CanvasRenderingContext2D::set_line_dash(Self, ArrayView[Double]) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::set_line_dash_offset(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_line_join(Self, CanvasLineJoin) -> Unit
+pub fn CanvasRenderingContext2D::set_line_width(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_miter_limit(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_shadow_blur(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_shadow_color(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_shadow_offset_x(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_shadow_offset_y(Self, Double) -> Unit
+pub fn CanvasRenderingContext2D::set_stroke_color(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::set_stroke_style(Self, @JsRuntime.Any) -> Unit
+pub fn CanvasRenderingContext2D::set_text_align(Self, CanvasTextAlign) -> Unit
+pub fn CanvasRenderingContext2D::set_text_baseline(Self, CanvasTextBaseline) -> Unit
+pub fn CanvasRenderingContext2D::set_text_rendering(Self, CanvasTextRendering) -> Unit
+pub fn CanvasRenderingContext2D::set_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::set_transform_with_options(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::set_word_spacing(Self, String) -> Unit
+pub fn CanvasRenderingContext2D::shadow_blur(Self) -> Double
+pub fn CanvasRenderingContext2D::shadow_color(Self) -> String
+pub fn CanvasRenderingContext2D::shadow_offset_x(Self) -> Double
+pub fn CanvasRenderingContext2D::shadow_offset_y(Self) -> Double
+pub fn CanvasRenderingContext2D::stroke(Self) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::stroke_path2d(Self, Path2D) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::stroke_rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::stroke_style(Self) -> @JsRuntime.Any
+pub fn CanvasRenderingContext2D::stroke_text(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::text_align(Self) -> CanvasTextAlign
+pub fn CanvasRenderingContext2D::text_baseline(Self) -> CanvasTextBaseline
+pub fn CanvasRenderingContext2D::text_rendering(Self) -> CanvasTextRendering
+pub fn CanvasRenderingContext2D::transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::translate(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn CanvasRenderingContext2D::word_spacing(Self) -> String
+pub impl @JsRuntime.JsValue for CanvasRenderingContext2D
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasTextAlign {
+  Start
+  End
+  Left
+  Right
+  Center
+}
+pub fn CanvasTextAlign::equal(Self, Self) -> Bool
+pub fn CanvasTextAlign::from_string(String) -> Self?
+pub fn CanvasTextAlign::not_equal(Self, Self) -> Bool
+pub fn CanvasTextAlign::output(Self, &Logger) -> Unit
+pub fn CanvasTextAlign::to_repr(Self) -> @debug.Repr
+pub fn CanvasTextAlign::to_string(Self) -> String
+pub impl Show for CanvasTextAlign
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasTextBaseline {
+  Top
+  Hanging
+  Middle
+  Alphabetic
+  Ideographic
+  Bottom
+}
+pub fn CanvasTextBaseline::equal(Self, Self) -> Bool
+pub fn CanvasTextBaseline::from_string(String) -> Self?
+pub fn CanvasTextBaseline::not_equal(Self, Self) -> Bool
+pub fn CanvasTextBaseline::output(Self, &Logger) -> Unit
+pub fn CanvasTextBaseline::to_repr(Self) -> @debug.Repr
+pub fn CanvasTextBaseline::to_string(Self) -> String
+pub impl Show for CanvasTextBaseline
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasTextRendering {
+  Auto
+  OptimizeSpeed
+  OptimizeLegibility
+  GeometricPrecision
+}
+pub fn CanvasTextRendering::equal(Self, Self) -> Bool
+pub fn CanvasTextRendering::from_string(String) -> Self?
+pub fn CanvasTextRendering::not_equal(Self, Self) -> Bool
+pub fn CanvasTextRendering::output(Self, &Logger) -> Unit
+pub fn CanvasTextRendering::to_repr(Self) -> @debug.Repr
+pub fn CanvasTextRendering::to_string(Self) -> String
+pub impl Show for CanvasTextRendering
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CanvasToneMappingMode {
+  Standard
+  Extended
+}
+pub fn CanvasToneMappingMode::equal(Self, Self) -> Bool
+pub fn CanvasToneMappingMode::from_string(String) -> Self?
+pub fn CanvasToneMappingMode::not_equal(Self, Self) -> Bool
+pub fn CanvasToneMappingMode::output(Self, &Logger) -> Unit
+pub fn CanvasToneMappingMode::to_repr(Self) -> @debug.Repr
+pub fn CanvasToneMappingMode::to_string(Self) -> String
+pub impl Show for CanvasToneMappingMode
+
+pub struct DrawBatch {
+  // private fields
+}
+pub fn DrawBatch::arc(Self, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit
+pub fn DrawBatch::begin_path(Self) -> Unit
+pub fn DrawBatch::bezier_curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::clear(Self) -> Unit
+pub fn DrawBatch::clear_rect(Self, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::clip(Self, evenodd? : Bool) -> Unit
+pub fn DrawBatch::close_path(Self) -> Unit
+pub fn DrawBatch::ellipse(Self, Double, Double, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit
+pub fn DrawBatch::fill(Self, evenodd? : Bool) -> Unit
+pub fn DrawBatch::fill_rect(Self, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::fill_round_rect(Self, Double, Double, Double, Double, radius? : Double) -> Unit
+pub fn DrawBatch::fill_text(Self, String, Double, Double, max_width? : Double) -> Unit
+pub fn DrawBatch::is_empty(Self) -> Bool
+pub fn DrawBatch::len(Self) -> Int32
+pub fn DrawBatch::line_to(Self, Double, Double) -> Unit
+pub fn DrawBatch::move_to(Self, Double, Double) -> Unit
+pub fn DrawBatch::new(capacity? : Int32) -> Self
+pub fn DrawBatch::numbers(Self) -> ArrayView[Double]
+pub fn DrawBatch::opcodes(Self) -> ArrayView[Int32]
+pub fn DrawBatch::quadratic_curve_to(Self, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::rect(Self, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::replay(Self, CanvasRenderingContext2D) -> Int32 raise @JsRuntime.JsError
+pub fn DrawBatch::replay_offscreen(Self, OffscreenCanvasRenderingContext2D) -> Int32 raise @JsRuntime.JsError
+pub fn DrawBatch::reset_transform(Self) -> Unit
+pub fn DrawBatch::restore(Self) -> Unit
+pub fn DrawBatch::rotate(Self, Double) -> Unit
+pub fn DrawBatch::round_rect(Self, Double, Double, Double, Double, radius? : Double) -> Unit
+pub fn DrawBatch::save(Self) -> Unit
+pub fn DrawBatch::scale(Self, Double, Double) -> Unit
+pub fn DrawBatch::set_fill_color(Self, String) -> Unit
+pub fn DrawBatch::set_font(Self, String) -> Unit
+pub fn DrawBatch::set_global_alpha(Self, Double) -> Unit
+pub fn DrawBatch::set_global_composite_operation(Self, String) -> Unit
+pub fn DrawBatch::set_line_cap(Self, String) -> Unit
+pub fn DrawBatch::set_line_dash(Self, ArrayView[Double]) -> Unit
+pub fn DrawBatch::set_line_dash_offset(Self, Double) -> Unit
+pub fn DrawBatch::set_line_join(Self, String) -> Unit
+pub fn DrawBatch::set_line_width(Self, Double) -> Unit
+pub fn DrawBatch::set_miter_limit(Self, Double) -> Unit
+pub fn DrawBatch::set_shadow(Self, String, Double, offset_x? : Double, offset_y? : Double) -> Unit
+pub fn DrawBatch::set_stroke_color(Self, String) -> Unit
+pub fn DrawBatch::set_text_align(Self, String) -> Unit
+pub fn DrawBatch::set_text_baseline(Self, String) -> Unit
+pub fn DrawBatch::set_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::strings(Self) -> ArrayView[String]
+pub fn DrawBatch::stroke(Self) -> Unit
+pub fn DrawBatch::stroke_rect(Self, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::stroke_round_rect(Self, Double, Double, Double, Double, radius? : Double) -> Unit
+pub fn DrawBatch::stroke_text(Self, String, Double, Double, max_width? : Double) -> Unit
+pub fn DrawBatch::transform(Self, Double, Double, Double, Double, Double, Double) -> Unit
+pub fn DrawBatch::translate(Self, Double, Double) -> Unit
+
+#external
+pub type HTMLCanvasElement
+pub fn HTMLCanvasElement::access_key(Self) -> String
+pub fn HTMLCanvasElement::access_key_label(Self) -> String
+pub fn HTMLCanvasElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::animate(Self, @JsRuntime.Any, options? : @JsRuntime.Any) -> @Animation.Animation raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::append(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::append_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::append_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::append_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::aria_active_descendant_element(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::aria_atomic(Self) -> String?
+pub fn HTMLCanvasElement::aria_auto_complete(Self) -> String?
+pub fn HTMLCanvasElement::aria_braille_label(Self) -> String?
+pub fn HTMLCanvasElement::aria_braille_role_description(Self) -> String?
+pub fn HTMLCanvasElement::aria_busy(Self) -> String?
+pub fn HTMLCanvasElement::aria_checked(Self) -> String?
+pub fn HTMLCanvasElement::aria_col_count(Self) -> String?
+pub fn HTMLCanvasElement::aria_col_index(Self) -> String?
+pub fn HTMLCanvasElement::aria_col_index_text(Self) -> String?
+pub fn HTMLCanvasElement::aria_col_span(Self) -> String?
+pub fn HTMLCanvasElement::aria_controls_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_current(Self) -> String?
+pub fn HTMLCanvasElement::aria_described_by_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_description(Self) -> String?
+pub fn HTMLCanvasElement::aria_details_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_disabled(Self) -> String?
+pub fn HTMLCanvasElement::aria_error_message_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_expanded(Self) -> String?
+pub fn HTMLCanvasElement::aria_flow_to_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_has_popup(Self) -> String?
+pub fn HTMLCanvasElement::aria_hidden(Self) -> String?
+pub fn HTMLCanvasElement::aria_invalid(Self) -> String?
+pub fn HTMLCanvasElement::aria_key_shortcuts(Self) -> String?
+pub fn HTMLCanvasElement::aria_label(Self) -> String?
+pub fn HTMLCanvasElement::aria_labelled_by_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_level(Self) -> String?
+pub fn HTMLCanvasElement::aria_live(Self) -> String?
+pub fn HTMLCanvasElement::aria_modal(Self) -> String?
+pub fn HTMLCanvasElement::aria_multi_line(Self) -> String?
+pub fn HTMLCanvasElement::aria_multi_selectable(Self) -> String?
+pub fn HTMLCanvasElement::aria_notify(Self, String, priority? : @Dom.AriaNotifyPriority) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::aria_orientation(Self) -> String?
+pub fn HTMLCanvasElement::aria_owns_elements(Self) -> Array[@Dom.Element]?
+pub fn HTMLCanvasElement::aria_placeholder(Self) -> String?
+pub fn HTMLCanvasElement::aria_pos_in_set(Self) -> String?
+pub fn HTMLCanvasElement::aria_pressed(Self) -> String?
+pub fn HTMLCanvasElement::aria_read_only(Self) -> String?
+pub fn HTMLCanvasElement::aria_relevant(Self) -> String?
+pub fn HTMLCanvasElement::aria_required(Self) -> String?
+pub fn HTMLCanvasElement::aria_role_description(Self) -> String?
+pub fn HTMLCanvasElement::aria_row_count(Self) -> String?
+pub fn HTMLCanvasElement::aria_row_index(Self) -> String?
+pub fn HTMLCanvasElement::aria_row_index_text(Self) -> String?
+pub fn HTMLCanvasElement::aria_row_span(Self) -> String?
+pub fn HTMLCanvasElement::aria_selected(Self) -> String?
+pub fn HTMLCanvasElement::aria_set_size(Self) -> String?
+pub fn HTMLCanvasElement::aria_sort(Self) -> String?
+pub fn HTMLCanvasElement::aria_value_max(Self) -> String?
+pub fn HTMLCanvasElement::aria_value_min(Self) -> String?
+pub fn HTMLCanvasElement::aria_value_now(Self) -> String?
+pub fn HTMLCanvasElement::aria_value_text(Self) -> String?
+pub fn HTMLCanvasElement::as_any(Self) -> @JsRuntime.Any
+pub fn HTMLCanvasElement::as_element(Self) -> @Dom.Element
+pub fn HTMLCanvasElement::as_event_target(Self) -> @Event.EventTarget
+pub fn HTMLCanvasElement::as_html_element(Self) -> @Html.HTMLElement
+pub fn HTMLCanvasElement::as_node(Self) -> @Dom.Node
+pub fn HTMLCanvasElement::assigned_slot(Self) -> @Html.HTMLSlotElement?
+pub fn HTMLCanvasElement::attributes(Self) -> @Dom.NamedNodeMap
+pub fn HTMLCanvasElement::autocapitalize(Self) -> String
+pub fn HTMLCanvasElement::autocorrect(Self) -> Bool
+pub fn HTMLCanvasElement::autofocus(Self) -> Bool
+pub fn HTMLCanvasElement::base_uri(Self) -> String
+pub fn HTMLCanvasElement::before(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::before_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::before_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::blur(Self) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] HTMLCanvasElement::cast(S) -> Self?
+pub fn HTMLCanvasElement::check_visibility(Self, check_opacity? : Bool, check_visibility_css? : Bool, content_visibility_auto? : Bool, opacity_property? : Bool, visibility_property? : Bool) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::child_element_count(Self) -> Int32
+pub fn HTMLCanvasElement::child_nodes(Self) -> @Dom.NodeList
+pub fn HTMLCanvasElement::children(Self) -> @Dom.HTMLCollection
+pub fn HTMLCanvasElement::class_list(Self) -> @Dom.DOMTokenList
+pub fn HTMLCanvasElement::class_name(Self) -> String
+pub fn HTMLCanvasElement::click(Self) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::client_height(Self) -> Int32
+pub fn HTMLCanvasElement::client_left(Self) -> Int32
+pub fn HTMLCanvasElement::client_top(Self) -> Int32
+pub fn HTMLCanvasElement::client_width(Self) -> Int32
+pub fn HTMLCanvasElement::clone_node(Self, subtree? : Bool) -> @Dom.Node raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::closest(Self, String) -> @Dom.Element? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::compare_document_position(Self, @Dom.Node) -> Int32 raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::contains(Self, @Dom.Node) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::content_editable(Self) -> String
+pub fn HTMLCanvasElement::convert_point_from_node(Self, x? : Double, y? : Double, z? : Double, w? : Double, @Dom.Node, from_box? : @Dom.CSSBoxType, to_box? : @Dom.CSSBoxType) -> @Geometry.DOMPoint raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::convert_quad_from_node(Self, p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any, @Dom.Node, from_box? : @Dom.CSSBoxType, to_box? : @Dom.CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::convert_rect_from_node(Self, @Geometry.DOMRectReadOnly, @Dom.Node, from_box? : @Dom.CSSBoxType, to_box? : @Dom.CSSBoxType) -> @Geometry.DOMQuad raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::current_css_zoom(Self) -> Double
+pub fn HTMLCanvasElement::dir(Self) -> String
+pub fn HTMLCanvasElement::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::draggable(Self) -> Bool
+pub fn HTMLCanvasElement::enter_key_hint(Self) -> String
+pub fn HTMLCanvasElement::first_child(Self) -> @Dom.Node?
+pub fn HTMLCanvasElement::first_element_child(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::focus(Self, prevent_scroll? : Bool, focus_visible? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_animations(Self, subtree? : Bool, pseudo_element? : String) -> Array[@Animation.Animation] raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_attribute(Self, String) -> String? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_attribute_names(Self) -> Array[String] raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_attribute_node(Self, String) -> @Dom.Attr? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_attribute_node_ns(Self, String, String) -> @Dom.Attr? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_attribute_ns(Self, String, String) -> String? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_bounding_client_rect(Self) -> @Geometry.DOMRect raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_box_quads(Self, box? : @Dom.CSSBoxType, relative_to? : @Dom.Node) -> Array[@Geometry.DOMQuad] raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_client_rects(Self) -> @Geometry.DOMRectList raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_context(Self, String, options? : @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_context_2d(Self) -> CanvasRenderingContext2D? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_elements_by_class_name(Self, String) -> @Dom.HTMLCollection raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_elements_by_tag_name(Self, String) -> @Dom.HTMLCollection raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_elements_by_tag_name_ns(Self, String, String) -> @Dom.HTMLCollection raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_html(Self, serializable_shadow_roots? : Bool, shadow_roots? : ArrayView[@Dom.ShadowRoot]) -> String raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::get_root_node(Self, composed? : Bool) -> @Dom.Node raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::has_attribute(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::has_attribute_ns(Self, String, String) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::has_attributes(Self) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::has_child_nodes(Self) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::has_pointer_capture(Self, Int32) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::heading_offset(Self) -> Int32
+pub fn HTMLCanvasElement::heading_reset(Self) -> Bool
+pub fn HTMLCanvasElement::height(Self) -> Int32
+pub fn HTMLCanvasElement::hidden(Self) -> @JsRuntime.Any?
+pub fn HTMLCanvasElement::hide_popover(Self) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::id(Self) -> String
+pub fn HTMLCanvasElement::inert(Self) -> Bool
+pub fn HTMLCanvasElement::inner_html(Self) -> String
+pub fn HTMLCanvasElement::inner_text(Self) -> String
+pub fn HTMLCanvasElement::input_mode(Self) -> String
+pub fn HTMLCanvasElement::insert_adjacent_element(Self, String, @Dom.Element) -> @Dom.Element? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::insert_adjacent_html(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::insert_adjacent_text(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::insert_before(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::is_connected(Self) -> Bool
+pub fn HTMLCanvasElement::is_content_editable(Self) -> Bool
+pub fn HTMLCanvasElement::is_default_namespace(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::is_equal_node(Self, @Dom.Node) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::is_same_node(Self, @Dom.Node) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::lang(Self) -> String
+pub fn HTMLCanvasElement::last_child(Self) -> @Dom.Node?
+pub fn HTMLCanvasElement::last_element_child(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::local_name(Self) -> String
+pub fn HTMLCanvasElement::lookup_namespace_uri(Self, String) -> String? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::lookup_prefix(Self, String) -> String? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::matches(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::move_before(Self, @Dom.Node, @Dom.Node) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::namespace_uri(Self) -> String?
+pub fn HTMLCanvasElement::new() -> Self raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::next_element_sibling(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::next_sibling(Self) -> @Dom.Node?
+pub fn HTMLCanvasElement::node_name(Self) -> String
+pub fn HTMLCanvasElement::node_type(Self) -> Int32
+pub fn HTMLCanvasElement::node_value(Self) -> String?
+pub fn HTMLCanvasElement::nonce(Self) -> String
+pub fn HTMLCanvasElement::normalize(Self) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::offset_height(Self) -> Int32
+pub fn HTMLCanvasElement::offset_left(Self) -> Int32
+pub fn HTMLCanvasElement::offset_parent(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::offset_top(Self) -> Int32
+pub fn HTMLCanvasElement::offset_width(Self) -> Int32
+pub fn HTMLCanvasElement::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn HTMLCanvasElement::outer_html(Self) -> String
+pub fn HTMLCanvasElement::outer_text(Self) -> String
+pub fn HTMLCanvasElement::owner_document(Self) -> @Dom.Document?
+pub fn HTMLCanvasElement::parent_element(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::parent_node(Self) -> @Dom.Node?
+pub fn HTMLCanvasElement::popover(Self) -> String?
+pub fn HTMLCanvasElement::prefix(Self) -> String?
+pub fn HTMLCanvasElement::prepend(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::prepend_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::prepend_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::previous_element_sibling(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::previous_sibling(Self) -> @Dom.Node?
+pub fn HTMLCanvasElement::query_selector(Self, String) -> @Dom.Element? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::query_selector_all(Self, String) -> @Dom.NodeList raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::release_pointer_capture(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::replace_with_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::replace_with_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn HTMLCanvasElement::request_fullscreen(Self, keyboard_lock? : @Dom.FullscreenKeyboardLock, navigation_ui? : @Dom.FullscreenNavigationUI) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::role(Self) -> String?
+pub fn HTMLCanvasElement::scroll(Self, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_by(Self, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_by_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_height(Self) -> Int32
+pub fn HTMLCanvasElement::scroll_into_view(Self, arg? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_left(Self) -> Double
+pub fn HTMLCanvasElement::scroll_parent(Self) -> @Dom.Element?
+pub fn HTMLCanvasElement::scroll_to(Self, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_to_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::scroll_top(Self) -> Double
+pub fn HTMLCanvasElement::scroll_width(Self) -> Int32
+pub fn HTMLCanvasElement::set_access_key(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_active_descendant_element(Self, @Dom.Element) -> Unit
+pub fn HTMLCanvasElement::set_aria_atomic(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_auto_complete(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_braille_label(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_braille_role_description(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_busy(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_checked(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_col_count(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_col_index(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_col_index_text(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_col_span(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_controls_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_current(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_described_by_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_description(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_details_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_disabled(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_error_message_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_expanded(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_flow_to_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_has_popup(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_hidden(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_invalid(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_key_shortcuts(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_label(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_labelled_by_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_level(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_live(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_modal(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_multi_line(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_multi_selectable(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_orientation(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_owns_elements(Self, ArrayView[@Dom.Element]) -> Unit
+pub fn HTMLCanvasElement::set_aria_placeholder(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_pos_in_set(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_pressed(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_read_only(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_relevant(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_required(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_role_description(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_row_count(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_row_index(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_row_index_text(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_row_span(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_selected(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_set_size(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_sort(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_value_max(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_value_min(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_value_now(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_aria_value_text(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_attribute(Self, String, String) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_attribute_node(Self, @Dom.Attr) -> @Dom.Attr? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_attribute_node_ns(Self, @Dom.Attr) -> @Dom.Attr? raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_attribute_ns(Self, String, String, String) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_autocapitalize(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_autocorrect(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_autofocus(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_class_name(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_content_editable(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_dir(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_draggable(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_enter_key_hint(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_heading_offset(Self, Int32) -> Unit
+pub fn HTMLCanvasElement::set_heading_reset(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_height(Self, Int32) -> Unit
+pub fn HTMLCanvasElement::set_hidden(Self, @JsRuntime.Any) -> Unit
+pub fn HTMLCanvasElement::set_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_id(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_inert(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_inner_html(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_inner_text(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_input_mode(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_lang(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_node_value(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_nonce(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_onabort(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onanimationcancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onanimationend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onanimationiteration(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onanimationstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onauxclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onbeforeinput(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onbeforematch(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onbeforetoggle(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onblur(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncanplay(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncanplaythrough(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onclose(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncommand(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncontextlost(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncontextmenu(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncontextrestored(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncopy(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncuechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oncut(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondblclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondrag(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondragend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondragenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondragleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondragover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondragstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondrop(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ondurationchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onemptied(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn HTMLCanvasElement::set_onfocus(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onformdata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onfullscreenchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onfullscreenerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ongotpointercapture(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oninput(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_oninvalid(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onkeydown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onkeypress(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onkeyup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onload(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onloadeddata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onloadedmetadata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onloadstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onlostpointercapture(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmousedown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmouseenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmouseleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmousemove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmouseout(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmouseover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onmouseup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpaste(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpause(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onplay(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onplaying(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointercancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerdown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointermove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerout(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerrawupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onpointerup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onprogress(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onratechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onreset(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onresize(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onscroll(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onscrollend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onsecuritypolicyviolation(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onseeked(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onseeking(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onselect(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onselectionchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onselectstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onslotchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onstalled(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onsubmit(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onsuspend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontimeupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontoggle(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontouchcancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontouchend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontouchmove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontouchstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontransitioncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontransitionend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontransitionrun(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_ontransitionstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onvolumechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onwaiting(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onwebkitanimationend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onwebkitanimationiteration(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onwebkitanimationstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onwebkittransitionend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_onwheel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn HTMLCanvasElement::set_outer_html(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_outer_text(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_pointer_capture(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::set_popover(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_role(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_scroll_left(Self, Double) -> Unit
+pub fn HTMLCanvasElement::set_scroll_top(Self, Double) -> Unit
+pub fn HTMLCanvasElement::set_slot(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_spellcheck(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_tab_index(Self, Int32) -> Unit
+pub fn HTMLCanvasElement::set_text_content(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_title(Self, String) -> Unit
+pub fn HTMLCanvasElement::set_translate(Self, Bool) -> Unit
+pub fn HTMLCanvasElement::set_width(Self, Int32) -> Unit
+pub fn HTMLCanvasElement::set_writing_suggestions(Self, String) -> Unit
+pub fn HTMLCanvasElement::shadow_root(Self) -> @Dom.ShadowRoot?
+pub fn HTMLCanvasElement::show_popover(Self, source? : @Html.HTMLElement) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::slot(Self) -> String
+pub fn HTMLCanvasElement::spellcheck(Self) -> Bool
+pub fn HTMLCanvasElement::stream_after_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_after_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_append_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_append_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_before_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_before_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_prepend_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_prepend_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_replace_with_html(Self, sanitizer? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::stream_replace_with_html_unsafe(Self, options? : @JsRuntime.Any) -> @Streams.WritableStream raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::style(Self) -> @Css.CSSStyleDeclaration
+pub fn HTMLCanvasElement::tab_index(Self) -> Int32
+pub fn HTMLCanvasElement::tag_name(Self) -> String
+pub fn HTMLCanvasElement::text_content(Self) -> String?
+pub fn HTMLCanvasElement::title(Self) -> String
+pub fn HTMLCanvasElement::to_blob(Self, @JsRuntime.Any, type_? : String, quality? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::to_data_url(Self, type_? : String, quality? : @JsRuntime.Any) -> String raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::toggle_attribute(Self, String, force? : Bool) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::toggle_popover(Self, options? : @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::transfer_control_to_offscreen(Self) -> OffscreenCanvas raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::translate(Self) -> Bool
+pub fn HTMLCanvasElement::webkit_matches_selector(Self, String) -> Bool raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::width(Self) -> Int32
+pub fn HTMLCanvasElement::writing_suggestions(Self) -> String
+pub impl @JsRuntime.JsValue for HTMLCanvasElement
+
+#external
+pub type ImageBitmap
+pub fn ImageBitmap::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ImageBitmap::cast(S) -> Self?
+pub fn ImageBitmap::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn ImageBitmap::height(Self) -> Int32
+pub fn ImageBitmap::width(Self) -> Int32
+pub impl @JsRuntime.JsValue for ImageBitmap
+
+#external
+pub type ImageBitmapRenderingContext
+pub fn ImageBitmapRenderingContext::as_any(Self) -> @JsRuntime.Any
+pub fn ImageBitmapRenderingContext::canvas(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ImageBitmapRenderingContext::cast(S) -> Self?
+pub fn ImageBitmapRenderingContext::transfer_from_image_bitmap(Self, ImageBitmap) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ImageBitmapRenderingContext
+
+#external
+pub type ImageData
+pub fn ImageData::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ImageData::cast(S) -> Self?
+pub fn ImageData::color_space(Self) -> PredefinedColorSpace
+pub fn ImageData::data(Self) -> FixedArray[Byte]
+pub fn ImageData::from_data(FixedArray[Byte], Int32, sh? : Int32, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> Self raise @JsRuntime.JsError
+pub fn ImageData::from_rgba_bytes(Bytes, Int32, Int32) -> Self raise @JsRuntime.JsError
+pub fn ImageData::from_rgba_fixed(FixedArray[Byte], Int32, Int32) -> Self raise @JsRuntime.JsError
+pub fn ImageData::height(Self) -> Int32
+pub fn ImageData::new(Int32, Int32, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> Self raise @JsRuntime.JsError
+pub fn ImageData::pixel_format(Self) -> ImageDataPixelFormat
+pub fn ImageData::to_rgba_bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn ImageData::width(Self) -> Int32
+pub impl @JsRuntime.JsValue for ImageData
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ImageDataPixelFormat {
+  RgbaUnorm8
+  RgbaFloat16
+}
+pub fn ImageDataPixelFormat::equal(Self, Self) -> Bool
+pub fn ImageDataPixelFormat::from_string(String) -> Self?
+pub fn ImageDataPixelFormat::not_equal(Self, Self) -> Bool
+pub fn ImageDataPixelFormat::output(Self, &Logger) -> Unit
+pub fn ImageDataPixelFormat::to_repr(Self) -> @debug.Repr
+pub fn ImageDataPixelFormat::to_string(Self) -> String
+pub impl Show for ImageDataPixelFormat
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ImageSmoothingQuality {
+  Low
+  Medium
+  High
+}
+pub fn ImageSmoothingQuality::equal(Self, Self) -> Bool
+pub fn ImageSmoothingQuality::from_string(String) -> Self?
+pub fn ImageSmoothingQuality::not_equal(Self, Self) -> Bool
+pub fn ImageSmoothingQuality::output(Self, &Logger) -> Unit
+pub fn ImageSmoothingQuality::to_repr(Self) -> @debug.Repr
+pub fn ImageSmoothingQuality::to_string(Self) -> String
+pub impl Show for ImageSmoothingQuality
+
+#derive(Eq)
+pub(all) struct MeasuredText {
+  width : Double
+  actual_bounding_box_left : Double
+  actual_bounding_box_right : Double
+  actual_bounding_box_ascent : Double
+  actual_bounding_box_descent : Double
+  font_bounding_box_ascent : Double
+  font_bounding_box_descent : Double
+  em_height_ascent : Double
+  em_height_descent : Double
+  alphabetic_baseline : Double
+  hanging_baseline : Double
+  ideographic_baseline : Double
+}
+pub fn MeasuredText::actual_height(Self) -> Double
+pub fn MeasuredText::actual_width(Self) -> Double
+pub fn MeasuredText::equal(Self, Self) -> Bool
+pub fn MeasuredText::font_height(Self) -> Double
+pub fn MeasuredText::line_height(Self) -> Double
+pub fn MeasuredText::not_equal(Self, Self) -> Bool
+
+#external
+pub type OffscreenCanvas
+pub fn OffscreenCanvas::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvas::as_any(Self) -> @JsRuntime.Any
+pub fn OffscreenCanvas::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] OffscreenCanvas::cast(S) -> Self?
+pub async fn OffscreenCanvas::convert_to_blob(Self, type_? : String, quality? : Double) -> @Blob.Blob raise @JsRuntime.JsError
+pub fn OffscreenCanvas::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn OffscreenCanvas::get_context(Self, OffscreenRenderingContextId, options? : @JsRuntime.Any) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn OffscreenCanvas::get_context_2d(Self) -> OffscreenCanvasRenderingContext2D? raise @JsRuntime.JsError
+pub fn OffscreenCanvas::height(Self) -> Double
+pub fn OffscreenCanvas::new(Double, Double) -> Self raise @JsRuntime.JsError
+pub fn OffscreenCanvas::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn OffscreenCanvas::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvas::set_height(Self, Double) -> Unit
+pub fn OffscreenCanvas::set_oncontextlost(Self, (@Event.Event) -> Unit) -> Unit
+pub fn OffscreenCanvas::set_oncontextrestored(Self, (@Event.Event) -> Unit) -> Unit
+pub fn OffscreenCanvas::set_width(Self, Double) -> Unit
+pub fn OffscreenCanvas::transfer_to_image_bitmap(Self) -> ImageBitmap raise @JsRuntime.JsError
+pub fn OffscreenCanvas::width(Self) -> Double
+pub impl @JsRuntime.JsValue for OffscreenCanvas
+
+#external
+pub type OffscreenCanvasRenderingContext2D
+pub fn OffscreenCanvasRenderingContext2D::arc(Self, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::arc_to(Self, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::as_any(Self) -> @JsRuntime.Any
+pub fn OffscreenCanvasRenderingContext2D::begin_path(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::bezier_curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::canvas(Self) -> OffscreenCanvas
+pub fn[S : @JsRuntime.JsValue] OffscreenCanvasRenderingContext2D::cast(S) -> Self?
+pub fn OffscreenCanvasRenderingContext2D::clear_rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::clip(Self, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::clip_path2d(Self, Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::close_path(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::create_conic_gradient(Self, Double, Double, Double) -> CanvasGradient raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::create_image_data(Self, Int32, Int32, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::create_image_data_image_data(Self, ImageData) -> ImageData raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::create_linear_gradient(Self, Double, Double, Double, Double) -> CanvasGradient raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::create_pattern(Self, @JsRuntime.Any, String) -> CanvasPattern? raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::create_radial_gradient(Self, Double, Double, Double, Double, Double, Double) -> CanvasGradient raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::direction(Self) -> CanvasDirection
+pub fn OffscreenCanvasRenderingContext2D::draw_image(Self, @JsRuntime.Any, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::draw_image_double(Self, @JsRuntime.Any, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::draw_image_double_sx(Self, @JsRuntime.Any, Double, Double, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::ellipse(Self, Double, Double, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::fill(Self, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::fill_path2d(Self, Path2D, fill_rule? : CanvasFillRule) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::fill_rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::fill_style(Self) -> @JsRuntime.Any
+pub fn OffscreenCanvasRenderingContext2D::fill_text(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::filter(Self) -> String
+pub fn OffscreenCanvasRenderingContext2D::font(Self) -> String
+pub fn OffscreenCanvasRenderingContext2D::font_kerning(Self) -> CanvasFontKerning
+pub fn OffscreenCanvasRenderingContext2D::font_stretch(Self) -> CanvasFontStretch
+pub fn OffscreenCanvasRenderingContext2D::font_variant_caps(Self) -> CanvasFontVariantCaps
+pub fn OffscreenCanvasRenderingContext2D::get_context_attributes(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::get_image_data(Self, Int32, Int32, Int32, Int32, color_space? : PredefinedColorSpace, pixel_format? : ImageDataPixelFormat) -> ImageData raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::get_line_dash(Self) -> Array[Double] raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::get_transform(Self) -> @Geometry.DOMMatrix raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::global_alpha(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::global_composite_operation(Self) -> String
+pub fn OffscreenCanvasRenderingContext2D::image_smoothing_enabled(Self) -> Bool
+pub fn OffscreenCanvasRenderingContext2D::image_smoothing_quality(Self) -> ImageSmoothingQuality
+pub fn OffscreenCanvasRenderingContext2D::is_context_lost(Self) -> Bool raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_path(Self, Double, Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_path_path2d(Self, Path2D, Double, Double, fill_rule? : CanvasFillRule) -> Bool raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_stroke(Self, Double, Double) -> Bool raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::is_point_in_stroke_path2d(Self, Path2D, Double, Double) -> Bool raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::lang(Self) -> String
+pub fn OffscreenCanvasRenderingContext2D::letter_spacing(Self) -> String
+pub fn OffscreenCanvasRenderingContext2D::line_cap(Self) -> CanvasLineCap
+pub fn OffscreenCanvasRenderingContext2D::line_dash_offset(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::line_join(Self) -> CanvasLineJoin
+pub fn OffscreenCanvasRenderingContext2D::line_to(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::line_width(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::measure_text(Self, String) -> TextMetrics raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::measure_text_box(Self, String) -> (Double, Double, Double) raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::measure_text_metrics(Self, String) -> MeasuredText raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::miter_limit(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::move_to(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::put_image_data(Self, ImageData, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::put_image_data_int(Self, ImageData, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::put_image_data_rgba(Self, Bytes, Int32, Int32, dx? : Int32, dy? : Int32, dirty_x? : Int32, dirty_y? : Int32, dirty_width? : Int32, dirty_height? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::put_rgba_bytes(Self, Bytes, Int32, Int32, dx? : Double, dy? : Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::quadratic_curve_to(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::replay_batch(Self, DrawBatch) -> Int32 raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::replay_opcodes(Self, ArrayView[Int32], ArrayView[Double], ArrayView[String]) -> Int32 raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::reset(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::reset_transform(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::restore(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::rotate(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::round_rect(Self, Double, Double, Double, Double, radii? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::save(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::scale(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::set_direction(Self, CanvasDirection) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_fill_color(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_fill_gradient(Self, CanvasGradient) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_fill_pattern(Self, CanvasPattern) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_fill_style(Self, @JsRuntime.Any) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_filter(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_font(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_font_kerning(Self, CanvasFontKerning) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_font_stretch(Self, CanvasFontStretch) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_font_variant_caps(Self, CanvasFontVariantCaps) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_global_alpha(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_global_composite_operation(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_image_smoothing_enabled(Self, Bool) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_image_smoothing_quality(Self, ImageSmoothingQuality) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_lang(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_letter_spacing(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_line_cap(Self, CanvasLineCap) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_line_dash(Self, ArrayView[Double]) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::set_line_dash_offset(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_line_join(Self, CanvasLineJoin) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_line_width(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_miter_limit(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_blur(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_color(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_offset_x(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_shadow_offset_y(Self, Double) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_stroke_color(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_stroke_style(Self, @JsRuntime.Any) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_text_align(Self, CanvasTextAlign) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_text_baseline(Self, CanvasTextBaseline) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_text_rendering(Self, CanvasTextRendering) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::set_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::set_transform_with_options(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::set_word_spacing(Self, String) -> Unit
+pub fn OffscreenCanvasRenderingContext2D::shadow_blur(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::shadow_color(Self) -> String
+pub fn OffscreenCanvasRenderingContext2D::shadow_offset_x(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::shadow_offset_y(Self) -> Double
+pub fn OffscreenCanvasRenderingContext2D::stroke(Self) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::stroke_path2d(Self, Path2D) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::stroke_rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::stroke_style(Self) -> @JsRuntime.Any
+pub fn OffscreenCanvasRenderingContext2D::stroke_text(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::text_align(Self) -> CanvasTextAlign
+pub fn OffscreenCanvasRenderingContext2D::text_baseline(Self) -> CanvasTextBaseline
+pub fn OffscreenCanvasRenderingContext2D::text_rendering(Self) -> CanvasTextRendering
+pub fn OffscreenCanvasRenderingContext2D::transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::translate(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvasRenderingContext2D::word_spacing(Self) -> String
+pub impl @JsRuntime.JsValue for OffscreenCanvasRenderingContext2D
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OffscreenRenderingContextId {
+  V2d
+  Bitmaprenderer
+  Webgl
+  Webgl2
+  Webgpu
+}
+pub fn OffscreenRenderingContextId::equal(Self, Self) -> Bool
+pub fn OffscreenRenderingContextId::from_string(String) -> Self?
+pub fn OffscreenRenderingContextId::not_equal(Self, Self) -> Bool
+pub fn OffscreenRenderingContextId::output(Self, &Logger) -> Unit
+pub fn OffscreenRenderingContextId::to_repr(Self) -> @debug.Repr
+pub fn OffscreenRenderingContextId::to_string(Self) -> String
+pub impl Show for OffscreenRenderingContextId
+
+#external
+pub type Path2D
+pub fn Path2D::add_path(Self, Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::arc(Self, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::arc_to(Self, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::as_any(Self) -> @JsRuntime.Any
+pub fn Path2D::bezier_curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Path2D::cast(S) -> Self?
+pub fn Path2D::close_path(Self) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::ellipse(Self, Double, Double, Double, Double, Double, Double, Double, counterclockwise? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::line_to(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::move_to(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::new(path? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Path2D::quadratic_curve_to(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::rect(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Path2D::round_rect(Self, Double, Double, Double, Double, radii? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Path2D
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PredefinedColorSpace {
+  Srgb
+  SrgbLinear
+  DisplayP3
+  DisplayP3Linear
+}
+pub fn PredefinedColorSpace::equal(Self, Self) -> Bool
+pub fn PredefinedColorSpace::from_string(String) -> Self?
+pub fn PredefinedColorSpace::not_equal(Self, Self) -> Bool
+pub fn PredefinedColorSpace::output(Self, &Logger) -> Unit
+pub fn PredefinedColorSpace::to_repr(Self) -> @debug.Repr
+pub fn PredefinedColorSpace::to_string(Self) -> String
+pub impl Show for PredefinedColorSpace
+
+#external
+pub type TextMetrics
+pub fn TextMetrics::actual_bounding_box_ascent(Self) -> Double
+pub fn TextMetrics::actual_bounding_box_descent(Self) -> Double
+pub fn TextMetrics::actual_bounding_box_left(Self) -> Double
+pub fn TextMetrics::actual_bounding_box_right(Self) -> Double
+pub fn TextMetrics::alphabetic_baseline(Self) -> Double
+pub fn TextMetrics::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TextMetrics::cast(S) -> Self?
+pub fn TextMetrics::em_height_ascent(Self) -> Double
+pub fn TextMetrics::em_height_descent(Self) -> Double
+pub fn TextMetrics::font_bounding_box_ascent(Self) -> Double
+pub fn TextMetrics::font_bounding_box_descent(Self) -> Double
+pub fn TextMetrics::hanging_baseline(Self) -> Double
+pub fn TextMetrics::ideographic_baseline(Self) -> Double
+pub fn TextMetrics::to_measured(Self) -> MeasuredText
+pub fn TextMetrics::width(Self) -> Double
+pub impl @JsRuntime.JsValue for TextMetrics
+
+// Type aliases
+
+// Traits

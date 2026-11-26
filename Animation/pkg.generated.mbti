@@ -1,0 +1,244 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Animation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Dom",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn element_animate(@Dom.Element, @JsRuntime.Any, duration_ms? : Double) -> Animation raise @JsRuntime.JsError
+
+pub fn element_get_animations(@Dom.Element) -> Array[Animation] raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type Animation
+pub fn Animation::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Animation::as_any(Self) -> @JsRuntime.Any
+pub fn Animation::as_event_target(Self) -> @Event.EventTarget
+pub fn Animation::cancel(Self) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Animation::cast(S) -> Self?
+pub fn Animation::commit_styles(Self) -> Unit raise @JsRuntime.JsError
+pub fn Animation::current_time(Self) -> Double?
+pub fn Animation::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Animation::effect(Self) -> AnimationEffect?
+pub fn Animation::finish(Self) -> Unit raise @JsRuntime.JsError
+pub async fn Animation::finished(Self) -> Self raise @JsRuntime.JsError
+pub fn Animation::id(Self) -> String
+pub fn Animation::new(effect? : AnimationEffect, timeline? : AnimationTimeline) -> Self raise @JsRuntime.JsError
+pub fn Animation::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Animation::overall_progress(Self) -> Double?
+pub fn Animation::pause(Self) -> Unit raise @JsRuntime.JsError
+pub fn Animation::pending(Self) -> Bool
+pub fn Animation::persist(Self) -> Unit raise @JsRuntime.JsError
+pub fn Animation::play(Self) -> Unit raise @JsRuntime.JsError
+pub fn Animation::play_state(Self) -> AnimationPlayState
+pub fn Animation::playback_rate(Self) -> Double
+pub async fn Animation::ready(Self) -> Self raise @JsRuntime.JsError
+pub fn Animation::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Animation::replace_state(Self) -> AnimationReplaceState
+pub fn Animation::reverse(Self) -> Unit raise @JsRuntime.JsError
+pub fn Animation::set_current_time(Self, Double) -> Unit
+pub fn Animation::set_effect(Self, AnimationEffect) -> Unit
+pub fn Animation::set_id(Self, String) -> Unit
+pub fn Animation::set_oncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Animation::set_onfinish(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Animation::set_onremove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Animation::set_playback_rate(Self, Double) -> Unit
+pub fn Animation::set_start_time(Self, Double) -> Unit
+pub fn Animation::set_timeline(Self, AnimationTimeline) -> Unit
+pub fn Animation::start_time(Self) -> Double?
+pub fn Animation::timeline(Self) -> AnimationTimeline?
+pub fn Animation::update_playback_rate(Self, Double) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Animation
+
+#external
+pub type AnimationEffect
+pub fn AnimationEffect::after(Self, ArrayView[Self]) -> Unit raise @JsRuntime.JsError
+pub fn AnimationEffect::as_animation_effect(Self) -> Self
+pub fn AnimationEffect::as_any(Self) -> @JsRuntime.Any
+pub fn AnimationEffect::before(Self, ArrayView[Self]) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] AnimationEffect::cast(S) -> Self?
+pub fn AnimationEffect::get_computed_timing(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn AnimationEffect::get_timing(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn AnimationEffect::next_sibling(Self) -> Self?
+pub fn AnimationEffect::previous_sibling(Self) -> Self?
+pub fn AnimationEffect::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn AnimationEffect::replace(Self, ArrayView[Self]) -> Unit raise @JsRuntime.JsError
+pub fn AnimationEffect::update_timing(Self, delay? : Double, end_delay? : Double, fill? : FillMode, iteration_start? : Double, iterations? : Double, duration? : @JsRuntime.Any, direction? : PlaybackDirection, easing? : String, playback_rate? : Double) -> Unit raise @JsRuntime.JsError
+pub impl IsAnimationEffect for AnimationEffect
+pub impl @JsRuntime.JsValue for AnimationEffect
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AnimationPlayState {
+  Idle
+  Running
+  Paused
+  Finished
+}
+pub fn AnimationPlayState::equal(Self, Self) -> Bool
+pub fn AnimationPlayState::from_string(String) -> Self?
+pub fn AnimationPlayState::not_equal(Self, Self) -> Bool
+pub fn AnimationPlayState::output(Self, &Logger) -> Unit
+pub fn AnimationPlayState::to_repr(Self) -> @debug.Repr
+pub fn AnimationPlayState::to_string(Self) -> String
+pub impl Show for AnimationPlayState
+
+#external
+pub type AnimationPlaybackEvent
+pub fn AnimationPlaybackEvent::as_any(Self) -> @JsRuntime.Any
+pub fn AnimationPlaybackEvent::as_event(Self) -> @Event.Event
+pub fn AnimationPlaybackEvent::bubbles(Self) -> Bool
+pub fn AnimationPlaybackEvent::cancel_bubble(Self) -> Bool
+pub fn AnimationPlaybackEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] AnimationPlaybackEvent::cast(S) -> Self?
+pub fn AnimationPlaybackEvent::composed(Self) -> Bool
+pub fn AnimationPlaybackEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn AnimationPlaybackEvent::current_target(Self) -> @Event.EventTarget?
+pub fn AnimationPlaybackEvent::current_time(Self) -> Double?
+pub fn AnimationPlaybackEvent::default_prevented(Self) -> Bool
+pub fn AnimationPlaybackEvent::event_phase(Self) -> Int32
+pub fn AnimationPlaybackEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AnimationPlaybackEvent::is_trusted(Self) -> Bool
+pub fn AnimationPlaybackEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, current_time? : Double, timeline_time? : Double) -> Self raise @JsRuntime.JsError
+pub fn AnimationPlaybackEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn AnimationPlaybackEvent::return_value(Self) -> Bool
+pub fn AnimationPlaybackEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn AnimationPlaybackEvent::set_return_value(Self, Bool) -> Unit
+pub fn AnimationPlaybackEvent::src_element(Self) -> @Event.EventTarget?
+pub fn AnimationPlaybackEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn AnimationPlaybackEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn AnimationPlaybackEvent::target(Self) -> @Event.EventTarget?
+pub fn AnimationPlaybackEvent::time_stamp(Self) -> Double
+pub fn AnimationPlaybackEvent::timeline_time(Self) -> Double?
+pub fn AnimationPlaybackEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for AnimationPlaybackEvent
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AnimationReplaceState {
+  Active
+  Removed
+  Persisted
+}
+pub fn AnimationReplaceState::equal(Self, Self) -> Bool
+pub fn AnimationReplaceState::from_string(String) -> Self?
+pub fn AnimationReplaceState::not_equal(Self, Self) -> Bool
+pub fn AnimationReplaceState::output(Self, &Logger) -> Unit
+pub fn AnimationReplaceState::to_repr(Self) -> @debug.Repr
+pub fn AnimationReplaceState::to_string(Self) -> String
+pub impl Show for AnimationReplaceState
+
+#external
+pub type AnimationTimeline
+pub fn AnimationTimeline::as_animation_timeline(Self) -> Self
+pub fn AnimationTimeline::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] AnimationTimeline::cast(S) -> Self?
+pub fn AnimationTimeline::current_time(Self) -> Double?
+pub fn AnimationTimeline::duration(Self) -> Double?
+pub fn AnimationTimeline::play(Self, effect? : AnimationEffect) -> Animation raise @JsRuntime.JsError
+pub impl IsAnimationTimeline for AnimationTimeline
+pub impl @JsRuntime.JsValue for AnimationTimeline
+
+#external
+pub type DocumentTimeline
+pub fn DocumentTimeline::as_animation_timeline(Self) -> AnimationTimeline
+pub fn DocumentTimeline::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DocumentTimeline::cast(S) -> Self?
+pub fn DocumentTimeline::current_time(Self) -> Double?
+pub fn DocumentTimeline::duration(Self) -> Double?
+pub fn DocumentTimeline::new(origin_time? : Double) -> Self raise @JsRuntime.JsError
+pub fn DocumentTimeline::play(Self, effect? : AnimationEffect) -> Animation raise @JsRuntime.JsError
+pub impl IsAnimationTimeline for DocumentTimeline
+pub impl @JsRuntime.JsValue for DocumentTimeline
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FillMode {
+  None
+  Forwards
+  Backwards
+  Both
+  Auto
+}
+pub fn FillMode::equal(Self, Self) -> Bool
+pub fn FillMode::from_string(String) -> Self?
+pub fn FillMode::not_equal(Self, Self) -> Bool
+pub fn FillMode::output(Self, &Logger) -> Unit
+pub fn FillMode::to_repr(Self) -> @debug.Repr
+pub fn FillMode::to_string(Self) -> String
+pub impl Show for FillMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum IterationCompositeOperation {
+  Replace
+  Accumulate
+}
+pub fn IterationCompositeOperation::equal(Self, Self) -> Bool
+pub fn IterationCompositeOperation::from_string(String) -> Self?
+pub fn IterationCompositeOperation::not_equal(Self, Self) -> Bool
+pub fn IterationCompositeOperation::output(Self, &Logger) -> Unit
+pub fn IterationCompositeOperation::to_repr(Self) -> @debug.Repr
+pub fn IterationCompositeOperation::to_string(Self) -> String
+pub impl Show for IterationCompositeOperation
+
+#external
+pub type KeyframeEffect
+pub fn KeyframeEffect::after(Self, ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError
+pub fn KeyframeEffect::as_animation_effect(Self) -> AnimationEffect
+pub fn KeyframeEffect::as_any(Self) -> @JsRuntime.Any
+pub fn KeyframeEffect::before(Self, ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] KeyframeEffect::cast(S) -> Self?
+pub fn KeyframeEffect::composite(Self) -> @Dom.CompositeOperation
+pub fn KeyframeEffect::from_keyframe_effect(Self) -> Self raise @JsRuntime.JsError
+pub fn KeyframeEffect::get_computed_timing(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn KeyframeEffect::get_keyframes(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn KeyframeEffect::get_timing(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn KeyframeEffect::iteration_composite(Self) -> IterationCompositeOperation
+pub fn KeyframeEffect::new(@Dom.Element, @JsRuntime.Any, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn KeyframeEffect::next_sibling(Self) -> AnimationEffect?
+pub fn KeyframeEffect::previous_sibling(Self) -> AnimationEffect?
+pub fn KeyframeEffect::pseudo_element(Self) -> String?
+pub fn KeyframeEffect::remove(Self) -> Unit raise @JsRuntime.JsError
+pub fn KeyframeEffect::replace(Self, ArrayView[AnimationEffect]) -> Unit raise @JsRuntime.JsError
+pub fn KeyframeEffect::set_composite(Self, @Dom.CompositeOperation) -> Unit
+pub fn KeyframeEffect::set_iteration_composite(Self, IterationCompositeOperation) -> Unit
+pub fn KeyframeEffect::set_keyframes(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn KeyframeEffect::set_pseudo_element(Self, String) -> Unit
+pub fn KeyframeEffect::set_target(Self, @Dom.Element) -> Unit
+pub fn KeyframeEffect::target(Self) -> @Dom.Element?
+pub fn KeyframeEffect::update_timing(Self, delay? : Double, end_delay? : Double, fill? : FillMode, iteration_start? : Double, iterations? : Double, duration? : @JsRuntime.Any, direction? : PlaybackDirection, easing? : String, playback_rate? : Double) -> Unit raise @JsRuntime.JsError
+pub impl IsAnimationEffect for KeyframeEffect
+pub impl @JsRuntime.JsValue for KeyframeEffect
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PlaybackDirection {
+  Normal
+  Reverse
+  Alternate
+  AlternateReverse
+}
+pub fn PlaybackDirection::equal(Self, Self) -> Bool
+pub fn PlaybackDirection::from_string(String) -> Self?
+pub fn PlaybackDirection::not_equal(Self, Self) -> Bool
+pub fn PlaybackDirection::output(Self, &Logger) -> Unit
+pub fn PlaybackDirection::to_repr(Self) -> @debug.Repr
+pub fn PlaybackDirection::to_string(Self) -> String
+pub impl Show for PlaybackDirection
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAnimationEffect {
+  fn as_animation_effect(Self) -> AnimationEffect
+}
+
+pub(open) trait IsAnimationTimeline {
+  fn as_animation_timeline(Self) -> AnimationTimeline
+}

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Performance"
+
+import {
+  "opraying/js/Abort",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn performance() -> Performance
+
+// Errors
+
+// Types and methods
+#external
+pub type Performance
+pub fn Performance::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Performance::as_any(Self) -> @JsRuntime.Any
+pub fn Performance::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] Performance::cast(S) -> Self?
+pub fn Performance::clear_marks(Self, mark_name? : String) -> Unit raise @JsRuntime.JsError
+pub fn Performance::clear_measures(Self, measure_name? : String) -> Unit raise @JsRuntime.JsError
+pub fn Performance::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Performance::get_entries(Self) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Performance::get_entries_by_name(Self, String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Performance::get_entries_by_type(Self, String) -> Array[@JsRuntime.Any] raise @JsRuntime.JsError
+pub fn Performance::mark(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Performance::measure(Self, String, start_or_measure_options? : String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Performance::now(Self) -> Double raise @JsRuntime.JsError
+pub fn Performance::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Performance::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Performance::time_origin(Self) -> Double
+pub fn Performance::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Performance
+
+// Type aliases
+
+// Traits

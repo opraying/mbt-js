@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeStringDecoder"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type StringDecoder
+pub fn StringDecoder::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] StringDecoder::cast(S) -> Self?
+pub fn StringDecoder::end(Self) -> String raise @JsRuntime.JsError
+pub fn StringDecoder::new(encoding? : String) -> Self raise @JsRuntime.JsError
+pub fn StringDecoder::write(Self, Bytes) -> String raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for StringDecoder
+
+// Type aliases
+
+// Traits

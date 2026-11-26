@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/SharedWorker"
+
+import {
+  "opraying/js/Abort",
+  "opraying/js/Event",
+  "opraying/js/JsRuntime",
+  "opraying/js/Message",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type SharedWorker
+pub fn SharedWorker::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SharedWorker::as_any(Self) -> @JsRuntime.Any
+pub fn SharedWorker::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] SharedWorker::cast(S) -> Self?
+pub fn SharedWorker::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn SharedWorker::from_script_url(@JsRuntime.Any, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn SharedWorker::new(String, options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn SharedWorker::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn SharedWorker::onerror(Self) -> @JsRuntime.Any
+pub fn SharedWorker::port(Self) -> @Message.MessagePort
+pub fn SharedWorker::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SharedWorker::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub impl @JsRuntime.JsValue for SharedWorker
+
+// Type aliases
+
+// Traits

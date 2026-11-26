@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeProcess"
+
+import {
+  "moonbitlang/core/bigint",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn arch() -> String raise @JsRuntime.JsError
+
+pub fn args_view() -> ArrayView[String] raise @JsRuntime.JsError
+
+pub fn argv() -> Array[String] raise @JsRuntime.JsError
+
+pub fn chdir(String) -> Unit raise @JsRuntime.JsError
+
+pub fn cwd() -> String raise @JsRuntime.JsError
+
+pub fn cwd_safe() -> String?
+
+pub fn env() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn env_keys() -> Array[String] raise @JsRuntime.JsError
+
+pub fn env_or(String, String) -> String raise @JsRuntime.JsError
+
+pub fn exec_path() -> String raise @JsRuntime.JsError
+
+pub fn exit(code? : Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn exit_code() -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn exit_code_int() -> Int32? raise @JsRuntime.JsError
+
+pub fn get_builtin_module(String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+
+pub fn get_env(String) -> String? raise @JsRuntime.JsError
+
+pub fn has_env(String) -> Bool raise @JsRuntime.JsError
+
+pub fn hrtime() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn hrtime_bigint() -> @bigint.BigInt raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn is_windows() -> Bool
+
+pub fn kill(Int32, signal? : String) -> Bool raise @JsRuntime.JsError
+
+pub fn load_env_file(path? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn memory_usage() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn next_tick(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn next_tick_fn(() -> Unit) -> Unit raise @JsRuntime.JsError
+
+pub fn node_version() -> String? raise @JsRuntime.JsError
+
+pub fn pid() -> Int32 raise @JsRuntime.JsError
+
+pub fn pid_or(Int32) -> Int32
+
+pub fn platform() -> String raise @JsRuntime.JsError
+
+pub fn ppid() -> Int32 raise @JsRuntime.JsError
+
+pub fn set_env(String, String) -> Unit raise @JsRuntime.JsError
+
+pub fn set_exit_code(Int32) -> Unit raise @JsRuntime.JsError
+
+pub fn stderr() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn stdin() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn stdout() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn uptime() -> Double raise @JsRuntime.JsError
+
+pub fn user_args() -> Array[String] raise @JsRuntime.JsError
+
+pub fn version() -> String raise @JsRuntime.JsError
+
+pub fn versions() -> @JsRuntime.Any raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

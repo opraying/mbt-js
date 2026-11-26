@@ -1,0 +1,151 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/StorageManager"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Blob",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn estimate() -> StorageEstimate raise @JsRuntime.JsError
+
+pub async fn estimate_typed() -> StorageEstimateSnapshot raise @JsRuntime.JsError
+
+pub async fn get_directory() -> FileSystemDirectoryHandle raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub async fn persist() -> Bool raise @JsRuntime.JsError
+
+pub async fn persisted() -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type FileSystemDirectoryHandle
+pub fn FileSystemDirectoryHandle::as_any(Self) -> @JsRuntime.Any
+pub fn FileSystemDirectoryHandle::as_file_system_handle(Self) -> FileSystemHandle
+pub fn[S : @JsRuntime.JsValue] FileSystemDirectoryHandle::cast(S) -> Self?
+pub async fn FileSystemDirectoryHandle::entries_async(Self) -> Array[(String, String)] raise @JsRuntime.JsError
+pub async fn FileSystemDirectoryHandle::get_directory_handle(Self, String, create? : Bool) -> Self raise @JsRuntime.JsError
+pub async fn FileSystemDirectoryHandle::get_file_handle(Self, String, create? : Bool) -> FileSystemFileHandle raise @JsRuntime.JsError
+pub async fn FileSystemDirectoryHandle::is_same_entry(Self, FileSystemHandle) -> Bool raise @JsRuntime.JsError
+pub fn FileSystemDirectoryHandle::kind(Self) -> String
+pub fn FileSystemDirectoryHandle::name(Self) -> String
+pub async fn FileSystemDirectoryHandle::remove_entry(Self, String, recursive? : Bool) -> Unit raise @JsRuntime.JsError
+pub async fn FileSystemDirectoryHandle::resolve(Self, @JsRuntime.Any) -> Array[String]? raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for FileSystemDirectoryHandle
+pub impl IsFileSystemHandle for FileSystemDirectoryHandle
+
+#external
+pub type FileSystemFileHandle
+pub fn FileSystemFileHandle::as_any(Self) -> @JsRuntime.Any
+pub fn FileSystemFileHandle::as_file_system_handle(Self) -> FileSystemHandle
+pub fn[S : @JsRuntime.JsValue] FileSystemFileHandle::cast(S) -> Self?
+pub async fn FileSystemFileHandle::create_sync_access_handle(Self) -> FileSystemSyncAccessHandle raise @JsRuntime.JsError
+pub async fn FileSystemFileHandle::create_writable(Self) -> FileSystemWritableFileStream raise @JsRuntime.JsError
+pub async fn FileSystemFileHandle::get_file(Self) -> @Blob.File raise @JsRuntime.JsError
+pub async fn FileSystemFileHandle::is_same_entry(Self, FileSystemHandle) -> Bool raise @JsRuntime.JsError
+pub fn FileSystemFileHandle::kind(Self) -> String
+pub fn FileSystemFileHandle::name(Self) -> String
+pub impl @JsRuntime.JsValue for FileSystemFileHandle
+pub impl IsFileSystemHandle for FileSystemFileHandle
+
+#external
+pub type FileSystemHandle
+pub fn FileSystemHandle::as_any(Self) -> @JsRuntime.Any
+pub fn FileSystemHandle::as_file_system_handle(Self) -> Self
+pub fn[S : @JsRuntime.JsValue] FileSystemHandle::cast(S) -> Self?
+pub async fn FileSystemHandle::is_same_entry(Self, Self) -> Bool raise @JsRuntime.JsError
+pub fn FileSystemHandle::kind(Self) -> String
+pub fn FileSystemHandle::name(Self) -> String
+pub impl @JsRuntime.JsValue for FileSystemHandle
+pub impl IsFileSystemHandle for FileSystemHandle
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FileSystemHandleKind {
+  File
+  Directory
+}
+pub fn FileSystemHandleKind::equal(Self, Self) -> Bool
+pub fn FileSystemHandleKind::from_string(String) -> Self?
+pub fn FileSystemHandleKind::not_equal(Self, Self) -> Bool
+pub fn FileSystemHandleKind::output(Self, &Logger) -> Unit
+pub fn FileSystemHandleKind::to_repr(Self) -> @debug.Repr
+pub fn FileSystemHandleKind::to_string(Self) -> String
+pub impl Show for FileSystemHandleKind
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FileSystemPermissionMode {
+  Read
+  Readwrite
+}
+pub fn FileSystemPermissionMode::equal(Self, Self) -> Bool
+pub fn FileSystemPermissionMode::from_string(String) -> Self?
+pub fn FileSystemPermissionMode::not_equal(Self, Self) -> Bool
+pub fn FileSystemPermissionMode::output(Self, &Logger) -> Unit
+pub fn FileSystemPermissionMode::to_repr(Self) -> @debug.Repr
+pub fn FileSystemPermissionMode::to_string(Self) -> String
+pub impl Show for FileSystemPermissionMode
+
+#external
+pub type FileSystemSyncAccessHandle
+pub fn FileSystemSyncAccessHandle::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] FileSystemSyncAccessHandle::cast(S) -> Self?
+pub fn FileSystemSyncAccessHandle::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn FileSystemSyncAccessHandle::flush(Self) -> Unit raise @JsRuntime.JsError
+pub fn FileSystemSyncAccessHandle::get_size(Self) -> Double raise @JsRuntime.JsError
+pub fn FileSystemSyncAccessHandle::read(Self, FixedArray[Byte], at? : Double) -> Double raise @JsRuntime.JsError
+pub fn FileSystemSyncAccessHandle::truncate(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn FileSystemSyncAccessHandle::write(Self, Bytes, at? : Double) -> Double raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for FileSystemSyncAccessHandle
+
+#external
+pub type FileSystemWritableFileStream
+pub async fn FileSystemWritableFileStream::abort(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn FileSystemWritableFileStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] FileSystemWritableFileStream::cast(S) -> Self?
+pub async fn FileSystemWritableFileStream::close(Self) -> Unit raise @JsRuntime.JsError
+pub async fn FileSystemWritableFileStream::seek(Self, Double) -> Unit raise @JsRuntime.JsError
+pub async fn FileSystemWritableFileStream::truncate(Self, Double) -> Unit raise @JsRuntime.JsError
+pub async fn FileSystemWritableFileStream::write(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn FileSystemWritableFileStream::write_bytes(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for FileSystemWritableFileStream
+
+#external
+pub type StorageEstimate
+pub fn StorageEstimate::as_any(Self) -> @JsRuntime.Any
+pub fn StorageEstimate::quota(Self) -> Double?
+pub fn StorageEstimate::usage(Self) -> Double?
+pub impl @JsRuntime.JsValue for StorageEstimate
+
+#derive(Eq)
+pub(all) struct StorageEstimateSnapshot {
+  usage : Double
+  quota : Double
+}
+pub fn StorageEstimateSnapshot::equal(Self, Self) -> Bool
+pub fn StorageEstimateSnapshot::not_equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WriteCommandType {
+  Write
+  Seek
+  Truncate
+}
+pub fn WriteCommandType::equal(Self, Self) -> Bool
+pub fn WriteCommandType::from_string(String) -> Self?
+pub fn WriteCommandType::not_equal(Self, Self) -> Bool
+pub fn WriteCommandType::output(Self, &Logger) -> Unit
+pub fn WriteCommandType::to_repr(Self) -> @debug.Repr
+pub fn WriteCommandType::to_string(Self) -> String
+pub impl Show for WriteCommandType
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFileSystemHandle {
+  fn as_file_system_handle(Self) -> FileSystemHandle
+}

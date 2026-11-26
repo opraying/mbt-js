@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeReadline"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn create_interface(@JsRuntime.Any) -> ReadlineInterface raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type ReadlineInterface
+pub fn ReadlineInterface::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ReadlineInterface::cast(S) -> Self?
+pub fn ReadlineInterface::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn ReadlineInterface::line(Self) -> String?
+pub fn ReadlineInterface::pause(Self) -> Unit raise @JsRuntime.JsError
+pub fn ReadlineInterface::resume_(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ReadlineInterface
+
+// Type aliases
+
+// Traits

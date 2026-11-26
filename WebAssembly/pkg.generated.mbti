@@ -1,0 +1,200 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/WebAssembly"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/ArrayBuffer",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub async fn compile(Bytes, imported_string_constants? : String, builtins? : ArrayView[String]) -> Module raise @JsRuntime.JsError
+
+pub async fn compile_streaming(@JsRuntime.Any) -> Module raise @JsRuntime.JsError
+
+pub async fn from_module(Module, import_object? : @JsRuntime.Any) -> Instance raise @JsRuntime.JsError
+
+pub async fn instantiate(Bytes, import_object? : @JsRuntime.Any, imported_string_constants? : String, builtins? : ArrayView[String]) -> WebAssemblyInstantiatedSource raise @JsRuntime.JsError
+
+pub async fn instantiate_streaming(@JsRuntime.Any, import_object? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+
+pub fn js_tag() -> Tag
+
+pub fn validate(Bytes, imported_string_constants? : String, builtins? : ArrayView[String]) -> Bool raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AddressType {
+  I32
+  I64
+}
+pub fn AddressType::equal(Self, Self) -> Bool
+pub fn AddressType::from_string(String) -> Self?
+pub fn AddressType::not_equal(Self, Self) -> Bool
+pub fn AddressType::output(Self, &Logger) -> Unit
+pub fn AddressType::to_repr(Self) -> @debug.Repr
+pub fn AddressType::to_string(Self) -> String
+pub impl Show for AddressType
+
+#external
+pub type CompileError
+pub fn CompileError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CompileError::cast(S) -> Self?
+pub fn CompileError::new(message? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for CompileError
+
+#external
+pub type Exception
+pub fn Exception::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Exception::cast(S) -> Self?
+pub fn Exception::get_arg(Self, Tag, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Exception::is_(Self, Tag) -> Bool raise @JsRuntime.JsError
+pub fn Exception::new(Tag, ArrayView[@JsRuntime.Any], trace_stack? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Exception::stack(Self) -> String?
+pub impl @JsRuntime.JsValue for Exception
+
+#external
+pub type Global
+pub fn Global::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Global::cast(S) -> Self?
+pub fn Global::new(value? : String, mutable? : Bool, v? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Global::set_value(Self, @JsRuntime.Any) -> Unit
+pub fn Global::value(Self) -> @JsRuntime.Any
+pub fn Global::value_of(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Global
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ImportExportKind {
+  Function
+  Table
+  Memory
+  Global
+  Tag
+}
+pub fn ImportExportKind::equal(Self, Self) -> Bool
+pub fn ImportExportKind::from_string(String) -> Self?
+pub fn ImportExportKind::not_equal(Self, Self) -> Bool
+pub fn ImportExportKind::output(Self, &Logger) -> Unit
+pub fn ImportExportKind::to_repr(Self) -> @debug.Repr
+pub fn ImportExportKind::to_string(Self) -> String
+pub impl Show for ImportExportKind
+
+#external
+pub type Instance
+pub fn Instance::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Instance::cast(S) -> Self?
+pub fn Instance::exports(Self) -> @JsRuntime.Any
+pub fn Instance::new(Module, import_object? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Instance
+
+#external
+pub type LinkError
+pub fn LinkError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] LinkError::cast(S) -> Self?
+pub fn LinkError::new(message? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for LinkError
+
+#external
+pub type Memory
+pub fn Memory::as_any(Self) -> @JsRuntime.Any
+pub fn Memory::buffer(Self) -> @ArrayBuffer.ArrayBuffer
+pub fn[S : @JsRuntime.JsValue] Memory::cast(S) -> Self?
+pub fn Memory::grow(Self, Int32) -> Int32 raise @JsRuntime.JsError
+pub fn Memory::new(initial? : Int32, maximum? : Int32, address? : String) -> Self raise @JsRuntime.JsError
+pub fn Memory::to_fixed_length_buffer(Self) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+pub fn Memory::to_resizable_buffer(Self) -> @ArrayBuffer.ArrayBuffer raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Memory
+
+#external
+pub type Module
+pub fn Module::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Module::cast(S) -> Self?
+pub fn Module::custom_sections(Self, String) -> Array[@ArrayBuffer.ArrayBuffer] raise @JsRuntime.JsError
+pub fn Module::exports(Self) -> Array[ModuleExportDescriptor] raise @JsRuntime.JsError
+pub fn Module::imports(Self) -> Array[ModuleImportDescriptor] raise @JsRuntime.JsError
+pub fn Module::new(Bytes, imported_string_constants? : String, builtins? : ArrayView[String]) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Module
+
+#external
+pub type ModuleExportDescriptor
+pub fn ModuleExportDescriptor::as_any(Self) -> @JsRuntime.Any
+pub fn ModuleExportDescriptor::kind(Self) -> String
+pub fn ModuleExportDescriptor::name(Self) -> String
+pub impl @JsRuntime.JsValue for ModuleExportDescriptor
+
+#external
+pub type ModuleImportDescriptor
+pub fn ModuleImportDescriptor::as_any(Self) -> @JsRuntime.Any
+pub fn ModuleImportDescriptor::kind(Self) -> String
+pub fn ModuleImportDescriptor::module_(Self) -> String
+pub fn ModuleImportDescriptor::name(Self) -> String
+pub impl @JsRuntime.JsValue for ModuleImportDescriptor
+
+#external
+pub type RuntimeError
+pub fn RuntimeError::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] RuntimeError::cast(S) -> Self?
+pub fn RuntimeError::new(message? : String) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for RuntimeError
+
+#external
+pub type Table
+pub fn Table::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Table::cast(S) -> Self?
+pub fn Table::get(Self, Int32) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Table::grow(Self, Int32, value? : @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+pub fn Table::length(Self) -> Int32
+pub fn Table::new(element? : String, initial? : Int32, maximum? : Int32, address? : String, value? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn Table::set(Self, Int32, value? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Table
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TableKind {
+  Externref
+  Anyfunc
+}
+pub fn TableKind::equal(Self, Self) -> Bool
+pub fn TableKind::from_string(String) -> Self?
+pub fn TableKind::not_equal(Self, Self) -> Bool
+pub fn TableKind::output(Self, &Logger) -> Unit
+pub fn TableKind::to_repr(Self) -> @debug.Repr
+pub fn TableKind::to_string(Self) -> String
+pub impl Show for TableKind
+
+#external
+pub type Tag
+pub fn Tag::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Tag::cast(S) -> Self?
+pub fn Tag::new(parameters? : ArrayView[String]) -> Self raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Tag
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ValueType {
+  I32
+  I64
+  F32
+  F64
+  V128
+  Externref
+  Anyfunc
+}
+pub fn ValueType::equal(Self, Self) -> Bool
+pub fn ValueType::from_string(String) -> Self?
+pub fn ValueType::not_equal(Self, Self) -> Bool
+pub fn ValueType::output(Self, &Logger) -> Unit
+pub fn ValueType::to_repr(Self) -> @debug.Repr
+pub fn ValueType::to_string(Self) -> String
+pub impl Show for ValueType
+
+#external
+pub type WebAssemblyInstantiatedSource
+pub fn WebAssemblyInstantiatedSource::as_any(Self) -> @JsRuntime.Any
+pub fn WebAssemblyInstantiatedSource::instance(Self) -> Instance
+pub fn WebAssemblyInstantiatedSource::module_(Self) -> Module
+pub impl @JsRuntime.JsValue for WebAssemblyInstantiatedSource
+
+// Type aliases
+
+// Traits

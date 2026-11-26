@@ -1,0 +1,261 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Streams"
+
+import {
+  "moonbitlang/core/async/io",
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#external
+pub type ByteLengthQueuingStrategy
+pub fn ByteLengthQueuingStrategy::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ByteLengthQueuingStrategy::cast(S) -> Self?
+pub fn ByteLengthQueuingStrategy::high_water_mark(Self) -> Double
+pub fn ByteLengthQueuingStrategy::new(high_water_mark~ : Double) -> Self raise @JsRuntime.JsError
+pub fn ByteLengthQueuingStrategy::size(Self) -> @JsRuntime.Any
+pub impl @JsRuntime.JsValue for ByteLengthQueuingStrategy
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CompressionFormat {
+  Brotli
+  Deflate
+  DeflateRaw
+  Gzip
+}
+pub fn CompressionFormat::equal(Self, Self) -> Bool
+pub fn CompressionFormat::from_string(String) -> Self?
+pub fn CompressionFormat::not_equal(Self, Self) -> Bool
+pub fn CompressionFormat::output(Self, &Logger) -> Unit
+pub fn CompressionFormat::to_repr(Self) -> @debug.Repr
+pub fn CompressionFormat::to_string(Self) -> String
+pub impl Show for CompressionFormat
+
+#external
+pub type CompressionStream
+pub fn CompressionStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CompressionStream::cast(S) -> Self?
+pub fn CompressionStream::new(CompressionFormat) -> Self raise @JsRuntime.JsError
+pub fn CompressionStream::readable(Self) -> ReadableStream
+pub fn CompressionStream::writable(Self) -> WritableStream
+pub impl @JsRuntime.JsValue for CompressionStream
+
+#external
+pub type CountQueuingStrategy
+pub fn CountQueuingStrategy::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CountQueuingStrategy::cast(S) -> Self?
+pub fn CountQueuingStrategy::high_water_mark(Self) -> Double
+pub fn CountQueuingStrategy::new(high_water_mark~ : Double) -> Self raise @JsRuntime.JsError
+pub fn CountQueuingStrategy::size(Self) -> @JsRuntime.Any
+pub impl @JsRuntime.JsValue for CountQueuingStrategy
+
+#external
+pub type DecompressionStream
+pub fn DecompressionStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DecompressionStream::cast(S) -> Self?
+pub fn DecompressionStream::new(CompressionFormat) -> Self raise @JsRuntime.JsError
+pub fn DecompressionStream::readable(Self) -> ReadableStream
+pub fn DecompressionStream::writable(Self) -> WritableStream
+pub impl @JsRuntime.JsValue for DecompressionStream
+
+#external
+pub type ReadableByteStreamController
+pub fn ReadableByteStreamController::as_any(Self) -> @JsRuntime.Any
+pub fn ReadableByteStreamController::byob_request(Self) -> ReadableStreamBYOBRequest?
+pub fn[S : @JsRuntime.JsValue] ReadableByteStreamController::cast(S) -> Self?
+pub fn ReadableByteStreamController::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn ReadableByteStreamController::desired_size(Self) -> Double?
+pub fn ReadableByteStreamController::enqueue(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn ReadableByteStreamController::error(Self, e? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ReadableByteStreamController
+
+#external
+pub type ReadableStream
+pub fn ReadableStream::as_any(Self) -> @JsRuntime.Any
+pub async fn ReadableStream::cancel(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] ReadableStream::cast(S) -> Self?
+pub async fn ReadableStream::collect_bytes(Self) -> Bytes raise @JsRuntime.JsError
+pub fn ReadableStream::from(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn ReadableStream::from_bytes(Bytes) -> Self raise @JsRuntime.JsError
+pub fn ReadableStream::get_reader(Self, mode? : ReadableStreamReaderMode) -> ReadableStreamDefaultReader raise @JsRuntime.JsError
+pub fn ReadableStream::locked(Self) -> Bool
+pub fn ReadableStream::new(underlying_source? : @JsRuntime.Any, high_water_mark? : Double, size? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub async fn ReadableStream::next(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub async fn ReadableStream::next_bytes(Self) -> Bytes? raise @JsRuntime.JsError
+pub fn ReadableStream::pipe_through(Self, readable? : Self, writable? : WritableStream, prevent_close? : Bool, prevent_abort? : Bool, prevent_cancel? : Bool, signal? : @Abort.AbortSignal) -> Self raise @JsRuntime.JsError
+pub async fn ReadableStream::pipe_to(Self, WritableStream, prevent_close? : Bool, prevent_abort? : Bool, prevent_cancel? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStream::tee(Self) -> Array[Self] raise @JsRuntime.JsError
+pub fn ReadableStream::to_binary_reader(Self) -> StreamReader raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ReadableStream
+
+#external
+pub type ReadableStreamBYOBReader
+pub fn ReadableStreamBYOBReader::as_any(Self) -> @JsRuntime.Any
+pub async fn ReadableStreamBYOBReader::cancel(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBReader::cast(S) -> Self?
+pub async fn ReadableStreamBYOBReader::closed(Self) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStreamBYOBReader::new(ReadableStream) -> Self raise @JsRuntime.JsError
+pub async fn ReadableStreamBYOBReader::read(Self, FixedArray[Byte], min? : Double) -> ReadableStreamReadResult raise @JsRuntime.JsError
+pub fn ReadableStreamBYOBReader::release_lock(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ReadableStreamBYOBReader
+
+#external
+pub type ReadableStreamBYOBRequest
+pub fn ReadableStreamBYOBRequest::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ReadableStreamBYOBRequest::cast(S) -> Self?
+pub fn ReadableStreamBYOBRequest::respond(Self, Double) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStreamBYOBRequest::respond_with_new_view(Self, Bytes) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStreamBYOBRequest::view(Self) -> Bytes?
+pub impl @JsRuntime.JsValue for ReadableStreamBYOBRequest
+
+#external
+pub type ReadableStreamDefaultController
+pub fn ReadableStreamDefaultController::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultController::cast(S) -> Self?
+pub fn ReadableStreamDefaultController::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStreamDefaultController::desired_size(Self) -> Double?
+pub fn ReadableStreamDefaultController::enqueue(Self, chunk? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStreamDefaultController::error(Self, e? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ReadableStreamDefaultController
+
+#external
+pub type ReadableStreamDefaultReader
+pub fn ReadableStreamDefaultReader::as_any(Self) -> @JsRuntime.Any
+pub async fn ReadableStreamDefaultReader::cancel(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] ReadableStreamDefaultReader::cast(S) -> Self?
+pub async fn ReadableStreamDefaultReader::closed(Self) -> Unit raise @JsRuntime.JsError
+pub fn ReadableStreamDefaultReader::new(ReadableStream) -> Self raise @JsRuntime.JsError
+pub async fn ReadableStreamDefaultReader::next(Self) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub async fn ReadableStreamDefaultReader::read(Self) -> ReadableStreamReadResult raise @JsRuntime.JsError
+pub fn ReadableStreamDefaultReader::release_lock(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for ReadableStreamDefaultReader
+
+#external
+pub type ReadableStreamReadResult
+pub fn ReadableStreamReadResult::as_any(Self) -> @JsRuntime.Any
+pub fn ReadableStreamReadResult::done(Self) -> Bool
+pub fn ReadableStreamReadResult::value(Self) -> @JsRuntime.Any?
+pub impl @JsRuntime.JsValue for ReadableStreamReadResult
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReadableStreamReaderMode {
+  Byob
+}
+pub fn ReadableStreamReaderMode::equal(Self, Self) -> Bool
+pub fn ReadableStreamReaderMode::from_string(String) -> Self?
+pub fn ReadableStreamReaderMode::not_equal(Self, Self) -> Bool
+pub fn ReadableStreamReaderMode::output(Self, &Logger) -> Unit
+pub fn ReadableStreamReaderMode::to_repr(Self) -> @debug.Repr
+pub fn ReadableStreamReaderMode::to_string(Self) -> String
+pub impl Show for ReadableStreamReaderMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReadableStreamType {
+  Bytes
+}
+pub fn ReadableStreamType::equal(Self, Self) -> Bool
+pub fn ReadableStreamType::from_string(String) -> Self?
+pub fn ReadableStreamType::not_equal(Self, Self) -> Bool
+pub fn ReadableStreamType::output(Self, &Logger) -> Unit
+pub fn ReadableStreamType::to_repr(Self) -> @debug.Repr
+pub fn ReadableStreamType::to_string(Self) -> String
+pub impl Show for ReadableStreamType
+
+pub struct StreamReader {
+  // private fields
+}
+pub async fn StreamReader::cancel(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn StreamReader::drop_all(Self) -> Int64 raise @io.ReaderError
+pub async fn StreamReader::drop_exactly(Self, Int32) -> Unit raise @io.ReaderError
+pub fn StreamReader::from_reader(ReadableStreamDefaultReader) -> Self
+pub fn StreamReader::new(ReadableStream) -> Self raise @JsRuntime.JsError
+pub async fn StreamReader::peek(Self) -> BytesView? raise @io.ReaderError
+pub async fn StreamReader::peek_at_least(Self, Int32) -> BytesView raise @io.ReaderError
+pub async fn StreamReader::peek_exactly(Self, Int32) -> BytesView raise @io.ReaderError
+pub async fn StreamReader::peek_until(Self, BytesView, include_delimiter? : Bool) -> BytesView? raise @io.ReaderError
+pub async fn StreamReader::read(Self) -> Bytes? raise @io.ReaderError
+pub async fn StreamReader::read_all(Self) -> Bytes raise @io.ReaderError
+pub async fn StreamReader::read_at_least(Self, Int32) -> Bytes raise @io.ReaderError
+pub async fn StreamReader::read_exactly(Self, Int32) -> Bytes raise @io.ReaderError
+pub async fn StreamReader::read_into(Self, MutArrayView[Byte]) -> Int32 raise @io.ReaderError
+pub async fn StreamReader::read_until(Self, BytesView, include_delimiter? : Bool) -> Bytes? raise @io.ReaderError
+pub fn StreamReader::reader(Self) -> ReadableStreamDefaultReader
+pub fn StreamReader::release_lock(Self) -> Unit raise @JsRuntime.JsError
+pub impl @io.BinaryReader for StreamReader
+
+pub struct StreamWriter {
+  // private fields
+}
+pub async fn StreamWriter::abort(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub async fn StreamWriter::close(Self) -> Unit raise @JsRuntime.JsError
+pub async fn StreamWriter::flush_partial_data(Self) -> Unit
+pub fn StreamWriter::from_writer(WritableStreamDefaultWriter) -> Self
+pub fn StreamWriter::new(WritableStream) -> Self raise @JsRuntime.JsError
+pub fn StreamWriter::release_lock(Self) -> Unit raise @JsRuntime.JsError
+pub async fn StreamWriter::write(Self, BytesView) -> Unit raise @io.WriterError
+pub async fn StreamWriter::write_reader(Self, &@io.BinaryReader) -> Unit
+pub fn StreamWriter::writer(Self) -> WritableStreamDefaultWriter
+pub impl @io.BinaryWriter for StreamWriter
+
+#external
+pub type TransformStream
+pub fn TransformStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TransformStream::cast(S) -> Self?
+pub fn TransformStream::new(transformer? : @JsRuntime.Any, high_water_mark? : Double, size? : @JsRuntime.Any, readable_high_water_mark? : Double, readable_size? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn TransformStream::readable(Self) -> ReadableStream
+pub fn TransformStream::writable(Self) -> WritableStream
+pub impl @JsRuntime.JsValue for TransformStream
+
+#external
+pub type TransformStreamDefaultController
+pub fn TransformStreamDefaultController::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] TransformStreamDefaultController::cast(S) -> Self?
+pub fn TransformStreamDefaultController::desired_size(Self) -> Double?
+pub fn TransformStreamDefaultController::enqueue(Self, chunk? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn TransformStreamDefaultController::error(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn TransformStreamDefaultController::terminate(Self) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for TransformStreamDefaultController
+
+#external
+pub type WritableStream
+pub async fn WritableStream::abort(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WritableStream::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WritableStream::cast(S) -> Self?
+pub async fn WritableStream::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn WritableStream::get_writer(Self) -> WritableStreamDefaultWriter raise @JsRuntime.JsError
+pub fn WritableStream::locked(Self) -> Bool
+pub fn WritableStream::new(underlying_sink? : @JsRuntime.Any, high_water_mark? : Double, size? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn WritableStream::to_binary_writer(Self) -> StreamWriter raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for WritableStream
+
+#external
+pub type WritableStreamDefaultController
+pub fn WritableStreamDefaultController::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultController::cast(S) -> Self?
+pub fn WritableStreamDefaultController::error(Self, e? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WritableStreamDefaultController::signal(Self) -> @Abort.AbortSignal
+pub impl @JsRuntime.JsValue for WritableStreamDefaultController
+
+#external
+pub type WritableStreamDefaultWriter
+pub async fn WritableStreamDefaultWriter::abort(Self, reason? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn WritableStreamDefaultWriter::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] WritableStreamDefaultWriter::cast(S) -> Self?
+pub async fn WritableStreamDefaultWriter::close(Self) -> Unit raise @JsRuntime.JsError
+pub async fn WritableStreamDefaultWriter::closed(Self) -> Unit raise @JsRuntime.JsError
+pub fn WritableStreamDefaultWriter::desired_size(Self) -> Double?
+pub fn WritableStreamDefaultWriter::new(WritableStream) -> Self raise @JsRuntime.JsError
+pub async fn WritableStreamDefaultWriter::ready(Self) -> Unit raise @JsRuntime.JsError
+pub fn WritableStreamDefaultWriter::release_lock(Self) -> Unit raise @JsRuntime.JsError
+pub async fn WritableStreamDefaultWriter::write(Self, chunk? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for WritableStreamDefaultWriter
+
+// Type aliases
+
+// Traits

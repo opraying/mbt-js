@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Permissions"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+pub async fn query(name~ : String) -> PermissionStatus raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum PermissionState {
+  Granted
+  Denied
+  Prompt
+}
+pub fn PermissionState::equal(Self, Self) -> Bool
+pub fn PermissionState::from_string(String) -> Self?
+pub fn PermissionState::not_equal(Self, Self) -> Bool
+pub fn PermissionState::output(Self, &Logger) -> Unit
+pub fn PermissionState::to_repr(Self) -> @debug.Repr
+pub fn PermissionState::to_string(Self) -> String
+pub impl Show for PermissionState
+
+#external
+pub type PermissionStatus
+pub fn PermissionStatus::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] PermissionStatus::cast(S) -> Self?
+pub fn PermissionStatus::name(Self) -> String
+pub fn PermissionStatus::state(Self) -> String
+pub impl @JsRuntime.JsValue for PermissionStatus
+
+// Type aliases
+
+// Traits

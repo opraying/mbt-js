@@ -1,0 +1,270 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Geometry"
+
+import {
+  "opraying/js/ArrayBuffer",
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type DOMMatrix
+pub fn DOMMatrix::a(Self) -> Double
+pub fn DOMMatrix::as_any(Self) -> @JsRuntime.Any
+pub fn DOMMatrix::as_dom_matrix_read_only(Self) -> DOMMatrixReadOnly
+pub fn DOMMatrix::b(Self) -> Double
+pub fn DOMMatrix::c(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] DOMMatrix::cast(S) -> Self?
+pub fn DOMMatrix::d(Self) -> Double
+pub fn DOMMatrix::e(Self) -> Double
+pub fn DOMMatrix::f(Self) -> Double
+pub fn DOMMatrix::flip_x(Self) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::flip_y(Self) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::from_float32_array(@ArrayBuffer.Float32Array) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::from_float64_array(@ArrayBuffer.Float64Array) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::from_matrix(a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::inverse(Self) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::invert_self(Self) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::is2d(Self) -> Bool
+pub fn DOMMatrix::is_identity(Self) -> Bool
+pub fn DOMMatrix::m11(Self) -> Double
+pub fn DOMMatrix::m12(Self) -> Double
+pub fn DOMMatrix::m13(Self) -> Double
+pub fn DOMMatrix::m14(Self) -> Double
+pub fn DOMMatrix::m21(Self) -> Double
+pub fn DOMMatrix::m22(Self) -> Double
+pub fn DOMMatrix::m23(Self) -> Double
+pub fn DOMMatrix::m24(Self) -> Double
+pub fn DOMMatrix::m31(Self) -> Double
+pub fn DOMMatrix::m32(Self) -> Double
+pub fn DOMMatrix::m33(Self) -> Double
+pub fn DOMMatrix::m34(Self) -> Double
+pub fn DOMMatrix::m41(Self) -> Double
+pub fn DOMMatrix::m42(Self) -> Double
+pub fn DOMMatrix::m43(Self) -> Double
+pub fn DOMMatrix::m44(Self) -> Double
+pub fn DOMMatrix::multiply(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::multiply_self(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::new(init? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::pre_multiply_self(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::rotate(Self, rot_x? : Double, rot_y? : Double, rot_z? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::rotate_axis_angle(Self, x? : Double, y? : Double, z? : Double, angle? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::rotate_axis_angle_self(Self, x? : Double, y? : Double, z? : Double, angle? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::rotate_from_vector(Self, x? : Double, y? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::rotate_from_vector_self(Self, x? : Double, y? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::rotate_self(Self, rot_x? : Double, rot_y? : Double, rot_z? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::scale(Self, scale_x? : Double, scale_y? : Double, scale_z? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::scale3d(Self, scale? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::scale3d_self(Self, scale? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::scale_non_uniform(Self, scale_x? : Double, scale_y? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::scale_self(Self, scale_x? : Double, scale_y? : Double, scale_z? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::set_a(Self, Double) -> Unit
+pub fn DOMMatrix::set_b(Self, Double) -> Unit
+pub fn DOMMatrix::set_c(Self, Double) -> Unit
+pub fn DOMMatrix::set_d(Self, Double) -> Unit
+pub fn DOMMatrix::set_e(Self, Double) -> Unit
+pub fn DOMMatrix::set_f(Self, Double) -> Unit
+pub fn DOMMatrix::set_m11(Self, Double) -> Unit
+pub fn DOMMatrix::set_m12(Self, Double) -> Unit
+pub fn DOMMatrix::set_m13(Self, Double) -> Unit
+pub fn DOMMatrix::set_m14(Self, Double) -> Unit
+pub fn DOMMatrix::set_m21(Self, Double) -> Unit
+pub fn DOMMatrix::set_m22(Self, Double) -> Unit
+pub fn DOMMatrix::set_m23(Self, Double) -> Unit
+pub fn DOMMatrix::set_m24(Self, Double) -> Unit
+pub fn DOMMatrix::set_m31(Self, Double) -> Unit
+pub fn DOMMatrix::set_m32(Self, Double) -> Unit
+pub fn DOMMatrix::set_m33(Self, Double) -> Unit
+pub fn DOMMatrix::set_m34(Self, Double) -> Unit
+pub fn DOMMatrix::set_m41(Self, Double) -> Unit
+pub fn DOMMatrix::set_m42(Self, Double) -> Unit
+pub fn DOMMatrix::set_m43(Self, Double) -> Unit
+pub fn DOMMatrix::set_m44(Self, Double) -> Unit
+pub fn DOMMatrix::set_matrix_value(Self, String) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::skew_x(Self, sx? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::skew_x_self(Self, sx? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::skew_y(Self, sy? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::skew_y_self(Self, sy? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::to_float32_array(Self) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError
+pub fn DOMMatrix::to_float64_array(Self) -> @ArrayBuffer.Float64Array raise @JsRuntime.JsError
+pub fn DOMMatrix::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DOMMatrix::transform_point(Self, x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPoint raise @JsRuntime.JsError
+pub fn DOMMatrix::translate(Self, tx? : Double, ty? : Double, tz? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrix::translate_self(Self, tx? : Double, ty? : Double, tz? : Double) -> Self raise @JsRuntime.JsError
+pub impl IsDOMMatrixReadOnly for DOMMatrix
+pub impl @JsRuntime.JsValue for DOMMatrix
+
+#external
+pub type DOMMatrixReadOnly
+pub fn DOMMatrixReadOnly::a(Self) -> Double
+pub fn DOMMatrixReadOnly::as_any(Self) -> @JsRuntime.Any
+pub fn DOMMatrixReadOnly::as_dom_matrix_read_only(Self) -> Self
+pub fn DOMMatrixReadOnly::b(Self) -> Double
+pub fn DOMMatrixReadOnly::c(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] DOMMatrixReadOnly::cast(S) -> Self?
+pub fn DOMMatrixReadOnly::d(Self) -> Double
+pub fn DOMMatrixReadOnly::e(Self) -> Double
+pub fn DOMMatrixReadOnly::f(Self) -> Double
+pub fn DOMMatrixReadOnly::flip_x(Self) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::flip_y(Self) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::from_float32_array(@ArrayBuffer.Float32Array) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::from_float64_array(@ArrayBuffer.Float64Array) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::from_matrix(a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::inverse(Self) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::is2d(Self) -> Bool
+pub fn DOMMatrixReadOnly::is_identity(Self) -> Bool
+pub fn DOMMatrixReadOnly::m11(Self) -> Double
+pub fn DOMMatrixReadOnly::m12(Self) -> Double
+pub fn DOMMatrixReadOnly::m13(Self) -> Double
+pub fn DOMMatrixReadOnly::m14(Self) -> Double
+pub fn DOMMatrixReadOnly::m21(Self) -> Double
+pub fn DOMMatrixReadOnly::m22(Self) -> Double
+pub fn DOMMatrixReadOnly::m23(Self) -> Double
+pub fn DOMMatrixReadOnly::m24(Self) -> Double
+pub fn DOMMatrixReadOnly::m31(Self) -> Double
+pub fn DOMMatrixReadOnly::m32(Self) -> Double
+pub fn DOMMatrixReadOnly::m33(Self) -> Double
+pub fn DOMMatrixReadOnly::m34(Self) -> Double
+pub fn DOMMatrixReadOnly::m41(Self) -> Double
+pub fn DOMMatrixReadOnly::m42(Self) -> Double
+pub fn DOMMatrixReadOnly::m43(Self) -> Double
+pub fn DOMMatrixReadOnly::m44(Self) -> Double
+pub fn DOMMatrixReadOnly::multiply(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::new(init? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::rotate(Self, rot_x? : Double, rot_y? : Double, rot_z? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::rotate_axis_angle(Self, x? : Double, y? : Double, z? : Double, angle? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::rotate_from_vector(Self, x? : Double, y? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::scale(Self, scale_x? : Double, scale_y? : Double, scale_z? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::scale3d(Self, scale? : Double, origin_x? : Double, origin_y? : Double, origin_z? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::scale_non_uniform(Self, scale_x? : Double, scale_y? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::skew_x(Self, sx? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::skew_y(Self, sy? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::to_float32_array(Self) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::to_float64_array(Self) -> @ArrayBuffer.Float64Array raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::transform_point(Self, x? : Double, y? : Double, z? : Double, w? : Double) -> DOMPoint raise @JsRuntime.JsError
+pub fn DOMMatrixReadOnly::translate(Self, tx? : Double, ty? : Double, tz? : Double) -> DOMMatrix raise @JsRuntime.JsError
+pub impl IsDOMMatrixReadOnly for DOMMatrixReadOnly
+pub impl @JsRuntime.JsValue for DOMMatrixReadOnly
+
+#external
+pub type DOMPoint
+pub fn DOMPoint::as_any(Self) -> @JsRuntime.Any
+pub fn DOMPoint::as_dom_point_read_only(Self) -> DOMPointReadOnly
+pub fn[S : @JsRuntime.JsValue] DOMPoint::cast(S) -> Self?
+pub fn DOMPoint::from_point(x? : Double, y? : Double, z? : Double, w? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMPoint::matrix_transform(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> Self raise @JsRuntime.JsError
+pub fn DOMPoint::new(x? : Double, y? : Double, z? : Double, w? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMPoint::set_w(Self, Double) -> Unit
+pub fn DOMPoint::set_x(Self, Double) -> Unit
+pub fn DOMPoint::set_y(Self, Double) -> Unit
+pub fn DOMPoint::set_z(Self, Double) -> Unit
+pub fn DOMPoint::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DOMPoint::w(Self) -> Double
+pub fn DOMPoint::x(Self) -> Double
+pub fn DOMPoint::y(Self) -> Double
+pub fn DOMPoint::z(Self) -> Double
+pub impl IsDOMPointReadOnly for DOMPoint
+pub impl @JsRuntime.JsValue for DOMPoint
+
+#external
+pub type DOMPointReadOnly
+pub fn DOMPointReadOnly::as_any(Self) -> @JsRuntime.Any
+pub fn DOMPointReadOnly::as_dom_point_read_only(Self) -> Self
+pub fn[S : @JsRuntime.JsValue] DOMPointReadOnly::cast(S) -> Self?
+pub fn DOMPointReadOnly::from_point(x? : Double, y? : Double, z? : Double, w? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMPointReadOnly::matrix_transform(Self, a? : Double, b? : Double, c? : Double, d? : Double, e? : Double, f? : Double, m11? : Double, m12? : Double, m21? : Double, m22? : Double, m41? : Double, m42? : Double, m13? : Double, m14? : Double, m23? : Double, m24? : Double, m31? : Double, m32? : Double, m33? : Double, m34? : Double, m43? : Double, m44? : Double, is2d? : Bool) -> DOMPoint raise @JsRuntime.JsError
+pub fn DOMPointReadOnly::new(x? : Double, y? : Double, z? : Double, w? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMPointReadOnly::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DOMPointReadOnly::w(Self) -> Double
+pub fn DOMPointReadOnly::x(Self) -> Double
+pub fn DOMPointReadOnly::y(Self) -> Double
+pub fn DOMPointReadOnly::z(Self) -> Double
+pub impl IsDOMPointReadOnly for DOMPointReadOnly
+pub impl @JsRuntime.JsValue for DOMPointReadOnly
+
+#external
+pub type DOMQuad
+pub fn DOMQuad::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DOMQuad::cast(S) -> Self?
+pub fn DOMQuad::from_quad(p1? : @JsRuntime.Any, p2? : @JsRuntime.Any, p3? : @JsRuntime.Any, p4? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn DOMQuad::from_rect(x? : Double, y? : Double, width? : Double, height? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMQuad::get_bounds(Self) -> DOMRect raise @JsRuntime.JsError
+pub fn DOMQuad::new(x? : Double, y? : Double, z? : Double, w? : Double, p2_x? : Double, p2_y? : Double, p2_z? : Double, p2_w? : Double, p3_x? : Double, p3_y? : Double, p3_z? : Double, p3_w? : Double, p4_x? : Double, p4_y? : Double, p4_z? : Double, p4_w? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMQuad::p1(Self) -> DOMPoint
+pub fn DOMQuad::p2(Self) -> DOMPoint
+pub fn DOMQuad::p3(Self) -> DOMPoint
+pub fn DOMQuad::p4(Self) -> DOMPoint
+pub fn DOMQuad::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for DOMQuad
+
+#external
+pub type DOMRect
+pub fn DOMRect::as_any(Self) -> @JsRuntime.Any
+pub fn DOMRect::as_dom_rect_read_only(Self) -> DOMRectReadOnly
+pub fn DOMRect::bottom(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] DOMRect::cast(S) -> Self?
+pub fn DOMRect::from_rect(x? : Double, y? : Double, width? : Double, height? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMRect::height(Self) -> Double
+pub fn DOMRect::left(Self) -> Double
+pub fn DOMRect::new(x? : Double, y? : Double, width? : Double, height? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMRect::right(Self) -> Double
+pub fn DOMRect::set_height(Self, Double) -> Unit
+pub fn DOMRect::set_width(Self, Double) -> Unit
+pub fn DOMRect::set_x(Self, Double) -> Unit
+pub fn DOMRect::set_y(Self, Double) -> Unit
+pub fn DOMRect::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DOMRect::top(Self) -> Double
+pub fn DOMRect::width(Self) -> Double
+pub fn DOMRect::x(Self) -> Double
+pub fn DOMRect::y(Self) -> Double
+pub impl IsDOMRectReadOnly for DOMRect
+pub impl @JsRuntime.JsValue for DOMRect
+
+#external
+pub type DOMRectList
+pub fn DOMRectList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] DOMRectList::cast(S) -> Self?
+#alias("_[_]")
+pub fn DOMRectList::item(Self, Int32) -> DOMRect?
+pub fn DOMRectList::length(Self) -> Int32
+pub impl @JsRuntime.JsValue for DOMRectList
+
+#external
+pub type DOMRectReadOnly
+pub fn DOMRectReadOnly::as_any(Self) -> @JsRuntime.Any
+pub fn DOMRectReadOnly::as_dom_rect_read_only(Self) -> Self
+pub fn DOMRectReadOnly::bottom(Self) -> Double
+pub fn[S : @JsRuntime.JsValue] DOMRectReadOnly::cast(S) -> Self?
+pub fn DOMRectReadOnly::from_rect(x? : Double, y? : Double, width? : Double, height? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMRectReadOnly::height(Self) -> Double
+pub fn DOMRectReadOnly::left(Self) -> Double
+pub fn DOMRectReadOnly::new(x? : Double, y? : Double, width? : Double, height? : Double) -> Self raise @JsRuntime.JsError
+pub fn DOMRectReadOnly::right(Self) -> Double
+pub fn DOMRectReadOnly::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn DOMRectReadOnly::top(Self) -> Double
+pub fn DOMRectReadOnly::width(Self) -> Double
+pub fn DOMRectReadOnly::x(Self) -> Double
+pub fn DOMRectReadOnly::y(Self) -> Double
+pub impl IsDOMRectReadOnly for DOMRectReadOnly
+pub impl @JsRuntime.JsValue for DOMRectReadOnly
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDOMMatrixReadOnly {
+  fn as_dom_matrix_read_only(Self) -> DOMMatrixReadOnly
+}
+
+pub(open) trait IsDOMPointReadOnly {
+  fn as_dom_point_read_only(Self) -> DOMPointReadOnly
+}
+
+pub(open) trait IsDOMRectReadOnly {
+  fn as_dom_rect_read_only(Self) -> DOMRectReadOnly
+}

@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/PerformanceObserver"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn is_available() -> Bool
+
+// Errors
+
+// Types and methods
+#external
+pub type PerformanceEntry
+pub fn PerformanceEntry::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] PerformanceEntry::cast(S) -> Self?
+pub fn PerformanceEntry::duration(Self) -> Double
+pub fn PerformanceEntry::entry_type(Self) -> String
+pub fn PerformanceEntry::id(Self) -> Double
+pub fn PerformanceEntry::name(Self) -> String
+pub fn PerformanceEntry::navigation_id(Self) -> Double
+pub fn PerformanceEntry::start_time(Self) -> Double
+pub fn PerformanceEntry::to_json(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for PerformanceEntry
+
+#external
+pub type PerformanceObserver
+pub fn PerformanceObserver::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] PerformanceObserver::cast(S) -> Self?
+pub fn PerformanceObserver::disconnect(Self) -> Unit raise @JsRuntime.JsError
+pub fn PerformanceObserver::new(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
+pub fn PerformanceObserver::observe(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for PerformanceObserver
+
+#external
+pub type PerformanceObserverEntryList
+pub fn PerformanceObserverEntryList::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] PerformanceObserverEntryList::cast(S) -> Self?
+pub fn PerformanceObserverEntryList::get_entries(Self) -> Array[PerformanceEntry] raise @JsRuntime.JsError
+pub fn PerformanceObserverEntryList::get_entries_by_name(Self, String, type_? : String) -> Array[PerformanceEntry] raise @JsRuntime.JsError
+pub fn PerformanceObserverEntryList::get_entries_by_type(Self, String) -> Array[PerformanceEntry] raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for PerformanceObserverEntryList
+
+// Type aliases
+
+// Traits

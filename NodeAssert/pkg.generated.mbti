@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/NodeAssert"
+
+import {
+  "opraying/js/JsRuntime",
+}
+
+// Values
+pub fn deep_equal(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn deep_strict_equal(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn does_not_match(String, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn does_not_throw(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn equal(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn fail(message? : String) -> Unit raise @JsRuntime.JsError
+
+pub fn if_error(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn match_(String, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn not_equal(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn ok(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn strict_equal(@JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+pub fn throws(@JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

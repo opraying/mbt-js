@@ -1,0 +1,575 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/js/Window"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/js/Abort",
+  "opraying/js/Canvas",
+  "opraying/js/Css",
+  "opraying/js/Dom",
+  "opraying/js/Event",
+  "opraying/js/Fetch",
+  "opraying/js/Html",
+  "opraying/js/JsRuntime",
+  "opraying/js/Navigator",
+  "opraying/js/Performance",
+  "opraying/js/Storage",
+  "opraying/js/StorageManager",
+  "opraying/js/UiEvent",
+}
+
+// Values
+pub fn create_hidden_realm(doc? : @Dom.Document) -> (Window, @Html.HTMLIFrameElement, @JsRuntime.Subscription) raise @JsRuntime.JsError
+
+pub fn device_pixel_ratio() -> Double
+
+pub fn document() -> @Dom.Document raise @JsRuntime.JsError
+
+pub fn history() -> History raise @JsRuntime.JsError
+
+pub fn is_available() -> Bool
+
+pub fn local_storage() -> @Storage.Storage raise @JsRuntime.JsError
+
+pub fn location() -> Location raise @JsRuntime.JsError
+
+pub fn navigator() -> @Navigator.Navigator raise @JsRuntime.JsError
+
+pub fn on_animation_frame((Double) -> Unit) -> @JsRuntime.Subscription raise @JsRuntime.JsError
+
+pub fn screen() -> Screen raise @JsRuntime.JsError
+
+pub fn session_storage() -> @Storage.Storage raise @JsRuntime.JsError
+
+pub fn window() -> Window raise @JsRuntime.JsError
+
+// Errors
+
+// Types and methods
+#external
+pub type BarProp
+pub fn BarProp::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] BarProp::cast(S) -> Self?
+pub fn BarProp::visible(Self) -> Bool
+pub impl @JsRuntime.JsValue for BarProp
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ColorSpaceConversion {
+  None
+  Default
+}
+pub fn ColorSpaceConversion::equal(Self, Self) -> Bool
+pub fn ColorSpaceConversion::from_string(String) -> Self?
+pub fn ColorSpaceConversion::not_equal(Self, Self) -> Bool
+pub fn ColorSpaceConversion::output(Self, &Logger) -> Unit
+pub fn ColorSpaceConversion::to_repr(Self) -> @debug.Repr
+pub fn ColorSpaceConversion::to_string(Self) -> String
+pub impl Show for ColorSpaceConversion
+
+#external
+pub type CustomElementRegistry
+pub fn CustomElementRegistry::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] CustomElementRegistry::cast(S) -> Self?
+pub fn CustomElementRegistry::define_(Self, String, @JsRuntime.Any, extends? : String) -> Unit raise @JsRuntime.JsError
+pub fn CustomElementRegistry::get(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn CustomElementRegistry::get_name(Self, @JsRuntime.Any) -> String? raise @JsRuntime.JsError
+pub fn CustomElementRegistry::initialize(Self, @Dom.Node) -> Unit raise @JsRuntime.JsError
+pub fn CustomElementRegistry::new() -> Self raise @JsRuntime.JsError
+pub fn CustomElementRegistry::upgrade(Self, @Dom.Node) -> Unit raise @JsRuntime.JsError
+pub async fn CustomElementRegistry::when_defined(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for CustomElementRegistry
+
+#external
+pub type HashChangeEvent
+pub fn HashChangeEvent::as_any(Self) -> @JsRuntime.Any
+pub fn HashChangeEvent::as_event(Self) -> @Event.Event
+pub fn HashChangeEvent::bubbles(Self) -> Bool
+pub fn HashChangeEvent::cancel_bubble(Self) -> Bool
+pub fn HashChangeEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] HashChangeEvent::cast(S) -> Self?
+pub fn HashChangeEvent::composed(Self) -> Bool
+pub fn HashChangeEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn HashChangeEvent::current_target(Self) -> @Event.EventTarget?
+pub fn HashChangeEvent::default_prevented(Self) -> Bool
+pub fn HashChangeEvent::event_phase(Self) -> Int32
+pub fn HashChangeEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HashChangeEvent::is_trusted(Self) -> Bool
+pub fn HashChangeEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, old_url? : String, new_url? : String) -> Self raise @JsRuntime.JsError
+pub fn HashChangeEvent::new_url(Self) -> String
+pub fn HashChangeEvent::old_url(Self) -> String
+pub fn HashChangeEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn HashChangeEvent::return_value(Self) -> Bool
+pub fn HashChangeEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn HashChangeEvent::set_return_value(Self, Bool) -> Unit
+pub fn HashChangeEvent::src_element(Self) -> @Event.EventTarget?
+pub fn HashChangeEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn HashChangeEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn HashChangeEvent::target(Self) -> @Event.EventTarget?
+pub fn HashChangeEvent::time_stamp(Self) -> Double
+pub fn HashChangeEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for HashChangeEvent
+
+#external
+pub type History
+pub fn History::as_any(Self) -> @JsRuntime.Any
+pub fn History::back(Self) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] History::cast(S) -> Self?
+pub fn History::forward(Self) -> Unit raise @JsRuntime.JsError
+pub fn History::go(Self, delta? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn History::length(Self) -> Int32
+pub fn History::push_state(Self, @JsRuntime.Any, String, url? : String) -> Unit raise @JsRuntime.JsError
+pub fn History::replace_state(Self, @JsRuntime.Any, String, url? : String) -> Unit raise @JsRuntime.JsError
+pub fn History::scroll_restoration(Self) -> ScrollRestoration
+pub fn History::set_scroll_restoration(Self, ScrollRestoration) -> Unit
+pub fn History::state(Self) -> @JsRuntime.Any
+pub impl @JsRuntime.JsValue for History
+
+#external
+pub type IdleDeadline
+pub fn IdleDeadline::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] IdleDeadline::cast(S) -> Self?
+pub fn IdleDeadline::did_timeout(Self) -> Bool
+pub fn IdleDeadline::time_remaining(Self) -> Double raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for IdleDeadline
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ImageOrientation {
+  FromImage
+  FlipY
+}
+pub fn ImageOrientation::equal(Self, Self) -> Bool
+pub fn ImageOrientation::from_string(String) -> Self?
+pub fn ImageOrientation::not_equal(Self, Self) -> Bool
+pub fn ImageOrientation::output(Self, &Logger) -> Unit
+pub fn ImageOrientation::to_repr(Self) -> @debug.Repr
+pub fn ImageOrientation::to_string(Self) -> String
+pub impl Show for ImageOrientation
+
+#external
+pub type Location
+pub fn Location::ancestor_origins(Self) -> @Dom.DOMStringList
+pub fn Location::as_any(Self) -> @JsRuntime.Any
+pub fn Location::assign(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Location::cast(S) -> Self?
+pub fn Location::hash(Self) -> String
+pub fn Location::host(Self) -> String
+pub fn Location::hostname(Self) -> String
+pub fn Location::href(Self) -> String
+pub fn Location::origin(Self) -> String
+pub fn Location::pathname(Self) -> String
+pub fn Location::port(Self) -> String
+pub fn Location::protocol(Self) -> String
+pub fn Location::reload(Self) -> Unit raise @JsRuntime.JsError
+pub fn Location::replace(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Location::search(Self) -> String
+pub fn Location::set_hash(Self, String) -> Unit
+pub fn Location::set_host(Self, String) -> Unit
+pub fn Location::set_hostname(Self, String) -> Unit
+pub fn Location::set_href(Self, String) -> Unit
+pub fn Location::set_pathname(Self, String) -> Unit
+pub fn Location::set_port(Self, String) -> Unit
+pub fn Location::set_protocol(Self, String) -> Unit
+pub fn Location::set_search(Self, String) -> Unit
+pub impl @JsRuntime.JsValue for Location
+
+#external
+pub type PopStateEvent
+pub fn PopStateEvent::as_any(Self) -> @JsRuntime.Any
+pub fn PopStateEvent::as_event(Self) -> @Event.Event
+pub fn PopStateEvent::bubbles(Self) -> Bool
+pub fn PopStateEvent::cancel_bubble(Self) -> Bool
+pub fn PopStateEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] PopStateEvent::cast(S) -> Self?
+pub fn PopStateEvent::composed(Self) -> Bool
+pub fn PopStateEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn PopStateEvent::current_target(Self) -> @Event.EventTarget?
+pub fn PopStateEvent::default_prevented(Self) -> Bool
+pub fn PopStateEvent::event_phase(Self) -> Int32
+pub fn PopStateEvent::has_ua_visual_transition(Self) -> Bool
+pub fn PopStateEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn PopStateEvent::is_trusted(Self) -> Bool
+pub fn PopStateEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, state? : @JsRuntime.Any, has_ua_visual_transition? : Bool) -> Self raise @JsRuntime.JsError
+pub fn PopStateEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn PopStateEvent::return_value(Self) -> Bool
+pub fn PopStateEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn PopStateEvent::set_return_value(Self, Bool) -> Unit
+pub fn PopStateEvent::src_element(Self) -> @Event.EventTarget?
+pub fn PopStateEvent::state(Self) -> @JsRuntime.Any
+pub fn PopStateEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn PopStateEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn PopStateEvent::target(Self) -> @Event.EventTarget?
+pub fn PopStateEvent::time_stamp(Self) -> Double
+pub fn PopStateEvent::type_(Self) -> String
+pub impl @JsRuntime.JsValue for PopStateEvent
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PremultiplyAlpha {
+  None
+  Premultiply
+  Default
+}
+pub fn PremultiplyAlpha::equal(Self, Self) -> Bool
+pub fn PremultiplyAlpha::from_string(String) -> Self?
+pub fn PremultiplyAlpha::not_equal(Self, Self) -> Bool
+pub fn PremultiplyAlpha::output(Self, &Logger) -> Unit
+pub fn PremultiplyAlpha::to_repr(Self) -> @debug.Repr
+pub fn PremultiplyAlpha::to_string(Self) -> String
+pub impl Show for PremultiplyAlpha
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ResizeQuality {
+  Pixelated
+  Low
+  Medium
+  High
+}
+pub fn ResizeQuality::equal(Self, Self) -> Bool
+pub fn ResizeQuality::from_string(String) -> Self?
+pub fn ResizeQuality::not_equal(Self, Self) -> Bool
+pub fn ResizeQuality::output(Self, &Logger) -> Unit
+pub fn ResizeQuality::to_repr(Self) -> @debug.Repr
+pub fn ResizeQuality::to_string(Self) -> String
+pub impl Show for ResizeQuality
+
+#external
+pub type Screen
+pub fn Screen::as_any(Self) -> @JsRuntime.Any
+pub fn Screen::avail_height(Self) -> Int32
+pub fn Screen::avail_width(Self) -> Int32
+pub fn[S : @JsRuntime.JsValue] Screen::cast(S) -> Self?
+pub fn Screen::color_depth(Self) -> Int32
+pub fn Screen::height(Self) -> Int32
+pub fn Screen::pixel_depth(Self) -> Int32
+pub fn Screen::width(Self) -> Int32
+pub impl @JsRuntime.JsValue for Screen
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScrollRestoration {
+  Auto
+  Manual
+}
+pub fn ScrollRestoration::equal(Self, Self) -> Bool
+pub fn ScrollRestoration::from_string(String) -> Self?
+pub fn ScrollRestoration::not_equal(Self, Self) -> Bool
+pub fn ScrollRestoration::output(Self, &Logger) -> Unit
+pub fn ScrollRestoration::to_repr(Self) -> @debug.Repr
+pub fn ScrollRestoration::to_string(Self) -> String
+pub impl Show for ScrollRestoration
+
+#external
+pub type StorageEvent
+pub fn StorageEvent::as_any(Self) -> @JsRuntime.Any
+pub fn StorageEvent::as_event(Self) -> @Event.Event
+pub fn StorageEvent::bubbles(Self) -> Bool
+pub fn StorageEvent::cancel_bubble(Self) -> Bool
+pub fn StorageEvent::cancelable(Self) -> Bool
+pub fn[S : @JsRuntime.JsValue] StorageEvent::cast(S) -> Self?
+pub fn StorageEvent::composed(Self) -> Bool
+pub fn StorageEvent::composed_path(Self) -> Array[@Event.EventTarget] raise @JsRuntime.JsError
+pub fn StorageEvent::current_target(Self) -> @Event.EventTarget?
+pub fn StorageEvent::default_prevented(Self) -> Bool
+pub fn StorageEvent::event_phase(Self) -> Int32
+pub fn StorageEvent::init_event(Self, String, bubbles? : Bool, cancelable? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn StorageEvent::init_storage_event(Self, String, bubbles? : Bool, cancelable? : Bool, key? : String, old_value? : String, new_value? : String, url? : String, storage_area? : @Storage.Storage) -> Unit raise @JsRuntime.JsError
+pub fn StorageEvent::is_trusted(Self) -> Bool
+pub fn StorageEvent::key(Self) -> String?
+pub fn StorageEvent::new(String, bubbles? : Bool, cancelable? : Bool, composed? : Bool, key? : String, old_value? : String, new_value? : String, url? : String, storage_area? : @Storage.Storage) -> Self raise @JsRuntime.JsError
+pub fn StorageEvent::new_value(Self) -> String?
+pub fn StorageEvent::old_value(Self) -> String?
+pub fn StorageEvent::prevent_default(Self) -> Unit raise @JsRuntime.JsError
+pub fn StorageEvent::return_value(Self) -> Bool
+pub fn StorageEvent::set_cancel_bubble(Self, Bool) -> Unit
+pub fn StorageEvent::set_return_value(Self, Bool) -> Unit
+pub fn StorageEvent::src_element(Self) -> @Event.EventTarget?
+pub fn StorageEvent::stop_immediate_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn StorageEvent::stop_propagation(Self) -> Unit raise @JsRuntime.JsError
+pub fn StorageEvent::storage_area(Self) -> @Storage.Storage?
+pub fn StorageEvent::target(Self) -> @Event.EventTarget?
+pub fn StorageEvent::time_stamp(Self) -> Double
+pub fn StorageEvent::type_(Self) -> String
+pub fn StorageEvent::url(Self) -> String
+pub impl @JsRuntime.JsValue for StorageEvent
+
+#external
+pub type VisualViewport
+pub fn VisualViewport::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn VisualViewport::as_any(Self) -> @JsRuntime.Any
+pub fn VisualViewport::as_event_target(Self) -> @Event.EventTarget
+pub fn[S : @JsRuntime.JsValue] VisualViewport::cast(S) -> Self?
+pub fn VisualViewport::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn VisualViewport::height(Self) -> Double
+pub fn VisualViewport::offset_left(Self) -> Double
+pub fn VisualViewport::offset_top(Self) -> Double
+pub fn VisualViewport::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn VisualViewport::page_left(Self) -> Double
+pub fn VisualViewport::page_top(Self) -> Double
+pub fn VisualViewport::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn VisualViewport::scale(Self) -> Double
+pub fn VisualViewport::set_onresize(Self, (@Event.Event) -> Unit) -> Unit
+pub fn VisualViewport::set_onscroll(Self, (@Event.Event) -> Unit) -> Unit
+pub fn VisualViewport::set_onscrollend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn VisualViewport::width(Self) -> Double
+pub impl @JsRuntime.JsValue for VisualViewport
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WellKnownDirectory {
+  Desktop
+  Documents
+  Downloads
+  Music
+  Pictures
+  Videos
+}
+pub fn WellKnownDirectory::equal(Self, Self) -> Bool
+pub fn WellKnownDirectory::from_string(String) -> Self?
+pub fn WellKnownDirectory::not_equal(Self, Self) -> Bool
+pub fn WellKnownDirectory::output(Self, &Logger) -> Unit
+pub fn WellKnownDirectory::to_repr(Self) -> @debug.Repr
+pub fn WellKnownDirectory::to_string(Self) -> String
+pub impl Show for WellKnownDirectory
+
+#external
+pub type Window
+pub fn Window::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Window::alert(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::alert_string(Self, String) -> Unit raise @JsRuntime.JsError
+pub fn Window::as_any(Self) -> @JsRuntime.Any
+pub fn Window::as_event_target(Self) -> @Event.EventTarget
+pub fn Window::atob(Self, String) -> String raise @JsRuntime.JsError
+pub fn Window::blur(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::btoa(Self, String) -> String raise @JsRuntime.JsError
+pub fn Window::cancel_animation_frame(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::cancel_idle_callback(Self, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::capture_events(Self) -> Unit raise @JsRuntime.JsError
+pub fn[S : @JsRuntime.JsValue] Window::cast(S) -> Self?
+pub fn Window::clear_interval(Self, id? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::clear_timeout(Self, id? : Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::client_information(Self) -> @Navigator.Navigator
+pub fn Window::close(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::closed(Self) -> Bool
+pub fn Window::confirm(Self, message? : String) -> Bool raise @JsRuntime.JsError
+pub async fn Window::create_image_bitmap(Self, @JsRuntime.Any, image_orientation? : ImageOrientation, premultiply_alpha? : PremultiplyAlpha, color_space_conversion? : ColorSpaceConversion, resize_width? : Int32, resize_height? : Int32, resize_quality? : ResizeQuality) -> @Canvas.ImageBitmap raise @JsRuntime.JsError
+pub async fn Window::create_image_bitmap_int(Self, @JsRuntime.Any, Int32, Int32, Int32, Int32, image_orientation? : ImageOrientation, premultiply_alpha? : PremultiplyAlpha, color_space_conversion? : ColorSpaceConversion, resize_width? : Int32, resize_height? : Int32, resize_quality? : ResizeQuality) -> @Canvas.ImageBitmap raise @JsRuntime.JsError
+pub fn Window::cross_origin_isolated(Self) -> Bool
+pub fn Window::custom_elements(Self) -> CustomElementRegistry
+pub fn Window::device_pixel_ratio(Self) -> Double
+pub fn Window::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
+pub fn Window::document(Self) -> @Dom.Document
+pub fn Window::eval(Self, String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Window::event(Self) -> @Event.Event?
+pub async fn Window::fetch(Self, @JsRuntime.Any, method_? : String, headers? : @JsRuntime.Any, body? : @JsRuntime.Any, referrer? : String, mode? : @Fetch.RequestMode, credentials? : @Fetch.RequestCredentials, cache? : @Fetch.RequestCache, redirect? : @Fetch.RequestRedirect, integrity? : String, keepalive? : Bool, signal? : @Abort.AbortSignal, duplex? : @Fetch.RequestDuplex, priority? : @Fetch.RequestPriority, window? : @JsRuntime.Any) -> @Fetch.Response raise @JsRuntime.JsError
+pub fn Window::focus(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::frame_element(Self) -> @Dom.Element?
+pub fn Window::frames(Self) -> @JsRuntime.Any
+pub fn Window::from_iframe(@Html.HTMLIFrameElement) -> Self?
+pub fn Window::get_computed_style(Self, @Dom.Element, pseudo_elt? : String) -> @Css.CSSStyleDeclaration raise @JsRuntime.JsError
+pub fn Window::get_selection(Self) -> @Dom.Selection? raise @JsRuntime.JsError
+pub fn Window::get_slot(Self, String) -> @JsRuntime.Any
+pub fn Window::history(Self) -> History
+pub fn Window::inner_height(Self) -> Int32
+pub fn Window::inner_width(Self) -> Int32
+pub fn Window::install_virtual_clock(Self, start_ms? : Double, frame_ms? : Double) -> @JsRuntime.VirtualClock raise @JsRuntime.JsError
+pub fn Window::is_dark_mode(Self) -> Bool
+pub fn Window::is_reduce_motion_enabled(Self) -> Bool
+pub fn Window::is_secure_context(Self) -> Bool
+pub fn Window::length(Self) -> Int32
+pub fn Window::local_storage(Self) -> @Storage.Storage
+pub fn Window::location(Self) -> Location
+pub fn Window::locationbar(Self) -> BarProp
+pub fn Window::match_media(Self, String) -> @Css.MediaQueryList raise @JsRuntime.JsError
+pub fn Window::menubar(Self) -> BarProp
+pub fn Window::move_by(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::move_to(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::name(Self) -> String
+pub fn Window::navigator(Self) -> @Navigator.Navigator
+pub fn Window::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
+pub fn Window::on_animation_frame(Self, (Double) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::on_color_scheme_change(Self, (Bool) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::on_hashchange(Self, (HashChangeEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::on_keydown(Self, (@UiEvent.KeyboardEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::on_keyup(Self, (@UiEvent.KeyboardEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::on_popstate(Self, (PopStateEvent) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::on_resize(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
+pub fn Window::open(Self, url? : String, target? : String, features? : String) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Window::opener(Self) -> @JsRuntime.Any
+pub fn Window::origin(Self) -> String
+pub fn Window::origin_agent_cluster(Self) -> Bool
+pub fn Window::outer_height(Self) -> Int32
+pub fn Window::outer_width(Self) -> Int32
+pub fn Window::page_x_offset(Self) -> Double
+pub fn Window::page_y_offset(Self) -> Double
+pub fn Window::parent(Self) -> @JsRuntime.Any?
+pub fn Window::performance(Self) -> @Performance.Performance
+pub fn Window::personalbar(Self) -> BarProp
+pub fn Window::post_message(Self, @JsRuntime.Any, String, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
+pub fn Window::post_message_with_options(Self, @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any], target_origin? : String) -> Unit raise @JsRuntime.JsError
+pub fn Window::print(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::prompt(Self, message? : String, default? : String) -> String? raise @JsRuntime.JsError
+pub fn Window::queue_microtask(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Window::release_events(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Window::report_error(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn Window::request_animation_frame(Self, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
+pub fn Window::request_idle_callback(Self, @JsRuntime.Any, timeout? : Int32) -> Int32 raise @JsRuntime.JsError
+pub fn Window::resize_by(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::resize_to(Self, Int32, Int32) -> Unit raise @JsRuntime.JsError
+pub fn Window::screen(Self) -> Screen
+pub fn Window::screen_left(Self) -> Int32
+pub fn Window::screen_top(Self) -> Int32
+pub fn Window::screen_x(Self) -> Int32
+pub fn Window::screen_y(Self) -> Int32
+pub fn Window::scroll(Self, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Window::scroll_by(Self, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Window::scroll_by_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Window::scroll_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Window::scroll_to(Self, behavior? : @Dom.ScrollBehavior, left? : Double, top? : Double) -> Unit raise @JsRuntime.JsError
+pub fn Window::scroll_to_double(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+pub fn Window::scroll_x(Self) -> Double
+pub fn Window::scroll_y(Self) -> Double
+pub fn Window::scrollbars(Self) -> BarProp
+pub fn Window::self_(Self) -> @JsRuntime.Any
+pub fn Window::session_storage(Self) -> @Storage.Storage
+pub fn Window::set_interval(Self, @JsRuntime.Any, timeout? : Int32, ArrayView[@JsRuntime.Any]) -> Int32 raise @JsRuntime.JsError
+pub fn Window::set_name(Self, String) -> Unit
+pub fn Window::set_onabort(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onafterprint(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onanimationcancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onanimationend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onanimationiteration(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onanimationstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onauxclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onbeforeinput(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onbeforematch(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onbeforeprint(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onbeforetoggle(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onbeforeunload(Self, @JsRuntime.Any) -> Unit
+pub fn Window::set_onblur(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncanplay(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncanplaythrough(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onclose(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncommand(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncontextlost(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncontextmenu(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncontextrestored(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncopy(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncuechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oncut(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondblclick(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondrag(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondragend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondragenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondragleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondragover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondragstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondrop(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ondurationchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onemptied(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onended(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onerror(Self, @JsRuntime.Any) -> Unit
+pub fn Window::set_onfocus(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onformdata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ongamepadconnected(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ongamepaddisconnected(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ongotpointercapture(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onhashchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oninput(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_oninvalid(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onkeydown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onkeypress(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onkeyup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onlanguagechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onload(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onloadeddata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onloadedmetadata(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onloadstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onlostpointercapture(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmessage(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmessageerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmousedown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmouseenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmouseleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmousemove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmouseout(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmouseover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onmouseup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onoffline(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ononline(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpagehide(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpagereveal(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpageshow(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpageswap(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpaste(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpause(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onplay(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onplaying(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointercancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerdown(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerenter(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerleave(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointermove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerout(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerover(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerrawupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpointerup(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onpopstate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onprogress(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onratechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onrejectionhandled(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onreset(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onresize(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onscroll(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onscrollend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onsecuritypolicyviolation(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onseeked(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onseeking(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onselect(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onselectionchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onselectstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onslotchange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onstalled(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onstorage(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onsubmit(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onsuspend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontimeupdate(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontoggle(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontouchcancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontouchend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontouchmove(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontouchstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontransitioncancel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontransitionend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontransitionrun(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_ontransitionstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onunhandledrejection(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onunload(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onvolumechange(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onwaiting(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onwebkitanimationend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onwebkitanimationiteration(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onwebkitanimationstart(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onwebkittransitionend(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_onwheel(Self, (@Event.Event) -> Unit) -> Unit
+pub fn Window::set_opener(Self, @JsRuntime.Any) -> Unit
+pub fn Window::set_slot(Self, String, @JsRuntime.Any) -> Unit
+pub fn Window::set_status(Self, String) -> Unit
+pub fn Window::set_timeout(Self, @JsRuntime.Any, timeout? : Int32, ArrayView[@JsRuntime.Any]) -> Int32 raise @JsRuntime.JsError
+pub async fn Window::show_directory_picker(Self, id? : String, start_in? : @JsRuntime.Any, mode? : @StorageManager.FileSystemPermissionMode) -> @StorageManager.FileSystemDirectoryHandle raise @JsRuntime.JsError
+pub async fn Window::show_open_file_picker(Self, types? : ArrayView[@JsRuntime.Any], exclude_accept_all_option? : Bool, id? : String, start_in? : @JsRuntime.Any, multiple? : Bool) -> Array[@StorageManager.FileSystemFileHandle] raise @JsRuntime.JsError
+pub async fn Window::show_save_file_picker(Self, types? : ArrayView[@JsRuntime.Any], exclude_accept_all_option? : Bool, id? : String, start_in? : @JsRuntime.Any, suggested_name? : String) -> @StorageManager.FileSystemFileHandle raise @JsRuntime.JsError
+pub fn Window::status(Self) -> String
+pub fn Window::statusbar(Self) -> BarProp
+pub fn Window::stop(Self) -> Unit raise @JsRuntime.JsError
+pub fn Window::structured_clone(Self, @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Window::toolbar(Self) -> BarProp
+pub fn Window::top(Self) -> @JsRuntime.Any?
+pub fn Window::user_locale(Self) -> String
+pub fn Window::visual_viewport(Self) -> VisualViewport?
+pub fn Window::window(Self) -> @JsRuntime.Any
+pub impl @JsRuntime.JsValue for Window
+
+// Type aliases
+
+// Traits

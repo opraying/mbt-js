@@ -25,8 +25,13 @@ let idl_partial_dict_members : Map[String, Array[Json]] = Map([])
 ///|
 fn preferred_enum_owner(name : String) -> String {
   match name {
-    "RequestMode" | "RequestCredentials" | "RequestCache" | "RequestRedirect"
-    | "RequestDuplex" | "RequestPriority" | "ResponseType"
+    "RequestMode"
+    | "RequestCredentials"
+    | "RequestCache"
+    | "RequestRedirect"
+    | "RequestDuplex"
+    | "RequestPriority"
+    | "ResponseType"
     | "RequestDestination" => "Fetch"
     "CompressionFormat" | "ReadableStreamReaderMode" | "ReadableStreamType" =>
       "Streams"
@@ -38,7 +43,9 @@ fn preferred_enum_owner(name : String) -> String {
     "KeyUsage" | "KeyType" | "KeyFormat" => "Crypto"
     "CanvasToneMappingMode" | "PredefinedColorSpace" => "Canvas"
     "NotificationDirection" | "NotificationPermission" => "BrowserSystem"
-    "ShadowRootMode" | "SlotAssignmentMode" | "ScrollBehavior"
+    "ShadowRootMode"
+    | "SlotAssignmentMode"
+    | "ScrollBehavior"
     | "CompositeOperation" => "Dom"
     _ => ""
   }
@@ -129,9 +136,11 @@ fn resolve_iface_type(
   let prim = match idl_name {
     "undefined" | "void" => "Unit"
     "boolean" => "Bool"
-    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" => "Int"
+    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" =>
+      "Int"
     "long long" | "unsigned long long" => "Double"
-    "float" | "double" | "unrestricted float" | "unrestricted double" => "Double"
+    "float" | "double" | "unrestricted float" | "unrestricted double" =>
+      "Double"
     "DOMString" | "ByteString" | "USVString" | "string" => "String"
     "any" => "@JsRuntime.Any"
     "object" => "@JsRuntime.Any"
@@ -145,9 +154,16 @@ fn resolve_iface_type(
       }
     "Uint8Array" => "Bytes"
     "BufferSource" | "AllowSharedBufferSource" | "ArrayBufferView" => "Bytes"
-    "Float32Array" | "Float64Array" | "Int8Array" | "Uint8ClampedArray"
-    | "Int16Array" | "Uint16Array" | "Int32Array" | "Uint32Array"
-    | "BigInt64Array" | "BigUint64Array" =>
+    "Float32Array"
+    | "Float64Array"
+    | "Int8Array"
+    | "Uint8ClampedArray"
+    | "Int16Array"
+    | "Uint16Array"
+    | "Int32Array"
+    | "Uint32Array"
+    | "BigInt64Array"
+    | "BigUint64Array" =>
       if cur_pkg == "ArrayBuffer" {
         idl_name
       } else if cur_pkg != "" && can_import_pkg(cur_pkg, "ArrayBuffer") {
@@ -198,44 +214,112 @@ fn resolve_iface_type(
         "@JsRuntime.Any"
       }
     "AlgorithmIdentifier" =>
-      if cur_pkg == "Crypto" { "AlgorithmIdentifier" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Crypto" {
+        "AlgorithmIdentifier"
+      } else {
+        "@JsRuntime.Any"
+      }
     "URLPatternInput" =>
-      if cur_pkg == "Url" { "URLPatternInput" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Url" {
+        "URLPatternInput"
+      } else {
+        "@JsRuntime.Any"
+      }
     "FormDataEntryValue" =>
-      if cur_pkg == "Fetch" { "FormDataEntry" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Fetch" {
+        "FormDataEntry"
+      } else {
+        "@JsRuntime.Any"
+      }
     "ReadableStreamReadResult" =>
-      if cur_pkg == "Streams" { "ReadableStreamReadResult" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Streams" {
+        "ReadableStreamReadResult"
+      } else {
+        "@JsRuntime.Any"
+      }
     "TextEncoderEncodeIntoResult" =>
-      if cur_pkg == "Encoding" { "TextEncoderEncodeIntoResult" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Encoding" {
+        "TextEncoderEncodeIntoResult"
+      } else {
+        "@JsRuntime.Any"
+      }
     "StorageEstimate" =>
-      if cur_pkg == "StorageManager" { "StorageEstimate" } else { "@JsRuntime.Any" }
+      if cur_pkg == "StorageManager" {
+        "StorageEstimate"
+      } else {
+        "@JsRuntime.Any"
+      }
     "CryptoKeyPair" =>
-      if cur_pkg == "Crypto" { "CryptoKeyPair" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Crypto" {
+        "CryptoKeyPair"
+      } else {
+        "@JsRuntime.Any"
+      }
     "WebAssemblyInstantiatedSource" =>
-      if cur_pkg == "WebAssembly" { "WebAssemblyInstantiatedSource" } else { "@JsRuntime.Any" }
+      if cur_pkg == "WebAssembly" {
+        "WebAssemblyInstantiatedSource"
+      } else {
+        "@JsRuntime.Any"
+      }
     "ModuleExportDescriptor" =>
-      if cur_pkg == "WebAssembly" { "ModuleExportDescriptor" } else { "@JsRuntime.Any" }
+      if cur_pkg == "WebAssembly" {
+        "ModuleExportDescriptor"
+      } else {
+        "@JsRuntime.Any"
+      }
     "ModuleImportDescriptor" =>
-      if cur_pkg == "WebAssembly" { "ModuleImportDescriptor" } else { "@JsRuntime.Any" }
+      if cur_pkg == "WebAssembly" {
+        "ModuleImportDescriptor"
+      } else {
+        "@JsRuntime.Any"
+      }
     "URLPatternResult" =>
-      if cur_pkg == "Url" { "URLPatternResult" } else { "@JsRuntime.Any" }
+      if cur_pkg == "Url" {
+        "URLPatternResult"
+      } else {
+        "@JsRuntime.Any"
+      }
     "CookieListItem" =>
-      if cur_pkg == "CookieStore" { "CookieListItem" } else { "@JsRuntime.Any" }
+      if cur_pkg == "CookieStore" {
+        "CookieListItem"
+      } else {
+        "@JsRuntime.Any"
+      }
     "LockManagerSnapshot" =>
-      if cur_pkg == "LockManager" { "LockManagerSnapshot" } else { "@JsRuntime.Any" }
-    "KeyUsage" | "KeyType" | "KeyFormat" | "IDBTransactionMode" | "LockMode"
-    | "PermissionName" | "ReferrerPolicy" | "WorkerType" =>
+      if cur_pkg == "LockManager" {
+        "LockManagerSnapshot"
+      } else {
+        "@JsRuntime.Any"
+      }
+    "KeyUsage"
+    | "KeyType"
+    | "KeyFormat"
+    | "IDBTransactionMode"
+    | "LockMode"
+    | "PermissionName"
+    | "ReferrerPolicy"
+    | "WorkerType" =>
       if idl_enums.get(idl_name) is Some(_) {
         return resolve_enum_type(idl_name, nullable, cur_pkg)
       } else {
         "String"
       }
-    "JsonWebKey" | "URLPatternInit" | "EventListener" | "EventListenerObject"
-    | "EventHandler" | "OnErrorEventHandler" | "OnBeforeUnloadEventHandler"
-    | "IDBValidKey" | "IDBValue" | "MessageEventSource" | "QueuingStrategySize"
-    | "Function" | "VoidFunction" | "PermissionDescriptor"
-    | "CookieInit" | "CookieStoreGetOptions" =>
-      "@JsRuntime.Any"
+    "JsonWebKey"
+    | "URLPatternInit"
+    | "EventListener"
+    | "EventListenerObject"
+    | "EventHandler"
+    | "OnErrorEventHandler"
+    | "OnBeforeUnloadEventHandler"
+    | "IDBValidKey"
+    | "IDBValue"
+    | "MessageEventSource"
+    | "QueuingStrategySize"
+    | "Function"
+    | "VoidFunction"
+    | "PermissionDescriptor"
+    | "CookieInit"
+    | "CookieStoreGetOptions" => "@JsRuntime.Any"
     "ReadableStreamReader" => "ReadableStreamDefaultReader"
     _ => ""
   }
@@ -323,9 +407,15 @@ fn parse_union_type(
   let core = if mapped.length() == 1 && !skipped {
     t0
   } else if mapped.length() == 2 &&
-    ((mapped[0] == "CryptoKey" && mapped[1] == "CryptoKeyPair") ||
-      (mapped[0] == "CryptoKeyPair" && mapped[1] == "CryptoKey")) {
-    if cur_pkg == "Crypto" { "GeneratedKey" } else { "@JsRuntime.Any" }
+    (
+      (mapped[0] == "CryptoKey" && mapped[1] == "CryptoKeyPair") ||
+      (mapped[0] == "CryptoKeyPair" && mapped[1] == "CryptoKey")
+    ) {
+    if cur_pkg == "Crypto" {
+      "GeneratedKey"
+    } else {
+      "@JsRuntime.Any"
+    }
   } else if has_node_arm && has_str_arm {
     if cur_pkg == "Dom" {
       "DomNodeArg"
@@ -385,8 +475,10 @@ fn parse_type_node(
       let nullable = opt_bool(obj, "nullable")
       let generic = opt_string(obj, "generic")
       let idl_ty = opt_string(obj, "idlType")
-      let is_seq = generic == "sequence" || generic == "FrozenArray" ||
-        idl_ty == "sequence" || idl_ty == "FrozenArray"
+      let is_seq = generic == "sequence" ||
+        generic == "FrozenArray" ||
+        idl_ty == "sequence" ||
+        idl_ty == "FrozenArray"
       let is_prom = generic == "Promise" || idl_ty == "Promise"
       if is_seq || is_prom {
         let gts = match generic_args(obj) {
@@ -409,7 +501,9 @@ fn parse_type_node(
         } else {
           ir_ok("FixedArray[\{inner.mbt}]", nullable)
         }
-      } else if generic == "record" || generic == "async_sequence" || generic == "observable" {
+      } else if generic == "record" ||
+        generic == "async_sequence" ||
+        generic == "observable" {
         if nullable {
           ir_ok("@JsRuntime.Any?", true)
         } else {
@@ -425,7 +519,11 @@ fn parse_type_node(
 }
 
 ///|
-fn parse_param(arg : Json, cur_pkg : String, pkg_map : Map[String, String]) -> IrParam? {
+fn parse_param(
+  arg : Json,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> IrParam? {
   match json_object(arg) {
     Err(_) => None
     Ok(obj) => {
@@ -460,14 +558,24 @@ fn filter_params(ps : Array[IrParam]) -> Array[IrParam] {
 /// URLPattern has two constructors: `(input, baseURL, options?)` and
 /// `(input?, options?)`. Keep both. Make `baseURL` optional so the string
 /// ctor can omit it; the no-baseURL overload maps as `from_init`.
-fn urlpattern_ctor_params(iface : String, ps : Array[IrParam]) -> Array[IrParam]? {
+fn urlpattern_ctor_params(
+  iface : String,
+  ps : Array[IrParam],
+) -> Array[IrParam]? {
   if iface != "URLPattern" {
     return Some(ps)
   }
   let out : Array[IrParam] = []
   for p in ps {
     if p.name == "baseURL" || p.name == "base_url" {
-      out.push({ name: p.name, ty: p.ty, optional: true, variadic: p.variadic, js_prop: p.js_prop, dict_group: p.dict_group })
+      out.push({
+        name: p.name,
+        ty: p.ty,
+        optional: true,
+        variadic: p.variadic,
+        js_prop: p.js_prop,
+        dict_group: p.dict_group,
+      })
     } else {
       out.push(p)
     }
@@ -485,7 +593,7 @@ fn event_init_fields() -> Array[IrParam] {
 }
 
 ///|
-fn dict_fields(idl_name : String, cur_pkg? : String = "") -> Array[IrParam] {
+fn dict_fields(idl_name : String, cur_pkg~ : String = "") -> Array[IrParam] {
   match idl_name {
     "EventInit" => event_init_fields()
     "CustomEventInit" => {
@@ -493,67 +601,102 @@ fn dict_fields(idl_name : String, cur_pkg? : String = "") -> Array[IrParam] {
       out.push(ir_dict_param("detail", ir_ok("@JsRuntime.Any", false)))
       out
     }
-    "RequestInit" => [
-      ir_dict_param("method", ir_ok("String", false)),
-      ir_dict_param("headers", resolve_iface_type("HeadersInit", false, "Fetch", Map([]))),
-      ir_dict_param("body", resolve_iface_type("BodyInit", false, "Fetch", Map([]))),
-      ir_dict_param("signal", ir_ok("@Abort.AbortSignal", false)),
-      ir_dict_param("mode", resolve_enum_type("RequestMode", false, "Fetch")),
-      ir_dict_param("credentials", resolve_enum_type("RequestCredentials", false, "Fetch")),
-      ir_dict_param("cache", resolve_enum_type("RequestCache", false, "Fetch")),
-      ir_dict_param("redirect", resolve_enum_type("RequestRedirect", false, "Fetch")),
-      ir_dict_param("referrer", ir_ok("String", false)),
-      ir_dict_param("referrerPolicy", ir_ok("String", false)),
-      ir_dict_param("integrity", ir_ok("String", false)),
-      ir_dict_param("keepalive", ir_ok("Bool", false)),
-      ir_dict_param("duplex", resolve_enum_type("RequestDuplex", false, "Fetch")),
-      ir_dict_param("priority", resolve_enum_type("RequestPriority", false, "Fetch")),
-    ]
-    "ReadableWritablePair" => [
-      ir_dict_param("readable", ir_ok("ReadableStream", false)),
-      ir_dict_param("writable", ir_ok("WritableStream", false)),
-    ]
-    "ReadableStreamGetReaderOptions" => [
-      ir_dict_param("mode", resolve_enum_type("ReadableStreamReaderMode", false, "Streams")),
-    ]
-    "WorkerOptions" => [
-      ir_dict_param("type", resolve_enum_type("WorkerType", false, "Worker")),
-      ir_dict_param("name", ir_ok("String", false)),
-    ]
-    "StructuredSerializeOptions" => [
-      ir_dict_param("transfer", ir_ok("FixedArray[@JsRuntime.Any]", false)),
-    ]
-    "LockOptions" => [
-      ir_dict_param("mode", ir_ok("String", false)),
-      ir_dict_param("ifAvailable", ir_ok("Bool", false)),
-      ir_dict_param("steal", ir_ok("Bool", false)),
-    ]
-    "RelativeTimeFormatOptions" | "CollatorOptions" | "PluralRulesOptions"
-    | "DateTimeFormatOptions" | "NumberFormatOptions" => [
-      ir_dict_param("localeMatcher", ir_ok("String", false)),
-    ]
-    "StreamPipeOptions" => [
-      ir_dict_param("preventClose", ir_ok("Bool", false)),
-      ir_dict_param("preventAbort", ir_ok("Bool", false)),
-      ir_dict_param("preventCancel", ir_ok("Bool", false)),
-      ir_dict_param("signal", ir_ok("@Abort.AbortSignal", false)),
-    ]
-    "MemoryDescriptor" => [
-      ir_dict_param("initial", ir_ok("Int", false)),
-      ir_dict_param("maximum", ir_ok("Int", false)),
-      ir_dict_param("address", ir_ok("String", false)),
-    ]
-    "TableDescriptor" => [
-      ir_dict_param("element", ir_ok("String", false)),
-      ir_dict_param("initial", ir_ok("Int", false)),
-      ir_dict_param("maximum", ir_ok("Int", false)),
-      ir_dict_param("address", ir_ok("String", false)),
-    ]
-    "GlobalDescriptor" => [
-      ir_dict_param("value", ir_ok("String", false)),
-      ir_dict_param("mutable", ir_ok("Bool", false)),
-    ]
-    "TagType" => [ir_dict_param("parameters", ir_ok("FixedArray[String]", false))]
+    "RequestInit" =>
+      [
+        ir_dict_param("method", ir_ok("String", false)),
+        ir_dict_param(
+          "headers",
+          resolve_iface_type("HeadersInit", false, "Fetch", Map([])),
+        ),
+        ir_dict_param(
+          "body",
+          resolve_iface_type("BodyInit", false, "Fetch", Map([])),
+        ),
+        ir_dict_param("signal", ir_ok("@Abort.AbortSignal", false)),
+        ir_dict_param("mode", resolve_enum_type("RequestMode", false, "Fetch")),
+        ir_dict_param(
+          "credentials",
+          resolve_enum_type("RequestCredentials", false, "Fetch"),
+        ),
+        ir_dict_param(
+          "cache",
+          resolve_enum_type("RequestCache", false, "Fetch"),
+        ),
+        ir_dict_param(
+          "redirect",
+          resolve_enum_type("RequestRedirect", false, "Fetch"),
+        ),
+        ir_dict_param("referrer", ir_ok("String", false)),
+        ir_dict_param("referrerPolicy", ir_ok("String", false)),
+        ir_dict_param("integrity", ir_ok("String", false)),
+        ir_dict_param("keepalive", ir_ok("Bool", false)),
+        ir_dict_param(
+          "duplex",
+          resolve_enum_type("RequestDuplex", false, "Fetch"),
+        ),
+        ir_dict_param(
+          "priority",
+          resolve_enum_type("RequestPriority", false, "Fetch"),
+        ),
+      ]
+    "ReadableWritablePair" =>
+      [
+        ir_dict_param("readable", ir_ok("ReadableStream", false)),
+        ir_dict_param("writable", ir_ok("WritableStream", false)),
+      ]
+    "ReadableStreamGetReaderOptions" =>
+      [
+        ir_dict_param(
+          "mode",
+          resolve_enum_type("ReadableStreamReaderMode", false, "Streams"),
+        ),
+      ]
+    "WorkerOptions" =>
+      [
+        ir_dict_param("type", resolve_enum_type("WorkerType", false, "Worker")),
+        ir_dict_param("name", ir_ok("String", false)),
+      ]
+    "StructuredSerializeOptions" =>
+      [ir_dict_param("transfer", ir_ok("FixedArray[@JsRuntime.Any]", false))]
+    "LockOptions" =>
+      [
+        ir_dict_param("mode", ir_ok("String", false)),
+        ir_dict_param("ifAvailable", ir_ok("Bool", false)),
+        ir_dict_param("steal", ir_ok("Bool", false)),
+      ]
+    "RelativeTimeFormatOptions"
+    | "CollatorOptions"
+    | "PluralRulesOptions"
+    | "DateTimeFormatOptions"
+    | "NumberFormatOptions" =>
+      [ir_dict_param("localeMatcher", ir_ok("String", false))]
+    "StreamPipeOptions" =>
+      [
+        ir_dict_param("preventClose", ir_ok("Bool", false)),
+        ir_dict_param("preventAbort", ir_ok("Bool", false)),
+        ir_dict_param("preventCancel", ir_ok("Bool", false)),
+        ir_dict_param("signal", ir_ok("@Abort.AbortSignal", false)),
+      ]
+    "MemoryDescriptor" =>
+      [
+        ir_dict_param("initial", ir_ok("Int", false)),
+        ir_dict_param("maximum", ir_ok("Int", false)),
+        ir_dict_param("address", ir_ok("String", false)),
+      ]
+    "TableDescriptor" =>
+      [
+        ir_dict_param("element", ir_ok("String", false)),
+        ir_dict_param("initial", ir_ok("Int", false)),
+        ir_dict_param("maximum", ir_ok("Int", false)),
+        ir_dict_param("address", ir_ok("String", false)),
+      ]
+    "GlobalDescriptor" =>
+      [
+        ir_dict_param("value", ir_ok("String", false)),
+        ir_dict_param("mutable", ir_ok("Bool", false)),
+      ]
+    "TagType" =>
+      [ir_dict_param("parameters", ir_ok("FixedArray[String]", false))]
     "ExceptionOptions" => [ir_dict_param("traceStack", ir_ok("Bool", false))]
     "EventListenerOptions" => [ir_dict_param("capture", ir_ok("Bool", false))]
     "AddEventListenerOptions" => {
@@ -574,48 +717,57 @@ fn dict_fields(idl_name : String, cur_pkg? : String = "") -> Array[IrParam] {
         ir_dict_param("signal", ir_ok(sig_ty, false)),
       ]
     }
-    "QueuingStrategyInit" => [ir_req_dict_param("highWaterMark", ir_ok("Double", false))]
-    "QueuingStrategy" => [
-      ir_dict_param("highWaterMark", ir_ok("Double", false)),
-      ir_dict_param("size", ir_ok("@JsRuntime.Any", false)),
-    ]
+    "QueuingStrategyInit" =>
+      [ir_req_dict_param("highWaterMark", ir_ok("Double", false))]
+    "QueuingStrategy" =>
+      [
+        ir_dict_param("highWaterMark", ir_ok("Double", false)),
+        ir_dict_param("size", ir_ok("@JsRuntime.Any", false)),
+      ]
     "PromiseRejectionEventInit" => {
       let out = event_init_fields()
       out.push(ir_req_dict_param("promise", ir_ok("@JsRuntime.Any", false)))
       out.push(ir_dict_param("reason", ir_ok("@JsRuntime.Any", false)))
       out
     }
-    "ListFormatOptions" | "DisplayNamesOptions" | "SegmenterOptions"
-    | "DurationFormatOptions" | "LocaleOptions" => [
-      ir_dict_param("localeMatcher", ir_ok("String", false)),
-      ir_dict_param("type", ir_ok("String", false)),
-      ir_dict_param("style", ir_ok("String", false)),
-      ir_dict_param("granularity", ir_ok("String", false)),
-      ir_dict_param("fallback", ir_ok("String", false)),
-    ]
-    "FileSystemGetFileOptions" | "FileSystemGetDirectoryOptions" => [
-      ir_dict_param("create", ir_ok("Bool", false)),
-    ]
-    "FileSystemRemoveOptions" | "FileSystemHandleRemoveOptions" => [
-      ir_dict_param("recursive", ir_ok("Bool", false)),
-    ]
-    "PermissionDescriptor" => [ir_req_dict_param("name", ir_ok("String", false))]
+    "ListFormatOptions"
+    | "DisplayNamesOptions"
+    | "SegmenterOptions"
+    | "DurationFormatOptions"
+    | "LocaleOptions" =>
+      [
+        ir_dict_param("localeMatcher", ir_ok("String", false)),
+        ir_dict_param("type", ir_ok("String", false)),
+        ir_dict_param("style", ir_ok("String", false)),
+        ir_dict_param("granularity", ir_ok("String", false)),
+        ir_dict_param("fallback", ir_ok("String", false)),
+      ]
+    "FileSystemGetFileOptions" | "FileSystemGetDirectoryOptions" =>
+      [ir_dict_param("create", ir_ok("Bool", false))]
+    "FileSystemRemoveOptions" | "FileSystemHandleRemoveOptions" =>
+      [ir_dict_param("recursive", ir_ok("Bool", false))]
+    "PermissionDescriptor" =>
+      [ir_req_dict_param("name", ir_ok("String", false))]
     "URLPatternOptions" => [ir_dict_param("ignoreCase", ir_ok("Bool", false))]
     "ErrorOptions" => [ir_dict_param("cause", ir_ok("@JsRuntime.Any", false))]
-    "IDBObjectStoreParameters" => [
-      ir_dict_param("keyPath", ir_ok("String", false)),
-      ir_dict_param("autoIncrement", ir_ok("Bool", false)),
-    ]
-    "IDBIndexParameters" => [
-      ir_dict_param("unique", ir_ok("Bool", false)),
-      ir_dict_param("multiEntry", ir_ok("Bool", false)),
-    ]
-    "FileSystemReadWriteOptions" => [ir_dict_param("at", ir_ok("Double", false))]
+    "IDBObjectStoreParameters" =>
+      [
+        ir_dict_param("keyPath", ir_ok("String", false)),
+        ir_dict_param("autoIncrement", ir_ok("Bool", false)),
+      ]
+    "IDBIndexParameters" =>
+      [
+        ir_dict_param("unique", ir_ok("Bool", false)),
+        ir_dict_param("multiEntry", ir_ok("Bool", false)),
+      ]
+    "FileSystemReadWriteOptions" =>
+      [ir_dict_param("at", ir_ok("Double", false))]
     "NodeMkdirOptions" => [ir_dict_param("recursive", ir_ok("Bool", false))]
-    "NodeRmOptions" => [
-      ir_dict_param("recursive", ir_ok("Bool", false)),
-      ir_dict_param("force", ir_ok("Bool", false)),
-    ]
+    "NodeRmOptions" =>
+      [
+        ir_dict_param("recursive", ir_ok("Bool", false)),
+        ir_dict_param("force", ir_ok("Bool", false)),
+      ]
     _ => []
   }
 }
@@ -625,7 +777,7 @@ fn resolve_dict_fields(
   dname : String,
   cur_pkg : String,
   pkg_map : Map[String, String],
-  depth : Int,
+  depth : Int32,
 ) -> Array[IrParam] {
   let preset = dict_fields(dname, cur_pkg~)
   if preset.length() > 0 {
@@ -794,7 +946,7 @@ fn append_parsed_params(
   args : Array[Json],
   cur_pkg : String,
   pkg_map : Map[String, String],
-  trusted_as_string? : Bool = false,
+  trusted_as_string~ : Bool = false,
 ) -> Unit {
   let mut group = 0
   for a in args {
@@ -826,20 +978,18 @@ fn append_parsed_params(
             clash = true
           }
         }
-        out.push(
-          {
-            name: if clash && arg_word != "" {
-              "\{arg_word}_\{to_snake_case(f.name)}"
-            } else {
-              f.name
-            },
-            ty: f.ty,
-            optional: f.optional,
-            variadic: f.variadic,
-            js_prop: f.js_prop,
-            dict_group: group,
+        out.push({
+          name: if clash && arg_word != "" {
+            "\{arg_word}_\{to_snake_case(f.name)}"
+          } else {
+            f.name
           },
-        )
+          ty: f.ty,
+          optional: f.optional,
+          variadic: f.variadic,
+          js_prop: f.js_prop,
+          dict_group: group,
+        })
       }
     } else {
       match parse_param(a, cur_pkg, pkg_map) {
@@ -948,14 +1098,16 @@ fn parse_member(
           } else {
             []
           }
-          [{
-            kind: Iterable,
-            name: kind_s,
-            params,
-            ret: tys[tys.length() - 1],
-            read_only: true,
-            skip_reason: "",
-          }]
+          [
+            {
+              kind: Iterable,
+              name: kind_s,
+              params,
+              ret: tys[tys.length() - 1],
+              read_only: true,
+              skip_reason: "",
+            },
+          ]
         }
         "constructor" => {
           let raw_args = match obj.get("arguments") {
@@ -1033,14 +1185,16 @@ fn parse_member(
           append_parsed_params(ps, raw_args, cur_pkg, pkg_map)
           let ps2 = match keep_mapped_params(filter_params(ps)) {
             None =>
-              return [{
-                kind: Method,
-                name: op_name,
-                params: [],
-                ret: ir_ok("Unit", false),
-                read_only: false,
-                skip_reason: "unmapped required param",
-              }]
+              return [
+                {
+                  kind: Method,
+                  name: op_name,
+                  params: [],
+                  ret: ir_ok("Unit", false),
+                  read_only: false,
+                  skip_reason: "unmapped required param",
+                },
+              ]
             Some(kept) => adjust_mutable_bytes_params(iface_name, op_name, kept)
           }
           let raw_ret = match obj.get("idlType") {
@@ -1053,23 +1207,27 @@ fn parse_member(
             raw_ret
           }
           if special == "static" || opt_string(obj, "special") == "static" {
-            [{
-              kind: StaticMethod,
-              name: op_name,
-              params: ps2,
-              ret,
-              read_only: false,
-              skip_reason: "",
-            }]
+            [
+              {
+                kind: StaticMethod,
+                name: op_name,
+                params: ps2,
+                ret,
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
           } else {
-            [{
-              kind: Method,
-              name: op_name,
-              params: ps2,
-              ret,
-              read_only: false,
-              skip_reason: "",
-            }]
+            [
+              {
+                kind: Method,
+                name: op_name,
+                params: ps2,
+                ret,
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
           }
         }
         "attribute" => {
@@ -1079,14 +1237,16 @@ fn parse_member(
             Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
             None => ir_skip("attribute without type")
           }
-          [{
-            kind: Getter,
-            name: aname,
-            params: [],
-            ret: ty,
-            read_only: ro,
-            skip_reason: "",
-          }]
+          [
+            {
+              kind: Getter,
+              name: aname,
+              params: [],
+              ret: ty,
+              read_only: ro,
+              skip_reason: "",
+            },
+          ]
         }
         "const" => {
           let cname = opt_string(obj, "name")
@@ -1097,14 +1257,16 @@ fn parse_member(
             Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
             None => ir_skip("const without type")
           }
-          [{
-            kind: Constant,
-            name: cname,
-            params: [],
-            ret: ty,
-            read_only: true,
-            skip_reason: "",
-          }]
+          [
+            {
+              kind: Constant,
+              name: cname,
+              params: [],
+              ret: ty,
+              read_only: true,
+              skip_reason: "",
+            },
+          ]
         }
         _ => []
       }
@@ -1129,18 +1291,8 @@ fn parse_iface(
       let pkg_map = iface_pkg_map()
       let is_mixin = idl_kind == "interface mixin"
       let pkg = match pkg_map.get(name) {
-        Some(p) =>
-          if pkg_rank(p) > 0 {
-            return None
-          } else {
-            p
-          }
-        None =>
-          if is_mixin {
-            ""
-          } else {
-            return None
-          }
+        Some(p) => if pkg_rank(p) > 0 { return None } else { p }
+        None => if is_mixin { "" } else { return None }
       }
       ignore(cur_pkg)
       let inheritance = opt_string(obj, "inheritance")
@@ -1215,24 +1367,17 @@ fn parse_iface(
       } else {
         Interface
       }
-      Some({
-        name,
-        kind,
-        pkg,
-        inheritance,
-        members,
-        docs_url,
-      })
+      Some({ name, kind, pkg, inheritance, members, docs_url, })
     }
   }
 }
 
+///|
 fn strip_pkg_qual(s : String, pkg : String) -> String {
   if pkg == "" {
     return s
   }
-  let needle = "@\{pkg}."
-  s.split(needle).to_array().join("")
+  s.replace_all(old="@\{pkg}.", new="")
 }
 
 ///|
@@ -1267,7 +1412,11 @@ fn localize_member(mem : IrMember, pkg : String) -> IrMember {
 }
 
 ///|
-fn copy_mixin_members(world : IrWorld, target : String, mix_name : String) -> Unit {
+fn copy_mixin_members(
+  world : IrWorld,
+  target : String,
+  mix_name : String,
+) -> Unit {
   match world.ifaces.get(target) {
     None => ()
     Some(tgt) =>
@@ -1315,17 +1464,14 @@ fn ingest_global_ops(world : IrWorld, mix : IrIface) -> Unit {
         world.ifaces.set(mem.name, g)
       }
       None =>
-        world.ifaces.set(
-          mem.name,
-          {
-            name: mem.name,
-            kind: Global,
-            pkg: p,
-            inheritance: "",
-            members: [loc],
-            docs_url: mix.docs_url,
-          },
-        )
+        world.ifaces.set(mem.name, {
+          name: mem.name,
+          kind: Global,
+          pkg: p,
+          inheritance: "",
+          members: [loc],
+          docs_url: mix.docs_url,
+        })
     }
   }
 }
@@ -1386,7 +1532,7 @@ fn extract_enum_def(n : String, obj : Map[String, Json]) -> Unit {
       }
     None => ()
   }
-  idl_enum_defs.set(n, { name: n, values: vals, owner_pkg: "" })
+  idl_enum_defs.set(n, { name: n, values: vals, owner_pkg: "", })
 }
 
 ///|
@@ -1412,7 +1558,7 @@ fn collect_idl_defs_from_file(path : String) -> Unit {
                         Some(names_j) =>
                           match json_object(names_j) {
                             Err(_) => ()
-                            Ok(names) => {
+                            Ok(names) =>
                               for n, def_j in names {
                                 match json_object(def_j) {
                                   Ok(obj) => {
@@ -1431,7 +1577,6 @@ fn collect_idl_defs_from_file(path : String) -> Unit {
                                   Err(_) => ()
                                 }
                               }
-                            }
                           }
                         None => ()
                       }
@@ -1492,7 +1637,8 @@ fn load_idl_file_only(
                               match idl.get("idlExtendedNames") {
                                 Some(ext_j) =>
                                   match json_object(ext_j) {
-                                    Ok(ext) => apply_extended(w, ext, docs_url, includes)
+                                    Ok(ext) =>
+                                      apply_extended(w, ext, docs_url, includes)
                                     Err(_) => ()
                                   }
                                 None => ()
@@ -1517,13 +1663,19 @@ fn resolve_iface_type_dom(
   nullable : Bool,
   cur_pkg : String,
   pkg_map : Map[String, String],
-  depth : Int,
+  depth : Int32,
 ) -> IrType {
   if is_forbidden(idl_name) {
     return ir_skip("forbidden type \{idl_name}")
   }
   if idl_name == "HTMLDocument" {
-    return resolve_iface_type_dom("Document", nullable, cur_pkg, pkg_map, depth + 1)
+    return resolve_iface_type_dom(
+      "Document",
+      nullable,
+      cur_pkg,
+      pkg_map,
+      depth + 1,
+    )
   }
   if idl_name == "CSSStyleProperties" {
     return resolve_iface_type_dom(
@@ -1537,18 +1689,37 @@ fn resolve_iface_type_dom(
   let prim = match idl_name {
     "undefined" | "void" => "Unit"
     "boolean" => "Bool"
-    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" => "Int"
+    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" =>
+      "Int"
     "long long" | "unsigned long long" => "Double"
-    "float" | "double" | "unrestricted float" | "unrestricted double" => "Double"
-    "DOMString" | "ByteString" | "USVString" | "CSSOMString" | "string"
-    | "TrustedHTML" | "TrustedScript" | "TrustedScriptURL" | "TrustedType" => "String"
+    "float" | "double" | "unrestricted float" | "unrestricted double" =>
+      "Double"
+    "DOMString"
+    | "ByteString"
+    | "USVString"
+    | "CSSOMString"
+    | "string"
+    | "TrustedHTML"
+    | "TrustedScript"
+    | "TrustedScriptURL"
+    | "TrustedType" => "String"
     "any" | "object" | "symbol" => "@JsRuntime.Any"
-    "ArrayBuffer" | "Uint8Array" | "BufferSource" | "AllowSharedBufferSource"
+    "ArrayBuffer"
+    | "Uint8Array"
+    | "BufferSource"
+    | "AllowSharedBufferSource"
     | "ArrayBufferView" => "Bytes"
     "ImageDataArray" => "FixedArray[Byte]"
-    "Float32Array" | "Float64Array" | "Int8Array" | "Uint8ClampedArray"
-    | "Int16Array" | "Uint16Array" | "Int32Array" | "Uint32Array"
-    | "BigInt64Array" | "BigUint64Array" =>
+    "Float32Array"
+    | "Float64Array"
+    | "Int8Array"
+    | "Uint8ClampedArray"
+    | "Int16Array"
+    | "Uint16Array"
+    | "Int32Array"
+    | "Uint32Array"
+    | "BigInt64Array"
+    | "BigUint64Array" =>
       if cur_pkg == "ArrayBuffer" {
         idl_name
       } else if cur_pkg == "" || can_import_pkg(cur_pkg, "ArrayBuffer") {
@@ -1578,7 +1749,12 @@ fn resolve_iface_type_dom(
   if depth < 8 {
     match idl_typedefs.get(idl_name) {
       Some(tj) => {
-        let resolved = parse_type_node_dom_depth(tj, cur_pkg, pkg_map, depth + 1)
+        let resolved = parse_type_node_dom_depth(
+          tj,
+          cur_pkg,
+          pkg_map,
+          depth + 1,
+        )
         if !resolved.ir_skipped() {
           if nullable && resolved.mbt != "Unit" && !resolved.mbt.has_suffix("?") {
             return ir_ok("\{resolved.mbt}?", true)
@@ -1590,26 +1766,60 @@ fn resolve_iface_type_dom(
     }
   }
   let mapped = match idl_name {
-    "EventHandler" | "OnErrorEventHandler" | "OnBeforeUnloadEventHandler"
-    | "EventListener" | "EventListenerObject" | "Function" | "VoidFunction"
-    | "MutationCallback" | "ResizeObserverCallback" | "IntersectionObserverCallback"
-    | "PerformanceObserverCallback" | "FrameRequestCallback" | "IdleRequestCallback"
-    | "BlobCallback" | "PositionCallback" | "PositionErrorCallback"
-    | "DecodeSuccessCallback" | "DecodeErrorCallback" | "RTCSessionDescriptionCallback"
-    | "RTCPeerConnectionErrorCallback" | "NavigatorUserMediaSuccessCallback"
-    | "NavigatorUserMediaErrorCallback" | "CanvasImageSource" | "TexImageSource"
-    | "ImageBitmapSource" | "RenderingContext" | "OffscreenRenderingContext"
+    "EventHandler"
+    | "OnErrorEventHandler"
+    | "OnBeforeUnloadEventHandler"
+    | "EventListener"
+    | "EventListenerObject"
+    | "Function"
+    | "VoidFunction"
+    | "MutationCallback"
+    | "ResizeObserverCallback"
+    | "IntersectionObserverCallback"
+    | "PerformanceObserverCallback"
+    | "FrameRequestCallback"
+    | "IdleRequestCallback"
+    | "BlobCallback"
+    | "PositionCallback"
+    | "PositionErrorCallback"
+    | "DecodeSuccessCallback"
+    | "DecodeErrorCallback"
+    | "RTCSessionDescriptionCallback"
+    | "RTCPeerConnectionErrorCallback"
+    | "NavigatorUserMediaSuccessCallback"
+    | "NavigatorUserMediaErrorCallback"
+    | "CanvasImageSource"
+    | "TexImageSource"
+    | "ImageBitmapSource"
+    | "RenderingContext"
+    | "OffscreenRenderingContext"
     | "XMLHttpRequestBodyInit"
-    | "WindowProxy" | "MessageEventSource" =>
-      "@JsRuntime.Any"
+    | "WindowProxy"
+    | "MessageEventSource" => "@JsRuntime.Any"
     "HeadersInit" =>
-      if cur_pkg == "" || can_import_pkg(cur_pkg, "Fetch") { "@Fetch.HeadersInit" } else { "@JsRuntime.Any" }
+      if cur_pkg == "" || can_import_pkg(cur_pkg, "Fetch") {
+        "@Fetch.HeadersInit"
+      } else {
+        "@JsRuntime.Any"
+      }
     "BodyInit" =>
-      if cur_pkg == "" || can_import_pkg(cur_pkg, "Fetch") { "@Fetch.BodyInit" } else { "@JsRuntime.Any" }
+      if cur_pkg == "" || can_import_pkg(cur_pkg, "Fetch") {
+        "@Fetch.BodyInit"
+      } else {
+        "@JsRuntime.Any"
+      }
     "BlobPart" =>
-      if cur_pkg == "" || can_import_pkg(cur_pkg, "Blob") { "@Blob.BlobPart" } else { "@JsRuntime.Any" }
+      if cur_pkg == "" || can_import_pkg(cur_pkg, "Blob") {
+        "@Blob.BlobPart"
+      } else {
+        "@JsRuntime.Any"
+      }
     "FormDataEntryValue" =>
-      if cur_pkg == "" || can_import_pkg(cur_pkg, "Fetch") { "@Fetch.FormDataEntry" } else { "@JsRuntime.Any" }
+      if cur_pkg == "" || can_import_pkg(cur_pkg, "Fetch") {
+        "@Fetch.FormDataEntry"
+      } else {
+        "@JsRuntime.Any"
+      }
     "SVGRect" =>
       if cur_pkg == "Geometry" {
         "DOMRect"
@@ -1678,7 +1888,7 @@ fn parse_union_type_dom(
   obj : Map[String, Json],
   cur_pkg : String,
   pkg_map : Map[String, String],
-  depth : Int,
+  depth : Int32,
 ) -> IrType {
   let nullable = opt_bool(obj, "nullable")
   let arms : Array[IrType] = []
@@ -1735,9 +1945,15 @@ fn parse_union_type_dom(
   let core = if mapped.length() == 1 && !skipped {
     t0
   } else if mapped.length() == 2 &&
-    ((mapped[0] == "CryptoKey" && mapped[1] == "CryptoKeyPair") ||
-      (mapped[0] == "CryptoKeyPair" && mapped[1] == "CryptoKey")) {
-    if cur_pkg == "Crypto" { "GeneratedKey" } else { "@JsRuntime.Any" }
+    (
+      (mapped[0] == "CryptoKey" && mapped[1] == "CryptoKeyPair") ||
+      (mapped[0] == "CryptoKeyPair" && mapped[1] == "CryptoKey")
+    ) {
+    if cur_pkg == "Crypto" {
+      "GeneratedKey"
+    } else {
+      "@JsRuntime.Any"
+    }
   } else if has_node_arm && has_str_arm {
     if cur_pkg == "Dom" {
       "DomNodeArg"
@@ -1772,7 +1988,7 @@ fn parse_type_node_dom_depth(
   node : Json,
   cur_pkg : String,
   pkg_map : Map[String, String],
-  depth : Int,
+  depth : Int32,
 ) -> IrType {
   if depth > 12 {
     return ir_skip("type recursion limit")
@@ -1801,7 +2017,12 @@ fn parse_type_node_dom_depth(
         if gts.length() != 1 {
           return ir_skip("generic arity")
         }
-        let inner = parse_type_node_dom_depth(gts[0], cur_pkg, pkg_map, depth + 1)
+        let inner = parse_type_node_dom_depth(
+          gts[0],
+          cur_pkg,
+          pkg_map,
+          depth + 1,
+        )
         if inner.ir_skipped() {
           return inner
         }
@@ -1810,7 +2031,9 @@ fn parse_type_node_dom_depth(
         } else {
           ir_ok("FixedArray[\{inner.mbt}]", nullable)
         }
-      } else if generic == "record" || generic == "async_sequence" || generic == "observable" {
+      } else if generic == "record" ||
+        generic == "async_sequence" ||
+        generic == "observable" {
         if nullable {
           ir_ok("@JsRuntime.Any?", true)
         } else {
@@ -1826,7 +2049,11 @@ fn parse_type_node_dom_depth(
 }
 
 ///|
-fn parse_param_dom(arg : Json, cur_pkg : String, pkg_map : Map[String, String]) -> IrParam? {
+fn parse_param_dom(
+  arg : Json,
+  cur_pkg : String,
+  pkg_map : Map[String, String],
+) -> IrParam? {
   match json_object(arg) {
     Err(_) => None
     Ok(obj) => {
@@ -1843,7 +2070,9 @@ fn parse_param_dom(arg : Json, cur_pkg : String, pkg_map : Map[String, String]) 
             if ty.ir_skipped() {
               Some(ir_variadic_param(pname, ty))
             } else {
-              Some(ir_variadic_param(pname, ir_ok("FixedArray[\{ty.mbt}]", false)))
+              Some(
+                ir_variadic_param(pname, ir_ok("FixedArray[\{ty.mbt}]", false)),
+              )
             }
           } else {
             Some(ir_param(pname, ty, optional))
@@ -1902,7 +2131,7 @@ fn resolve_dict_fields_dom(
   dname : String,
   cur_pkg : String,
   pkg_map : Map[String, String],
-  depth : Int,
+  depth : Int32,
 ) -> Array[IrParam] {
   if depth >= 8 {
     return []
@@ -2055,9 +2284,14 @@ fn adjust_mutable_bytes_params_dom(
   let out : Array[IrParam] = []
   for p in ps {
     let is_mut_buf = match op_name {
-      "readPixels" => (p.name == "pixels" || p.name == "dst_data") && strip_qmark_local(p.ty.mbt) == "Bytes"
-      "getBufferSubData" => (p.name == "dst_buffer" || p.name == "dst_data") && strip_qmark_local(p.ty.mbt) == "Bytes"
-      "getByteFrequencyData" | "getByteTimeDomainData" => p.name == "array" && strip_qmark_local(p.ty.mbt) == "Bytes"
+      "readPixels" =>
+        (p.name == "pixels" || p.name == "dst_data") &&
+        strip_qmark_local(p.ty.mbt) == "Bytes"
+      "getBufferSubData" =>
+        (p.name == "dst_buffer" || p.name == "dst_data") &&
+        strip_qmark_local(p.ty.mbt) == "Bytes"
+      "getByteFrequencyData" | "getByteTimeDomainData" =>
+        p.name == "array" && strip_qmark_local(p.ty.mbt) == "Bytes"
       _ => false
     }
     if is_mut_buf {
@@ -2128,14 +2362,16 @@ fn parse_member_dom(
           } else {
             []
           }
-          [{
-            kind: Iterable,
-            name: kind_s,
-            params,
-            ret: tys[tys.length() - 1],
-            read_only: true,
-            skip_reason: "",
-          }]
+          [
+            {
+              kind: Iterable,
+              name: kind_s,
+              params,
+              ret: tys[tys.length() - 1],
+              read_only: true,
+              skip_reason: "",
+            },
+          ]
         }
         "constructor" => {
           let raw_args = match obj.get("arguments") {
@@ -2150,23 +2386,27 @@ fn parse_member_dom(
           append_parsed_params_dom(ps, raw_args, cur_pkg, pkg_map)
           match keep_mapped_params(filter_params(ps)) {
             None =>
-              [{
-                kind: Constructor,
-                name: iface_name,
-                params: [],
-                ret: ir_ok(mbt_type_name(iface_name), false),
-                read_only: false,
-                skip_reason: "unmapped required param",
-              }]
+              [
+                {
+                  kind: Constructor,
+                  name: iface_name,
+                  params: [],
+                  ret: ir_ok(mbt_type_name(iface_name), false),
+                  read_only: false,
+                  skip_reason: "unmapped required param",
+                },
+              ]
             Some(ps2) =>
-              [{
-                kind: Constructor,
-                name: iface_name,
-                params: ps2,
-                ret: ir_ok(mbt_type_name(iface_name), false),
-                read_only: false,
-                skip_reason: "",
-              }]
+              [
+                {
+                  kind: Constructor,
+                  name: iface_name,
+                  params: ps2,
+                  ret: ir_ok(mbt_type_name(iface_name), false),
+                  read_only: false,
+                  skip_reason: "",
+                },
+              ]
           }
         }
         "operation" => {
@@ -2192,18 +2432,22 @@ fn parse_member_dom(
               None => ir_ok("Unit", false)
             }
           }
-          let ret = adjust_mutable_bytes_return_dom(iface_name, op_name, raw_ret)
+          let ret = adjust_mutable_bytes_return_dom(
+            iface_name, op_name, raw_ret,
+          )
           if special == "getter" && raw_args.length() == 1 {
             match keep_mapped_params(filter_params(ps)) {
               Some(ps2) if ps2.length() == 1 && is_int_type_mbt(ps2[0].ty.mbt) =>
-                return [{
-                  kind: IndexedGetter,
-                  name: op_name,
-                  params: ps2,
-                  ret,
-                  read_only: true,
-                  skip_reason: "",
-                }]
+                return [
+                  {
+                    kind: IndexedGetter,
+                    name: op_name,
+                    params: ps2,
+                    ret,
+                    read_only: true,
+                    skip_reason: "",
+                  },
+                ]
               _ => ()
             }
           }
@@ -2212,34 +2456,41 @@ fn parse_member_dom(
           }
           let ps2 = match keep_mapped_params(filter_params(ps)) {
             None =>
-              return [{
-                kind: Method,
-                name: op_name,
-                params: [],
-                ret: ir_ok("Unit", false),
-                read_only: false,
-                skip_reason: "unmapped required param",
-              }]
-            Some(kept) => adjust_mutable_bytes_params_dom(iface_name, op_name, kept)
+              return [
+                {
+                  kind: Method,
+                  name: op_name,
+                  params: [],
+                  ret: ir_ok("Unit", false),
+                  read_only: false,
+                  skip_reason: "unmapped required param",
+                },
+              ]
+            Some(kept) =>
+              adjust_mutable_bytes_params_dom(iface_name, op_name, kept)
           }
           if special == "static" {
-            [{
-              kind: StaticMethod,
-              name: op_name,
-              params: ps2,
-              ret,
-              read_only: false,
-              skip_reason: "",
-            }]
+            [
+              {
+                kind: StaticMethod,
+                name: op_name,
+                params: ps2,
+                ret,
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
           } else {
-            [{
-              kind: Method,
-              name: op_name,
-              params: ps2,
-              ret,
-              read_only: false,
-              skip_reason: "",
-            }]
+            [
+              {
+                kind: Method,
+                name: op_name,
+                params: ps2,
+                ret,
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
           }
         }
         "attribute" => {
@@ -2262,41 +2513,49 @@ fn parse_member_dom(
             } else {
               ir_ok("(@Event.Event) -> Unit", false)
             }
-            return [{
-              kind: Setter,
-              name: aname,
-              params: [ir_param("value", cb_ty, false)],
-              ret: ir_ok("Unit", false),
-              read_only: false,
-              skip_reason: "",
-            }]
+            return [
+              {
+                kind: Setter,
+                name: aname,
+                params: [ir_param("value", cb_ty, false)],
+                ret: ir_ok("Unit", false),
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
           }
           if raw_idl_ty == "OnErrorEventHandler" ||
             raw_idl_ty == "OnBeforeUnloadEventHandler" {
             if ro {
               return []
             }
-            return [{
-              kind: Setter,
-              name: aname,
-              params: [ir_param("value", ir_ok("@JsRuntime.Any", false), false)],
-              ret: ir_ok("Unit", false),
-              read_only: false,
-              skip_reason: "",
-            }]
+            return [
+              {
+                kind: Setter,
+                name: aname,
+                params: [
+                  ir_param("value", ir_ok("@JsRuntime.Any", false), false),
+                ],
+                ret: ir_ok("Unit", false),
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
           }
           let ty = match obj.get("idlType") {
             Some(tj) => parse_type_node_dom(tj, cur_pkg, pkg_map)
             None => ir_skip("attribute without type")
           }
-          [{
-            kind: Getter,
-            name: aname,
-            params: [],
-            ret: ty,
-            read_only: ro,
-            skip_reason: "",
-          }]
+          [
+            {
+              kind: Getter,
+              name: aname,
+              params: [],
+              ret: ty,
+              read_only: ro,
+              skip_reason: "",
+            },
+          ]
         }
         "const" => {
           let cname = opt_string(obj, "name")
@@ -2307,14 +2566,16 @@ fn parse_member_dom(
             Some(tj) => parse_type_node_dom(tj, cur_pkg, pkg_map)
             None => ir_skip("const without type")
           }
-          [{
-            kind: Constant,
-            name: cname,
-            params: [],
-            ret: ty,
-            read_only: true,
-            skip_reason: "",
-          }]
+          [
+            {
+              kind: Constant,
+              name: cname,
+              params: [],
+              ret: ty,
+              read_only: true,
+              skip_reason: "",
+            },
+          ]
         }
         _ => []
       }
@@ -2339,13 +2600,7 @@ fn parse_members_array_dom(
           let n = opt_string(mo, "name")
           let t = opt_string(mo, "type")
           let sp = opt_string(mo, "special")
-          let skip_name = if n != "" {
-            n
-          } else if sp != "" {
-            sp
-          } else {
-            t
-          }
+          let skip_name = if n != "" { n } else if sp != "" { sp } else { t }
           if skip_name != "" {
             let reason = if t == "async_iterable" ||
               (t == "iterable" && opt_bool(mo, "async")) {
@@ -2388,11 +2643,7 @@ fn parse_members_array_dom(
 }
 
 ///|
-fn parse_iface_dom(
-  name : String,
-  json : Json,
-  docs_url : String,
-) -> IrIface? {
+fn parse_iface_dom(name : String, json : Json, docs_url : String) -> IrIface? {
   if is_forbidden(name) {
     return None
   }
@@ -2411,12 +2662,7 @@ fn parse_iface_dom(
           } else {
             p
           }
-        None =>
-          if is_mixin {
-            ""
-          } else {
-            return None
-          }
+        None => if is_mixin { "" } else { return None }
       }
       let raw_inh = opt_string(obj, "inheritance")
       let inheritance = if raw_inh != "" {
@@ -2443,14 +2689,7 @@ fn parse_iface_dom(
       } else {
         Interface
       }
-      Some({
-        name,
-        kind,
-        pkg,
-        inheritance,
-        members,
-        docs_url,
-      })
+      Some({ name, kind, pkg, inheritance, members, docs_url, })
     }
   }
 }
@@ -2459,10 +2698,7 @@ fn parse_iface_dom(
 fn collect_at_packages_in_str(s : String, imports : Map[String, Bool]) -> Unit {
   for part in s.split("@") {
     match part.split_once(".") {
-      Some((dep, _)) =>
-        if dep != "" {
-          imports.set(dep.to_owned(), true)
-        }
+      Some((dep, _)) => if dep != "" { imports.set(dep.to_owned(), true) }
       None => ()
     }
   }
@@ -2486,7 +2722,11 @@ fn sanitize_type_for_pkg(ty : IrType, pkg : String) -> IrType {
         None => core_s
       }
       if idl_enum_defs.get(bare_s) is Some(_) {
-        return if ty.nullable || q_s { ir_ok("String?", true) } else { ir_ok("String", false) }
+        return if ty.nullable || q_s {
+          ir_ok("String?", true)
+        } else {
+          ir_ok("String", false)
+        }
       }
       if s.has_prefix("FixedArray[") && s.has_suffix("]") {
         let inn = s[11:s.length() - 1].to_owned()
@@ -2505,7 +2745,7 @@ fn sanitize_type_for_pkg(ty : IrType, pkg : String) -> IrType {
       }
     }
   }
-  { mbt: s, nullable: ty.nullable, skip_reason: ty.skip_reason }
+  { mbt: s, nullable: ty.nullable, skip_reason: ty.skip_reason, }
 }
 
 ///|
@@ -2564,6 +2804,7 @@ fn append_unique_members(dst : Array[IrMember], src : Array[IrMember]) -> Unit {
 }
 
 ///|
+
 ///|
 fn retarget_type_for_pkg(ty : IrType, pkg : String) -> IrType {
   if pkg == "" {
@@ -2571,7 +2812,7 @@ fn retarget_type_for_pkg(ty : IrType, pkg : String) -> IrType {
   }
   let needle = "@\{pkg}."
   let s = ty.mbt.split(needle).to_array().join("")
-  { mbt: s, nullable: ty.nullable, skip_reason: ty.skip_reason }
+  { mbt: s, nullable: ty.nullable, skip_reason: ty.skip_reason, }
 }
 
 ///|
@@ -2717,13 +2958,16 @@ fn record_raw_idl_file(path : String) -> Unit {
                                     for item in items {
                                       match json_object(item) {
                                         Ok(obj) =>
-                                          if opt_string(obj, "type") == "includes" {
+                                          if opt_string(obj, "type") ==
+                                            "includes" {
                                             idl_raw_includes.push({
                                               target: opt_string(obj, "target"),
                                               mix: opt_string(obj, "includes"),
                                             })
                                           } else {
-                                            let acc = idl_raw_nodes.get(k).unwrap_or([])
+                                            let acc = idl_raw_nodes
+                                              .get(k)
+                                              .unwrap_or([])
                                             acc.push(item)
                                             idl_raw_nodes.set(k, acc)
                                           }
@@ -2751,7 +2995,7 @@ fn collect_enums_in_json(
   node : Json,
   out : Map[String, Bool],
   seen : Map[String, Bool],
-  depth : Int,
+  depth : Int32,
 ) -> Unit {
   if depth > 14 {
     return
@@ -2781,7 +3025,8 @@ fn collect_enums_in_json(
                     if inh != "" && seen.get(inh) is None {
                       seen.set(inh, true)
                       match idl_dicts.get(inh) {
-                        Some(idj) => collect_enums_in_json(idj, out, seen, depth + 1)
+                        Some(idj) =>
+                          collect_enums_in_json(idj, out, seen, depth + 1)
                         None => ()
                       }
                     }
@@ -2876,7 +3121,11 @@ fn infer_enum_owners() -> Unit {
     let owner = if pref != "" { pref } else { users.get(e).unwrap_or("") }
     if owner != "" {
       idl_enum_owners.set(e, owner)
-      idl_enum_defs.set(e, { name: def.name, values: def.values, owner_pkg: owner })
+      idl_enum_defs.set(e, {
+        name: def.name,
+        values: def.values,
+        owner_pkg: owner,
+      })
     }
   }
 }
@@ -2940,7 +3189,8 @@ fn collect_idl_defs_dom_from_file(path : String) -> Unit {
                                     for item in items {
                                       match json_object(item) {
                                         Ok(obj) =>
-                                          if opt_string(obj, "type") == "dictionary" {
+                                          if opt_string(obj, "type") ==
+                                            "dictionary" {
                                             match obj.get("members") {
                                               Some(mj) =>
                                                 match json_array(mj) {
@@ -3062,7 +3312,10 @@ fn load_idl_file_collect_dom(
                                             })
                                           } else if t == "interface mixin" {
                                             if !opt_bool(obj, "partial") {
-                                              match parse_iface_dom(k, item, docs_url) {
+                                              match
+                                                parse_iface_dom(
+                                                  k, item, docs_url,
+                                                ) {
                                                 Some(mx) => mixins.set(k, mx)
                                                 None => ()
                                               }
@@ -3134,7 +3387,13 @@ fn finalize_partials_and_includes_dom(
         match world.ifaces.get(p.target) {
           Some(tgt) if pkg_rank(tgt.pkg) > 0 => {
             let extra : Array[IrMember] = []
-            parse_members_array_dom(p.members, p.target, tgt.pkg, pkg_map, extra)
+            parse_members_array_dom(
+              p.members,
+              p.target,
+              tgt.pkg,
+              pkg_map,
+              extra,
+            )
             append_unique_members(tgt.members, extra)
             world.ifaces.set(p.target, tgt)
           }
@@ -3190,7 +3449,7 @@ pub fn build_ir_world_for_targets(targets : Array[String]) -> IrWorld {
   idl_partial_dict_members.clear()
   idl_raw_nodes.clear()
   idl_raw_includes.clear()
-  let w : IrWorld = { ifaces: Map([]) }
+  let w : IrWorld = { ifaces: Map([]), }
   let specs : Map[String, Bool] = Map([])
   for api in phase1() {
     specs.set(spec(api), true)

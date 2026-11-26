@@ -38,7 +38,10 @@ extern "js" fn trigger_last_resize(w : Double, h : Double) -> Unit =
   #| }
 
 ///|
-extern "js" fn trigger_last_intersection(is_intersecting : Bool, ratio : Double) -> Unit =
+extern "js" fn trigger_last_intersection(
+  is_intersecting : Bool,
+  ratio : Double,
+) -> Unit =
   #| (is_intersecting, ratio) => {
   #|   const io = globalThis.__last_io;
   #|   if (io && io._cb) io._cb([{ isIntersecting: is_intersecting, intersectionRatio: ratio }], io);
@@ -56,7 +59,11 @@ extern "js" fn observer_log_has(tag : String) -> Bool =
 test "Observer is_available guard and synthetic ResizeObserver" {
   if !@Observer.is_available() {
     let e = try {
-      ignore(@Observer.ResizeObserver::new(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })))
+      ignore(
+        @Observer.ResizeObserver::new(
+          @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }),
+        ),
+      )
       panic()
     } catch {
       e => e
@@ -65,7 +72,9 @@ test "Observer is_available guard and synthetic ResizeObserver" {
   }
   install_fake_observer()
   assert_true(@Observer.is_available())
-  let ro = @Observer.ResizeObserver::new(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }))
+  let ro = @Observer.ResizeObserver::new(
+    @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }),
+  )
   ro.disconnect()
   uninstall_fake_observer()
 }
@@ -74,10 +83,20 @@ test "Observer is_available guard and synthetic ResizeObserver" {
 test "Observer observe_box and observe_ratio subscriptions" {
   let target : @Dom.Element = @JsRuntime.from_any(@JsRuntime.new_object())
   if !@Observer.is_available() {
-    let sub_unavail_r = @Observer.ResizeObserver::observe_box(target, fn(_w, _h) { () })
+    let sub_unavail_r = @Observer.ResizeObserver::observe_box(target, fn(
+      _w,
+      _h,
+    ) {
+      ()
+    })
     assert_false(sub_unavail_r.is_active())
     sub_unavail_r.cancel()
-    let sub_unavail_i = @Observer.IntersectionObserver::observe_ratio(target, fn(_v, _r) { () })
+    let sub_unavail_i = @Observer.IntersectionObserver::observe_ratio(target, fn(
+      _v,
+      _r,
+    ) {
+      ()
+    })
     assert_false(sub_unavail_i.is_active())
     sub_unavail_i.cancel()
   }

@@ -10,12 +10,12 @@ pub(all) struct IrType {
 
 ///|
 pub fn ir_ok(mbt : String, nullable : Bool) -> IrType {
-  { mbt, nullable, skip_reason: "" }
+  { mbt, nullable, skip_reason: "", }
 }
 
 ///|
 pub fn ir_skip(reason : String) -> IrType {
-  { mbt: "", nullable: false, skip_reason: reason }
+  { mbt: "", nullable: false, skip_reason: reason, }
 }
 
 ///|
@@ -30,27 +30,41 @@ pub(all) struct IrParam {
   optional : Bool
   variadic : Bool
   js_prop : String
-  dict_group : Int
+  dict_group : Int32
 }
 
 ///|
 pub fn ir_param(name : String, ty : IrType, optional : Bool) -> IrParam {
-  { name, ty, optional, variadic: false, js_prop: "", dict_group: 0 }
+  { name, ty, optional, variadic: false, js_prop: "", dict_group: 0, }
 }
 
 ///|
 pub fn ir_variadic_param(name : String, ty : IrType) -> IrParam {
-  { name, ty, optional: false, variadic: true, js_prop: "", dict_group: 0 }
+  { name, ty, optional: false, variadic: true, js_prop: "", dict_group: 0, }
 }
 
 ///|
 pub fn ir_dict_param(js_name : String, ty : IrType) -> IrParam {
-  { name: escape_mbt_ident(js_name), ty, optional: true, variadic: false, js_prop: js_name, dict_group: 1 }
+  {
+    name: escape_mbt_ident(js_name),
+    ty,
+    optional: true,
+    variadic: false,
+    js_prop: js_name,
+    dict_group: 1,
+  }
 }
 
 ///|
 pub fn ir_req_dict_param(js_name : String, ty : IrType) -> IrParam {
-  { name: escape_mbt_ident(js_name), ty, optional: false, variadic: false, js_prop: js_name, dict_group: 1 }
+  {
+    name: escape_mbt_ident(js_name),
+    ty,
+    optional: false,
+    variadic: false,
+    js_prop: js_name,
+    dict_group: 1,
+  }
 }
 
 ///|
@@ -76,16 +90,14 @@ pub fn uniquify_param_names(ps : Array[IrParam]) -> Array[IrParam] {
   let out : Array[IrParam] = []
   for p in ps {
     let n = unique_param_name(to_snake_case(p.name), used)
-    out.push(
-      {
-        name: n,
-        ty: p.ty,
-        optional: p.optional,
-        variadic: p.variadic,
-        js_prop: p.js_prop,
-        dict_group: p.dict_group,
-      },
-    )
+    out.push({
+      name: n,
+      ty: p.ty,
+      optional: p.optional,
+      variadic: p.variadic,
+      js_prop: p.js_prop,
+      dict_group: p.dict_group,
+    })
   }
   out
 }

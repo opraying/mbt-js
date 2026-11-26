@@ -4,7 +4,7 @@
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues
 pub fn Crypto::random_bytes(
   self : Crypto,
-  len : Int,
+  len : Int32,
 ) -> Bytes raise @JsRuntime.JsError {
   let buf = FixedArray::make(len, b'\x00')
   ignore(self.get_random_values(buf))
@@ -41,7 +41,7 @@ async fn subtle_hmac(
 }
 
 ///|
-fn aes_gcm_params(iv : Bytes, aad : Bytes, tag_bits : Int) -> @JsRuntime.Any {
+fn aes_gcm_params(iv : Bytes, aad : Bytes, tag_bits : Int32) -> @JsRuntime.Any {
   let params = @JsRuntime.from_entries([
     ("name", @JsRuntime.any("AES-GCM")),
     ("iv", @JsRuntime.any(iv)),
@@ -127,8 +127,8 @@ pub async fn hmac_sha512(
 pub async fn pbkdf2_hmac_sha256(
   password : Bytes,
   salt : Bytes,
-  iterations : Int,
-  key_len : Int,
+  iterations : Int32,
+  key_len : Int32,
 ) -> Bytes raise @JsRuntime.JsError {
   if key_len < 0 {
     raise @JsRuntime.JsError::new("RangeError", "key_len must be non-negative")
@@ -149,7 +149,11 @@ pub async fn pbkdf2_hmac_sha256(
     ("iterations", @JsRuntime.any(iterations)),
     ("hash", @JsRuntime.any("SHA-256")),
   ])
-  subtle.derive_bits(AlgorithmIdentifier::Raw(params), base_key, length=key_len * 8)
+  subtle.derive_bits(
+    AlgorithmIdentifier::Raw(params),
+    base_key,
+    length=key_len * 8,
+  )
 }
 
 ///|
@@ -160,8 +164,8 @@ pub async fn aes_gcm_encrypt(
   key : Bytes,
   iv : Bytes,
   plaintext : Bytes,
-  aad? : Bytes = b"",
-  tag_bits? : Int = 128,
+  aad~ : Bytes = b"",
+  tag_bits~ : Int32 = 128,
 ) -> Bytes raise @JsRuntime.JsError {
   let subtle = crypto().subtle()
   let crypto_key = subtle.import_key(
@@ -187,8 +191,8 @@ pub async fn aes_gcm_decrypt(
   key : Bytes,
   iv : Bytes,
   ciphertext_and_tag : Bytes,
-  aad? : Bytes = b"",
-  tag_bits? : Int = 128,
+  aad~ : Bytes = b"",
+  tag_bits~ : Int32 = 128,
 ) -> Bytes raise @JsRuntime.JsError {
   let subtle = crypto().subtle()
   let crypto_key = subtle.import_key(

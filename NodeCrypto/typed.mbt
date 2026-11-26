@@ -29,9 +29,7 @@ pub fn Cipheriv::update_bytes(
 ///|
 /// Finalize encryption on this `Cipheriv` and return any remaining bytes.
 /// Docs: https://nodejs.org/api/crypto.html
-pub fn Cipheriv::final_bytes(
-  self : Cipheriv,
-) -> Bytes raise @JsRuntime.JsError {
+pub fn Cipheriv::final_bytes(self : Cipheriv) -> Bytes raise @JsRuntime.JsError {
   let out = @JsRuntime.try_sync(fn() { self.as_any().call("final", []) })
   @JsRuntime.bytes_from_uint8_array(out)
 }
@@ -98,7 +96,7 @@ pub fn generate_ed25519_key_pair_pem() -> PemKeyPair raise @JsRuntime.JsError {
   let pair = generate_key_pair_sync("ed25519", options=opts)
   let public_key : String = pair.get("publicKey").cast()
   let private_key : String = pair.get("privateKey").cast()
-  { public_key, private_key }
+  { public_key, private_key, }
 }
 
 ///|
@@ -106,7 +104,7 @@ pub fn generate_ed25519_key_pair_pem() -> PemKeyPair raise @JsRuntime.JsError {
 /// PEM and PKCS#8 private PEM.
 /// Docs: https://nodejs.org/api/crypto.html#cryptogeneratekeypairsynctype-options
 pub fn generate_ec_key_pair_pem(
-  named_curve? : String = "prime256v1",
+  named_curve~ : String = "prime256v1",
 ) -> PemKeyPair raise @JsRuntime.JsError {
   let pub_enc = @JsRuntime.new_object()
   pub_enc.set("type", @JsRuntime.any("spki"))
@@ -121,7 +119,7 @@ pub fn generate_ec_key_pair_pem(
   let pair = generate_key_pair_sync("ec", options=opts)
   let public_key : String = pair.get("publicKey").cast()
   let private_key : String = pair.get("privateKey").cast()
-  { public_key, private_key }
+  { public_key, private_key, }
 }
 
 ///|
@@ -132,7 +130,7 @@ pub fn sign_pem(
   private_key_pem : String,
   algorithm? : String,
 ) -> Bytes raise @JsRuntime.JsError {
-  sign_one_shot(algorithm?=algorithm, data, @JsRuntime.any(private_key_pem))
+  sign_one_shot(algorithm?, data, @JsRuntime.any(private_key_pem))
 }
 
 ///|
@@ -144,10 +142,5 @@ pub fn verify_pem(
   signature : Bytes,
   algorithm? : String,
 ) -> Bool raise @JsRuntime.JsError {
-  verify_one_shot(
-    algorithm?=algorithm,
-    data,
-    @JsRuntime.any(public_key_pem),
-    signature,
-  )
+  verify_one_shot(algorithm?, data, @JsRuntime.any(public_key_pem), signature)
 }

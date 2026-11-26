@@ -37,8 +37,8 @@ pub async fn IDBRequest::wait(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/IDBFactory/open
 pub async fn open_async(
   name : String,
-  version? : Int,
-  on_upgrade? : (IDBDatabase, Int, Int) -> Unit,
+  version? : Int32,
+  on_upgrade? : (IDBDatabase, Int32, Int32) -> Unit,
 ) -> IDBDatabase raise @JsRuntime.JsError {
   let req = open(name, version?)
   let bag = @JsRuntime.Promise::with_resolvers()
@@ -46,11 +46,11 @@ pub async fn open_async(
     req.set_onupgradeneeded(
       @JsRuntime.from_fn1(fn(ev : @JsRuntime.Any) {
         let db : IDBDatabase = req.result().cast()
-        let old_v : Int = match @JsRuntime.identity_option(ev["oldVersion"]) {
+        let old_v : Int32 = match @JsRuntime.identity_option(ev["oldVersion"]) {
           Some(v) => v
           None => 0
         }
-        let new_v : Int = match @JsRuntime.identity_option(ev["newVersion"]) {
+        let new_v : Int32 = match @JsRuntime.identity_option(ev["newVersion"]) {
           Some(v) => v
           None => 0
         }

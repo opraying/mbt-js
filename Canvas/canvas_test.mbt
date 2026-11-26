@@ -162,10 +162,9 @@ test "Canvas is_available guard and synthetic 2D + CanvasPath + ImageData" {
       assert_eq(px.length(), 16)
       px[0] = b'\xff'
       assert_eq(img.data()[0], b'\xff')
-      let rgba = Bytes::from_array([
-        b'\x11', b'\x22', b'\x33', b'\xff',
-        b'\x44', b'\x55', b'\x66', b'\x80',
-      ][:])
+      let rgba = Bytes::from_array(
+        [b'\x11', b'\x22', b'\x33', b'\xff', b'\x44', b'\x55', b'\x66', b'\x80'][:],
+      )
       ctx.put_rgba_bytes(rgba, 2, 1, dx=3.0, dy=4.0)
       let ops = ctx.as_any().get_prop("ops")
       let last = ops.get_index(ops.get_prop("length").cast() - 1)
@@ -197,10 +196,9 @@ test "Canvas is_available guard and synthetic 2D + CanvasPath + ImageData" {
 ///|
 test "Canvas ImageData RGBA8 helpers, dirty rect upload, and MeasuredText" {
   install_fake_canvas()
-  let rgba = Bytes::from_array([
-    b'\xaa', b'\xbb', b'\xcc', b'\xff',
-    b'\x10', b'\x20', b'\x30', b'\x40',
-  ][:])
+  let rgba = Bytes::from_array(
+    [b'\xaa', b'\xbb', b'\xcc', b'\xff', b'\x10', b'\x20', b'\x30', b'\x40'][:],
+  )
   let img = @Canvas.ImageData::from_rgba_bytes(rgba, 2, 1)
   assert_eq(img.width(), 2)
   assert_eq(img.height(), 1)
@@ -331,9 +329,7 @@ test "Canvas DrawBatch opcode recording, replay, and validation" {
   }
   assert_true(bad_trunc)
   let bad_dash = try {
-    ignore(
-      ctx.replay_opcodes([@Canvas.OP_SET_LINE_DASH][:], [-1.0][:], [][:]),
-    )
+    ignore(ctx.replay_opcodes([@Canvas.OP_SET_LINE_DASH][:], [-1.0][:], [][:]))
     false
   } catch {
     e => e.name() == "RangeError"

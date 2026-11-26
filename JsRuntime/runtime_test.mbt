@@ -1,6 +1,6 @@
 ///|
 async test "promise resolve wait" {
-  let n : Int = @JsRuntime.Promise::resolve(4).wait()
+  let n : Int32 = @JsRuntime.Promise::resolve(4).wait()
   assert_eq(n, 4)
 }
 
@@ -34,7 +34,7 @@ test "report_error does not throw" {
     let proc = @JsRuntime.global_this().get("process")
     if @JsRuntime.is_object(proc) &&
       @JsRuntime.js_typeof(proc.get("on")) == "function" {
-      let seen : Ref[Bool] = { val: false }
+      let seen : Ref[Bool] = { val: false, }
       let listener = @JsRuntime.from_fn1(fn(_err : @JsRuntime.Any) {
         seen.val = true
       })
@@ -51,7 +51,7 @@ test "report_error does not throw" {
 ///|
 async test "with_resolvers resolve wait" {
   let bag = @JsRuntime.Promise::with_resolvers()
-  let p : @JsRuntime.Promise[Int] = bag.get("promise").cast()
+  let p : @JsRuntime.Promise[Int32] = bag.get("promise").cast()
   ignore(bag.get("resolve").invoke([@JsRuntime.any(7)]))
   assert_eq(p.wait(), 7)
 }
@@ -59,9 +59,7 @@ async test "with_resolvers resolve wait" {
 ///|
 async test "promise reject becomes JsError" {
   let threw = try {
-    ignore(
-      @JsRuntime.Promise::reject(@JsRuntime.any("nope")).wait(),
-    )
+    ignore(@JsRuntime.Promise::reject(@JsRuntime.any("nope")).wait())
     false
   } catch {
     @JsRuntime.JsError::Thrown(message~, ..) => {
@@ -96,7 +94,12 @@ extern "js" fn test_throw_string() -> Unit =
 ///|
 test "JsError stack and cause" {
   let e1 = try {
-    ignore(@JsRuntime.try_sync(fn() { test_throw_with_cause(); @JsRuntime.undefined() }))
+    ignore(
+      @JsRuntime.try_sync(fn() {
+        test_throw_with_cause()
+        @JsRuntime.undefined()
+      }),
+    )
     panic()
   } catch {
     e => e
@@ -108,7 +111,12 @@ test "JsError stack and cause" {
     None => fail("expected cause")
   }
   let e2 = try {
-    ignore(@JsRuntime.try_sync(fn() { test_throw_string(); @JsRuntime.undefined() }))
+    ignore(
+      @JsRuntime.try_sync(fn() {
+        test_throw_string()
+        @JsRuntime.undefined()
+      }),
+    )
     panic()
   } catch {
     e => e
@@ -120,7 +128,7 @@ test "JsError stack and cause" {
 ///|
 async test "async_iter_next iterates async iterable" {
   let gen = test_async_gen()
-  let got : Array[Int] = []
+  let got : Array[Int32] = []
   while @JsRuntime.async_iter_next(gen) is Some(v) {
     got.push(v.cast())
   }
@@ -129,32 +137,41 @@ async test "async_iter_next iterates async iterable" {
 
 ///|
 test "from_fn4 and from_fn5" {
-  let f4 = @JsRuntime.from_fn4(fn(a : Int, b : Int, c : Int, d : Int) -> Int {
+  let f4 = @JsRuntime.from_fn4(fn(
+    a : Int32,
+    b : Int32,
+    c : Int32,
+    d : Int32,
+  ) -> Int32 {
     a + b + c + d
   })
-  let r4 : Int = f4.invoke([
-    @JsRuntime.any(1),
-    @JsRuntime.any(2),
-    @JsRuntime.any(3),
-    @JsRuntime.any(4),
-  ]).cast()
+  let r4 : Int32 = f4
+    .invoke([
+      @JsRuntime.any(1),
+      @JsRuntime.any(2),
+      @JsRuntime.any(3),
+      @JsRuntime.any(4),
+    ])
+    .cast()
   assert_eq(r4, 10)
   let f5 = @JsRuntime.from_fn5(fn(
-    a : Int,
-    b : Int,
-    c : Int,
-    d : Int,
-    e : Int,
-  ) -> Int {
+    a : Int32,
+    b : Int32,
+    c : Int32,
+    d : Int32,
+    e : Int32,
+  ) -> Int32 {
     a + b + c + d + e
   })
-  let r5 : Int = f5.invoke([
-    @JsRuntime.any(1),
-    @JsRuntime.any(2),
-    @JsRuntime.any(3),
-    @JsRuntime.any(4),
-    @JsRuntime.any(5),
-  ]).cast()
+  let r5 : Int32 = f5
+    .invoke([
+      @JsRuntime.any(1),
+      @JsRuntime.any(2),
+      @JsRuntime.any(3),
+      @JsRuntime.any(4),
+      @JsRuntime.any(5),
+    ])
+    .cast()
   assert_eq(r5, 15)
 }
 
@@ -239,15 +256,19 @@ test "is_window_like and realm eval/slot helpers" {
   @JsRuntime.realm_set(
     realm,
     "__holt_add",
-    @JsRuntime.from_fn2(fn(a : Int, b : Int) -> Int { a + b }),
+    @JsRuntime.from_fn2(fn(a : Int32, b : Int32) -> Int32 { a + b }),
   )
   let got_fn = @JsRuntime.realm_get(realm, "__holt_add")
   assert_false(@JsRuntime.is_undefined(got_fn))
-  let res : Int = @JsRuntime.realm_eval(realm, "__holt_add(19, 23)").cast()
+  let res : Int32 = @JsRuntime.realm_eval(realm, "__holt_add(19, 23)").cast()
   assert_eq(res, 42)
 
   let err = try {
-    ignore(@JsRuntime.realm_eval(realm, "(() => { throw new TypeError('realm-boom'); })()"))
+    ignore(
+      @JsRuntime.realm_eval(
+        realm, "(() => { throw new TypeError('realm-boom'); })()",
+      ),
+    )
     panic()
   } catch {
     e => e
@@ -257,7 +278,9 @@ test "is_window_like and realm eval/slot helpers" {
 
   // Nullish safety on realm_get / realm_set
   @JsRuntime.realm_set(@JsRuntime.null(), "x", @JsRuntime.any(1))
-  assert_true(@JsRuntime.is_undefined(@JsRuntime.realm_get(@JsRuntime.null(), "x")))
+  assert_true(
+    @JsRuntime.is_undefined(@JsRuntime.realm_get(@JsRuntime.null(), "x")),
+  )
 }
 
 ///|
@@ -276,41 +299,47 @@ test "VirtualClock deterministic frames, RAF scheduling, cancel, error, and rest
   let log : Array[String] = []
   let timestamps : Array[Double] = []
   let nested_timestamps : Array[Double] = []
-  let seen_date_now : Ref[Double] = { val: -1.0 }
-  let seen_perf_now : Ref[Double] = { val: -1.0 }
+  let seen_date_now : Ref[Double] = { val: -1.0, }
+  let seen_perf_now : Ref[Double] = { val: -1.0, }
 
   let raf = minimal["requestAnimationFrame"]
   let caf = minimal["cancelAnimationFrame"]
 
-  let id1 : Int = raf.invoke([
-    @JsRuntime.from_fn1(fn(ts : Double) {
-      log.push("cb1")
-      timestamps.push(ts)
-      seen_date_now.val = minimal["Date"].call("now", []).cast()
-      seen_perf_now.val = minimal["performance"].call("now", []).cast()
-      // Scheduled inside frame 1 -> must run on frame 2
-      ignore(
-        raf.invoke([
-          @JsRuntime.from_fn1(fn(ts2 : Double) {
-            log.push("nested")
-            nested_timestamps.push(ts2)
-          }),
-        ]),
-      )
-    }),
-  ]).cast()
+  let id1 : Int32 = raf
+    .invoke([
+      @JsRuntime.from_fn1(fn(ts : Double) {
+        log.push("cb1")
+        timestamps.push(ts)
+        seen_date_now.val = minimal["Date"].call("now", []).cast()
+        seen_perf_now.val = minimal["performance"].call("now", []).cast()
+        // Scheduled inside frame 1 -> must run on frame 2
+        ignore(
+          raf.invoke([
+            @JsRuntime.from_fn1(fn(ts2 : Double) {
+              log.push("nested")
+              nested_timestamps.push(ts2)
+            }),
+          ]),
+        )
+      }),
+    ])
+    .cast()
   ignore(id1)
 
-  let id_cancelled : Int = raf.invoke([
-    @JsRuntime.from_fn1(fn(_ts : Double) { log.push("should-not-run") }),
-  ]).cast()
+  let id_cancelled : Int32 = raf
+    .invoke([
+      @JsRuntime.from_fn1(fn(_ts : Double) { log.push("should-not-run") }),
+    ])
+    .cast()
 
-  let id2 : Int = raf.invoke([
-    @JsRuntime.from_fn1(fn(ts : Double) {
-      log.push("cb2")
-      timestamps.push(ts)
-    }),
-  ]).cast()
+  let id2 : Int32 = raf
+    .invoke([
+      @JsRuntime.from_fn1(fn(ts : Double) {
+        log.push("cb2")
+        timestamps.push(ts)
+      }),
+    ])
+    .cast()
   ignore(id2)
 
   // Cancel before step_frames
@@ -350,7 +379,7 @@ test "VirtualClock deterministic frames, RAF scheduling, cancel, error, and rest
 
   // Cancelling a sibling callback queued in the same frame skips it
   let same_frame_log : Array[String] = []
-  let victim_ref : Ref[Int] = { val: 0 }
+  let victim_ref : Ref[Int32] = { val: 0, }
   ignore(
     raf.invoke([
       @JsRuntime.from_fn1(fn(_ts : Double) {
@@ -359,9 +388,11 @@ test "VirtualClock deterministic frames, RAF scheduling, cancel, error, and rest
       }),
     ]),
   )
-  victim_ref.val = raf.invoke([
-    @JsRuntime.from_fn1(fn(_ts : Double) { same_frame_log.push("victim") }),
-  ]).cast()
+  victim_ref.val = raf
+    .invoke([
+      @JsRuntime.from_fn1(fn(_ts : Double) { same_frame_log.push("victim") }),
+    ])
+    .cast()
   ignore(c1.step_frames())
   assert_eq(same_frame_log, ["first"])
 
@@ -423,7 +454,7 @@ test "VirtualClock deterministic frames, RAF scheduling, cancel, error, and rest
     (@JsRuntime.realm_eval(with_builtins, "performance.now()") : @JsRuntime.Any).cast(),
     888888.0,
   )
-  let restored_raf : Int = with_builtins["requestAnimationFrame"]
+  let restored_raf : Int32 = with_builtins["requestAnimationFrame"]
     .invoke([])
     .cast()
   assert_eq(restored_raf, -1)
@@ -447,7 +478,7 @@ test "Any::get_prop, set_prop, has_prop, delete_prop, and call_method" {
   assert_true(obj.has_prop("inherited"))
   assert_false(obj.has_prop("missing"))
 
-  assert_eq((obj.get_prop("base").cast() : Int), 10)
+  assert_eq((obj.get_prop("base").cast() : Int32), 10)
   assert_true(@JsRuntime.is_undefined(obj.get_prop("missing")))
 
   obj.set_prop("extra", @JsRuntime.any("hello"))
@@ -457,7 +488,7 @@ test "Any::get_prop, set_prop, has_prop, delete_prop, and call_method" {
   assert_false(obj.has_prop("extra"))
 
   // Function receivers support has_prop / delete_prop / get_prop
-  let fn_val = @JsRuntime.from_fn1(fn(x : Int) -> Int { x })
+  let fn_val = @JsRuntime.from_fn1(fn(x : Int32) -> Int32 { x })
   fn_val.set_prop("tag", @JsRuntime.any("fn-tag"))
   assert_true(fn_val.has_prop("tag"))
   assert_eq((fn_val.get_prop("tag").cast() : String), "fn-tag")
@@ -480,7 +511,9 @@ test "Any::get_prop, set_prop, has_prop, delete_prop, and call_method" {
   assert_false(num.delete_prop("a"))
 
   // call_method preserves `this` binding and converts throws to JsError
-  let res : Int = obj.call_method("sum", [@JsRuntime.any(5), @JsRuntime.any(3)]).cast()
+  let res : Int32 = obj
+    .call_method("sum", [@JsRuntime.any(5), @JsRuntime.any(3)])
+    .cast()
   assert_eq(res, 18)
 
   let err_boom = try {
@@ -517,8 +550,8 @@ test "Subscription::empty and Subscription::combine" {
   assert_false(empty.is_active())
 
   let log : Array[String] = []
-  let active_a : Ref[Bool] = { val: true }
-  let active_b : Ref[Bool] = { val: true }
+  let active_a : Ref[Bool] = { val: true, }
+  let active_b : Ref[Bool] = { val: true, }
   let sub_a = @JsRuntime.Subscription::new(
     fn() {
       active_a.val = false
@@ -550,7 +583,7 @@ struct TestJsBox {
 }
 
 ///|
-impl @JsRuntime.JsValue for TestJsBox with as_any(self : TestJsBox) -> @JsRuntime.Any {
+impl @JsRuntime.JsValue for TestJsBox with fn as_any(self : TestJsBox) -> @JsRuntime.Any {
   self.raw
 }
 
@@ -564,13 +597,13 @@ test "JsValue trait works for Any and custom types" {
   let obj = @JsRuntime.new_object()
   obj.set_prop("tag", @JsRuntime.any("ok"))
   assert_eq(read_test_tag(obj), "ok")
-  let boxed : TestJsBox = { raw: obj }
+  let boxed : TestJsBox = { raw: obj, }
   assert_eq(read_test_tag(boxed), "ok")
 }
 
 ///|
 async test "with_async_scope, AsyncTask, and AsyncQueue" {
-  let q : @JsRuntime.AsyncQueue[Int] = @JsRuntime.AsyncQueue::unbounded()
+  let q : @JsRuntime.AsyncQueue[Int32] = @JsRuntime.AsyncQueue::unbounded()
   let bq : @JsRuntime.AsyncQueue[String] = @JsRuntime.AsyncQueue::bounded(2)
   assert_true(bq.try_put("x"))
   assert_true(bq.try_put("y"))
@@ -579,7 +612,7 @@ async test "with_async_scope, AsyncTask, and AsyncQueue" {
   assert_eq(bq.get(), "y")
   bq.close()
 
-  let deferred : Ref[Bool] = { val: false }
+  let deferred : Ref[Bool] = { val: false, }
   @JsRuntime.with_async_scope(async fn(scope) {
     scope.add_defer(fn() { deferred.val = true })
     let t1 = scope.spawn(async fn() {
@@ -602,7 +635,7 @@ async test "with_async_scope, AsyncTask, and AsyncQueue" {
 
 ///|
 async test "MainLoopWaker coalesces wakes, re-arms, and respects close" {
-  let count : Ref[Int] = { val: 0 }
+  let count : Ref[Int32] = { val: 0, }
   let waker = @JsRuntime.MainLoopWaker::new(fn() { count.val += 1 })
   assert_true(waker.is_active())
   let sub = waker.to_subscription()
@@ -634,8 +667,8 @@ async test "MainLoopWaker coalesces wakes, re-arms, and respects close" {
 ///|
 extern "js" fn test_uint8_array_mutate(
   arr : @JsRuntime.Any,
-  idx : Int,
-  val : Int,
+  idx : Int32,
+  val : Int32,
 ) -> Unit =
   #| (arr, idx, val) => { arr[idx] = val; }
 
@@ -647,11 +680,11 @@ extern "js" fn test_uint8_array_shares_buffer(
   #| (arr, bytes) => arr instanceof Uint8Array && arr.buffer === bytes.buffer
 
 ///|
-extern "js" fn test_uint8_array_byte_offset(arr : @JsRuntime.Any) -> Int =
+extern "js" fn test_uint8_array_byte_offset(arr : @JsRuntime.Any) -> Int32 =
   #| (arr) => arr.byteOffset | 0
 
 ///|
-extern "js" fn test_uint8_array_byte_length(arr : @JsRuntime.Any) -> Int =
+extern "js" fn test_uint8_array_byte_length(arr : @JsRuntime.Any) -> Int32 =
   #| (arr) => arr.byteLength | 0
 
 ///|
@@ -710,8 +743,8 @@ test "tap and Any::tap support fluent side-effect chains and error propagation" 
     o.set_prop("x", @JsRuntime.any(10))
     o.set_prop("y", @JsRuntime.any(32))
   })
-  let sum : Int = (obj.get_prop("x").cast() : Int) +
-    (obj.get_prop("y").cast() : Int)
+  let sum : Int32 = (obj.get_prop("x").cast() : Int32) +
+    (obj.get_prop("y").cast() : Int32)
   assert_eq(sum, 42)
 
   let arr = [1, 2]
@@ -747,8 +780,8 @@ test "object_keys_fixed, object_values_fixed, and slice-backed bytes conversions
   let vals = @JsRuntime.object_values_fixed(obj)
   assert_eq(keys, ["alpha", "beta"])
   assert_eq(vals.length(), 2)
-  assert_eq((vals[0].cast() : Int), 1)
-  assert_eq((vals[1].cast() : Int), 2)
+  assert_eq((vals[0].cast() : Int32), 1)
+  assert_eq((vals[1].cast() : Int32), 2)
 
   // Empty and non-empty ArrayBuffer / Uint8Array / FixedArray roundtrips with mutation isolation
   let empty_ab = @JsRuntime.bytes_to_array_buffer(b"")
@@ -768,22 +801,37 @@ test "object_keys_fixed, object_values_fixed, and slice-backed bytes conversions
 ///|
 async test "ESM import_module, builtin_module, and runtime detection" {
   let m = @JsRuntime.import_module("data:text/javascript,export const x = 42")
-  let x : Int = m.get("x").cast()
+  let x : Int32 = m.get("x").cast()
   assert_eq(x, 42)
   assert_true(@JsRuntime.builtin_module("node:path") is Some(_))
   assert_true(@JsRuntime.builtin_module("node:__does_not_exist__") is None)
   let resolved_readme = @JsRuntime.resolve_module("./README.md")
   assert_true(resolved_readme.has_prefix("file://"))
   assert_true(resolved_readme.has_suffix("/README.md"))
-  let resolved_from_file = @JsRuntime.resolve_module("./bytes.mbt", parent="JsRuntime/esm.mbt")
+  let resolved_from_file = @JsRuntime.resolve_module(
+    "./bytes.mbt",
+    parent="JsRuntime/esm.mbt",
+  )
   assert_true(resolved_from_file.has_suffix("/JsRuntime/bytes.mbt"))
-  let resolved_from_dir = @JsRuntime.resolve_module("./bytes.mbt", parent="JsRuntime")
+  let resolved_from_dir = @JsRuntime.resolve_module(
+    "./bytes.mbt",
+    parent="JsRuntime",
+  )
   assert_eq(resolved_from_dir, resolved_from_file)
-  let resolved_from_url = @JsRuntime.resolve_module("./bytes.mbt", parent=resolved_from_file)
+  let resolved_from_url = @JsRuntime.resolve_module(
+    "./bytes.mbt",
+    parent=resolved_from_file,
+  )
   assert_eq(resolved_from_url, resolved_from_file)
   assert_eq(@JsRuntime.resolve_module("node:fs"), "node:fs")
   let name = @JsRuntime.runtime_name()
-  assert_true(name == "node" || name == "bun" || name == "deno" || name == "browser" || name == "js")
+  assert_true(
+    name == "node" ||
+    name == "bun" ||
+    name == "deno" ||
+    name == "browser" ||
+    name == "js",
+  )
   if @JsRuntime.is_bun() {
     assert_eq(name, "bun")
   }

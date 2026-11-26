@@ -19,7 +19,11 @@ test "NodePerfHooks eventLoopUtilization and monitorEventLoopDelay" {
     assert_true(h.enable())
     assert_true(h.disable())
     h.reset()
-    let ch = @NodePerfHooks.create_histogram(lowest=1.0, highest=1000.0, figures=2)
+    let ch = @NodePerfHooks.create_histogram(
+      lowest=1.0,
+      highest=1000.0,
+      figures=2,
+    )
     assert_true(ch.count() >= 0.0)
     assert_true(ch.min() >= 0.0)
     assert_true(ch.max() >= 0.0)

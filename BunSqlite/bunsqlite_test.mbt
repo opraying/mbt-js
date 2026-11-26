@@ -11,7 +11,9 @@ test "BunSqlite Database, Statement, transaction, and feature guard" {
     return
   }
   let db = @BunSqlite.Database::in_memory(strict=true)
-  ignore(db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, score INT)"))
+  ignore(
+    db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, score INT)"),
+  )
   let ins = db.prepare("INSERT INTO users (name, score) VALUES (?, ?)")
   let ch = ins.run_params([@BunSqlite.Text("alice"), @BunSqlite.Int(10)])
   assert_eq(ch.changes(), 1.0)
@@ -23,7 +25,7 @@ test "BunSqlite Database, Statement, transaction, and feature guard" {
   assert_eq(q.column_names(), ["id", "name", "score"])
   assert_eq(q.params_count(), 1)
   let row = q.get_params([@BunSqlite.Text("alice")]).unwrap()
-  assert_eq((row.get("score").cast() : Int), 10)
+  assert_eq((row.get("score").cast() : Int32), 10)
   assert_eq(q.all_params([@BunSqlite.Text("alice")]).length(), 1)
 
   // Committed transaction

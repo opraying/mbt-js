@@ -35,7 +35,10 @@ test "phase 3 node modules keep node: specifiers" {
   assert_eq(read_config("NodeUrl").js_module, "node:url")
   assert_eq(read_config("NodeModule").js_module, "node:module")
   assert_eq(read_config("NodePerfHooks").js_module, "node:perf_hooks")
-  assert_eq(read_config("NodeDiagnosticsChannel").js_module, "node:diagnostics_channel")
+  assert_eq(
+    read_config("NodeDiagnosticsChannel").js_module,
+    "node:diagnostics_channel",
+  )
   assert_eq(read_config("NodeV8").js_module, "node:v8")
   assert_eq(read_config("Bun").js_module, "")
   assert_eq(read_config("BunSqlite").js_module, "bun:sqlite")

@@ -13,12 +13,20 @@ test "NodeUrl pathToFileURL, fileURLToPath, and domain helpers" {
     assert_true(formatted.has_prefix("file://"))
     assert_true(@NodeUrl.file_url_to_path_buffer(u.href()).length() > 0)
   }
-  let http_opts = @NodeUrl.url_to_http_options(@Url.URL::new("https://example.com:8443/p?x=1"))
+  let http_opts = @NodeUrl.url_to_http_options(
+    @Url.URL::new("https://example.com:8443/p?x=1"),
+  )
   assert_eq((http_opts.get("hostname").cast() : String), "example.com")
-  assert_eq((http_opts.get("port").cast() : Int), 8443)
+  assert_eq((http_opts.get("port").cast() : Int32), 8443)
   assert_eq((http_opts.get("path").cast() : String), "/p?x=1")
   if !@JsRuntime.is_bun() {
-    assert_eq(@NodeUrl.domain_to_ascii("español.example"), "xn--espaol-zwa.example")
-    assert_eq(@NodeUrl.domain_to_unicode("xn--espaol-zwa.example"), "español.example")
+    assert_eq(
+      @NodeUrl.domain_to_ascii("español.example"),
+      "xn--espaol-zwa.example",
+    )
+    assert_eq(
+      @NodeUrl.domain_to_unicode("xn--espaol-zwa.example"),
+      "español.example",
+    )
   }
 }

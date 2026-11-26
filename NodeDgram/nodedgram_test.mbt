@@ -9,9 +9,7 @@ test "create_socket can close" {
     } catch {
       _ => ()
     }
-    try {
-      ignore(sock.send(b"x", 9, "127.0.0.1"))
-    } catch {
+    ignore(sock.send(b"x", 9, "127.0.0.1")) catch {
       _ => ()
     }
     ignore(sock.ref_())

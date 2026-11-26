@@ -11,9 +11,7 @@ async test "navigator.storage skipped when missing" {
     ignore(@StorageManager.persist())
     let dir = @StorageManager.get_directory()
     ignore(dir.name())
-    try {
-      ignore(dir.get_directory_handle("mbt-js-opfs-dir", create=true))
-    } catch {
+    ignore(dir.get_directory_handle("mbt-js-opfs-dir", create=true)) catch {
       _ => ()
     }
     let fh = dir.get_file_handle("mbt-js-opfs.txt", create=true)

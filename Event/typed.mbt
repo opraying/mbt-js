@@ -11,16 +11,16 @@ pub fn EventTarget::on(
   self : EventTarget,
   type_ : String,
   handler : (Event) -> Unit,
-  once? : Bool = false,
-  capture? : Bool = false,
-  passive? : Bool = false,
+  once~ : Bool = false,
+  capture~ : Bool = false,
+  passive~ : Bool = false,
 ) -> @JsRuntime.Subscription {
   let controller = @JsRuntime.js_new(
     @JsRuntime.global_this()["AbortController"],
     [],
   )
   let signal = controller["signal"]
-  let fired : Ref[Bool] = { val: false }
+  let fired : Ref[Bool] = { val: false, }
   let listener = @JsRuntime.from_fn1(fn(e : Event) {
     if once {
       fired.val = true
@@ -32,11 +32,8 @@ pub fn EventTarget::on(
   self.add_event_listener(type_, listener, once~, capture~, passive~, signal~) catch {
     _ => ()
   }
-  @JsRuntime.Subscription::new(
-    fn() { ignore(controller.call("abort", [])) },
-    is_active=fn() {
-      let aborted : Bool = signal["aborted"].cast()
-      !aborted && !fired.val
-    },
-  )
+  @JsRuntime.Subscription::new(fn() { ignore(controller.call("abort", [])) }, is_active=fn() {
+    let aborted : Bool = signal["aborted"].cast()
+    !aborted && !fired.val
+  })
 }

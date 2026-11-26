@@ -57,25 +57,27 @@ test "URL constructor rejects garbage" {
 
 ///|
 test "URLPattern construct and test_" {
-  let pattern = try {
-    Some(@Url.URLPattern::new("https://example.com/*"))
-  } catch {
+  let pattern = Some(@Url.URLPattern::new("https://example.com/*")) catch {
     _ => None
   }
   match pattern {
     None => ()
     Some(p) => {
-      assert_eq(p.test_(input=@Url.URLPatternInput::Pattern("https://example.com/x")), true)
-      assert_eq(p.test_(input=@Url.URLPatternInput::Pattern("https://other.example/x")), false)
+      assert_eq(
+        p.test_(input=@Url.URLPatternInput::Pattern("https://example.com/x")),
+        true,
+      )
+      assert_eq(
+        p.test_(input=@Url.URLPatternInput::Pattern("https://other.example/x")),
+        false,
+      )
     }
   }
 }
 
 ///|
 test "URLPattern from_init skipped when missing" {
-  try {
-    ignore(@Url.URLPattern::from_init())
-  } catch {
+  ignore(@Url.URLPattern::from_init()) catch {
     _ => ()
   }
 }
@@ -90,6 +92,7 @@ test "handle identity returns URL" {
   let url = example_url()
   assert_eq(url.href(), "https://example.com/path?x=1")
 }
+
 ///|
 test "URLSearchParams iter2" {
   let p = @Url.URLSearchParams::new(init=@JsRuntime.any("x=1&y=2"))

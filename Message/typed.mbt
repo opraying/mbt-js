@@ -13,7 +13,7 @@ pub fn MessagePortEvent::as_any(self : MessagePortEvent) -> @JsRuntime.Any {
 }
 
 ///|
-pub impl @JsRuntime.JsValue for MessagePortEvent with as_any(
+pub impl @JsRuntime.JsValue for MessagePortEvent with fn as_any(
   self : MessagePortEvent,
 ) {
   self.raw
@@ -58,24 +58,17 @@ pub fn MessagePort::on_message(
     handler({ raw, })
   })
   ignore(
-    self.as_any().call("addEventListener", [
-      @JsRuntime.any("message"),
-      listener,
-      opts,
-    ]),
+    self
+    .as_any()
+    .call("addEventListener", [@JsRuntime.any("message"), listener, opts]),
   )
-  try {
-    self.start()
-  } catch {
+  self.start() catch {
     _ => ()
   }
-  @JsRuntime.Subscription::new(
-    fn() { ignore(controller.call("abort", [])) },
-    is_active=fn() {
-      let aborted : Bool = signal["aborted"].cast()
-      !aborted
-    },
-  )
+  @JsRuntime.Subscription::new(fn() { ignore(controller.call("abort", [])) }, is_active=fn() {
+    let aborted : Bool = signal["aborted"].cast()
+    !aborted
+  })
 }
 
 ///|
@@ -95,17 +88,12 @@ pub fn MessagePort::on_error(
     handler({ raw, })
   })
   ignore(
-    self.as_any().call("addEventListener", [
-      @JsRuntime.any("messageerror"),
-      listener,
-      opts,
-    ]),
+    self
+    .as_any()
+    .call("addEventListener", [@JsRuntime.any("messageerror"), listener, opts]),
   )
-  @JsRuntime.Subscription::new(
-    fn() { ignore(controller.call("abort", [])) },
-    is_active=fn() {
-      let aborted : Bool = signal["aborted"].cast()
-      !aborted
-    },
-  )
+  @JsRuntime.Subscription::new(fn() { ignore(controller.call("abort", [])) }, is_active=fn() {
+    let aborted : Bool = signal["aborted"].cast()
+    !aborted
+  })
 }

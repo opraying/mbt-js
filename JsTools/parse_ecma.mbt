@@ -41,7 +41,8 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
   let base = match ty {
     "string" => "String"
     "boolean" => "Bool"
-    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" => "Int"
+    "byte" | "octet" | "short" | "long" | "unsigned short" | "unsigned long" =>
+      "Int"
     "int64" => "Int64"
     "long long" | "unsigned long long" => "Double"
     "float" | "double" => "Double"
@@ -67,9 +68,16 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     "Proxy" => "Proxy"
     "Iterator" => "Iterator"
     "DisposableStack" => "DisposableStack"
-    "Int32Array" | "Int8Array" | "Uint8ClampedArray" | "Int16Array"
-    | "Uint16Array" | "Uint32Array" | "Float32Array" | "Float64Array"
-    | "BigInt64Array" | "BigUint64Array" => ty
+    "Int32Array"
+    | "Int8Array"
+    | "Uint8ClampedArray"
+    | "Int16Array"
+    | "Uint16Array"
+    | "Uint32Array"
+    | "Float32Array"
+    | "Float64Array"
+    | "BigInt64Array"
+    | "BigUint64Array" => ty
     "Module" => "Module"
     "AsyncDisposableStack" => "AsyncDisposableStack"
     "StorageEstimate" => "StorageEstimate"
@@ -77,8 +85,7 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     "LockManagerSnapshot" => "LockManagerSnapshot"
     _ =>
       if ty.length() > 0 {
-        let c = ty[0].to_int()
-        if c >= 65 && c <= 90 {
+        if ty[0].to_int().unsafe_to_char().is_ascii_uppercase() {
           ty
         } else {
           ""
@@ -97,7 +104,10 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
 }
 
 ///|
-fn member_from_ecma(json : Json, iface_name : String) -> Result[IrMember, String] {
+fn member_from_ecma(
+  json : Json,
+  iface_name : String,
+) -> Result[IrMember, String] {
   match json_object(json) {
     Err(e) => Err(e)
     Ok(obj) => {
@@ -123,16 +133,14 @@ fn member_from_ecma(json : Json, iface_name : String) -> Result[IrMember, String
                     if fields.length() > 0 {
                       group += 1
                       for f in fields {
-                        params.push(
-                          {
-                            name: f.name,
-                            ty: f.ty,
-                            optional: f.optional,
-                            variadic: f.variadic,
-                            js_prop: f.js_prop,
-                            dict_group: group,
-                          },
-                        )
+                        params.push({
+                          name: f.name,
+                          ty: f.ty,
+                          optional: f.optional,
+                          variadic: f.variadic,
+                          js_prop: f.js_prop,
+                          dict_group: group,
+                        })
                       }
                     } else if ap.get("fields") is Some(fj) {
                       match json_array(fj) {
@@ -176,7 +184,11 @@ fn member_from_ecma(json : Json, iface_name : String) -> Result[IrMember, String
                       let optional = opt_bool(ap, "optional")
                       let nullable = opt_bool(ap, "nullable")
                       params.push(
-                        ir_param(pname, ir_type_from_ecma(ty_s, nullable), optional),
+                        ir_param(
+                          pname,
+                          ir_type_from_ecma(ty_s, nullable),
+                          optional,
+                        ),
                       )
                     }
                   }
@@ -324,13 +336,9 @@ fn iface_from_ecma(json : Json, pkg : String) -> Result[IrIface, String] {
           skip_reason: "",
         })
       }
-      let kind = if kind_s == "namespace" {
-        Namespace
-      } else {
-        Interface
-      }
+      let kind = if kind_s == "namespace" { Namespace } else { Interface }
       let inheritance = opt_string(obj, "inheritance")
-      Ok({ name: iname, kind, pkg, inheritance, members, docs_url: docs })
+      Ok({ name: iname, kind, pkg, inheritance, members, docs_url: docs, })
     }
   }
 }
@@ -339,8 +347,7 @@ fn iface_from_ecma(json : Json, pkg : String) -> Result[IrIface, String] {
 fn typed_array_names() -> Array[String] {
   [
     "Int8Array", "Uint8ClampedArray", "Int16Array", "Uint16Array", "Int32Array",
-    "Uint32Array", "Float32Array", "Float64Array", "BigInt64Array",
-    "BigUint64Array",
+    "Uint32Array", "Float32Array", "Float64Array", "BigInt64Array", "BigUint64Array",
   ]
 }
 
@@ -440,8 +447,8 @@ pub fn load_ecma_ir(world : IrWorld, pkg : String) -> IrWorld {
                                   for om in old.members {
                                     if om.name == m.name && !member_skipped(om) {
                                       exists = true
-                                    } else if (m.kind is Constructor) &&
-                                      (om.kind is Constructor) &&
+                                    } else if m.kind is Constructor &&
+                                      om.kind is Constructor &&
                                       !member_skipped(om) {
                                       exists = true
                                     }
@@ -450,17 +457,14 @@ pub fn load_ecma_ir(world : IrWorld, pkg : String) -> IrWorld {
                                     members.push(m)
                                   }
                                 }
-                                w.ifaces.set(
-                                  i.name,
-                                  {
-                                    name: old.name,
-                                    kind: old.kind,
-                                    pkg: old.pkg,
-                                    inheritance: old.inheritance,
-                                    members,
-                                    docs_url: old.docs_url,
-                                  },
-                                )
+                                w.ifaces.set(i.name, {
+                                  name: old.name,
+                                  kind: old.kind,
+                                  pkg: old.pkg,
+                                  inheritance: old.inheritance,
+                                  members,
+                                  docs_url: old.docs_url,
+                                })
                               }
                               None => w.ifaces.set(i.name, i)
                             }

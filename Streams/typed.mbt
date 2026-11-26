@@ -99,7 +99,7 @@ pub struct StreamReader {
   priv reader : ReadableStreamDefaultReader
   priv ctrl : @io.BinaryReaderController
   priv mut pending : Bytes
-  priv mut pending_offset : Int
+  priv mut pending_offset : Int32
   priv mut eof : Bool
 }
 
@@ -153,24 +153,24 @@ pub async fn StreamReader::cancel(
   self : StreamReader,
   reason? : @JsRuntime.Any,
 ) -> Unit raise @JsRuntime.JsError {
-  self.reader.cancel(reason?=reason)
+  self.reader.cancel(reason?)
 }
 
 ///|
 pub impl @io.BinaryReader for StreamReader
 
 ///|
-impl @io.BinaryReaderImpl for StreamReader with name(_self) {
+impl @io.BinaryReaderImpl for StreamReader with fn name(_self) {
   "Streams.StreamReader"
 }
 
 ///|
-impl @io.BinaryReaderImpl for StreamReader with get_controller(self) {
+impl @io.BinaryReaderImpl for StreamReader with fn get_controller(self) {
   self.ctrl
 }
 
 ///|
-impl @io.BinaryReaderImpl for StreamReader with raw_read_impl(
+impl @io.BinaryReaderImpl for StreamReader with fn raw_read_impl(
   self,
   buf,
   offset~,
@@ -204,11 +204,7 @@ impl @io.BinaryReaderImpl for StreamReader with raw_read_impl(
         if chunk.length() == 0 {
           continue
         }
-        let n = if chunk.length() <= max_len {
-          chunk.length()
-        } else {
-          max_len
-        }
+        let n = if chunk.length() <= max_len { chunk.length() } else { max_len }
         buf.blit_from_bytes(offset, chunk, 0, n)
         if n < chunk.length() {
           self.pending = chunk
@@ -258,7 +254,7 @@ pub fn StreamWriter::new(
 pub fn StreamWriter::from_writer(
   writer : WritableStreamDefaultWriter,
 ) -> StreamWriter {
-  { writer, ctrl: @io.BinaryWriterController::BinaryWriterController() }
+  { writer, ctrl: @io.BinaryWriterController::BinaryWriterController(), }
 }
 
 ///|
@@ -289,7 +285,7 @@ pub async fn StreamWriter::abort(
   self : StreamWriter,
   reason? : @JsRuntime.Any,
 ) -> Unit raise @JsRuntime.JsError {
-  self.writer.abort(reason?=reason)
+  self.writer.abort(reason?)
 }
 
 ///|
@@ -304,17 +300,17 @@ pub fn StreamWriter::release_lock(
 pub impl @io.BinaryWriter for StreamWriter
 
 ///|
-impl @io.BinaryWriterImpl for StreamWriter with name(_self) {
+impl @io.BinaryWriterImpl for StreamWriter with fn name(_self) {
   "Streams.StreamWriter"
 }
 
 ///|
-impl @io.BinaryWriterImpl for StreamWriter with get_controller(self) {
+impl @io.BinaryWriterImpl for StreamWriter with fn get_controller(self) {
   self.ctrl
 }
 
 ///|
-impl @io.BinaryWriterImpl for StreamWriter with raw_write_impl(
+impl @io.BinaryWriterImpl for StreamWriter with fn raw_write_impl(
   self,
   data,
   offset~,
@@ -327,7 +323,7 @@ impl @io.BinaryWriterImpl for StreamWriter with raw_write_impl(
 }
 
 ///|
-impl @io.BinaryWriterImpl for StreamWriter with flush_partial_data(self) {
+impl @io.BinaryWriterImpl for StreamWriter with fn flush_partial_data(self) {
   self.writer.ready()
 }
 

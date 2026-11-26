@@ -25,8 +25,7 @@ pub async fn Navigator::share_text(
 ) -> Unit raise @JsRuntime.JsError {
   if !self.can_share() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "Navigator.share is not available on this JavaScript host",
+      "NotSupportedError", "Navigator.share is not available on this JavaScript host",
     )
   }
   let data = @JsRuntime.new_object()

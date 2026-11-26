@@ -1,13 +1,13 @@
 ///|
 /// - **Overlay**: stdlib-traits
-fn check_index(len : Int, index : Int) -> Unit {
+fn check_index(len : Int32, index : Int32) -> Unit {
   if index < 0 || index >= len {
     abort("TypedArray index out of bounds: \{index} for length \{len}")
   }
 }
 
 ///|
-fn clamp_offset(offset : Int, len : Int) -> Int {
+fn clamp_offset(offset : Int32, len : Int32) -> Int32 {
   if offset < 0 {
     0
   } else if offset > len {
@@ -20,9 +20,9 @@ fn clamp_offset(offset : Int, len : Int) -> Int {
 ///|
 fn[A : @JsRuntime.JsValue] typed_array_clamped_view(
   ta : A,
-  len : Int,
-  start : Int,
-  end : Int?,
+  len : Int32,
+  start : Int32,
+  end : Int32?,
 ) -> A {
   let lo = clamp_offset(start, len)
   let hi = match end {
@@ -34,7 +34,7 @@ fn[A : @JsRuntime.JsValue] typed_array_clamped_view(
 }
 
 ///|
-fn raw_get_double(raw : @JsRuntime.Any, len : Int, index : Int) -> Double {
+fn raw_get_double(raw : @JsRuntime.Any, len : Int32, index : Int32) -> Double {
   check_index(len, index)
   raw.get_index(index).cast()
 }
@@ -42,8 +42,8 @@ fn raw_get_double(raw : @JsRuntime.Any, len : Int, index : Int) -> Double {
 ///|
 fn raw_set_double(
   raw : @JsRuntime.Any,
-  len : Int,
-  index : Int,
+  len : Int32,
+  index : Int32,
   value : Double,
 ) -> Unit {
   check_index(len, index)
@@ -51,7 +51,7 @@ fn raw_set_double(
 }
 
 ///|
-fn raw_get_int(raw : @JsRuntime.Any, len : Int, index : Int) -> Int {
+fn raw_get_int(raw : @JsRuntime.Any, len : Int32, index : Int32) -> Int32 {
   check_index(len, index)
   @JsRuntime.to_int32(raw.get_index(index))
 }
@@ -59,16 +59,16 @@ fn raw_get_int(raw : @JsRuntime.Any, len : Int, index : Int) -> Int {
 ///|
 fn raw_set_int(
   raw : @JsRuntime.Any,
-  len : Int,
-  index : Int,
-  value : Int,
+  len : Int32,
+  index : Int32,
+  value : Int32,
 ) -> Unit {
   check_index(len, index)
   raw.set(index.to_string(), @JsRuntime.any(value))
 }
 
 ///|
-fn raw_get_uint(raw : @JsRuntime.Any, len : Int, index : Int) -> UInt {
+fn raw_get_uint(raw : @JsRuntime.Any, len : Int32, index : Int32) -> UInt32 {
   check_index(len, index)
   @JsRuntime.to_u32(raw.get_index(index))
 }
@@ -76,16 +76,16 @@ fn raw_get_uint(raw : @JsRuntime.Any, len : Int, index : Int) -> UInt {
 ///|
 fn raw_set_uint(
   raw : @JsRuntime.Any,
-  len : Int,
-  index : Int,
-  value : UInt,
+  len : Int32,
+  index : Int32,
+  value : UInt32,
 ) -> Unit {
   check_index(len, index)
   raw.set(index.to_string(), @JsRuntime.u32_to_js(value))
 }
 
 ///|
-fn raw_get_i64(raw : @JsRuntime.Any, len : Int, index : Int) -> Int64 {
+fn raw_get_i64(raw : @JsRuntime.Any, len : Int32, index : Int32) -> Int64 {
   check_index(len, index)
   @JsRuntime.num_to_i64_trunc(raw.get_index(index))
 }
@@ -93,8 +93,8 @@ fn raw_get_i64(raw : @JsRuntime.Any, len : Int, index : Int) -> Int64 {
 ///|
 fn raw_set_i64(
   raw : @JsRuntime.Any,
-  len : Int,
-  index : Int,
+  len : Int32,
+  index : Int32,
   value : Int64,
 ) -> Unit {
   check_index(len, index)
@@ -102,7 +102,7 @@ fn raw_set_i64(
 }
 
 ///|
-fn raw_get_u64(raw : @JsRuntime.Any, len : Int, index : Int) -> UInt64 {
+fn raw_get_u64(raw : @JsRuntime.Any, len : Int32, index : Int32) -> UInt64 {
   check_index(len, index)
   @JsRuntime.num_to_i64_trunc(raw.get_index(index)).reinterpret_as_uint64()
 }
@@ -110,22 +110,25 @@ fn raw_get_u64(raw : @JsRuntime.Any, len : Int, index : Int) -> UInt64 {
 ///|
 fn raw_set_u64(
   raw : @JsRuntime.Any,
-  len : Int,
-  index : Int,
+  len : Int32,
+  index : Int32,
   value : UInt64,
 ) -> Unit {
   check_index(len, index)
   let bi = @JsRuntime.global_this()
     .get_prop("BigInt")
-    .call("asUintN", [@JsRuntime.any(64), @JsRuntime.i64_to_js(value.reinterpret_as_int64())])
+    .call("asUintN", [
+      @JsRuntime.any(64),
+      @JsRuntime.i64_to_js(value.reinterpret_as_int64()),
+    ])
   raw.set(index.to_string(), bi)
 }
 
 ///|
 fn[A : @JsRuntime.JsValue, T] typed_array_from_array(
-  ctor : (Int) -> A raise @JsRuntime.JsError,
+  ctor : (Int32) -> A raise @JsRuntime.JsError,
   values : ArrayView[T],
-  write : (@JsRuntime.Any, Int, Int, T) -> Unit,
+  write : (@JsRuntime.Any, Int32, Int32, T) -> Unit,
 ) -> A raise @JsRuntime.JsError {
   let len = values.length()
   let arr = ctor(len)
@@ -139,8 +142,8 @@ fn[A : @JsRuntime.JsValue, T] typed_array_from_array(
 ///|
 fn[T] typed_array_to_array(
   raw : @JsRuntime.Any,
-  len : Int,
-  read : (@JsRuntime.Any, Int, Int) -> T,
+  len : Int32,
+  read : (@JsRuntime.Any, Int32, Int32) -> T,
 ) -> Array[T] {
   Array::makei(len, fn(i) { read(raw, len, i) })
 }
@@ -148,7 +151,7 @@ fn[T] typed_array_to_array(
 ///|
 /// Read the element at `index` from this `Float32Array`.
 #alias("_[_]")
-pub fn Float32Array::get(self : Float32Array, index : Int) -> Double {
+pub fn Float32Array::get(self : Float32Array, index : Int32) -> Double {
   raw_get_double(self.as_any(), self.length(), index)
 }
 
@@ -157,7 +160,7 @@ pub fn Float32Array::get(self : Float32Array, index : Int) -> Double {
 #alias("_[_]=_")
 pub fn Float32Array::set(
   self : Float32Array,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> Unit {
   raw_set_double(self.as_any(), self.length(), index, value)
@@ -183,8 +186,8 @@ pub fn Float32Array::to_array(self : Float32Array) -> Array[Double] {
 #alias("_[_:_]")
 pub fn Float32Array::clamped_view(
   self : Float32Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Float32Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -192,7 +195,7 @@ pub fn Float32Array::clamped_view(
 ///|
 /// Read the element at `index` from this `Float64Array`.
 #alias("_[_]")
-pub fn Float64Array::get(self : Float64Array, index : Int) -> Double {
+pub fn Float64Array::get(self : Float64Array, index : Int32) -> Double {
   raw_get_double(self.as_any(), self.length(), index)
 }
 
@@ -201,7 +204,7 @@ pub fn Float64Array::get(self : Float64Array, index : Int) -> Double {
 #alias("_[_]=_")
 pub fn Float64Array::set(
   self : Float64Array,
-  index : Int,
+  index : Int32,
   value : Double,
 ) -> Unit {
   raw_set_double(self.as_any(), self.length(), index, value)
@@ -227,8 +230,8 @@ pub fn Float64Array::to_array(self : Float64Array) -> Array[Double] {
 #alias("_[_:_]")
 pub fn Float64Array::clamped_view(
   self : Float64Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Float64Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -236,28 +239,28 @@ pub fn Float64Array::clamped_view(
 ///|
 /// Read the element at `index` from this `Int32Array`.
 #alias("_[_]")
-pub fn Int32Array::get(self : Int32Array, index : Int) -> Int {
+pub fn Int32Array::get(self : Int32Array, index : Int32) -> Int32 {
   raw_get_int(self.as_any(), self.length(), index)
 }
 
 ///|
 /// Write `value` to `index` in this `Int32Array`.
 #alias("_[_]=_")
-pub fn Int32Array::set(self : Int32Array, index : Int, value : Int) -> Unit {
+pub fn Int32Array::set(self : Int32Array, index : Int32, value : Int32) -> Unit {
   raw_set_int(self.as_any(), self.length(), index, value)
 }
 
 ///|
 /// Create an `Int32Array` copied from `values`.
 pub fn Int32Array::from_array(
-  values : ArrayView[Int],
+  values : ArrayView[Int32],
 ) -> Int32Array raise @JsRuntime.JsError {
   typed_array_from_array(Int32Array::new, values, raw_set_int)
 }
 
 ///|
 /// Copy all elements of this `Int32Array` into a MoonBit `Array[Int]`.
-pub fn Int32Array::to_array(self : Int32Array) -> Array[Int] {
+pub fn Int32Array::to_array(self : Int32Array) -> Array[Int32] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
 }
 
@@ -267,8 +270,8 @@ pub fn Int32Array::to_array(self : Int32Array) -> Array[Int] {
 #alias("_[_:_]")
 pub fn Int32Array::clamped_view(
   self : Int32Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Int32Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -276,7 +279,7 @@ pub fn Int32Array::clamped_view(
 ///|
 /// Read the element at `index` from this `Uint8ClampedArray`.
 #alias("_[_]")
-pub fn Uint8ClampedArray::get(self : Uint8ClampedArray, index : Int) -> Int {
+pub fn Uint8ClampedArray::get(self : Uint8ClampedArray, index : Int32) -> Int32 {
   raw_get_int(self.as_any(), self.length(), index)
 }
 
@@ -285,8 +288,8 @@ pub fn Uint8ClampedArray::get(self : Uint8ClampedArray, index : Int) -> Int {
 #alias("_[_]=_")
 pub fn Uint8ClampedArray::set(
   self : Uint8ClampedArray,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> Unit {
   raw_set_int(self.as_any(), self.length(), index, value)
 }
@@ -294,14 +297,14 @@ pub fn Uint8ClampedArray::set(
 ///|
 /// Create a `Uint8ClampedArray` copied from `values`.
 pub fn Uint8ClampedArray::from_array(
-  values : ArrayView[Int],
+  values : ArrayView[Int32],
 ) -> Uint8ClampedArray raise @JsRuntime.JsError {
   typed_array_from_array(Uint8ClampedArray::new, values, raw_set_int)
 }
 
 ///|
 /// Copy all elements of this `Uint8ClampedArray` into a MoonBit `Array[Int]`.
-pub fn Uint8ClampedArray::to_array(self : Uint8ClampedArray) -> Array[Int] {
+pub fn Uint8ClampedArray::to_array(self : Uint8ClampedArray) -> Array[Int32] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
 }
 
@@ -311,8 +314,8 @@ pub fn Uint8ClampedArray::to_array(self : Uint8ClampedArray) -> Array[Int] {
 #alias("_[_:_]")
 pub fn Uint8ClampedArray::clamped_view(
   self : Uint8ClampedArray,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Uint8ClampedArray {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -320,28 +323,28 @@ pub fn Uint8ClampedArray::clamped_view(
 ///|
 /// Read the element at `index` from this `Int8Array`.
 #alias("_[_]")
-pub fn Int8Array::get(self : Int8Array, index : Int) -> Int {
+pub fn Int8Array::get(self : Int8Array, index : Int32) -> Int32 {
   raw_get_int(self.as_any(), self.length(), index)
 }
 
 ///|
 /// Write `value` to `index` in this `Int8Array`.
 #alias("_[_]=_")
-pub fn Int8Array::set(self : Int8Array, index : Int, value : Int) -> Unit {
+pub fn Int8Array::set(self : Int8Array, index : Int32, value : Int32) -> Unit {
   raw_set_int(self.as_any(), self.length(), index, value)
 }
 
 ///|
 /// Create an `Int8Array` copied from `values`.
 pub fn Int8Array::from_array(
-  values : ArrayView[Int],
+  values : ArrayView[Int32],
 ) -> Int8Array raise @JsRuntime.JsError {
   typed_array_from_array(Int8Array::new, values, raw_set_int)
 }
 
 ///|
 /// Copy all elements of this `Int8Array` into a MoonBit `Array[Int]`.
-pub fn Int8Array::to_array(self : Int8Array) -> Array[Int] {
+pub fn Int8Array::to_array(self : Int8Array) -> Array[Int32] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
 }
 
@@ -351,8 +354,8 @@ pub fn Int8Array::to_array(self : Int8Array) -> Array[Int] {
 #alias("_[_:_]")
 pub fn Int8Array::clamped_view(
   self : Int8Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Int8Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -360,28 +363,28 @@ pub fn Int8Array::clamped_view(
 ///|
 /// Read the element at `index` from this `Int16Array`.
 #alias("_[_]")
-pub fn Int16Array::get(self : Int16Array, index : Int) -> Int {
+pub fn Int16Array::get(self : Int16Array, index : Int32) -> Int32 {
   raw_get_int(self.as_any(), self.length(), index)
 }
 
 ///|
 /// Write `value` to `index` in this `Int16Array`.
 #alias("_[_]=_")
-pub fn Int16Array::set(self : Int16Array, index : Int, value : Int) -> Unit {
+pub fn Int16Array::set(self : Int16Array, index : Int32, value : Int32) -> Unit {
   raw_set_int(self.as_any(), self.length(), index, value)
 }
 
 ///|
 /// Create an `Int16Array` copied from `values`.
 pub fn Int16Array::from_array(
-  values : ArrayView[Int],
+  values : ArrayView[Int32],
 ) -> Int16Array raise @JsRuntime.JsError {
   typed_array_from_array(Int16Array::new, values, raw_set_int)
 }
 
 ///|
 /// Copy all elements of this `Int16Array` into a MoonBit `Array[Int]`.
-pub fn Int16Array::to_array(self : Int16Array) -> Array[Int] {
+pub fn Int16Array::to_array(self : Int16Array) -> Array[Int32] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
 }
 
@@ -391,8 +394,8 @@ pub fn Int16Array::to_array(self : Int16Array) -> Array[Int] {
 #alias("_[_:_]")
 pub fn Int16Array::clamped_view(
   self : Int16Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Int16Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -400,7 +403,7 @@ pub fn Int16Array::clamped_view(
 ///|
 /// Read the element at `index` from this `Uint16Array`.
 #alias("_[_]")
-pub fn Uint16Array::get(self : Uint16Array, index : Int) -> Int {
+pub fn Uint16Array::get(self : Uint16Array, index : Int32) -> Int32 {
   raw_get_int(self.as_any(), self.length(), index)
 }
 
@@ -409,8 +412,8 @@ pub fn Uint16Array::get(self : Uint16Array, index : Int) -> Int {
 #alias("_[_]=_")
 pub fn Uint16Array::set(
   self : Uint16Array,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> Unit {
   raw_set_int(self.as_any(), self.length(), index, value)
 }
@@ -418,14 +421,14 @@ pub fn Uint16Array::set(
 ///|
 /// Create a `Uint16Array` copied from `values`.
 pub fn Uint16Array::from_array(
-  values : ArrayView[Int],
+  values : ArrayView[Int32],
 ) -> Uint16Array raise @JsRuntime.JsError {
   typed_array_from_array(Uint16Array::new, values, raw_set_int)
 }
 
 ///|
 /// Copy all elements of this `Uint16Array` into a MoonBit `Array[Int]`.
-pub fn Uint16Array::to_array(self : Uint16Array) -> Array[Int] {
+pub fn Uint16Array::to_array(self : Uint16Array) -> Array[Int32] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_int)
 }
 
@@ -435,8 +438,8 @@ pub fn Uint16Array::to_array(self : Uint16Array) -> Array[Int] {
 #alias("_[_:_]")
 pub fn Uint16Array::clamped_view(
   self : Uint16Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Uint16Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -444,7 +447,7 @@ pub fn Uint16Array::clamped_view(
 ///|
 /// Read the element at `index` from this `Uint32Array`.
 #alias("_[_]")
-pub fn Uint32Array::get(self : Uint32Array, index : Int) -> UInt {
+pub fn Uint32Array::get(self : Uint32Array, index : Int32) -> UInt32 {
   raw_get_uint(self.as_any(), self.length(), index)
 }
 
@@ -453,8 +456,8 @@ pub fn Uint32Array::get(self : Uint32Array, index : Int) -> UInt {
 #alias("_[_]=_")
 pub fn Uint32Array::set(
   self : Uint32Array,
-  index : Int,
-  value : UInt,
+  index : Int32,
+  value : UInt32,
 ) -> Unit {
   raw_set_uint(self.as_any(), self.length(), index, value)
 }
@@ -462,14 +465,14 @@ pub fn Uint32Array::set(
 ///|
 /// Create a `Uint32Array` copied from `values`.
 pub fn Uint32Array::from_array(
-  values : ArrayView[UInt],
+  values : ArrayView[UInt32],
 ) -> Uint32Array raise @JsRuntime.JsError {
   typed_array_from_array(Uint32Array::new, values, raw_set_uint)
 }
 
 ///|
 /// Copy all elements of this `Uint32Array` into a MoonBit `Array[UInt]`.
-pub fn Uint32Array::to_array(self : Uint32Array) -> Array[UInt] {
+pub fn Uint32Array::to_array(self : Uint32Array) -> Array[UInt32] {
   typed_array_to_array(self.as_any(), self.length(), raw_get_uint)
 }
 
@@ -479,8 +482,8 @@ pub fn Uint32Array::to_array(self : Uint32Array) -> Array[UInt] {
 #alias("_[_:_]")
 pub fn Uint32Array::clamped_view(
   self : Uint32Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> Uint32Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -488,7 +491,7 @@ pub fn Uint32Array::clamped_view(
 ///|
 /// Read the element at `index` from this `BigInt64Array`.
 #alias("_[_]")
-pub fn BigInt64Array::get(self : BigInt64Array, index : Int) -> Int64 {
+pub fn BigInt64Array::get(self : BigInt64Array, index : Int32) -> Int64 {
   raw_get_i64(self.as_any(), self.length(), index)
 }
 
@@ -497,7 +500,7 @@ pub fn BigInt64Array::get(self : BigInt64Array, index : Int) -> Int64 {
 #alias("_[_]=_")
 pub fn BigInt64Array::set(
   self : BigInt64Array,
-  index : Int,
+  index : Int32,
   value : Int64,
 ) -> Unit {
   raw_set_i64(self.as_any(), self.length(), index, value)
@@ -523,8 +526,8 @@ pub fn BigInt64Array::to_array(self : BigInt64Array) -> Array[Int64] {
 #alias("_[_:_]")
 pub fn BigInt64Array::clamped_view(
   self : BigInt64Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> BigInt64Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }
@@ -532,7 +535,7 @@ pub fn BigInt64Array::clamped_view(
 ///|
 /// Read the element at `index` from this `BigUint64Array`.
 #alias("_[_]")
-pub fn BigUint64Array::get(self : BigUint64Array, index : Int) -> UInt64 {
+pub fn BigUint64Array::get(self : BigUint64Array, index : Int32) -> UInt64 {
   raw_get_u64(self.as_any(), self.length(), index)
 }
 
@@ -541,7 +544,7 @@ pub fn BigUint64Array::get(self : BigUint64Array, index : Int) -> UInt64 {
 #alias("_[_]=_")
 pub fn BigUint64Array::set(
   self : BigUint64Array,
-  index : Int,
+  index : Int32,
   value : UInt64,
 ) -> Unit {
   raw_set_u64(self.as_any(), self.length(), index, value)
@@ -567,8 +570,8 @@ pub fn BigUint64Array::to_array(self : BigUint64Array) -> Array[UInt64] {
 #alias("_[_:_]")
 pub fn BigUint64Array::clamped_view(
   self : BigUint64Array,
-  start? : Int = 0,
-  end? : Int,
+  start~ : Int32 = 0,
+  end? : Int32,
 ) -> BigUint64Array {
   typed_array_clamped_view(self, self.length(), start, end)
 }

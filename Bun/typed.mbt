@@ -9,7 +9,10 @@ pub fn BunFile::as_blob(self : BunFile) -> @Blob.Blob {
 ///|
 /// Write UTF-8 text to a file path via `Bun.write(path, data)`, returning bytes written.
 /// Docs: https://bun.sh/docs/api/file-io#writing-files-bun-write
-pub async fn write_text(path : String, data : String) -> Double raise @JsRuntime.JsError {
+pub async fn write_text(
+  path : String,
+  data : String,
+) -> Double raise @JsRuntime.JsError {
   require_available()
   let bun = @JsRuntime.global_this().get("Bun")
   let p : @JsRuntime.Promise[Double] = bun
@@ -28,10 +31,7 @@ pub async fn write_file_bytes(
   require_available()
   let bun = @JsRuntime.global_this().get("Bun")
   let p : @JsRuntime.Promise[Double] = bun
-    .call_method("write", [
-      file.as_any(),
-      @JsRuntime.bytes_to_uint8_array(data),
-    ])
+    .call_method("write", [file.as_any(), @JsRuntime.bytes_to_uint8_array(data)])
     .cast()
   p.wait()
 }
@@ -70,11 +70,11 @@ pub fn env_set(key : String, value : String) -> Unit raise @JsRuntime.JsError {
 /// Docs: https://bun.sh/docs/api/http
 pub fn serve_fetch(
   handler : (@Fetch.Request, BunServer) -> @Fetch.Response,
-  port? : Int,
+  port? : Int32,
   hostname? : String,
   development? : Bool,
   reuse_port? : Bool,
-  idle_timeout? : Int,
+  idle_timeout? : Int32,
 ) -> BunServer raise @JsRuntime.JsError {
   let opts = @JsRuntime.new_object()
   opts.set_prop_safe("fetch", @JsRuntime.from_fn2(handler))
@@ -101,11 +101,11 @@ pub fn serve_fetch(
 /// Docs: https://bun.sh/docs/api/http
 pub fn serve_fetch_async(
   handler : async (@Fetch.Request, BunServer) -> @Fetch.Response,
-  port? : Int,
+  port? : Int32,
   hostname? : String,
   development? : Bool,
   reuse_port? : Bool,
-  idle_timeout? : Int,
+  idle_timeout? : Int32,
 ) -> BunServer raise @JsRuntime.JsError {
   let opts = @JsRuntime.new_object()
   let js_handler = @JsRuntime.from_fn2(fn(
@@ -241,7 +241,10 @@ pub fn color(
   require_available()
   let bun = @JsRuntime.global_this().get("Bun")
   let fmt = format.unwrap_or("hex")
-  let raw = bun.call_method("color", [@JsRuntime.any(input), @JsRuntime.any(fmt)])
+  let raw = bun.call_method("color", [
+    @JsRuntime.any(input),
+    @JsRuntime.any(fmt),
+  ])
   if @JsRuntime.is_nullish(raw) {
     None
   } else if @JsRuntime.js_typeof(raw) == "string" {
@@ -287,17 +290,14 @@ pub fn serve_websocket(
   upgrade_fetch : (@Fetch.Request, BunServer) -> @Fetch.Response?,
   on_message~ : (ServerWebSocket, @JsRuntime.Any) -> Unit,
   on_open? : (ServerWebSocket) -> Unit,
-  on_close? : (ServerWebSocket, Int, String) -> Unit,
-  port? : Int,
+  on_close? : (ServerWebSocket, Int32, String) -> Unit,
+  port? : Int32,
   hostname? : String,
-  idle_timeout? : Int,
+  idle_timeout? : Int32,
 ) -> BunServer raise @JsRuntime.JsError {
   require_available()
   let opts = @JsRuntime.new_object()
-  let js_fetch = @JsRuntime.from_fn2(fn(
-    req : @Fetch.Request,
-    srv : BunServer,
-  ) {
+  let js_fetch = @JsRuntime.from_fn2(fn(req : @Fetch.Request, srv : BunServer) {
     match upgrade_fetch(req, srv) {
       Some(resp) => resp.as_any()
       None => @JsRuntime.undefined()
@@ -309,13 +309,16 @@ pub fn serve_websocket(
     ws.set_prop_safe("open", @JsRuntime.from_fn1(cb))
   }
   if on_close is Some(cb) {
-    ws.set_prop_safe("close", @JsRuntime.from_fn3(fn(
-      sock : ServerWebSocket,
-      code : @JsRuntime.Any,
-      reason : String,
-    ) {
-      cb(sock, @JsRuntime.to_int32(code), reason)
-    }))
+    ws.set_prop_safe(
+      "close",
+      @JsRuntime.from_fn3(fn(
+        sock : ServerWebSocket,
+        code : @JsRuntime.Any,
+        reason : String,
+      ) {
+        cb(sock, @JsRuntime.to_int32(code), reason)
+      }),
+    )
   }
   opts.set_prop_safe("fetch", js_fetch)
   opts.set_prop_safe("websocket", ws)

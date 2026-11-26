@@ -6,12 +6,10 @@ pub type HTMLDocument = @Dom.Document
 
 ///|
 fn html_event_target(el : HTMLElement) -> @Event.EventTarget? {
-  if !@JsRuntime.is_object(el.as_any()) {
-    return None
-  }
+  guard @JsRuntime.is_object(el.as_any()) else { return None }
   let et = el.as_event_target()
-  if !@JsRuntime.is_object(et.as_any()) ||
-    @JsRuntime.js_typeof(et.as_any()["addEventListener"]) != "function" {
+  guard @JsRuntime.is_object(et.as_any()) &&
+    @JsRuntime.js_typeof(et.as_any()["addEventListener"]) == "function" else {
     return None
   }
   Some(et)
@@ -24,16 +22,15 @@ fn[E] on_ui_event(
   cast_fn : (@Event.Event) -> E?,
   handler : (E) -> Unit,
 ) -> @JsRuntime.Subscription {
-  match html_event_target(el) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) =>
-      et.on(type_, fn(ev) {
-        match cast_fn(ev) {
-          Some(typed_ev) => handler(typed_ev)
-          None => ()
-        }
-      })
+  guard html_event_target(el) is Some(et) else {
+    return @JsRuntime.Subscription::empty()
   }
+  et.on(type_, fn(ev) {
+    match cast_fn(ev) {
+      Some(typed_ev) => handler(typed_ev)
+      None => ()
+    }
+  })
 }
 
 ///|
@@ -42,10 +39,10 @@ fn on_raw_event(
   type_ : String,
   handler : (@Event.Event) -> Unit,
 ) -> @JsRuntime.Subscription {
-  match html_event_target(el) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) => et.on(type_, handler)
+  guard html_event_target(el) is Some(et) else {
+    return @JsRuntime.Subscription::empty()
   }
+  et.on(type_, handler)
 }
 
 ///|
@@ -56,14 +53,14 @@ pub fn HTMLElement::on(
   self : HTMLElement,
   type_ : String,
   handler : (@Event.Event) -> Unit,
-  once? : Bool = false,
-  capture? : Bool = false,
-  passive? : Bool = false,
+  once~ : Bool = false,
+  capture~ : Bool = false,
+  passive~ : Bool = false,
 ) -> @JsRuntime.Subscription {
-  match html_event_target(self) {
-    None => @JsRuntime.Subscription::empty()
-    Some(et) => et.on(type_, handler, once~, capture~, passive~)
+  guard html_event_target(self) is Some(et) else {
+    return @JsRuntime.Subscription::empty()
   }
+  et.on(type_, handler, once~, capture~, passive~)
 }
 
 ///|

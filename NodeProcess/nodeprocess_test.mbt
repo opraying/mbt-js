@@ -34,9 +34,7 @@ test "get_env, set_env, chdir, hrtime_bigint, kill" {
   @NodeProcess.chdir(before)
   assert_eq(@NodeProcess.cwd(), before)
   assert_true(@NodeProcess.hrtime_bigint() > 0N)
-  try {
-    ignore(@NodeProcess.kill(-999999, signal="SIGTERM"))
-  } catch {
+  ignore(@NodeProcess.kill(-999999, signal="SIGTERM")) catch {
     _ => ()
   }
 }
@@ -48,7 +46,10 @@ test "NodeProcess typed helpers" {
   assert_true(@NodeProcess.has_env(key))
   assert_eq(@NodeProcess.env_or(key, "fallback"), "hello")
   assert_false(@NodeProcess.has_env("MBT_JS_MISSING_ENV_XYZ_987"))
-  assert_eq(@NodeProcess.env_or("MBT_JS_MISSING_ENV_XYZ_987", "fallback"), "fallback")
+  assert_eq(
+    @NodeProcess.env_or("MBT_JS_MISSING_ENV_XYZ_987", "fallback"),
+    "fallback",
+  )
   assert_true(@NodeProcess.env_keys().contains(key))
   assert_true(@NodeProcess.args_view().length() > 0)
   ignore(@NodeProcess.user_args())

@@ -2,10 +2,14 @@
 test "exec_sync true and utf8 output" {
   let out = @NodeChildProcess.exec_sync("true")
   assert_eq(out, "")
-  let echo_s = @NodeChildProcess.exec_sync("node -e \"process.stdout.write('hi-exec')\"")
+  let echo_s = @NodeChildProcess.exec_sync(
+    "node -e \"process.stdout.write('hi-exec')\"",
+  )
   assert_eq(echo_s, "hi-exec")
   assert_true(echo_s.contains("exec"))
-  let echo_b = @NodeChildProcess.exec_sync_bytes("node -e \"process.stdout.write('hi-exec')\"")
+  let echo_b = @NodeChildProcess.exec_sync_bytes(
+    "node -e \"process.stdout.write('hi-exec')\"",
+  )
   assert_eq(echo_b, b"hi-exec")
 }
 
@@ -55,10 +59,7 @@ async test "exec true" {
 
 ///|
 async test "spawn_args and wait_exit" {
-  let child = @NodeChildProcess.spawn_args(
-    "node",
-    ["-e", "process.exit(0)"],
-  )
+  let child = @NodeChildProcess.spawn_args("node", ["-e", "process.exit(0)"])
   ignore(child.stdin())
   assert_eq(child.wait_exit(), 0)
   assert_eq(child.exit_code(), Some(0))
@@ -68,24 +69,21 @@ async test "spawn_args and wait_exit" {
 
 ///|
 test "exec_file_sync_args and bytes" {
-  let s = @NodeChildProcess.exec_file_sync_args(
-    "node",
-    ["-e", "process.stdout.write('args-ok')"],
-  )
+  let s = @NodeChildProcess.exec_file_sync_args("node", [
+    "-e", "process.stdout.write('args-ok')",
+  ])
   assert_eq(s, "args-ok")
-  let b = @NodeChildProcess.exec_file_sync_args_bytes(
-    "node",
-    ["-e", "process.stdout.write('args-bytes')"],
-  )
+  let b = @NodeChildProcess.exec_file_sync_args_bytes("node", [
+    "-e", "process.stdout.write('args-bytes')",
+  ])
   assert_eq(b, b"args-bytes")
 }
 
 ///|
 async test "child terminate and killed state" {
-  let child = @NodeChildProcess.spawn_args(
-    "node",
-    ["-e", "setTimeout(() => {}, 5000)"],
-  )
+  let child = @NodeChildProcess.spawn_args("node", [
+    "-e", "setTimeout(() => {}, 5000)",
+  ])
   assert_true(child.is_running())
   ignore(child.terminate())
   ignore(child.wait_exit())

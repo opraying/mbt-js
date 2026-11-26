@@ -15,7 +15,7 @@ test "stringify boxed string and parse back" {
 ///|
 test "stringify boxed number and parse back" {
   let text = @Json.stringify(@JsRuntime.any(42))
-  let back : Int = @JsRuntime.Any::cast(@Json.parse(text))
+  let back : Int32 = @JsRuntime.Any::cast(@Json.parse(text))
   assert_eq(back, 42)
 }
 

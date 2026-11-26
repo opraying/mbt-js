@@ -114,7 +114,7 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
   assert_eq(el.class_list()[5], None)
   let body = doc.query_selector("#missing")
   assert_true(body is None)
-  let clicked : Ref[Int] = { val: 0 }
+  let clicked : Ref[Int32] = { val: 0, }
   let sub = el.on("click", fn(_e) { clicked.val += 1 })
   let ev = @Event.Event::new("click")
   ignore(el.as_event_target().dispatch_event(ev))
@@ -131,17 +131,29 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
   // Element::set_cursor, set_style_property, bounding_rect_xywh, scroll_by_xy
   el.set_cursor("pointer")
   assert_eq(
-    el.as_any().get_prop("style").call("getPropertyValue", [@JsRuntime.any("cursor")]).cast(),
+    el
+    .as_any()
+    .get_prop("style")
+    .call("getPropertyValue", [@JsRuntime.any("cursor")])
+    .cast(),
     "pointer",
   )
   el.set_style_property("opacity", "0.5")
   assert_eq(
-    el.as_any().get_prop("style").call("getPropertyValue", [@JsRuntime.any("opacity")]).cast(),
+    el
+    .as_any()
+    .get_prop("style")
+    .call("getPropertyValue", [@JsRuntime.any("opacity")])
+    .cast(),
     "0.5",
   )
   el.set_style_property("opacity", "")
   assert_eq(
-    el.as_any().get_prop("style").call("getPropertyValue", [@JsRuntime.any("opacity")]).cast(),
+    el
+    .as_any()
+    .get_prop("style")
+    .call("getPropertyValue", [@JsRuntime.any("opacity")])
+    .cast(),
     "",
   )
   assert_eq(el.bounding_rect_xywh(), (10.0, 20.0, 200.0, 100.0))
@@ -174,7 +186,9 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
     ("length", @JsRuntime.any(1)),
     ("0", fake_file),
   ])
-  drop_ev.as_any().set_prop("dataTransfer", @JsRuntime.from_entries([("files", file_list)]))
+  drop_ev
+  .as_any()
+  .set_prop("dataTransfer", @JsRuntime.from_entries([("files", file_list)]))
   ignore(el.as_event_target().dispatch_event(drop_ev))
   assert_true(drop_ev.default_prevented())
   assert_eq(drops.length(), 1)
@@ -186,7 +200,7 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
 
   // Element::on_context_menu
   let ctx_coords : Array[(Double, Double)] = []
-  let allow_default : Ref[Bool] = { val: false }
+  let allow_default : Ref[Bool] = { val: false, }
   let ctx_sub = el.on_context_menu(fn(x, y) {
     ctx_coords.push((x, y))
     !allow_default.val
@@ -212,7 +226,7 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
 
   // Element::on_drag_lifecycle
   let events : Array[String] = []
-  let accept_over : Ref[Bool] = { val: true }
+  let accept_over : Ref[Bool] = { val: true, }
   let lc_sub = el.on_drag_lifecycle(
     on_enter=fn(x, y) { events.push("enter:\{x},\{y}") },
     on_over=fn(x, y) {
@@ -246,15 +260,13 @@ test "Dom is_available guard and synthetic DOM roundtrip" {
   let lc_drop_ev = @Event.Event::new("drop", cancelable=true)
   lc_drop_ev.as_any().set_prop("clientX", @JsRuntime.any(55.0))
   lc_drop_ev.as_any().set_prop("clientY", @JsRuntime.any(80.0))
-  lc_drop_ev.as_any().set_prop("dataTransfer", @JsRuntime.from_entries([("files", file_list)]))
+  lc_drop_ev
+  .as_any()
+  .set_prop("dataTransfer", @JsRuntime.from_entries([("files", file_list)]))
   ignore(el.as_event_target().dispatch_event(lc_drop_ev))
   assert_true(lc_drop_ev.default_prevented())
   assert_eq(events, [
-    "enter:20,30",
-    "over:25,35",
-    "over:30,40",
-    "leave",
-    "drop:notes.md:45,60",
+    "enter:20,30", "over:25,35", "over:30,40", "leave", "drop:notes.md:45,60",
   ])
   lc_sub.cancel()
   assert_false(lc_sub.is_active())

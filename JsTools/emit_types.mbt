@@ -150,9 +150,14 @@ fn cast_ctor_expr(iface : IrIface) -> String {
     }
   } else if iface.pkg == "Bun" {
     match iface.name {
-      "Glob" | "Transpiler" | "CryptoHasher" | "ArrayBufferSink" | "Cookie"
-      | "CookieMap" | "FileSystemRouter" | "Archive" =>
-        "globalThis.\{js_host_name(iface)}"
+      "Glob"
+      | "Transpiler"
+      | "CryptoHasher"
+      | "ArrayBufferSink"
+      | "Cookie"
+      | "CookieMap"
+      | "FileSystemRouter"
+      | "Archive" => "globalThis.\{js_host_name(iface)}"
       _ => ""
     }
   } else {
@@ -175,14 +180,20 @@ fn has_member_named(iface : IrIface, snake : String) -> Bool {
 
 ///|
 fn is_event_target_subclass(iface : IrIface) -> Bool {
-  if !(iface.kind is Interface) || iface.pkg == "Event" || !upcast_import_ok(iface.pkg, "Event") {
+  if !(iface.kind is Interface) ||
+    iface.pkg == "Event" ||
+    !upcast_import_ok(iface.pkg, "Event") {
     return false
   }
   ancestor_chain(iface.name).contains("EventTarget")
 }
 
 ///|
-fn emit_iface_type(buf : StringBuilder, iface : IrIface, typed_mbt_src : String) -> Unit {
+fn emit_iface_type(
+  buf : StringBuilder,
+  iface : IrIface,
+  typed_mbt_src : String,
+) -> Unit {
   let tn = iface_mbt(iface)
   buf.write_string("\{type_doc(iface)}#external\npub type \{tn}\n\n")
   buf.write_string(
@@ -247,8 +258,16 @@ fn emit_iterable(
 ) -> Unit {
   let tn = iface_mbt(iface)
   let v = as_pub_ret_ty(mbt_return_type(mem.ret))
-  if v.contains("FixedArray") || v.contains("Array[") || v == "Bytes" || v == "Int64" {
-    emit_skip_comment(buf, iface.name, mem.name, "iterable element needs coercion")
+  if v.contains("FixedArray") ||
+    v.contains("Array[") ||
+    v == "Bytes" ||
+    v == "Int64" {
+    emit_skip_comment(
+      buf,
+      iface.name,
+      mem.name,
+      "iterable element needs coercion",
+    )
     return
   }
   let url = iface_docs_url(iface)
@@ -298,7 +317,9 @@ fn emit_idl_enums(buf : StringBuilder, res : IrPackage) -> Unit {
       used.set(vn, true)
       variants.push((vn, raw))
     }
-    buf.write_string("\{doc_block("WebIDL enum `\{ename}`.", url)}#derive(Eq, Debug)\npub(all) enum \{ename} {\n")
+    buf.write_string(
+      "\{doc_block("WebIDL enum `\{ename}`.", url)}#derive(Eq, Debug)\npub(all) enum \{ename} {\n",
+    )
     for pair in variants {
       let (vn, _) = pair
       buf.write_string("  \{vn}\n")
@@ -336,263 +357,296 @@ fn emit_idl_enums(buf : StringBuilder, res : IrPackage) -> Unit {
 }
 
 ///|
-fn bag_field(js_name : String, mbt_name : String, mbt_ty : String, optional : Bool) -> TypedBagField {
-  { js_name, mbt_name, mbt_ty, optional }
+fn bag_field(
+  js_name : String,
+  mbt_name : String,
+  mbt_ty : String,
+  optional : Bool,
+) -> TypedBagField {
+  { js_name, mbt_name, mbt_ty, optional, }
 }
 
 ///|
 fn typed_bags_for_pkg(pkg : String) -> Array[TypedBagDef] {
   match pkg {
-    "Streams" => [
-      {
-        name: "ReadableStreamReadResult",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read",
-        fields: [
-          bag_field("done", "done", "Bool", false),
-          bag_field("value", "value", "@JsRuntime.Any", true),
-        ],
-      },
-    ]
-    "Encoding" => [
-      {
-        name: "TextEncoderEncodeIntoResult",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto",
-        fields: [
-          bag_field("read", "read", "Double", false),
-          bag_field("written", "written", "Double", false),
-        ],
-      },
-    ]
-    "StorageManager" => [
-      {
-        name: "StorageEstimate",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate",
-        fields: [
-          bag_field("usage", "usage", "Double", true),
-          bag_field("quota", "quota", "Double", true),
-        ],
-      },
-    ]
-    "Crypto" => [
-      {
-        name: "CryptoKeyPair",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey",
-        fields: [
-          bag_field("publicKey", "public_key", "CryptoKey", false),
-          bag_field("privateKey", "private_key", "CryptoKey", false),
-        ],
-      },
-    ]
-    "WebAssembly" => [
-      {
-        name: "WebAssemblyInstantiatedSource",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static",
-        fields: [
-          bag_field("module", "module_", "Module", false),
-          bag_field("instance", "instance", "Instance", false),
-        ],
-      },
-      {
-        name: "ModuleExportDescriptor",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/exports_static",
-        fields: [
-          bag_field("name", "name", "String", false),
-          bag_field("kind", "kind", "String", false),
-        ],
-      },
-      {
-        name: "ModuleImportDescriptor",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/imports_static",
-        fields: [
-          bag_field("module", "module_", "String", false),
-          bag_field("name", "name", "String", false),
-          bag_field("kind", "kind", "String", false),
-        ],
-      },
-    ]
-    "Url" => [
-      {
-        name: "URLPatternComponentResult",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec",
-        fields: [
-          bag_field("input", "input", "String", false),
-          bag_field("groups", "groups", "@JsRuntime.Any", false),
-        ],
-      },
-      {
-        name: "URLPatternResult",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec",
-        fields: [
-          bag_field("inputs", "inputs", "FixedArray[@JsRuntime.Any]", false),
-          bag_field("protocol", "protocol", "URLPatternComponentResult", false),
-          bag_field("username", "username", "URLPatternComponentResult", false),
-          bag_field("password", "password", "URLPatternComponentResult", false),
-          bag_field("hostname", "hostname", "URLPatternComponentResult", false),
-          bag_field("port", "port", "URLPatternComponentResult", false),
-          bag_field("pathname", "pathname", "URLPatternComponentResult", false),
-          bag_field("search", "search", "URLPatternComponentResult", false),
-          bag_field("hash", "hash", "URLPatternComponentResult", false),
-        ],
-      },
-    ]
-    "CookieStore" => [
-      {
-        name: "CookieListItem",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get",
-        fields: [
-          bag_field("name", "name", "String", true),
-          bag_field("value", "value", "String", true),
-          bag_field("domain", "domain", "String", true),
-          bag_field("path", "path", "String", true),
-          bag_field("expires", "expires", "Double", true),
-          bag_field("secure", "secure", "Bool", true),
-          bag_field("sameSite", "same_site", "String", true),
-          bag_field("partitioned", "partitioned", "Bool", true),
-        ],
-      },
-    ]
-    "LockManager" => [
-      {
-        name: "LockInfo",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query",
-        fields: [
-          bag_field("name", "name", "String", true),
-          bag_field("mode", "mode", "String", true),
-          bag_field("clientId", "client_id", "String", true),
-        ],
-      },
-      {
-        name: "LockManagerSnapshot",
-        pkg,
-        docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query",
-        fields: [
-          bag_field("held", "held", "FixedArray[LockInfo]", false),
-          bag_field("pending", "pending", "FixedArray[LockInfo]", false),
-        ],
-      },
-    ]
-    "NodeSqlite" => [
-      {
-        name: "StatementResultingChanges",
-        pkg,
-        docs_url: "https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters",
-        fields: [
-          bag_field("changes", "changes", "Double", false),
-          bag_field("lastInsertRowid", "last_insert_rowid", "Double", false),
-          bag_field("changes", "changes_i64", "Int64", false),
-          bag_field("lastInsertRowid", "last_insert_rowid_i64", "Int64", false),
-        ],
-      },
-      {
-        name: "StatementColumnMetadata",
-        pkg,
-        docs_url: "https://nodejs.org/api/sqlite.html#statementcolumns",
-        fields: [
-          bag_field("column", "column", "String", true),
-          bag_field("database", "database", "String", true),
-          bag_field("name", "name", "String", false),
-          bag_field("origin", "origin", "String", true),
-          bag_field("table", "table", "String", true),
-        ],
-      },
-    ]
-    "NodeModule" => [
-      {
-        name: "SourceMapEntry",
-        pkg,
-        docs_url: "https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset",
-        fields: [
-          bag_field("generatedLine", "generated_line", "Int", false),
-          bag_field("generatedColumn", "generated_column", "Int", false),
-          bag_field("originalSource", "original_source", "String", true),
-          bag_field("originalLine", "original_line", "Int", true),
-          bag_field("originalColumn", "original_column", "Int", true),
-          bag_field("name", "name", "String", true),
-        ],
-      },
-      {
-        name: "SourceMapOrigin",
-        pkg,
-        docs_url: "https://nodejs.org/api/module.html#sourcemapfindoriginlinenumber-columnnumber",
-        fields: [
-          bag_field("name", "name", "String", true),
-          bag_field("fileName", "file_name", "String", false),
-          bag_field("lineNumber", "line_number", "Int", false),
-          bag_field("columnNumber", "column_number", "Int", false),
-        ],
-      },
-    ]
-    "NodePerfHooks" => [
-      {
-        name: "EventLoopUtilization",
-        pkg,
-        docs_url: "https://nodejs.org/api/perf_hooks.html#perf_hookseventlooputilizationutilization1-utilization2",
-        fields: [
-          bag_field("idle", "idle", "Double", false),
-          bag_field("active", "active", "Double", false),
-          bag_field("utilization", "utilization", "Double", false),
-        ],
-      },
-    ]
-    "NodeV8" => [
-      {
-        name: "HeapInfo",
-        pkg,
-        docs_url: "https://nodejs.org/api/v8.html#v8getheapstatistics",
-        fields: [
-          bag_field("total_heap_size", "total_heap_size", "Double", false),
-          bag_field("used_heap_size", "used_heap_size", "Double", false),
-          bag_field("heap_size_limit", "heap_size_limit", "Double", false),
-          bag_field("malloced_memory", "malloced_memory", "Double", false),
-          bag_field("external_memory", "external_memory", "Double", false),
-        ],
-      },
-    ]
-    "BunSqlite" => [
-      {
-        name: "SqliteChanges",
-        pkg,
-        docs_url: "https://bun.sh/docs/api/sqlite",
-        fields: [
-          bag_field("changes", "changes", "Double", false),
-          bag_field("lastInsertRowid", "last_insert_rowid", "Double", false),
-          bag_field("changes", "changes_i64", "Int64", false),
-          bag_field("lastInsertRowid", "last_insert_rowid_i64", "Int64", false),
-        ],
-      },
-    ]
-    "Bun" => [
-      {
-        name: "SocketAddress",
-        pkg,
-        docs_url: "https://bun.sh/docs/api/http",
-        fields: [
-          bag_field("address", "address", "String", false),
-          bag_field("port", "port", "Int", false),
-          bag_field("family", "family", "String", false),
-        ],
-      },
-      {
-        name: "TranspilerImport",
-        pkg,
-        docs_url: "https://bun.sh/docs/api/transpiler",
-        fields: [
-          bag_field("path", "path", "String", false),
-          bag_field("kind", "kind", "String", false),
-        ],
-      },
-    ]
+    "Streams" =>
+      [
+        {
+          name: "ReadableStreamReadResult",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read",
+          fields: [
+            bag_field("done", "done", "Bool", false),
+            bag_field("value", "value", "@JsRuntime.Any", true),
+          ],
+        },
+      ]
+    "Encoding" =>
+      [
+        {
+          name: "TextEncoderEncodeIntoResult",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto",
+          fields: [
+            bag_field("read", "read", "Double", false),
+            bag_field("written", "written", "Double", false),
+          ],
+        },
+      ]
+    "StorageManager" =>
+      [
+        {
+          name: "StorageEstimate",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate",
+          fields: [
+            bag_field("usage", "usage", "Double", true),
+            bag_field("quota", "quota", "Double", true),
+          ],
+        },
+      ]
+    "Crypto" =>
+      [
+        {
+          name: "CryptoKeyPair",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey",
+          fields: [
+            bag_field("publicKey", "public_key", "CryptoKey", false),
+            bag_field("privateKey", "private_key", "CryptoKey", false),
+          ],
+        },
+      ]
+    "WebAssembly" =>
+      [
+        {
+          name: "WebAssemblyInstantiatedSource",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static",
+          fields: [
+            bag_field("module", "module_", "Module", false),
+            bag_field("instance", "instance", "Instance", false),
+          ],
+        },
+        {
+          name: "ModuleExportDescriptor",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/exports_static",
+          fields: [
+            bag_field("name", "name", "String", false),
+            bag_field("kind", "kind", "String", false),
+          ],
+        },
+        {
+          name: "ModuleImportDescriptor",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/Module/imports_static",
+          fields: [
+            bag_field("module", "module_", "String", false),
+            bag_field("name", "name", "String", false),
+            bag_field("kind", "kind", "String", false),
+          ],
+        },
+      ]
+    "Url" =>
+      [
+        {
+          name: "URLPatternComponentResult",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec",
+          fields: [
+            bag_field("input", "input", "String", false),
+            bag_field("groups", "groups", "@JsRuntime.Any", false),
+          ],
+        },
+        {
+          name: "URLPatternResult",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/URLPattern/exec",
+          fields: [
+            bag_field("inputs", "inputs", "FixedArray[@JsRuntime.Any]", false),
+            bag_field(
+              "protocol", "protocol", "URLPatternComponentResult", false,
+            ),
+            bag_field(
+              "username", "username", "URLPatternComponentResult", false,
+            ),
+            bag_field(
+              "password", "password", "URLPatternComponentResult", false,
+            ),
+            bag_field(
+              "hostname", "hostname", "URLPatternComponentResult", false,
+            ),
+            bag_field("port", "port", "URLPatternComponentResult", false),
+            bag_field(
+              "pathname", "pathname", "URLPatternComponentResult", false,
+            ),
+            bag_field("search", "search", "URLPatternComponentResult", false),
+            bag_field("hash", "hash", "URLPatternComponentResult", false),
+          ],
+        },
+      ]
+    "CookieStore" =>
+      [
+        {
+          name: "CookieListItem",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/CookieStore/get",
+          fields: [
+            bag_field("name", "name", "String", true),
+            bag_field("value", "value", "String", true),
+            bag_field("domain", "domain", "String", true),
+            bag_field("path", "path", "String", true),
+            bag_field("expires", "expires", "Double", true),
+            bag_field("secure", "secure", "Bool", true),
+            bag_field("sameSite", "same_site", "String", true),
+            bag_field("partitioned", "partitioned", "Bool", true),
+          ],
+        },
+      ]
+    "LockManager" =>
+      [
+        {
+          name: "LockInfo",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query",
+          fields: [
+            bag_field("name", "name", "String", true),
+            bag_field("mode", "mode", "String", true),
+            bag_field("clientId", "client_id", "String", true),
+          ],
+        },
+        {
+          name: "LockManagerSnapshot",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/LockManager/query",
+          fields: [
+            bag_field("held", "held", "FixedArray[LockInfo]", false),
+            bag_field("pending", "pending", "FixedArray[LockInfo]", false),
+          ],
+        },
+      ]
+    "NodeSqlite" =>
+      [
+        {
+          name: "StatementResultingChanges",
+          pkg,
+          docs_url: "https://nodejs.org/api/sqlite.html#statementrunnamedparameters-anonymousparameters",
+          fields: [
+            bag_field("changes", "changes", "Double", false),
+            bag_field("lastInsertRowid", "last_insert_rowid", "Double", false),
+            bag_field("changes", "changes_i64", "Int64", false),
+            bag_field(
+              "lastInsertRowid", "last_insert_rowid_i64", "Int64", false,
+            ),
+          ],
+        },
+        {
+          name: "StatementColumnMetadata",
+          pkg,
+          docs_url: "https://nodejs.org/api/sqlite.html#statementcolumns",
+          fields: [
+            bag_field("column", "column", "String", true),
+            bag_field("database", "database", "String", true),
+            bag_field("name", "name", "String", false),
+            bag_field("origin", "origin", "String", true),
+            bag_field("table", "table", "String", true),
+          ],
+        },
+      ]
+    "NodeModule" =>
+      [
+        {
+          name: "SourceMapEntry",
+          pkg,
+          docs_url: "https://nodejs.org/api/module.html#sourcemapfindentrylineoffset-columnoffset",
+          fields: [
+            bag_field("generatedLine", "generated_line", "Int", false),
+            bag_field("generatedColumn", "generated_column", "Int", false),
+            bag_field("originalSource", "original_source", "String", true),
+            bag_field("originalLine", "original_line", "Int", true),
+            bag_field("originalColumn", "original_column", "Int", true),
+            bag_field("name", "name", "String", true),
+          ],
+        },
+        {
+          name: "SourceMapOrigin",
+          pkg,
+          docs_url: "https://nodejs.org/api/module.html#sourcemapfindoriginlinenumber-columnnumber",
+          fields: [
+            bag_field("name", "name", "String", true),
+            bag_field("fileName", "file_name", "String", false),
+            bag_field("lineNumber", "line_number", "Int", false),
+            bag_field("columnNumber", "column_number", "Int", false),
+          ],
+        },
+      ]
+    "NodePerfHooks" =>
+      [
+        {
+          name: "EventLoopUtilization",
+          pkg,
+          docs_url: "https://nodejs.org/api/perf_hooks.html#perf_hookseventlooputilizationutilization1-utilization2",
+          fields: [
+            bag_field("idle", "idle", "Double", false),
+            bag_field("active", "active", "Double", false),
+            bag_field("utilization", "utilization", "Double", false),
+          ],
+        },
+      ]
+    "NodeV8" =>
+      [
+        {
+          name: "HeapInfo",
+          pkg,
+          docs_url: "https://nodejs.org/api/v8.html#v8getheapstatistics",
+          fields: [
+            bag_field("total_heap_size", "total_heap_size", "Double", false),
+            bag_field("used_heap_size", "used_heap_size", "Double", false),
+            bag_field("heap_size_limit", "heap_size_limit", "Double", false),
+            bag_field("malloced_memory", "malloced_memory", "Double", false),
+            bag_field("external_memory", "external_memory", "Double", false),
+          ],
+        },
+      ]
+    "BunSqlite" =>
+      [
+        {
+          name: "SqliteChanges",
+          pkg,
+          docs_url: "https://bun.sh/docs/api/sqlite",
+          fields: [
+            bag_field("changes", "changes", "Double", false),
+            bag_field("lastInsertRowid", "last_insert_rowid", "Double", false),
+            bag_field("changes", "changes_i64", "Int64", false),
+            bag_field(
+              "lastInsertRowid", "last_insert_rowid_i64", "Int64", false,
+            ),
+          ],
+        },
+      ]
+    "Bun" =>
+      [
+        {
+          name: "SocketAddress",
+          pkg,
+          docs_url: "https://bun.sh/docs/api/http",
+          fields: [
+            bag_field("address", "address", "String", false),
+            bag_field("port", "port", "Int", false),
+            bag_field("family", "family", "String", false),
+          ],
+        },
+        {
+          name: "TranspilerImport",
+          pkg,
+          docs_url: "https://bun.sh/docs/api/transpiler",
+          fields: [
+            bag_field("path", "path", "String", false),
+            bag_field("kind", "kind", "String", false),
+          ],
+        },
+      ]
     _ => []
   }
 }
@@ -602,7 +656,9 @@ fn emit_typed_bags(buf : StringBuilder, res : IrPackage) -> Unit {
   for bag in typed_bags_for_pkg(res.name) {
     let tn = bag.name
     let url = bag.docs_url
-    buf.write_string("\{doc_block("Typed handle for JS dictionary `\{tn}`.", url)}#external\npub type \{tn}\n\n")
+    buf.write_string(
+      "\{doc_block("Typed handle for JS dictionary `\{tn}`.", url)}#external\npub type \{tn}\n\n",
+    )
     buf.write_string(
       "\{doc_block("View this `\{tn}` as an untyped `@JsRuntime.Any`.", url)}pub fn \{tn}::as_any(self : \{tn}) -> @JsRuntime.Any = \"%identity\"\n\n",
     )
@@ -712,7 +768,10 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
   let url = res.docs_url
   match res.name {
     "Fetch" => {
-      emit_raw_witness(buf, "RawRequestInfo", "Opaque JS witness produced by `ToRequestInfo`.", url, false)
+      emit_raw_witness(
+        buf, "RawRequestInfo", "Opaque JS witness produced by `ToRequestInfo`.",
+        url, false,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `RequestInfo` (`String`, `Request`).", url)}pub(open) trait ToRequestInfo {\n  to_request_info(Self) -> RawRequestInfo\n}\n\n",
       )
@@ -725,7 +784,10 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       buf.write_string(
         "\{doc_block("Expose `ToRequestInfo` method on `Request`.", url)}pub extend Request with ToRequestInfo::{to_request_info}\n\n",
       )
-      emit_raw_witness(buf, "RawHeadersInit", "Opaque JS witness produced by `ToHeadersInit`.", url, true)
+      emit_raw_witness(
+        buf, "RawHeadersInit", "Opaque JS witness produced by `ToHeadersInit`.",
+        url, true,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `HeadersInit` (`Headers`, key-value pairs, `HeadersInit`).", url)}pub(open) trait ToHeadersInit {\n  to_headers_init(Self) -> RawHeadersInit\n}\n\n",
       )
@@ -753,7 +815,9 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       buf.write_string(
         "\{doc_block("Expose `ToHeadersInit` method on `HeadersInit`.", url)}pub extend HeadersInit with ToHeadersInit::{to_headers_init}\n\n",
       )
-      emit_raw_witness(buf, "RawBodyInit", "Opaque JS witness produced by `ToBodyInit`.", url, true)
+      emit_raw_witness(
+        buf, "RawBodyInit", "Opaque JS witness produced by `ToBodyInit`.", url, true,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `BodyInit` (`String`, `Bytes`, `Blob`, `File`, `FormData`, `URLSearchParams`, `ReadableStream`).", url)}pub(open) trait ToBodyInit {\n  to_body_init(Self) -> RawBodyInit\n}\n\n",
       )
@@ -763,20 +827,20 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       buf.write_string(
         "\{doc_block("Wrap any `ToBodyInit` value as `BodyInit`.", url)}pub fn[T : ToBodyInit] BodyInit::from(v : T) -> BodyInit {\n  Raw(v.to_body_init().as_any())\n}\n\n",
       )
-      for pair in [
-        ("String", "@JsRuntime.any(self)", false),
-        ("Bytes", "@JsRuntime.any(self)", false),
-        ("@Blob.Blob", "self.as_any()", false),
-        ("@Blob.File", "self.as_any()", false),
-        ("FormData", "self.as_any()", true),
-        ("@Url.URLSearchParams", "self.as_any()", false),
-        ("@Streams.ReadableStream", "self.as_any()", false),
-        (
-          "BodyInit",
-          "match self {\n    Text(s) => @JsRuntime.any(s)\n    Bytes(b) => @JsRuntime.any(b)\n    Blob(b) => b.as_any()\n    File(f) => f.as_any()\n    FormData(fd) => fd.as_any()\n    Params(p) => p.as_any()\n    Stream(s) => s.as_any()\n    Raw(a) => a\n  }",
-          true,
-        ),
-      ] {
+      for
+        pair in [
+          ("String", "@JsRuntime.any(self)", false),
+          ("Bytes", "@JsRuntime.any(self)", false),
+          ("@Blob.Blob", "self.as_any()", false),
+          ("@Blob.File", "self.as_any()", false),
+          ("FormData", "self.as_any()", true),
+          ("@Url.URLSearchParams", "self.as_any()", false),
+          ("@Streams.ReadableStream", "self.as_any()", false),
+          (
+            "BodyInit", "match self {\n    Text(s) => @JsRuntime.any(s)\n    Bytes(b) => @JsRuntime.any(b)\n    Blob(b) => b.as_any()\n    File(f) => f.as_any()\n    FormData(fd) => fd.as_any()\n    Params(p) => p.as_any()\n    Stream(s) => s.as_any()\n    Raw(a) => a\n  }",
+            true,
+          ),
+        ] {
         let (ty, expr, is_local) = pair
         buf.write_string(
           "\{doc_block("`\{ty}` implements `ToBodyInit`.", url)}pub impl ToBodyInit for \{ty} with to_body_init(self : \{ty}) {\n  raw_body_init_from_any(\{expr})\n}\n\n",
@@ -807,7 +871,9 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       )
     }
     "Blob" => {
-      emit_raw_witness(buf, "RawBlobPart", "Opaque JS witness produced by `ToBlobPart`.", url, true)
+      emit_raw_witness(
+        buf, "RawBlobPart", "Opaque JS witness produced by `ToBlobPart`.", url, true,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `BlobPart` (`String`, `Bytes`, `FixedArray[Byte]`, `Blob`, `File`).", url)}pub(open) trait ToBlobPart {\n  to_blob_part(Self) -> RawBlobPart\n}\n\n",
       )
@@ -817,18 +883,18 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       buf.write_string(
         "\{doc_block("Wrap any `ToBlobPart` value as `BlobPart`.", url)}pub fn[T : ToBlobPart] BlobPart::from(v : T) -> BlobPart {\n  Raw(v.to_blob_part().as_any())\n}\n\n",
       )
-      for pair in [
-        ("String", "@JsRuntime.any(self)", false),
-        ("Bytes", "@JsRuntime.any(self)", false),
-        ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
-        ("Blob", "self.as_any()", true),
-        ("File", "self.as_any()", true),
-        (
-          "BlobPart",
-          "match self {\n    Text(s) => @JsRuntime.any(s)\n    Bytes(b) => @JsRuntime.any(b)\n    Blob(b) => b.as_any()\n    File(f) => f.as_any()\n    Raw(a) => a\n  }",
-          true,
-        ),
-      ] {
+      for
+        pair in [
+          ("String", "@JsRuntime.any(self)", false),
+          ("Bytes", "@JsRuntime.any(self)", false),
+          ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
+          ("Blob", "self.as_any()", true),
+          ("File", "self.as_any()", true),
+          (
+            "BlobPart", "match self {\n    Text(s) => @JsRuntime.any(s)\n    Bytes(b) => @JsRuntime.any(b)\n    Blob(b) => b.as_any()\n    File(f) => f.as_any()\n    Raw(a) => a\n  }",
+            true,
+          ),
+        ] {
         let (ty, expr, is_local) = pair
         buf.write_string(
           "\{doc_block("`\{ty}` implements `ToBlobPart`.", url)}pub impl ToBlobPart for \{ty} with to_blob_part(self : \{ty}) {\n  raw_blob_part_from_any(\{expr})\n}\n\n",
@@ -841,7 +907,10 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       }
     }
     "Crypto" => {
-      emit_raw_witness(buf, "RawAlgorithmIdentifier", "Opaque JS witness produced by `ToAlgorithmIdentifier`.", url, true)
+      emit_raw_witness(
+        buf, "RawAlgorithmIdentifier", "Opaque JS witness produced by `ToAlgorithmIdentifier`.",
+        url, true,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `AlgorithmIdentifier` (`String` or algorithm object).", url)}pub(open) trait ToAlgorithmIdentifier {\n  to_algorithm_identifier(Self) -> RawAlgorithmIdentifier\n}\n\n",
       )
@@ -880,27 +949,31 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       )
     }
     "ArrayBuffer" => {
-      emit_raw_witness(buf, "RawBufferSource", "Opaque JS witness produced by `ToBufferSource`.", url, false)
+      emit_raw_witness(
+        buf, "RawBufferSource", "Opaque JS witness produced by `ToBufferSource`.",
+        url, false,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `BufferSource` (`Bytes`, `ArrayBuffer`, `DataView`, TypedArrays).", url)}pub(open) trait ToBufferSource {\n  to_buffer_source(Self) -> RawBufferSource\n}\n\n",
       )
-      for pair in [
-        ("Bytes", "@JsRuntime.any(self)", false),
-        ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
-        ("ArrayBuffer", "self.as_any()", true),
-        ("SharedArrayBuffer", "self.as_any()", true),
-        ("DataView", "self.as_any()", true),
-        ("Int8Array", "self.as_any()", true),
-        ("Uint8ClampedArray", "self.as_any()", true),
-        ("Int16Array", "self.as_any()", true),
-        ("Uint16Array", "self.as_any()", true),
-        ("Int32Array", "self.as_any()", true),
-        ("Uint32Array", "self.as_any()", true),
-        ("Float32Array", "self.as_any()", true),
-        ("Float64Array", "self.as_any()", true),
-        ("BigInt64Array", "self.as_any()", true),
-        ("BigUint64Array", "self.as_any()", true),
-      ] {
+      for
+        pair in [
+          ("Bytes", "@JsRuntime.any(self)", false),
+          ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
+          ("ArrayBuffer", "self.as_any()", true),
+          ("SharedArrayBuffer", "self.as_any()", true),
+          ("DataView", "self.as_any()", true),
+          ("Int8Array", "self.as_any()", true),
+          ("Uint8ClampedArray", "self.as_any()", true),
+          ("Int16Array", "self.as_any()", true),
+          ("Uint16Array", "self.as_any()", true),
+          ("Int32Array", "self.as_any()", true),
+          ("Uint32Array", "self.as_any()", true),
+          ("Float32Array", "self.as_any()", true),
+          ("Float64Array", "self.as_any()", true),
+          ("BigInt64Array", "self.as_any()", true),
+          ("BigUint64Array", "self.as_any()", true),
+        ] {
         let (ty, expr, is_local) = pair
         buf.write_string(
           "\{doc_block("`\{ty}` implements `ToBufferSource`.", url)}pub impl ToBufferSource for \{ty} with to_buffer_source(self : \{ty}) {\n  raw_buffer_source_from_any(\{expr})\n}\n\n",
@@ -913,7 +986,10 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       }
     }
     "Url" => {
-      emit_raw_witness(buf, "RawURLPatternInput", "Opaque JS witness produced by `ToURLPatternInput`.", url, true)
+      emit_raw_witness(
+        buf, "RawURLPatternInput", "Opaque JS witness produced by `ToURLPatternInput`.",
+        url, true,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as `URLPatternInput` (`String` or `URLPatternInit`).", url)}pub(open) trait ToURLPatternInput {\n  to_url_pattern_input(Self) -> RawURLPatternInput\n}\n\n",
       )
@@ -934,7 +1010,9 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       )
     }
     "Dom" => {
-      emit_raw_witness(buf, "RawDomNode", "Opaque JS witness produced by `ToDomNode`.", url, true)
+      emit_raw_witness(
+        buf, "RawDomNode", "Opaque JS witness produced by `ToDomNode`.", url, true,
+      )
       buf.write_string(
         "\{doc_block("Values accepted as DOM child nodes (`String`, `Node`, `Element`, etc.).", url)}pub(open) trait ToDomNode {\n  to_dom_node(Self) -> RawDomNode\n}\n\n",
       )
@@ -944,20 +1022,20 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
       buf.write_string(
         "\{doc_block("Wrap any `ToDomNode` value as `DomNodeArg`.", url)}pub fn[T : ToDomNode] DomNodeArg::from(v : T) -> DomNodeArg {\n  Raw(v.to_dom_node().as_any())\n}\n\n",
       )
-      for pair in [
-        ("String", "@JsRuntime.any(self)", false),
-        ("Node", "self.as_any()", true),
-        ("Element", "self.as_any()", true),
-        ("Text", "self.as_any()", true),
-        ("Comment", "self.as_any()", true),
-        ("DocumentFragment", "self.as_any()", true),
-        ("Document", "self.as_any()", true),
-        (
-          "DomNodeArg",
-          "match self {\n    Text(s) => @JsRuntime.any(s)\n    Node(n) => n.as_any()\n    Raw(a) => a\n  }",
-          true,
-        ),
-      ] {
+      for
+        pair in [
+          ("String", "@JsRuntime.any(self)", false),
+          ("Node", "self.as_any()", true),
+          ("Element", "self.as_any()", true),
+          ("Text", "self.as_any()", true),
+          ("Comment", "self.as_any()", true),
+          ("DocumentFragment", "self.as_any()", true),
+          ("Document", "self.as_any()", true),
+          (
+            "DomNodeArg", "match self {\n    Text(s) => @JsRuntime.any(s)\n    Node(n) => n.as_any()\n    Raw(a) => a\n  }",
+            true,
+          ),
+        ] {
         let (ty, expr, is_local) = pair
         buf.write_string(
           "\{doc_block("`\{ty}` implements `ToDomNode`.", url)}pub impl ToDomNode for \{ty} with to_dom_node(self : \{ty}) {\n  raw_dom_node_from_any(\{expr})\n}\n\n",

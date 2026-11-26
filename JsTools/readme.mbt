@@ -18,7 +18,10 @@ fn availability_line(pkg : String) -> String {
 }
 
 ///|
-pub fn package_readme(cfg : PackageConfig, type_names : Array[String]) -> String {
+pub fn package_readme(
+  cfg : PackageConfig,
+  type_names : Array[String],
+) -> String {
   let docs = if cfg.docs_url.is_empty() {
     ""
   } else {
@@ -35,7 +38,10 @@ pub fn package_readme(cfg : PackageConfig, type_names : Array[String]) -> String
 }
 
 ///|
-pub fn write_package_readme(cfg : PackageConfig, type_names : Array[String]) -> Unit {
+pub fn write_package_readme(
+  cfg : PackageConfig,
+  type_names : Array[String],
+) -> Unit {
   let path = "\{cfg.pkg}/README.md"
   let content = package_readme(cfg, type_names)
   match read_utf8_file(path) {

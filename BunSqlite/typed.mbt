@@ -5,7 +5,7 @@
 pub(all) enum SqlParam {
   Null
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   Int64(Int64)
   Float(Double)
   Text(String)
@@ -61,9 +61,7 @@ pub fn Statement::run_raw_params(
   self : Statement,
   params : ArrayView[@JsRuntime.Any],
 ) -> SqliteChanges raise @JsRuntime.JsError {
-  @JsRuntime.from_any(
-    self.as_any().call_method("run", params.to_owned()),
-  )
+  @JsRuntime.from_any(self.as_any().call_method("run", params.to_owned()))
 }
 
 ///|
@@ -114,6 +112,7 @@ pub fn Statement::all_raw_params(
   Array::from_fixed_array(raw)
 }
 
+///|
 fn Database::rollback_quiet(self : Database) -> Unit {
   ignore(self.exec("ROLLBACK")) catch {
     _ => ()
@@ -124,10 +123,7 @@ fn Database::rollback_quiet(self : Database) -> Unit {
 /// Execute `f` inside a SQLite transaction (`BEGIN` / `COMMIT`, with automatic
 /// `ROLLBACK` if `f` raises).
 /// Docs: https://bun.sh/docs/api/sqlite#transactions
-pub fn[T] Database::transaction(
-  self : Database,
-  f : () -> T raise,
-) -> T raise {
+pub fn[T] Database::transaction(self : Database, f : () -> T raise) -> T raise {
   ignore(self.exec("BEGIN"))
   errdefer self.rollback_quiet()
   let out = f()

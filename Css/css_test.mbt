@@ -72,10 +72,12 @@ test "Css::element_style returns Some when style object exists and None otherwis
   }
   let plain = make_styled_element(false)
   assert_true(@Css.element_style(plain) is None)
-  let non_obj : @Dom.Element = @JsRuntime.from_any({
-    let o = @JsRuntime.new_object()
-    o.set("style", @JsRuntime.any("color: red"))
-    o
-  })
+  let non_obj : @Dom.Element = @JsRuntime.from_any(
+    {
+      let o = @JsRuntime.new_object()
+      o.set("style", @JsRuntime.any("color: red"))
+      o
+    },
+  )
   assert_true(@Css.element_style(non_obj) is None)
 }

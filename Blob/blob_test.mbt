@@ -12,9 +12,7 @@ test "empty blob size is 0" {
 
 ///|
 fn blob_from_hello_or_empty() -> @Blob.Blob raise @JsRuntime.JsError {
-  try {
-    @Blob.Blob::new(blob_parts=[@Blob.BlobPart::Text("hello")])
-  } catch {
+  @Blob.Blob::new(blob_parts=[@Blob.BlobPart::Text("hello")]) catch {
     _ => empty_blob()
   }
 }

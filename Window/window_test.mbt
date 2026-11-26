@@ -13,7 +13,10 @@ test "Window is_available guard on Node" {
 }
 
 ///|
-extern "js" fn install_fake_realm_dom(with_body : Bool, with_doc_el : Bool) -> @JsRuntime.Any =
+extern "js" fn install_fake_realm_dom(
+  with_body : Bool,
+  with_doc_el : Bool,
+) -> @JsRuntime.Any =
   #| (withBody, withDocEl) => {
   #|   globalThis.__orig_window_realm_dom = {
   #|     Window: globalThis.Window,
@@ -146,27 +149,23 @@ test "create_hidden_realm lifecycle, slots, eval, and VirtualClock" {
     style.css_text(),
     "display:none !important;width:0;height:0;border:0;position:absolute",
   )
-  let body_children_len : Int = doc_any["body"]["children"]["length"].cast()
+  let body_children_len : Int32 = doc_any["body"]["children"]["length"].cast()
   assert_eq(body_children_len, 1)
 
   // Slot read/write + synchronous eval inside the Realm
   realm_win.set_slot(
     "__holt",
-    @JsRuntime.from_fn1(fn(x : Int) -> Int { x * 2 }),
+    @JsRuntime.from_fn1(fn(x : Int32) -> Int32 { x * 2 }),
   )
   assert_false(@JsRuntime.is_undefined(realm_win.get_slot("__holt")))
-  let doubled : Int = realm_win.eval("__holt(21)").cast()
+  let doubled : Int32 = realm_win.eval("__holt(21)").cast()
   assert_eq(doubled, 42)
 
   // VirtualClock on the Realm Window
   let clock = realm_win.install_virtual_clock()
   assert_eq(clock.now(), 0.0)
   realm_win.set_slot("__raf_ts", @JsRuntime.null())
-  ignore(
-    realm_win.eval(
-      "requestAnimationFrame((ts) => { __raf_ts = ts; })",
-    ),
-  )
+  ignore(realm_win.eval("requestAnimationFrame((ts) => { __raf_ts = ts; })"))
   assert_eq(clock.pending_count(), 1)
   let stepped = clock.step_frames()
   assert_eq(stepped, 1000.0 / 60.0)
@@ -178,12 +177,12 @@ test "create_hidden_realm lifecycle, slots, eval, and VirtualClock" {
   assert_true(sub.is_active())
   sub.cancel()
   assert_false(sub.is_active())
-  let after_len : Int = doc_any["body"]["children"]["length"].cast()
+  let after_len : Int32 = doc_any["body"]["children"]["length"].cast()
   assert_eq(after_len, 0)
-  let remove_calls : Int = iframe.as_any()["removeCalls"].cast()
+  let remove_calls : Int32 = iframe.as_any()["removeCalls"].cast()
   assert_eq(remove_calls, 1)
   sub.cancel()
-  assert_eq((iframe.as_any()["removeCalls"].cast() : Int), 1)
+  assert_eq((iframe.as_any()["removeCalls"].cast() : Int32), 1)
   uninstall_fake_realm_dom()
 }
 
@@ -194,9 +193,15 @@ test "create_hidden_realm fallback to documentElement and error paths" {
   let (_, iframe, sub) = @Window.create_hidden_realm(
     doc=@JsRuntime.from_any(doc_no_body),
   )
-  assert_eq((doc_no_body["documentElement"]["children"]["length"].cast() : Int), 1)
+  assert_eq(
+    (doc_no_body["documentElement"]["children"]["length"].cast() : Int32),
+    1,
+  )
   sub.cancel()
-  assert_eq((doc_no_body["documentElement"]["children"]["length"].cast() : Int), 0)
+  assert_eq(
+    (doc_no_body["documentElement"]["children"]["length"].cast() : Int32),
+    0,
+  )
   ignore(iframe)
   uninstall_fake_realm_dom()
 
@@ -221,8 +226,8 @@ test "create_hidden_realm fallback to documentElement and error paths" {
     e => e
   }
   assert_eq(e_cw.name(), "InvalidStateError")
-  assert_eq((doc_bad_cw["body"]["children"]["length"].cast() : Int), 0)
-  assert_eq((doc_bad_cw["lastIframe"]["removeCalls"].cast() : Int), 1)
+  assert_eq((doc_bad_cw["body"]["children"]["length"].cast() : Int32), 0)
+  assert_eq((doc_bad_cw["lastIframe"]["removeCalls"].cast() : Int32), 1)
   uninstall_fake_realm_dom()
 }
 
@@ -314,19 +319,23 @@ test "Window media queries, locale, events, and Window::on_animation_frame" {
   assert_eq(scheme_log, [false])
   sub1.cancel()
 
-  let resized : Ref[Int] = { val: 0 }
+  let resized : Ref[Int32] = { val: 0, }
   let sub2 = win.on_resize(fn(_e) { resized.val += 1 })
   ignore(win.dispatch_event(@Event.Event::new("resize")))
   assert_eq(resized.val, 1)
 
-  let pop_states : Array[Int] = []
+  let pop_states : Array[Int32] = []
   let sub3 = win.on_popstate(fn(pe) { pop_states.push(pe.state().cast()) })
   ignore(win_any.call("firePopState", [@JsRuntime.any(99)]))
   assert_eq(pop_states, [99])
 
   let hashes : Array[(String, String)] = []
-  let sub4 = win.on_hashchange(fn(he) { hashes.push((he.old_url(), he.new_url())) })
-  ignore(win_any.call("fireHashChange", [@JsRuntime.any("#a"), @JsRuntime.any("#b")]))
+  let sub4 = win.on_hashchange(fn(he) {
+    hashes.push((he.old_url(), he.new_url()))
+  })
+  ignore(
+    win_any.call("fireHashChange", [@JsRuntime.any("#a"), @JsRuntime.any("#b")]),
+  )
   assert_eq(hashes, [("#a", "#b")])
 
   let keys : Array[String] = []

@@ -14,7 +14,9 @@ pub type WeakRef[T]
 pub fn[T] WeakRef::new(target : T) -> WeakRef[T] raise @JsRuntime.JsError {
   @JsRuntime.from_any(
     @JsRuntime.try_sync(fn() {
-      @JsRuntime.js_new(@JsRuntime.global_this()["WeakRef"], [@JsRuntime.any(target)])
+      @JsRuntime.js_new(@JsRuntime.global_this()["WeakRef"], [
+        @JsRuntime.any(target),
+      ])
     }),
   )
 }

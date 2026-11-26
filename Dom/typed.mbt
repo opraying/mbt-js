@@ -7,9 +7,9 @@ pub fn Element::on(
   self : Element,
   type_ : String,
   handler : (@Event.Event) -> Unit,
-  once? : Bool = false,
-  capture? : Bool = false,
-  passive? : Bool = false,
+  once~ : Bool = false,
+  capture~ : Bool = false,
+  passive~ : Bool = false,
 ) -> @JsRuntime.Subscription {
   self.as_event_target().on(type_, handler, once~, capture~, passive~)
 }
@@ -22,9 +22,9 @@ pub fn Document::on(
   self : Document,
   type_ : String,
   handler : (@Event.Event) -> Unit,
-  once? : Bool = false,
-  capture? : Bool = false,
-  passive? : Bool = false,
+  once~ : Bool = false,
+  capture~ : Bool = false,
+  passive~ : Bool = false,
 ) -> @JsRuntime.Subscription {
   self.as_event_target().on(type_, handler, once~, capture~, passive~)
 }
@@ -37,9 +37,9 @@ pub fn Node::on(
   self : Node,
   type_ : String,
   handler : (@Event.Event) -> Unit,
-  once? : Bool = false,
-  capture? : Bool = false,
-  passive? : Bool = false,
+  once~ : Bool = false,
+  capture~ : Bool = false,
+  passive~ : Bool = false,
 ) -> @JsRuntime.Subscription {
   self.as_event_target().on(type_, handler, once~, capture~, passive~)
 }
@@ -92,8 +92,8 @@ fn read_drop_coords(el : Element, raw_ev : @JsRuntime.Any) -> (Double, Double) {
       @JsRuntime.js_typeof(raw_el.get_prop("getBoundingClientRect")) ==
       "function" {
       let rect = el.get_bounding_client_rect().as_any() catch {
-        _ => @JsRuntime.undefined()
-      }
+          _ => @JsRuntime.undefined()
+        }
       if @JsRuntime.is_object(rect) {
         let left = match read_number_prop(rect, "left") {
           Some(v) => v
@@ -179,13 +179,12 @@ pub fn Element::bounding_rect_xywh(
 ) -> (Double, Double, Double, Double) {
   let raw_el = self.as_any()
   if !@JsRuntime.is_object(raw_el) ||
-    @JsRuntime.js_typeof(raw_el.get_prop("getBoundingClientRect")) !=
-    "function" {
+    @JsRuntime.js_typeof(raw_el.get_prop("getBoundingClientRect")) != "function" {
     return (0.0, 0.0, 0.0, 0.0)
   }
   let rect = self.get_bounding_client_rect().as_any() catch {
-    _ => return (0.0, 0.0, 0.0, 0.0)
-  }
+      _ => return (0.0, 0.0, 0.0, 0.0)
+    }
   if !@JsRuntime.is_object(rect) {
     return (0.0, 0.0, 0.0, 0.0)
   }
@@ -205,11 +204,7 @@ pub fn Element::bounding_rect_xywh(
 ///|
 /// Synchronously offset `scrollLeft` and `scrollTop` by `(dx, dy)`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollLeft
-pub fn Element::scroll_by_xy(
-  self : Element,
-  dx : Double,
-  dy : Double,
-) -> Unit {
+pub fn Element::scroll_by_xy(self : Element, dx : Double, dy : Double) -> Unit {
   if !@JsRuntime.is_object(self.as_any()) {
     return
   }
@@ -314,10 +309,10 @@ pub fn Element::on_file_drop(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API
 pub fn Element::on_drag_lifecycle(
   self : Element,
-  on_enter? : (Double, Double) -> Unit = fn(_, _) {},
-  on_over? : (Double, Double) -> Bool = fn(_, _) { false },
-  on_leave? : () -> Unit = fn() {},
-  on_drop? : (Array[@Blob.File], Double, Double) -> Unit = fn(_, _, _) {},
+  on_enter~ : (Double, Double) -> Unit = fn(_, _) {  },
+  on_over~ : (Double, Double) -> Bool = fn(_, _) { false },
+  on_leave~ : () -> Unit = fn() {  },
+  on_drop~ : (Array[@Blob.File], Double, Double) -> Unit = fn(_, _, _) {  },
 ) -> @JsRuntime.Subscription {
   if !can_listen(self) {
     return @JsRuntime.Subscription::empty()

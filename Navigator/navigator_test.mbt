@@ -55,7 +55,7 @@ async test "Navigator::can_share and share_text guard and invoke share" {
   }
   assert_true(threw)
 
-  let shared_payload : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+  let shared_payload : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
   let fake_nav : @Navigator.Navigator = @JsRuntime.from_any(
     @JsRuntime.from_entries([
       (

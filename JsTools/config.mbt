@@ -136,8 +136,10 @@ fn default_docs_url(pkg : String) -> String {
     "NodeFsPromises" => "https://nodejs.org/api/fs.html"
     "Intl" => "https://tc39.es/ecma402/"
     "Temporal" => "https://tc39.es/proposal-temporal/"
-    "BroadcastChannel" => "https://html.spec.whatwg.org/multipage/web-messaging.html"
-    "EventSource" => "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+    "BroadcastChannel" =>
+      "https://html.spec.whatwg.org/multipage/web-messaging.html"
+    "EventSource" =>
+      "https://html.spec.whatwg.org/multipage/server-sent-events.html"
     "CacheStorage" => "https://w3c.github.io/ServiceWorker/#cachestorage"
     "PerformanceObserver" => "https://w3c.github.io/performance-timeline/"
     "StorageManager" => "https://storage.spec.whatwg.org/"
@@ -158,7 +160,8 @@ fn default_docs_url(pkg : String) -> String {
     "NodeUrl" => "https://nodejs.org/api/url.html"
     "NodeModule" => "https://nodejs.org/api/module.html"
     "NodePerfHooks" => "https://nodejs.org/api/perf_hooks.html"
-    "NodeDiagnosticsChannel" => "https://nodejs.org/api/diagnostics_channel.html"
+    "NodeDiagnosticsChannel" =>
+      "https://nodejs.org/api/diagnostics_channel.html"
     "NodeV8" => "https://nodejs.org/api/v8.html"
     "Bun" => "https://bun.sh/docs/api/utils"
     "BunSqlite" => "https://bun.sh/docs/api/sqlite"
@@ -234,7 +237,8 @@ fn parse_translation_toml(cfg : PackageConfig, text : String) -> PackageConfig {
         let val = v.trim().to_owned()
         if section == "skiplist" && key == "interfaces" {
           parse_toml_string_array(val, skip_ifaces)
-        } else if (section == "skiplist" || section == "allowlist") && key == "members" {
+        } else if (section == "skiplist" || section == "allowlist") &&
+          key == "members" {
           if section == "skiplist" {
             parse_toml_string_array(val, skip)
           }

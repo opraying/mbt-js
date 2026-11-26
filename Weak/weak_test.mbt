@@ -6,7 +6,7 @@ test "weak map set get has" {
   assert_eq(m.has(key), true)
   match m.get(key) {
     Some(v) => {
-      let n : Int = v.cast()
+      let n : Int32 = v.cast()
       assert_eq(n, 1)
     }
     None => fail("expected weak map value")
@@ -31,7 +31,7 @@ test "weak ref deref is the target" {
   let r : @Weak.WeakRef[@JsRuntime.Any] = @Weak.WeakRef::new(target)
   match r.get() {
     Some(got) => {
-      let n : Int = got.get("k").cast()
+      let n : Int32 = got.get("k").cast()
       assert_eq(n, 1)
     }
     None => fail("expected live weak ref")
@@ -45,14 +45,15 @@ test "finalization registry constructs" {
   let target = @JsRuntime.new_object()
   reg.register(target, @JsRuntime.any("x"))
 }
+
 ///|
 priv struct Point {
-  x : Int
+  x : Int32
 }
 
 ///|
 test "typed WeakRef[T] round-trips a MoonBit value" {
-  let p : Point = { x: 3 }
+  let p : Point = { x: 3, }
   let r = @Weak.WeakRef::new(p)
   match r.get() {
     Some(q) => assert_eq(q.x, 3)

@@ -550,7 +550,7 @@ extern "js" fn uninstall_fake_webaudio() -> Unit =
   #| }
 
 ///|
-fn approx_eq(a : Double, b : Double, eps? : Double = 0.0001) -> Bool {
+fn approx_eq(a : Double, b : Double, eps~ : Double = 0.0001) -> Bool {
   let diff = a - b
   diff >= -eps && diff <= eps
 }
@@ -655,10 +655,7 @@ async test "WebAudio OfflineAudioContext graph, AudioParam scheduling, and decod
   })
   // Build AudioBuffer from FixedArray[Double] and FixedArray[Float]
   let src_buf = offline.create_buffer(1, 8, 8.0)
-  src_buf.copy_to_channel_doubles(
-    [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
-    0,
-  )
+  src_buf.copy_to_channel_doubles([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], 0)
   let src = offline.create_buffer_source()
   src.set_buffer_opt(Some(src_buf))
   src.configure_loop(true, start=0.0, end=1.0)
@@ -668,7 +665,9 @@ async test "WebAudio OfflineAudioContext graph, AudioParam scheduling, and decod
   let gain = offline.create_gain()
   let biquad = offline.create_biquad_filter()
   biquad.set_filter_type(@WebAudio.BiquadFilterType::Bandpass)
-  assert_true(biquad.filter_type() == Some(@WebAudio.BiquadFilterType::Bandpass))
+  assert_true(
+    biquad.filter_type() == Some(@WebAudio.BiquadFilterType::Bandpass),
+  )
   let delay = offline.create_delay(max_delay_time=2.0)
   let comp = offline.create_dynamics_compressor()
   let panner = offline.create_stereo_panner()
@@ -691,14 +690,20 @@ async test "WebAudio OfflineAudioContext graph, AudioParam scheduling, and decod
   // Schedule AudioParam ramp from 0.0 at t=0.0 to 1.0 at t=1.0 (8 samples at 8 Hz -> sample 4 at t=0.5s is 0.5)
   let gp = gain.gain()
   gp.set_automation_rate_enum(@WebAudio.AutomationRate::KRate)
-  assert_true(gp.automation_rate_enum() == Some(@WebAudio.AutomationRate::KRate))
+  assert_true(
+    gp.automation_rate_enum() == Some(@WebAudio.AutomationRate::KRate),
+  )
   ignore(
     gp
     .set_value_at_time(0.0, 0.0)
     .linear_ramp_to_value_at_time(1.0, 1.0)
     .exponential_ramp_to_value_at_time(0.5, 2.0)
     .set_target_at_time(0.25, 2.5, 0.1)
-    .set_value_curve_floats([Float::from_double(0.1), Float::from_double(0.9)], 3.0, 0.5)
+    .set_value_curve_floats(
+      [Float::from_double(0.1), Float::from_double(0.9)],
+      3.0,
+      0.5,
+    )
     .cancel_scheduled_values(2.0)
     .cancel_and_hold_at_time(1.5),
   )
@@ -744,7 +749,10 @@ test "WebAudio AudioBuffer & AnalyserNode Float32Array/Double/Float helpers" {
   buf.copy_from_channel_float32(read_f32, 1, buffer_offset=1)
   assert_true(approx_eq(read_f32.as_any().get_index(0).cast(), 0.25))
   assert_true(approx_eq(read_f32.as_any().get_index(1).cast(), -0.5))
-  let dst_f : FixedArray[Float] = [Float::from_double(0.0), Float::from_double(0.0)]
+  let dst_f : FixedArray[Float] = [
+    Float::from_double(0.0),
+    Float::from_double(0.0),
+  ]
   buf.copy_from_channel_floats(dst_f, 1, buffer_offset=1)
   assert_true(approx_eq(dst_f[0].to_double(), 0.25))
   assert_true(approx_eq(dst_f[1].to_double(), -0.5))
@@ -769,7 +777,7 @@ test "WebAudio AudioBuffer & AnalyserNode Float32Array/Double/Float helpers" {
   let ff_floats = FixedArray::make(2, Float::from_double(0.0))
   analyser.get_float_frequency_data_floats(ff_floats)
   assert_true(approx_eq(ff_floats[1].to_double(), -12.25))
-  let onended_count : Ref[Int] = { val: 0 }
+  let onended_count : Ref[Int32] = { val: 0, }
   let osc = ctx.create_oscillator()
   let ended_sub = osc.on_ended(fn(_e) { onended_count.val += 1 })
   osc.as_event_target().dispatch_event(@Event.Event::new("ended")) |> ignore
@@ -815,12 +823,18 @@ test "WebAudio PannerNode, PeriodicWave, ChannelSplitter/Merger, and WaveShaperN
     panner2.panning_model() == Some(@WebAudio.PanningModelType::EqualPower),
   )
   // PeriodicWave + OscillatorNode::set_periodic_wave
-  let wave = ctx.create_periodic_wave([0.0, 0.5], [0.0, 1.0], disable_normalization=true)
+  let wave = ctx.create_periodic_wave(
+    [0.0, 0.5],
+    [0.0, 1.0],
+    disable_normalization=true,
+  )
   assert_true(@WebAudio.PeriodicWave::cast(wave) is Some(_))
   let osc = ctx.create_oscillator()
   osc.set_periodic_wave(wave)
   assert_true(osc.oscillator_type() == Some(@WebAudio.OscillatorType::Custom))
-  let wave2 = @WebAudio.PeriodicWave::new(base, real=[0.0, 0.25], imag=[0.0, 0.75])
+  let wave2 = @WebAudio.PeriodicWave::new(base, real=[0.0, 0.25], imag=[
+    0.0, 0.75,
+  ])
   assert_true(@WebAudio.PeriodicWave::cast(wave2) is Some(_))
   // ChannelSplitterNode & ChannelMergerNode
   let splitter = ctx.create_channel_splitter(number_of_outputs=4)
@@ -870,7 +884,10 @@ async test "WebAudio AudioWorklet and AudioWorkletNode" {
     None => fail("expected audioWorklet")
   }
   assert_true(worklet.port() is Some(_))
-  worklet.add_module("https://example.com/proc-🎵.js", credentials="same-origin")
+  worklet.add_module(
+    "https://example.com/proc-🎵.js",
+    credentials="same-origin",
+  )
   let mods = worklet.as_any().get_prop("modules")
   assert_eq(mods.get_prop("length").cast(), 1)
   assert_eq(
@@ -897,9 +914,10 @@ async test "WebAudio AudioWorklet and AudioWorkletNode" {
   assert_eq(params.keys(), ["gain"])
   node.port().post_message_with_options(@JsRuntime.any("ping"))
   assert_eq(node.port().as_any().get_prop("posted").get_index(0).cast(), "ping")
-  let err_count : Ref[Int] = { val: 0 }
+  let err_count : Ref[Int32] = { val: 0, }
   let err_sub = node.on_processor_error(fn(_ev) { err_count.val += 1 })
-  node.as_event_target().dispatch_event(@Event.Event::new("processorerror")) |> ignore
+  node.as_event_target().dispatch_event(@Event.Event::new("processorerror"))
+  |> ignore
   err_sub.cancel()
   assert_eq(err_count.val, 1)
   ignore(@WebAudio.connect_nodes(node, ctx.destination()))

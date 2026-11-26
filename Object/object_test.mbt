@@ -18,7 +18,7 @@ test "assign copies a property onto a target" {
   let source = @JsRuntime.from_entries([("a", @JsRuntime.any(1))])
   ignore(@Object.Object::assign(target, source))
   assert_eq(@Object.Object::has_own(target, "a"), true)
-  let n : Int = target.get("a").cast()
+  let n : Int32 = target.get("a").cast()
   assert_eq(n, 1)
 }
 
@@ -27,9 +27,7 @@ test "entries fromEntries freeze getPrototypeOf" {
   let obj = @JsRuntime.from_entries([("a", @JsRuntime.any(1))])
   let ents = @Object.Object::entries(obj)
   assert_eq(ents.length(), 1)
-  let back = @Object.Object::from_entries(
-    @JsRuntime.json_parse("[[\"a\",1]]"),
-  )
+  let back = @Object.Object::from_entries(@JsRuntime.json_parse("[[\"a\",1]]"))
   assert_eq(@Object.Object::has_own(back, "a"), true)
   let frozen = @Object.Object::freeze(obj)
   ignore(frozen)

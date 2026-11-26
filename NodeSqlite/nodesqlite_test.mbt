@@ -18,18 +18,27 @@ test "NodeSqlite DatabaseSync, StatementSync, and transaction" {
   assert_eq(sel.columns().length(), 3)
   assert_eq(sel.columns()[1].name(), "label")
   let row = sel.get_params([@NodeSqlite.Text("apple")]).unwrap()
-  assert_eq((row.get("qty").cast() : Int), 3)
+  assert_eq((row.get("qty").cast() : Int32), 3)
   assert_eq(sel.all_params([@NodeSqlite.Text("apple")]).length(), 1)
-  assert_eq(sel.iterate_params([@NodeSqlite.Text("apple")]).to_array().length(), 1)
+  assert_eq(
+    sel.iterate_params([@NodeSqlite.Text("apple")]).to_array().length(),
+    1,
+  )
 
   if !@JsRuntime.is_bun() {
     ins.set_read_big_ints(true)
     sel.set_read_big_ints(true)
-    let big_ch = ins.run_params([@NodeSqlite.Text("big"), @NodeSqlite.Int64(9007199254740993L)])
+    let big_ch = ins.run_params([
+      @NodeSqlite.Text("big"),
+      @NodeSqlite.Int64(9007199254740993L),
+    ])
     assert_eq(big_ch.changes(), 1.0)
     assert_eq(big_ch.changes_i64(), 1L)
     let big_row = sel.get_params([@NodeSqlite.Text("big")]).unwrap()
-    assert_eq(@JsRuntime.num_to_i64_trunc(big_row.get("qty")), 9007199254740993L)
+    assert_eq(
+      @JsRuntime.num_to_i64_trunc(big_row.get("qty")),
+      9007199254740993L,
+    )
     sel.set_read_big_ints(false)
     ins.set_read_big_ints(false)
     ignore(db.exec("DELETE FROM items WHERE label = 'big'"))

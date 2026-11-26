@@ -1,8 +1,8 @@
 ///|
 test "any and cast - Int" {
-  let n : Int = 42
+  let n : Int32 = 42
   let js_val = any(n)
-  let back : Int = js_val.cast()
+  let back : Int32 = js_val.cast()
   assert_eq(back, 42)
 }
 
@@ -32,7 +32,7 @@ test "get and set property" {
 test "index alias" {
   let obj = new_object()
   obj["k"] = any(1)
-  let n : Int = obj["k"].cast()
+  let n : Int32 = obj["k"].cast()
   assert_eq(n, 1)
 }
 
@@ -41,7 +41,7 @@ test "json roundtrip" {
   let obj = from_entries([("n", any(1)), ("s", any("x"))])
   let text = json_stringify(obj)
   let back = json_parse(text)
-  let n : Int = back.get("n").cast()
+  let n : Int32 = back.get("n").cast()
   assert_eq(n, 1)
 }
 
@@ -78,27 +78,29 @@ test "is_null / is_undefined" {
 
 ///|
 test "from_option uses null" {
-  let n = from_option((None : Int?))
+  let n = from_option((None : Int32?))
   assert_true(is_null(n))
   let s = from_option(Some(3))
-  let back : Int = s.cast()
+  let back : Int32 = s.cast()
   assert_eq(back, 3)
 }
 
 ///|
 test "try_sync ok" {
   let v = try_sync(fn() { any(9) })
-  let n : Int = v.cast()
+  let n : Int32 = v.cast()
   assert_eq(n, 9)
 }
 
 ///|
 test "try_sync catches throw" {
   let msg = try {
-    ignore(try_sync(fn() {
-      throw_error("boom")
-      any(0)
-    }))
+    ignore(
+      try_sync(fn() {
+        throw_error("boom")
+        any(0)
+      }),
+    )
     "missing"
   } catch {
     JsError::Thrown(message~, ..) => message
@@ -122,10 +124,10 @@ test "atob / btoa" {
 test "structured_clone" {
   let obj = from_entries([("k", any(7))])
   let copy = structured_clone(obj)
-  let n : Int = copy.get("k").cast()
+  let n : Int32 = copy.get("k").cast()
   assert_eq(n, 7)
   copy.set("k", any(8))
-  let orig : Int = obj.get("k").cast()
+  let orig : Int32 = obj.get("k").cast()
   assert_eq(orig, 7)
 }
 
@@ -266,15 +268,18 @@ test "from_entries accepts ArrayView slice and guards __proto__" {
   assert_false(object_has_own(obj, "skip"))
   assert_true(object_has_own(obj, "a"))
   assert_true(object_has_own(obj, "__proto__"))
-  assert_eq((obj.get_prop("a").cast() : Int), 1)
+  assert_eq((obj.get_prop("a").cast() : Int32), 1)
   assert_eq((obj.get_prop("b").cast() : String), "ok")
-  assert_eq((obj.get_prop("__proto__").get_prop("polluted").cast() : Bool), true)
+  assert_eq(
+    (obj.get_prop("__proto__").get_prop("polluted").cast() : Bool),
+    true,
+  )
   assert_false(wb_proto_polluted_check())
 
   let obj2 = new_object()
   set_prop_safe(obj2, "__proto__", any(99))
   assert_true(object_has_own(obj2, "__proto__"))
-  assert_eq((obj2.get_prop("__proto__").cast() : Int), 99)
+  assert_eq((obj2.get_prop("__proto__").cast() : Int32), 99)
 
   let obj3 = new_object()
   obj3.set_prop("__proto__", from_entries([("polluted", any(true))]))
@@ -304,8 +309,18 @@ test "from_option_undef maps None to undefined for sentinel and boxed options" {
 test "ABI normalizers i64_to_js, u32_to_js, to_int32, to_u32, to_bool, num_to_i64_trunc" {
   assert_true(wb_is_strict_bigint_eq(i64_to_js(0L), "0"))
   assert_true(wb_is_strict_bigint_eq(i64_to_js(-1L), "-1"))
-  assert_true(wb_is_strict_bigint_eq(i64_to_js(9223372036854775807L), "9223372036854775807"))
-  assert_true(wb_is_strict_bigint_eq(i64_to_js(-9223372036854775808L), "-9223372036854775808"))
+  assert_true(
+    wb_is_strict_bigint_eq(
+      i64_to_js(9223372036854775807L),
+      "9223372036854775807",
+    ),
+  )
+  assert_true(
+    wb_is_strict_bigint_eq(
+      i64_to_js(-9223372036854775808L),
+      "-9223372036854775808",
+    ),
+  )
 
   assert_true(wb_is_strict_number_eq(u32_to_js(0U), 0.0))
   assert_true(wb_is_strict_number_eq(u32_to_js(2147483648U), 2147483648.0))
@@ -328,10 +343,15 @@ test "ABI normalizers i64_to_js, u32_to_js, to_int32, to_u32, to_bool, num_to_i6
   assert_eq(num_to_i64_trunc(any(1700000000123.9)), 1700000000123L)
   assert_eq(num_to_i64_trunc(any(-42.9)), -42L)
   assert_eq(num_to_i64_trunc(any(-1.0)), -1L)
-  assert_eq(num_to_i64_trunc(i64_to_js(-9223372036854775808L)), -9223372036854775808L)
-  assert_eq(num_to_i64_trunc(i64_to_js(9223372036854775807L)), 9223372036854775807L)
+  assert_eq(
+    num_to_i64_trunc(i64_to_js(-9223372036854775808L)),
+    -9223372036854775808L,
+  )
+  assert_eq(
+    num_to_i64_trunc(i64_to_js(9223372036854775807L)),
+    9223372036854775807L,
+  )
   assert_eq(num_to_i64_trunc(wb_nan()), 0L)
   assert_eq(num_to_i64_trunc(wb_inf()), 0L)
   assert_eq(num_to_i64_trunc(undefined()), 0L)
 }
-

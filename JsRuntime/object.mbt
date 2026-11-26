@@ -52,11 +52,7 @@ pub extern "js" fn object_has_own(obj : Any, key : String) -> Bool =
 /// Set an own enumerable property on `obj`, guarding `"__proto__"` via
 /// `Object.defineProperty` so prototype pollution cannot occur.
 /// No-op when `obj` is `null` or `undefined`.
-pub extern "js" fn set_prop_safe(
-  obj : Any,
-  key : String,
-  value : Any,
-) -> Unit =
+pub extern "js" fn set_prop_safe(obj : Any, key : String, value : Any) -> Unit =
   #| (obj, key, value) => {
   #|   if (obj == null) return;
   #|   if (key === "__proto__") {
@@ -88,7 +84,7 @@ extern "js" fn ffi_json_stringify(value : Any) -> Any =
   #| (value) => JSON.stringify(value)
 
 ///|
-extern "js" fn ffi_json_stringify_pretty(value : Any, space : Int) -> Any =
+extern "js" fn ffi_json_stringify_pretty(value : Any, space : Int32) -> Any =
   #| (value, space) => JSON.stringify(value, null, space)
 
 ///|
@@ -109,7 +105,10 @@ pub fn json_stringify(value : Any) -> String raise JsError {
 
 ///|
 /// `JSON.stringify(value, null, space)`.
-pub fn json_stringify_pretty(value : Any, space : Int) -> String raise JsError {
+pub fn json_stringify_pretty(
+  value : Any,
+  space : Int32,
+) -> String raise JsError {
   let res = try_sync(fn() { ffi_json_stringify_pretty(value, space) })
   if is_undefined(res) {
     ""
@@ -129,7 +128,7 @@ pub extern "js" fn Any::to_string(self : Any) -> String =
   #| (self) => self == null ? String(self) : self.toString()
 
 ///|
-pub impl Show for Any with output(self, logger) {
+pub impl Show for Any with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
 
@@ -137,7 +136,7 @@ pub impl Show for Any with output(self, logger) {
 pub extend Any with Show::{output}
 
 ///|
-pub impl @debug.Debug for Any with to_repr(self) {
+pub impl @debug.Debug for Any with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -156,11 +155,7 @@ pub extern "js" fn Any::get_prop(self : Any, key : String) -> Any =
 ///|
 /// Safe property write (no-op when `self` is `null` or `undefined`; guards
 /// `"__proto__"` via `Object.defineProperty`).
-pub fn Any::set_prop(
-  self : Any,
-  key : String,
-  value : Any,
-) -> Unit {
+pub fn Any::set_prop(self : Any, key : String, value : Any) -> Unit {
   set_prop_safe(self, key, value)
 }
 

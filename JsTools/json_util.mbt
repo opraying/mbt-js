@@ -49,9 +49,7 @@ fn opt_bool(obj : Map[String, Json], key : String) -> Bool {
 
 ///|
 fn parse_json_text(text : String) -> Result[Json, String] {
-  try {
-    Ok(@json.parse(text))
-  } catch {
+  Ok(@json.parse(text)) catch {
     e => Err("JSON: \{e}")
   }
 }

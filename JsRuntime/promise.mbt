@@ -130,7 +130,10 @@ pub fn JsError::from_error(err : Error) -> JsError {
 /// `abort_controller` is a host `AbortController`, MoonBit cancellation calls
 /// `.abort()` so `fetch` and friends stop on the JS side too, and the wait
 /// raises `AbortError`.
-pub async fn[T] Promise::wait(self : Promise[T], abort_controller? : Any) -> T raise JsError {
+pub async fn[T] Promise::wait(
+  self : Promise[T],
+  abort_controller? : Any,
+) -> T raise JsError {
   let p = settled(self)
   let r = try {
     match abort_controller {
@@ -151,9 +154,7 @@ pub async fn[T] Promise::wait(self : Promise[T], abort_controller? : Any) -> T r
 /// MoonBit task is cancelled, the signal aborts. Use for `fetch` and other
 /// APIs that honor `AbortSignal`.
 pub async fn[T] run_js_promise(make : (Any) -> Promise[T]) -> T raise JsError {
-  let r = try {
-    @js_async.run_promise(fn(sig) { settled(make(identity(sig))) })
-  } catch {
+  let r = @js_async.run_promise(fn(sig) { settled(make(identity(sig))) }) catch {
     e => raise JsError::from_error(e)
   }
   unwrap_settled(r)

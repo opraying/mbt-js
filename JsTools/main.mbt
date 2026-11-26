@@ -189,7 +189,10 @@ fn generate_one(
         collect_at_packages(tsrc, extra)
         let known = known_package_set()
         for k, _ in extra {
-          if k != res.name && k != "JsRuntime" && known.get(k) is Some(_) && !has_pkg(imports, k) {
+          if k != res.name &&
+            k != "JsRuntime" &&
+            known.get(k) is Some(_) &&
+            !has_pkg(imports, k) {
             imports.push(k)
           }
         }
@@ -209,25 +212,34 @@ fn generate_one(
     Err(_) => ""
   }
   let uses_runtime = mbt_src.contains("@JsRuntime") ||
-    (file_exists(typed_path) &&
-    (match read_utf8_file(typed_path) {
-      Ok(ts) => ts.contains("@JsRuntime")
-      Err(_) => false
-    }))
+    (
+      file_exists(typed_path) &&
+      (match read_utf8_file(typed_path) {
+        Ok(ts) => ts.contains("@JsRuntime")
+        Err(_) => false
+      })
+    )
   let uses_debug = mbt_src.contains("@debug.Debug") ||
     mbt_src.contains("#derive(Eq, Debug)") ||
-    (file_exists(typed_path) &&
-    (match read_utf8_file(typed_path) {
-      Ok(ts) => ts.contains("@debug.Debug")
-      Err(_) => false
-    }))
-  let moon_pkg_txt = emit_moon_pkg(mod_name, res.name, imports, uses_runtime, uses_debug~) + extra_tests
+    (
+      file_exists(typed_path) &&
+      (match read_utf8_file(typed_path) {
+        Ok(ts) => ts.contains("@debug.Debug")
+        Err(_) => false
+      })
+    )
+  let moon_pkg_txt = emit_moon_pkg(
+      mod_name,
+      res.name,
+      imports,
+      uses_runtime,
+      uses_debug~,
+    ) +
+    extra_tests
   ignore(write_if_changed(pkg_file, moon_pkg_txt))
   write_package_readme(cfg, type_names(res))
   write_stamp(res.name, stamp)
-  println(
-    "generated \{res.name}: interfaces=\{res.ifaces.length()}",
-  )
+  println("generated \{res.name}: interfaces=\{res.ifaces.length()}")
   true
 }
 

@@ -1,9 +1,6 @@
 ///|
 fn not_found_error() -> @DomException.DOMException raise @JsRuntime.JsError {
-  @DomException.DOMException::new(
-    message="missing",
-    name="NotFoundError",
-  )
+  @DomException.DOMException::new(message="missing", name="NotFoundError")
 }
 
 ///|

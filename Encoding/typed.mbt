@@ -2,8 +2,8 @@
 /// - **Overlay**: builder-values
 /// Result of `TextEncoder.prototype.encodeInto()`.
 pub(all) struct EncodeIntoResult {
-  read : Int
-  written : Int
+  read : Int32
+  written : Int32
 }
 
 ///|
@@ -15,5 +15,5 @@ pub fn TextEncoder::encode_into_stats(
   destination : FixedArray[Byte],
 ) -> EncodeIntoResult raise @JsRuntime.JsError {
   let raw = self.encode_into(source, destination)
-  { read: raw.read().to_int(), written: raw.written().to_int() }
+  { read: raw.read().to_int(), written: raw.written().to_int(), }
 }

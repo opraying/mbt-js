@@ -39,50 +39,54 @@ test "IncomingMessage type exists and nullable url/method_" {
 ///|
 test "http server request slice" {
   let server = @NodeHttp.create_server(
-    listener=@JsRuntime.from_fn2(
-      fn(req : @NodeHttp.IncomingMessage, res : @NodeHttp.ServerResponse) {
-        try {
-          ignore(
-            req.on("data", @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })),
-          )
-          ignore(req.read())
-          ignore(req.pipe(@JsRuntime.any(res)))
-          ignore(res.write_head(200))
-          res.set_status_code(200)
-          ignore(res.status_code())
-          ignore(res.set_header("content-type", "text/plain"))
-          ignore(res.get_header("content-type"))
-          ignore(res.headers_sent())
-          ignore(res.write(@JsRuntime.any("ok")))
-          ignore(res.end())
-        } catch {
-          _ => ()
-        }
-      },
-    ),
+    listener=@JsRuntime.from_fn2(fn(
+      req : @NodeHttp.IncomingMessage,
+      res : @NodeHttp.ServerResponse,
+    ) {
+      try {
+        ignore(
+          req.on("data", @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })),
+        )
+        ignore(req.read())
+        ignore(req.pipe(@JsRuntime.any(res)))
+        ignore(res.write_head(200))
+        res.set_status_code(200)
+        ignore(res.status_code())
+        ignore(res.set_header("content-type", "text/plain"))
+        ignore(res.get_header("content-type"))
+        ignore(res.headers_sent())
+        ignore(res.write(@JsRuntime.any("ok")))
+        ignore(res.end())
+      } catch {
+        _ => ()
+      }
+    }),
   )
-  ignore(server.on("request", @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })))
+  ignore(
+    server.on("request", @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })),
+  )
   server.close()
 }
 
 ///|
 async test "http loopback listen request close" {
   let bag = @JsRuntime.Promise::with_resolvers()
-  let seen_req : Ref[Bool] = { val: false }
+  let seen_req : Ref[Bool] = { val: false, }
   let server = @NodeHttp.create_server(
-    listener=@JsRuntime.from_fn2(
-      fn(req : @NodeHttp.IncomingMessage, res : @NodeHttp.ServerResponse) {
-        try {
-          assert_eq(req.url(), Some("/"))
-          assert_eq(req.method_(), Some("GET"))
-          seen_req.val = true
-          ignore(res.write_head(200))
-          ignore(res.end(chunk=@JsRuntime.any("ok")))
-        } catch {
-          _ => ()
-        }
-      },
-    ),
+    listener=@JsRuntime.from_fn2(fn(
+      req : @NodeHttp.IncomingMessage,
+      res : @NodeHttp.ServerResponse,
+    ) {
+      try {
+        assert_eq(req.url(), Some("/"))
+        assert_eq(req.method_(), Some("GET"))
+        seen_req.val = true
+        ignore(res.write_head(200))
+        ignore(res.end(chunk=@JsRuntime.any("ok")))
+      } catch {
+        _ => ()
+      }
+    }),
   )
   ignore(
     server.on(
@@ -95,16 +99,10 @@ async test "http loopback listen request close" {
   ignore(server.listen(0))
   let ac = @Abort.AbortController::new()
   let timeout_id = @JsRuntime.set_timeout(
-    fn() {
-      try {
-        ac.abort()
-      } catch {
-        _ => ()
-      }
-    },
+    fn() { ac.abort() catch { _ => () } },
     3000,
   )
-  let p : @JsRuntime.Promise[Int] = bag.get("promise").cast()
+  let p : @JsRuntime.Promise[Int32] = bag.get("promise").cast()
   try {
     ignore(p.wait(abort_controller=ac.as_any()))
     @JsRuntime.clear_timeout(timeout_id)
@@ -123,7 +121,7 @@ async test "http loopback listen request close" {
       @JsRuntime.undefined()
     }
   }
-  let port : Int = addr.get("port").cast()
+  let port : Int32 = addr.get("port").cast()
   let resp = @Fetch.fetch("http://127.0.0.1:\{port}/")
   assert_eq(resp.text(), "ok")
   assert_true(seen_req.val)
@@ -134,18 +132,19 @@ async test "http loopback listen request close" {
 async test "http loopback POST read_body_bytes and write_bytes/end_bytes" {
   let bag = @JsRuntime.Promise::with_resolvers()
   let server = @NodeHttp.create_server(
-    listener=@JsRuntime.from_fn2(
-      fn(req : @NodeHttp.IncomingMessage, res : @NodeHttp.ServerResponse) {
-        @JsRuntime.run_async(async fn() {
-          let body = req.read_body_bytes()
-          ignore(res.set_header("x-echo", "yes"))
-          ignore(res.get_header("x-echo"))
-          ignore(res.write_head(200))
-          ignore(res.write_bytes(b"pre:"))
-          ignore(res.end_bytes(body))
-        })
-      },
-    ),
+    listener=@JsRuntime.from_fn2(fn(
+      req : @NodeHttp.IncomingMessage,
+      res : @NodeHttp.ServerResponse,
+    ) {
+      @JsRuntime.run_async(async fn() {
+        let body = req.read_body_bytes()
+        ignore(res.set_header("x-echo", "yes"))
+        ignore(res.get_header("x-echo"))
+        ignore(res.write_head(200))
+        ignore(res.write_bytes(b"pre:"))
+        ignore(res.end_bytes(body))
+      })
+    }),
   )
   ignore(
     server.on(
@@ -156,10 +155,10 @@ async test "http loopback POST read_body_bytes and write_bytes/end_bytes" {
     ),
   )
   ignore(server.listen(0, host="127.0.0.1"))
-  let p : @JsRuntime.Promise[Int] = bag.get("promise").cast()
+  let p : @JsRuntime.Promise[Int32] = bag.get("promise").cast()
   ignore(p.wait())
   let addr = server.address().unwrap()
-  let port : Int = addr.get("port").cast()
+  let port : Int32 = addr.get("port").cast()
   let resp = @Fetch.fetch(
     "http://127.0.0.1:\{port}/echo",
     method_="POST",
@@ -194,13 +193,13 @@ async test "create_typed_server, listen_port, header, and close_async" {
 
 ///|
 async test "NodeHttp set_header_unit, on_close, and on_upgrade with NodeNet Socket" {
-  let upgraded : Ref[String] = { val: "" }
-  let closed : Ref[Bool] = { val: false }
+  let upgraded : Ref[String] = { val: "", }
+  let closed : Ref[Bool] = { val: false, }
   let server = @NodeHttp.create_typed_server(fn(req, res) {
     try {
       assert_true(req.status_code_opt() is None)
       res.set_header_unit("x-typed", "ok")
-      let rsub : Ref[@JsRuntime.Subscription?] = { val: None }
+      let rsub : Ref[@JsRuntime.Subscription?] = { val: None, }
       rsub.val = Some(
         res.on_close(fn() {
           closed.val = true
@@ -215,7 +214,7 @@ async test "NodeHttp set_header_unit, on_close, and on_upgrade with NodeNet Sock
       _ => ()
     }
   })
-  defer (try { ignore(server.close()) } catch { _ => () })
+  defer (ignore(server.close()) catch { _ => () })
   let up_sub = server.on_upgrade(fn(req, sock, _head) {
     upgraded.val = req.url().unwrap_or("")
     try {

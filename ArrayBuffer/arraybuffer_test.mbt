@@ -12,11 +12,7 @@ test "array buffer length and data view roundtrip" {
 
 ///|
 test "shared array buffer length when present" {
-  let sab = try {
-    Some(@ArrayBuffer.SharedArrayBuffer::new(4))
-  } catch {
-    _ => None
-  }
+  let sab = Some(@ArrayBuffer.SharedArrayBuffer::new(4)) catch { _ => None }
   match sab {
     None => ()
     Some(buf) => assert_eq(buf.byte_length(), 4)

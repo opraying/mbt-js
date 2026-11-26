@@ -7,7 +7,7 @@ test "map set get has size and delete" {
   assert_eq(m.size(), 1)
   match m.get(key) {
     Some(v) => {
-      let n : Int = v.cast()
+      let n : Int32 = v.cast()
       assert_eq(n, 1)
     }
     None => fail("expected map value")
@@ -33,6 +33,7 @@ test "set add has size and delete" {
   s.add(v)
   s.for_each(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }))
 }
+
 ///|
 test "Map iter2 and Set iter" {
   let m = @Collection.Map::new()
@@ -40,7 +41,7 @@ test "Map iter2 and Set iter" {
   m.set(@JsRuntime.any("b"), @JsRuntime.any(2))
   let mut total = 0
   for _k, v in m.iter2() {
-    let n : Int = v.cast()
+    let n : Int32 = v.cast()
     total += n
   }
   assert_eq(total, 3)

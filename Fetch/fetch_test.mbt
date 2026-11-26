@@ -106,7 +106,9 @@ async test "fetch aborted signal raises JsError" {
             @JsRuntime.any("abort"),
             @JsRuntime.from_fn0(fn() {
               ignore(
-                bag.get("reject").invoke([
+                bag
+                .get("reject")
+                .invoke([
                   @JsRuntime.JsError::new("AbortError", "aborted").value(),
                 ]),
               )
@@ -140,6 +142,7 @@ test "Request.duplex is a string" {
     ignore(req.duplex())
   }
 }
+
 ///|
 test "Headers iter2 and Headers::cast" {
   let h = @Fetch.Headers::new()
@@ -156,7 +159,11 @@ test "Headers iter2 and Headers::cast" {
 test "FormData iter2 and append_blob" {
   let fd = @Fetch.FormData::new()
   fd.append("k", "v")
-  fd.append_blob("f", @Blob.Blob::new(blob_parts=[@Blob.BlobPart::Text("x")]), filename="x.txt")
+  fd.append_blob(
+    "f",
+    @Blob.Blob::new(blob_parts=[@Blob.BlobPart::Text("x")]),
+    filename="x.txt",
+  )
   let keys : Array[String] = []
   for k, _ in fd.iter2() {
     keys.push(k)
@@ -202,7 +209,9 @@ async test "Response::read_body_chunks streams incremental chunks and empty body
     underlying_source=@JsRuntime.from_entries([
       (
         "start",
-        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+        @JsRuntime.from_fn1(fn(
+          ctrl : @Streams.ReadableStreamDefaultController,
+        ) {
           try {
             ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"data: 1\n\n"))
             ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"data: 2\n\n"))
@@ -222,24 +231,21 @@ async test "Response::read_body_chunks streams incremental chunks and empty body
 
 ///|
 async test "Response::read_body_chunks cancels reader when signal aborts" {
-  let cancelled : Ref[Bool] = { val: false }
+  let cancelled : Ref[Bool] = { val: false, }
   let controller = @Abort.AbortController::new()
   let stream = @Streams.ReadableStream::new(
     underlying_source=@JsRuntime.from_entries([
       (
         "pull",
-        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
-          try {
-            ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"chunk-1"))
-          } catch {
+        @JsRuntime.from_fn1(fn(
+          ctrl : @Streams.ReadableStreamDefaultController,
+        ) {
+          ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"chunk-1")) catch {
             _ => ()
           }
         }),
       ),
-      (
-        "cancel",
-        @JsRuntime.from_fn0(fn() { cancelled.val = true }),
-      ),
+      ("cancel", @JsRuntime.from_fn0(fn() { cancelled.val = true })),
     ]),
   )
   let resp = @Fetch.Response::new(body=@Fetch.BodyInit::Stream(stream))
@@ -266,21 +272,23 @@ async test "Response::read_body_chunks cancels reader when signal aborts" {
   assert_true(cancelled.val)
 
   // Also test abort while awaiting a pending read
-  let pending_cancelled : Ref[Bool] = { val: false }
+  let pending_cancelled : Ref[Bool] = { val: false, }
   let pending_ctrl = @Abort.AbortController::new()
   let pending_stream = @Streams.ReadableStream::new(
     underlying_source=@JsRuntime.from_entries([
       ("cancel", @JsRuntime.from_fn0(fn() { pending_cancelled.val = true })),
     ]),
   )
-  let pending_resp = @Fetch.Response::new(body=@Fetch.BodyInit::Stream(pending_stream))
+  let pending_resp = @Fetch.Response::new(
+    body=@Fetch.BodyInit::Stream(pending_stream),
+  )
   let timer_sub = @JsRuntime.on_timeout(10, fn() {
     pending_ctrl.abort() catch {
       _ => ()
     }
   })
   let pending_threw = try {
-    pending_resp.read_body_chunks(fn(_) {}, signal=pending_ctrl.signal())
+    pending_resp.read_body_chunks(fn(_) {  }, signal=pending_ctrl.signal())
     false
   } catch {
     e => {

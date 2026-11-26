@@ -7,8 +7,8 @@ test "zero-arg constructor uses a block body" {
     fail("zero-arg ctor must not use `= ffi()` (parsed as inline wasm)")
   }
   if !src.contains(
-    "pub fn AbortController::new() -> AbortController raise @JsRuntime.JsError {",
-  ) {
+      "pub fn AbortController::new() -> AbortController raise @JsRuntime.JsError {",
+    ) {
     fail("missing PascalCase constructor wrapper that raises JsError")
   }
   if !src.contains("abort_abortcontroller_new()") {
@@ -141,7 +141,9 @@ test "Array.from public return is Array" {
   if src.contains("pub fn from(items : @JsRuntime.Any) -> FixedArray") {
     fail("Array.from must return Array, not FixedArray")
   }
-  if !src.contains("pub fn from(items : @JsRuntime.Any) -> Array[@JsRuntime.Any]") {
+  if !src.contains(
+      "pub fn from(items : @JsRuntime.Any) -> Array[@JsRuntime.Any]",
+    ) {
     fail("expected Array.from -> Array[Any]")
   }
 }
@@ -149,7 +151,9 @@ test "Array.from public return is Array" {
 ///|
 test "Object.keys returns Array[String]" {
   let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Object"))
-  if !src.contains("pub fn Object::keys(value : @JsRuntime.Any) -> Array[String]") {
+  if !src.contains(
+      "pub fn Object::keys(value : @JsRuntime.Any) -> Array[String]",
+    ) {
     fail("Object.keys should convert string[] to Array[String]")
   }
 }
@@ -188,7 +192,9 @@ test "URLPattern constructor takes ToURLPatternInput" {
   if !src.contains("new URLPattern(") {
     fail("expected JS new URLPattern(...)")
   }
-  if !src.contains("pub fn URLPattern::test_(self : URLPattern, input? : URLPatternInput") {
+  if !src.contains(
+      "pub fn URLPattern::test_(self : URLPattern, input? : URLPatternInput",
+    ) {
     fail("expected URLPattern.test_(input? : URLPatternInput, baseURL?)")
   }
   if !src.contains(".test(") {
@@ -198,7 +204,9 @@ test "URLPattern constructor takes ToURLPatternInput" {
 
 ///|
 test "WebAssembly compile unwraps Promise and Module is nested" {
-  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "WebAssembly"))
+  let src = emit_package_sources(
+    resolve_package(wb_build_ir_world(), "WebAssembly"),
+  )
   if !src.contains("pub async fn compile(bytes : Bytes") {
     fail("expected async compile(bytes : Bytes)")
   }
@@ -328,7 +336,8 @@ test "phase 3 host surfaces emit" {
     fail("expected Temporal.Now")
   }
   let wt = emit_package_sources(resolve_package(w, "NodeWorkerThreads"))
-  if !wt.contains("getBuiltinModule(\"node:worker_threads\")") || !wt.contains("__m.Worker") {
+  if !wt.contains("getBuiltinModule(\"node:worker_threads\")") ||
+    !wt.contains("__m.Worker") {
     fail("expected node:worker_threads Worker")
   }
   if !wt.contains("isMainThread") {
@@ -362,8 +371,8 @@ test "phase 3 host surfaces emit" {
 test "constructors and sync methods raise JsError" {
   let ev = emit_package_sources(resolve_package(wb_build_ir_world(), "Event"))
   if !ev.contains(
-    "pub fn EventTarget::dispatch_event(self : EventTarget, event : Event) -> Bool raise @JsRuntime.JsError",
-  ) {
+      "pub fn EventTarget::dispatch_event(self : EventTarget, event : Event) -> Bool raise @JsRuntime.JsError",
+    ) {
     fail("sync methods must raise JsError")
   }
   let arr = emit_package_sources(resolve_package(wb_build_ir_world(), "Array"))
@@ -372,15 +381,17 @@ test "constructors and sync methods raise JsError" {
   }
   let json = emit_package_sources(resolve_package(wb_build_ir_world(), "Json"))
   if !json.contains(
-    "pub fn parse(text : String) -> @JsRuntime.Any raise @JsRuntime.JsError",
-  ) {
+      "pub fn parse(text : String) -> @JsRuntime.Any raise @JsRuntime.JsError",
+    ) {
     fail("JSON.parse must raise JsError")
   }
 }
 
 ///|
 test "Int32Array is a distinct typed array, not Bytes" {
-  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "ArrayBuffer"))
+  let src = emit_package_sources(
+    resolve_package(wb_build_ir_world(), "ArrayBuffer"),
+  )
   if !src.contains("pub type Int32Array") {
     fail("expected Int32Array type")
   }
@@ -400,7 +411,9 @@ test "Int32Array is a distinct typed array, not Bytes" {
 
 ///|
 test "AsyncDisposableStack is generated" {
-  let src = emit_package_sources(resolve_package(wb_build_ir_world(), "Disposable"))
+  let src = emit_package_sources(
+    resolve_package(wb_build_ir_world(), "Disposable"),
+  )
   if !src.contains("pub type AsyncDisposableStack") {
     fail("expected AsyncDisposableStack type")
   }
@@ -450,7 +463,8 @@ test "phase 4 generator unskips WinterTC holes" {
   if !worker.contains("pub fn Worker::post_message(") {
     fail("expected Worker.post_message")
   }
-  if !worker.contains("pub fn Worker::set_onmessage(") && !worker.contains("onmessage") {
+  if !worker.contains("pub fn Worker::set_onmessage(") &&
+    !worker.contains("onmessage") {
     fail("expected Worker onmessage handler")
   }
   let streams = emit_package_sources(resolve_package(w, "Streams"))
@@ -467,10 +481,14 @@ test "phase 4 generator unskips WinterTC holes" {
     fail("expected pipe_through to pass transform and options as two JS dicts")
   }
   let crypto = emit_package_sources(resolve_package(w, "Crypto"))
-  if !crypto.contains("pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::generate_key(") {
+  if !crypto.contains(
+      "pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::generate_key(",
+    ) {
     fail("expected generate_key")
   }
-  if !crypto.contains("pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::import_key(") {
+  if !crypto.contains(
+      "pub async fn[A : ToAlgorithmIdentifier] SubtleCrypto::import_key(",
+    ) {
     fail("expected import_key")
   }
   if !crypto.contains("pub async fn SubtleCrypto::export_key(") {
@@ -533,7 +551,8 @@ test "phase 5 generator constants optional-null and unskips" {
   if !ev.contains("source_element") {
     fail("expected [rename] srcElement = source_element")
   }
-  if !ev.contains("from_option_undef(capture)") && !ev.contains("from_option_undef(once)") {
+  if !ev.contains("from_option_undef(capture)") &&
+    !ev.contains("from_option_undef(once)") {
     fail("addEventListener options must go through from_option_undef")
   }
   if ev.contains("callback : @JsRuntime.Any) -> Unit raise") &&
@@ -564,15 +583,17 @@ test "phase 5 generator constants optional-null and unskips" {
     fail("expected ByteLengthQueuingStrategy constructor")
   }
   if streams.contains(
-    "highWaterMark? : Double, size? : @JsRuntime.Any, highWaterMark? : Double",
-  ) {
+      "highWaterMark? : Double, size? : @JsRuntime.Any, highWaterMark? : Double",
+    ) {
     fail("TransformStream must uniquify duplicate QueuingStrategy labels")
   }
   if !streams.contains("readable_high_water_mark") {
     fail("expected readable_high_water_mark for the second QueuingStrategy")
   }
   if !streams.contains("from_option_undef(") {
-    fail("ReadableStream/TransformStream must pass optional ctor args via from_option_undef")
+    fail(
+      "ReadableStream/TransformStream must pass optional ctor args via from_option_undef",
+    )
   }
   let fetch = emit_package_sources(resolve_package(w, "Fetch"))
   if !fetch.contains("pub fn Request::duplex(") {
@@ -802,6 +823,7 @@ test "phase 14 remaining production surfaces" {
     fail("expected Object.is")
   }
 }
+
 ///|
 test "S4 docs: summary and Docs line on every pub item" {
   let w = wb_build_ir_world()
@@ -817,7 +839,11 @@ test "S4 docs: summary and Docs line on every pub item" {
   let lines = src.split("\n").to_array()
   for i, l in lines {
     if l.has_prefix("pub ") {
-      let prev = if lines[i - 1] == "#external" { lines[i - 2] } else { lines[i - 1] }
+      let prev = if lines[i - 1] == "#external" {
+        lines[i - 2]
+      } else {
+        lines[i - 1]
+      }
       if !prev.has_prefix("/// ") {
         fail("undocumented: \{l}")
       }
@@ -846,7 +872,11 @@ test "S7 feature guards on non-baseline packages only" {
     "///|\n/// Docs: x\npub fn f() -> Int {\n  1\n}\npub fn T::m(self : T) -> Int {\n  1\n}\npub fn[S : @JsRuntime.JsValue] T::cast(value : S) -> T? {\n  None\n}",
   )
   assert_eq(n, 1)
-  assert_true(out.contains("pub fn f() -> Int raise @JsRuntime.JsError {\n  require_available()"))
+  assert_true(
+    out.contains(
+      "pub fn f() -> Int raise @JsRuntime.JsError {\n  require_available()",
+    ),
+  )
   assert_true(out.contains("/// \{SINCE_LINE}\n/// Docs: x"))
 }
 
@@ -854,10 +884,14 @@ test "S7 feature guards on non-baseline packages only" {
 test "S10 cast and cross-package upcast; S6 iterables" {
   let w = wb_build_ir_world()
   let abort = emit_package_sources(resolve_package(w, "Abort"))
-  if !abort.contains("pub fn AbortSignal::as_event_target(self : AbortSignal) -> @Event.EventTarget") {
+  if !abort.contains(
+      "pub fn AbortSignal::as_event_target(self : AbortSignal) -> @Event.EventTarget",
+    ) {
     fail("expected cross-package upcast")
   }
-  if !abort.contains("pub fn[S : @JsRuntime.JsValue] AbortSignal::cast(value : S) -> AbortSignal?") {
+  if !abort.contains(
+      "pub fn[S : @JsRuntime.JsValue] AbortSignal::cast(value : S) -> AbortSignal?",
+    ) {
     fail("expected AbortSignal::cast")
   }
   if !abort.contains("pub impl @JsRuntime.JsValue for AbortSignal with as_any") {
@@ -874,7 +908,9 @@ test "S10 cast and cross-package upcast; S6 iterables" {
     fail("Event imports Message: the upcast would be an import cycle")
   }
   let fetch = emit_package_sources(resolve_package(w, "Fetch"))
-  if !fetch.contains("pub fn Headers::iter2(self : Headers) -> Iter2[String, String]") {
+  if !fetch.contains(
+      "pub fn Headers::iter2(self : Headers) -> Iter2[String, String]",
+    ) {
     fail("expected Headers::iter2")
   }
 }
@@ -921,7 +957,11 @@ test "WEB-03: skip comments, parsed dictionaries/enums, and union widening" {
   let shared = emit_package_sources(resolve_package(w, "SharedWorker"))
   assert_true(shared.contains("options? : @JsRuntime.Any"))
   assert_true(shared.contains("pub fn SharedWorker::new(script_url : String"))
-  assert_true(shared.contains("pub fn SharedWorker::from_script_url(script_url : @JsRuntime.Any"))
+  assert_true(
+    shared.contains(
+      "pub fn SharedWorker::from_script_url(script_url : @JsRuntime.Any",
+    ),
+  )
   let blob = emit_package_sources(resolve_package(w, "Blob"))
   assert_true(blob.contains("type_? : String"))
   assert_true(blob.contains("endings? : EndingType"))
@@ -986,14 +1026,22 @@ test "browser DOM emits Is<Type>, as_<anc>, T::cast, nullable identity_option, a
 test "browser DOM mutable byte buffers use FixedArray[Byte]" {
   let w = wb_build_ir_world()
   let canvas_src = emit_package_sources(resolve_package(w, "Canvas"))
-  assert_true(canvas_src.contains("pub fn ImageData::data(self : ImageData) -> FixedArray[Byte]"))
+  assert_true(
+    canvas_src.contains(
+      "pub fn ImageData::data(self : ImageData) -> FixedArray[Byte]",
+    ),
+  )
   let gl_src = emit_package_sources(resolve_package(w, "WebGL"))
   assert_true(gl_src.contains("pixels : FixedArray[Byte]"))
   let gpu_src = emit_package_sources(resolve_package(w, "WebGPU"))
   assert_true(gpu_src.contains("pub fn GPUBuffer::get_mapped_range("))
   assert_true(gpu_src.contains("-> FixedArray[Byte]"))
   let audio_src = emit_package_sources(resolve_package(w, "WebAudio"))
-  assert_true(audio_src.contains("pub fn AnalyserNode::get_byte_frequency_data(self : AnalyserNode, array : FixedArray[Byte])"))
+  assert_true(
+    audio_src.contains(
+      "pub fn AnalyserNode::get_byte_frequency_data(self : AnalyserNode, array : FixedArray[Byte])",
+    ),
+  )
 }
 
 ///|
@@ -1001,33 +1049,73 @@ test "browser DOM indexables emit #alias(\"_[_]\") and iterables emit iter" {
   let w = wb_build_ir_world()
   let dom_src = emit_package_sources(resolve_package(w, "Dom"))
   assert_true(dom_src.contains("#alias(\"_[_]\")"))
-  assert_true(dom_src.contains("pub fn NodeList::iter(self : NodeList) -> Iter[Node]"))
-  assert_true(dom_src.contains("pub fn DOMTokenList::iter(self : DOMTokenList) -> Iter[String]"))
-  assert_true(dom_src.contains("pub fn Node::as_event_target(self : Node) -> @Event.EventTarget"))
+  assert_true(
+    dom_src.contains("pub fn NodeList::iter(self : NodeList) -> Iter[Node]"),
+  )
+  assert_true(
+    dom_src.contains(
+      "pub fn DOMTokenList::iter(self : DOMTokenList) -> Iter[String]",
+    ),
+  )
+  assert_true(
+    dom_src.contains(
+      "pub fn Node::as_event_target(self : Node) -> @Event.EventTarget",
+    ),
+  )
 }
 
 ///|
 test "Wave J2: numeric ABI, lean dicts, typed bags, enums, traits, and unlocks" {
   let w = wb_build_ir_world()
   let date = emit_package_sources(resolve_package(w, "Date"))
-  assert_true(date.contains("pub fn Date::now() -> Double raise @JsRuntime.JsError"))
-  assert_true(date.contains("pub fn Date::get_time(self : Date) -> Double raise @JsRuntime.JsError"))
+  assert_true(
+    date.contains("pub fn Date::now() -> Double raise @JsRuntime.JsError"),
+  )
+  assert_true(
+    date.contains(
+      "pub fn Date::get_time(self : Date) -> Double raise @JsRuntime.JsError",
+    ),
+  )
   assert_false(date.contains("Int64"))
   assert_false(date.contains("BigInt("))
   let temp = emit_package_sources(resolve_package(w, "Temporal"))
-  assert_true(temp.contains("pub fn Instant::epoch_milliseconds(self : Instant) -> Double"))
-  assert_true(temp.contains("pub fn Instant::from_epoch_milliseconds(epoch_milliseconds : Double) -> Instant"))
+  assert_true(
+    temp.contains(
+      "pub fn Instant::epoch_milliseconds(self : Instant) -> Double",
+    ),
+  )
+  assert_true(
+    temp.contains(
+      "pub fn Instant::from_epoch_milliseconds(epoch_milliseconds : Double) -> Instant",
+    ),
+  )
   assert_true(temp.contains("pub fn instant() -> Instant"))
   assert_false(temp.contains("Int64"))
   let streams = emit_package_sources(resolve_package(w, "Streams"))
   assert_true(streams.contains("pub type ReadableStreamReadResult"))
-  assert_true(streams.contains("pub async fn ReadableStreamDefaultReader::read(self : ReadableStreamDefaultReader) -> ReadableStreamReadResult"))
+  assert_true(
+    streams.contains(
+      "pub async fn ReadableStreamDefaultReader::read(self : ReadableStreamDefaultReader) -> ReadableStreamReadResult",
+    ),
+  )
   assert_true(streams.contains("pub(all) enum CompressionFormat"))
-  assert_true(streams.contains("pub fn CompressionStream::readable(self : CompressionStream) -> ReadableStream"))
-  assert_true(streams.contains("pub fn DecompressionStream::writable(self : DecompressionStream) -> WritableStream"))
+  assert_true(
+    streams.contains(
+      "pub fn CompressionStream::readable(self : CompressionStream) -> ReadableStream",
+    ),
+  )
+  assert_true(
+    streams.contains(
+      "pub fn DecompressionStream::writable(self : DecompressionStream) -> WritableStream",
+    ),
+  )
   let enc = emit_package_sources(resolve_package(w, "Encoding"))
   assert_true(enc.contains("pub type TextEncoderEncodeIntoResult"))
-  assert_true(enc.contains("pub fn TextEncoder::encode_into(self : TextEncoder, source : String, destination : FixedArray[Byte]) -> TextEncoderEncodeIntoResult"))
+  assert_true(
+    enc.contains(
+      "pub fn TextEncoder::encode_into(self : TextEncoder, source : String, destination : FixedArray[Byte]) -> TextEncoderEncodeIntoResult",
+    ),
+  )
   let fetch = emit_package_sources(resolve_package(w, "Fetch"))
   assert_true(fetch.contains("pub(all) enum HeadersInit"))
   assert_true(fetch.contains("pub(all) enum BodyInit"))
@@ -1036,23 +1124,55 @@ test "Wave J2: numeric ABI, lean dicts, typed bags, enums, traits, and unlocks" 
   assert_false(fetch.contains("Object.keys("))
   assert_false(fetch.contains("from_option("))
   let dom = emit_package_sources(resolve_package(w, "Dom"))
-  assert_true(dom.contains("pub fn StaticRange::start_container(self : StaticRange) -> Node"))
-  assert_true(dom.contains("pub fn StaticRange::start_offset(self : StaticRange) -> Int"))
+  assert_true(
+    dom.contains(
+      "pub fn StaticRange::start_container(self : StaticRange) -> Node",
+    ),
+  )
+  assert_true(
+    dom.contains("pub fn StaticRange::start_offset(self : StaticRange) -> Int"),
+  )
   assert_true(dom.contains("pub(all) enum DomNodeArg"))
   assert_false(dom.contains("pub fn Element::onfullscreenchange("))
-  assert_true(dom.contains("pub fn Element::set_onfullscreenchange(self : Element, value : (@Event.Event) -> Unit)"))
+  assert_true(
+    dom.contains(
+      "pub fn Element::set_onfullscreenchange(self : Element, value : (@Event.Event) -> Unit)",
+    ),
+  )
   let html = emit_package_sources(resolve_package(w, "Html"))
   assert_false(html.contains("pub fn HTMLElement::onclick("))
-  assert_true(html.contains("pub fn HTMLElement::set_onclick(self : HTMLElement, value : (@Event.Event) -> Unit)"))
-  assert_true(html.contains("pub fn HTMLAnchorElement::scroll_to(self : HTMLAnchorElement"))
+  assert_true(
+    html.contains(
+      "pub fn HTMLElement::set_onclick(self : HTMLElement, value : (@Event.Event) -> Unit)",
+    ),
+  )
+  assert_true(
+    html.contains(
+      "pub fn HTMLAnchorElement::scroll_to(self : HTMLAnchorElement",
+    ),
+  )
   assert_true(html.contains(") -> Unit raise @JsRuntime.JsError"))
-  assert_true(html.contains("pub fn HTMLAnchorElement::get_animations(self : HTMLAnchorElement"))
+  assert_true(
+    html.contains(
+      "pub fn HTMLAnchorElement::get_animations(self : HTMLAnchorElement",
+    ),
+  )
   assert_true(html.contains("-> Array[@Animation.Animation]"))
-  assert_true(html.contains("pub fn HTMLAnchorElement::assigned_slot(self : HTMLAnchorElement) -> HTMLSlotElement?"))
+  assert_true(
+    html.contains(
+      "pub fn HTMLAnchorElement::assigned_slot(self : HTMLAnchorElement) -> HTMLSlotElement?",
+    ),
+  )
   let gpu = emit_package_sources(resolve_package(w, "WebGPU"))
-  assert_true(gpu.contains("pub fn GPUBuffer::size(self : GPUBuffer) -> Double"))
+  assert_true(
+    gpu.contains("pub fn GPUBuffer::size(self : GPUBuffer) -> Double"),
+  )
   assert_true(gpu.contains("pub(all) enum GPUPowerPreference"))
-  assert_true(gpu.contains("@JsRuntime.from_option_undef(color_formats[i].map(fn(v) { v.to_string() }))"))
+  assert_true(
+    gpu.contains(
+      "@JsRuntime.from_option_undef(color_formats[i].map(fn(v) { v.to_string() }))",
+    ),
+  )
   let ab = emit_package_sources(resolve_package(w, "ArrayBuffer"))
   assert_true(ab.contains("@JsRuntime.to_int32("))
   assert_true(ab.contains(" | 0)"))
@@ -1097,14 +1217,30 @@ test "Wave J5A: Raw witness types, EventTarget::on, signal AbortSignal, TypedArr
   assert_true(ws.contains("pub fn WebSocket::on("))
   assert_true(ws.contains("signal? : @Abort.AbortSignal"))
   let geom = emit_package_sources(resolve_package(w, "Geometry"))
-  assert_true(geom.contains("pub fn DOMMatrix::to_float32_array(self : DOMMatrix) -> @ArrayBuffer.Float32Array"))
+  assert_true(
+    geom.contains(
+      "pub fn DOMMatrix::to_float32_array(self : DOMMatrix) -> @ArrayBuffer.Float32Array",
+    ),
+  )
   let wa = emit_package_sources(resolve_package(w, "WebAudio"))
-  assert_true(wa.contains("pub fn AudioBuffer::get_channel_data(self : AudioBuffer, channel : Int) -> @ArrayBuffer.Float32Array"))
-  assert_true(wa.contains("pub fn BiquadFilterNode::get_frequency_response(self : BiquadFilterNode, frequency_hz : @ArrayBuffer.Float32Array"))
+  assert_true(
+    wa.contains(
+      "pub fn AudioBuffer::get_channel_data(self : AudioBuffer, channel : Int) -> @ArrayBuffer.Float32Array",
+    ),
+  )
+  assert_true(
+    wa.contains(
+      "pub fn BiquadFilterNode::get_frequency_response(self : BiquadFilterNode, frequency_hz : @ArrayBuffer.Float32Array",
+    ),
+  )
   let gpu = emit_package_sources(resolve_package(w, "WebGPU"))
   assert_true(gpu.contains("dynamic_offsets_data : @ArrayBuffer.Uint32Array"))
   let dom = emit_package_sources(resolve_package(w, "Dom"))
-  assert_true(dom.contains("pub fn Element::convert_point_from_node(self : Element, x? : Double, y? : Double, z? : Double, w? : Double, from : Node"))
+  assert_true(
+    dom.contains(
+      "pub fn Element::convert_point_from_node(self : Element, x? : Double, y? : Double, z? : Double, w? : Double, from : Node",
+    ),
+  )
   assert_true(dom.contains("relative_to? : Node"))
   assert_true(dom.contains("pub type RawDomNode"))
   assert_false(dom.contains("for @JsRuntime.Any"))
@@ -1140,16 +1276,22 @@ test "parse_ecma inline fields dict emits optional labelled parameters" {
     #|    }
     #|  ]
     #|}
-  let json = @json.parse(raw) catch {
-    e => fail("\{e}")
-  }
+  let json = @json.parse(raw) catch { e => fail("\{e}") }
   let iface = match iface_from_ecma(json, "Bun") {
     Ok(i) => i
     Err(e) => fail(e)
   }
-  let pkg : IrPackage = { name: "Bun", ifaces: [iface], docs_url: "https://bun.sh/docs/api/utils" }
+  let pkg : IrPackage = {
+    name: "Bun",
+    ifaces: [iface],
+    docs_url: "https://bun.sh/docs/api/utils",
+  }
   let src = emit_package_sources(pkg)
-  assert_true(src.contains("pub fn which(bin : String, path? : String, cwd? : String) -> String?"))
+  assert_true(
+    src.contains(
+      "pub fn which(bin : String, path? : String, cwd? : String) -> String?",
+    ),
+  )
   assert_true(src.contains(".PATH = path"))
   assert_true(src.contains(".cwd = cwd"))
   assert_true(src.contains("typeof Bun === \"object\""))

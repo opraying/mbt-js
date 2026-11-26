@@ -10,7 +10,7 @@ pub fn NetServer::on_connection(
   let listener = @JsRuntime.from_fn1(handler)
   let raw = self.as_any()
   ignore(raw.call("on", [@JsRuntime.any("connection"), listener]))
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -39,7 +39,7 @@ pub fn Socket::on_data(
 ) -> @JsRuntime.Subscription {
   let raw = self.as_any()
   let listener = @JsRuntime.nodenet_socket_on_data(raw, handler)
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -59,7 +59,7 @@ pub fn Socket::on_close(
   let listener = @JsRuntime.from_fn0(handler)
   let raw = self.as_any()
   ignore(raw.call("on", [@JsRuntime.any("close"), listener]))
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -75,15 +75,15 @@ pub fn Socket::on_close(
 /// Docs: https://nodejs.org/api/net.html#serverlisten
 pub async fn NetServer::listen_port(
   self : NetServer,
-  port : Int,
+  port : Int32,
   host? : String,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   let bag = @JsRuntime.Promise::with_resolvers()
   let resolve = bag.get("resolve")
   let reject = bag.get("reject")
   let raw = self.as_any()
-  let on_err : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
-  let on_listen : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined() }
+  let on_err : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
+  let on_listen : Ref[@JsRuntime.Any] = { val: @JsRuntime.undefined(), }
   on_listen.val = @JsRuntime.from_fn0(fn() {
     ignore(raw.call("removeListener", [@JsRuntime.any("error"), on_err.val]))
     let addr = raw.call("address", [])
@@ -95,13 +95,17 @@ pub async fn NetServer::listen_port(
     ignore(resolve.invoke([@JsRuntime.any(actual)]))
   })
   on_err.val = @JsRuntime.from_fn1(fn(err : @JsRuntime.Any) {
-    ignore(raw.call("removeListener", [@JsRuntime.any("listening"), on_listen.val]))
+    ignore(
+      raw.call("removeListener", [@JsRuntime.any("listening"), on_listen.val]),
+    )
     ignore(reject.invoke([err]))
   })
   ignore(raw.call("once", [@JsRuntime.any("error"), on_err.val]))
   errdefer {
     ignore(raw.call("removeListener", [@JsRuntime.any("error"), on_err.val]))
-    ignore(raw.call("removeListener", [@JsRuntime.any("listening"), on_listen.val]))
+    ignore(
+      raw.call("removeListener", [@JsRuntime.any("listening"), on_listen.val]),
+    )
   }
   ignore(
     @JsRuntime.try_sync(fn() {

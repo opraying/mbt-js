@@ -11,7 +11,10 @@ pub fn element_animate(
   match duration_ms {
     Some(ms) =>
       @JsRuntime.from_any(
-        el.animate(keyframes, options=@JsRuntime.from_entries([("duration", @JsRuntime.any(ms))])),
+        el.animate(
+          keyframes,
+          options=@JsRuntime.from_entries([("duration", @JsRuntime.any(ms))]),
+        ),
       )
     None => @JsRuntime.from_any(el.animate(keyframes))
   }
@@ -20,7 +23,9 @@ pub fn element_animate(
 ///|
 /// Typed `Element.getAnimations()` wrapper.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations
-pub fn element_get_animations(el : @Dom.Element) -> Array[Animation] raise @JsRuntime.JsError {
+pub fn element_get_animations(
+  el : @Dom.Element,
+) -> Array[Animation] raise @JsRuntime.JsError {
   require_available()
   el.get_animations().map(fn(a) { @JsRuntime.from_any(a) })
 }

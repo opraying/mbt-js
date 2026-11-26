@@ -31,7 +31,7 @@ fn report_uncaught(e : JsError) -> Unit {
 ///|
 /// Suspend the current task for `ms` milliseconds (a host timer). A
 /// cancelled task resumes early.
-pub async fn sleep_ms(ms : Int) -> Unit noraise {
+pub async fn sleep_ms(ms : Int32) -> Unit noraise {
   @async.sleep(ms)
 }
 
@@ -45,7 +45,10 @@ pub async fn yield_now() -> Unit noraise {
 /// Run `f` with a deadline: `Some(result)`, or `None` after `ms`
 /// milliseconds (then `f` is cancelled, which aborts the host operation it
 /// awaits). Errors raised by `f` propagate as `JsError` (`JsError::from_error`).
-pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? raise JsError {
+pub async fn[X] with_timeout_ms(
+  ms : Int32,
+  f : async () -> X,
+) -> X? raise JsError {
   @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) }) catch {
     e => raise JsError::from_error(e)
   }
@@ -55,7 +58,7 @@ pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? raise JsError
 /// Run `f` with a deadline of `ms` milliseconds. On timeout `f` is cancelled
 /// and a `JsError` named `TimeoutError` (`is_timeout()`) is raised; any other
 /// error is converted with `JsError::from_error`.
-pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise JsError {
+pub async fn[X] with_timeout(ms : Int32, f : async () -> X) -> X raise JsError {
   @async.with_timeout(
     ms,
     async fn() { propagate_cancel(f) },
@@ -70,9 +73,12 @@ pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise JsError {
 /// failure cancels the rest.
 pub async fn[X] all_async(
   fs : ArrayView[async () -> X],
-  max_concurrent? : Int,
+  max_concurrent? : Int32,
 ) -> Array[X] {
-  @async.all(fs.map(fn(f) { async fn() { propagate_cancel(f) } }), max_concurrent?)
+  @async.all(
+    fs.map(fn(f) { async fn() { propagate_cancel(f) } }),
+    max_concurrent?,
+  )
 }
 
 ///|
@@ -80,7 +86,7 @@ pub async fn[X] all_async(
 /// cancelled. `allow_failure=true` waits for the first success.
 pub async fn[X] any_async(
   fs : ArrayView[async () -> X],
-  max_concurrent? : Int,
+  max_concurrent? : Int32,
   allow_failure? : Bool,
 ) -> X {
   @async.any(
@@ -89,6 +95,7 @@ pub async fn[X] any_async(
     allow_failure?,
   )
 }
+
 ///|
 /// Generated host calls report a cancelled task as `JsError` `AbortError`
 /// (D7: cancellation is visible through `is_cancelled()`), and `sleep_ms` /
@@ -97,7 +104,7 @@ pub async fn[X] any_async(
 /// the task is being cancelled, any outcome is turned back into the
 /// `moonbitlang/async` cancellation (`pause()` raises it immediately).
 async fn[X] propagate_cancel(f : async () -> X) -> X {
-  let r : Result[X, Error] = try Ok(f()) catch { e => Err(e) }
+  let r : Result[X, Error] = Ok(f()) catch { e => Err(e) }
   if @async.is_being_cancelled() {
     @async.pause()
   }
@@ -115,22 +122,22 @@ pub struct AsyncQueue[X] {
 
 ///|
 pub fn[X] AsyncQueue::unbounded() -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=Unbounded) }
+  { inner: @async.Queue(kind=Unbounded), }
 }
 
 ///|
-pub fn[X] AsyncQueue::bounded(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=Blocking(capacity)) }
+pub fn[X] AsyncQueue::bounded(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=Blocking(capacity)), }
 }
 
 ///|
-pub fn[X] AsyncQueue::discard_oldest(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=DiscardOldest(capacity)) }
+pub fn[X] AsyncQueue::discard_oldest(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardOldest(capacity)), }
 }
 
 ///|
-pub fn[X] AsyncQueue::discard_latest(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=DiscardLatest(capacity)) }
+pub fn[X] AsyncQueue::discard_latest(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardLatest(capacity)), }
 }
 
 ///|
@@ -156,7 +163,7 @@ pub fn[X] AsyncQueue::try_get(self : AsyncQueue[X]) -> X? raise {
 ///|
 pub fn[X] AsyncQueue::close(
   self : AsyncQueue[X],
-  clear? : Bool = false,
+  clear~ : Bool = false,
 ) -> Unit {
   self.inner.close(clear~)
 }
@@ -194,11 +201,11 @@ pub struct AsyncScope {
 pub fn[X] AsyncScope::spawn(
   self : AsyncScope,
   f : async () -> X,
-  no_wait? : Bool = false,
-  allow_failure? : Bool = false,
+  no_wait~ : Bool = false,
+  allow_failure~ : Bool = false,
   loc~ : SourceLoc,
 ) -> AsyncTask[X] {
-  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~) }
+  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~), }
 }
 
 ///|
@@ -206,8 +213,8 @@ pub fn[X] AsyncScope::spawn(
 pub fn AsyncScope::spawn_bg(
   self : AsyncScope,
   f : async () -> Unit,
-  no_wait? : Bool = true,
-  allow_failure? : Bool = false,
+  no_wait~ : Bool = true,
+  allow_failure~ : Bool = false,
   loc~ : SourceLoc,
 ) -> Unit {
   self.inner.spawn_bg(f, no_wait~, allow_failure~, loc~)
@@ -229,5 +236,5 @@ pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit {
 ///|
 /// Execute `f` inside a structured `AsyncScope`, waiting for child tasks before returning.
 pub async fn with_async_scope(f : async (AsyncScope) -> Unit) -> Unit {
-  @async.with_task_group(async fn(tg) { f({ inner: tg }) })
+  @async.with_task_group(async fn(tg) { f({ inner: tg, }) })
 }

@@ -13,14 +13,10 @@ test "ok strictEqual deepEqual smoke" {
     @JsRuntime.json_parse("{\"a\":1}"),
   )
   @NodeAssert.does_not_throw(@JsRuntime.from_fn0(fn() { () }))
-  try {
-    @NodeAssert.fail(message="boom")
-  } catch {
+  @NodeAssert.fail(message="boom") catch {
     _ => ()
   }
-  try {
-    @NodeAssert.throws(@JsRuntime.from_fn0(fn() { () }))
-  } catch {
+  @NodeAssert.throws(@JsRuntime.from_fn0(fn() { () })) catch {
     _ => ()
   }
   @NodeAssert.match_("abc", @RegExp.RegExp::new("a").as_any())

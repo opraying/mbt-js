@@ -34,7 +34,7 @@ test "error stack and cause" {
   let te = @Error.TypeError::new(message="bad", cause=@JsRuntime.any(42))
   assert_true(te.stack() is Some(_))
   match te.cause() {
-    Some(c) => assert_eq((c.cast() : Int), 42)
+    Some(c) => assert_eq((c.cast() : Int32), 42)
     None => fail("expected TypeError cause")
   }
   let re = @Error.RangeError::new(cause=@JsRuntime.any("rng"))

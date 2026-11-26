@@ -10,24 +10,16 @@ test "mkdir readdir stat copy rename unlink rm" {
   let b = "._mbt_js_b.txt"
   let c = "._mbt_js_c.txt"
   let dir = "._mbt_js_d"
-  try {
-    @NodeFs.unlink_sync(a)
-  } catch {
+  @NodeFs.unlink_sync(a) catch {
     _ => ()
   }
-  try {
-    @NodeFs.unlink_sync(b)
-  } catch {
+  @NodeFs.unlink_sync(b) catch {
     _ => ()
   }
-  try {
-    @NodeFs.unlink_sync(c)
-  } catch {
+  @NodeFs.unlink_sync(c) catch {
     _ => ()
   }
-  try {
-    @NodeFs.rmdir_sync(dir)
-  } catch {
+  @NodeFs.rmdir_sync(dir) catch {
     _ => ()
   }
   @NodeFs.write_file_sync(a, "hi")
@@ -64,9 +56,7 @@ test "openSync readSync writeSync constants" {
   assert_true(buf[0] != b'\x00')
   @NodeFs.close_sync(fd)
   let path = "._mbt_js_fd.bin"
-  try {
-    @NodeFs.unlink_sync(path)
-  } catch {
+  @NodeFs.unlink_sync(path) catch {
     _ => ()
   }
   let wfd = @NodeFs.open_sync(path, "w")
@@ -82,6 +72,7 @@ test "openSync readSync writeSync constants" {
   ignore(@NodeFs.chmod_sync(tmp, 0o755))
   @NodeFs.rmdir_sync(tmp)
 }
+
 ///|
 test "feature detection: Node built-ins present under Node" {
   assert_true(@NodeFs.is_available())
@@ -104,9 +95,7 @@ test "read_file_sync returns real String and read_file_sync_bytes returns Bytes"
 ///|
 test "NodeFs Stats, Dirent, recursive mkdir/rm, bytes write/append, symlink, truncate, utimes, watcher" {
   let root = "._mbt_js_web03_fs"
-  try {
-    @NodeFs.rm_sync(root, recursive=true, force=true)
-  } catch {
+  @NodeFs.rm_sync(root, recursive=true, force=true) catch {
     _ => ()
   }
   let nested = "\{root}/a/b"

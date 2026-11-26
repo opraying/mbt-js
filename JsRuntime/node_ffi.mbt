@@ -21,19 +21,16 @@ extern "js" fn ffi_nodenet_socket_on_data(
 ///|
 /// Subscribe to `"data"` events on a Node.js `net.Socket`, forwarding each
 /// chunk as `Bytes` to `handler`. Returns the JS listener for `off("data", fn)`.
-pub fn nodenet_socket_on_data(
-  sock : Any,
-  handler : (Bytes) -> Unit,
-) -> Any {
+pub fn nodenet_socket_on_data(sock : Any, handler : (Bytes) -> Unit) -> Any {
   ffi_nodenet_socket_on_data(sock, handler)
 }
 
 ///|
 extern "js" fn ffi_nodehttp_server_listen_port(
   srv : Any,
-  port : Int,
+  port : Int32,
   host : Any,
-) -> Promise[Int] =
+) -> Promise[Int32] =
   #| (srv, port, host) => new Promise((resolve, reject) => {
   #|   const onErr = (err) => { reject(err); };
   #|   srv.once("error", onErr);
@@ -51,16 +48,14 @@ extern "js" fn ffi_nodehttp_server_listen_port(
 /// and resolve with the actual bound TCP port.
 pub fn nodehttp_server_listen_port(
   srv : Any,
-  port : Int,
+  port : Int32,
   host : Any,
-) -> Promise[Int] {
+) -> Promise[Int32] {
   ffi_nodehttp_server_listen_port(srv, port, host)
 }
 
 ///|
-extern "js" fn ffi_nodehttp_server_close_async(
-  srv : Any,
-) -> Promise[Unit] =
+extern "js" fn ffi_nodehttp_server_close_async(srv : Any) -> Promise[Unit] =
   #| (srv) => new Promise((resolve) => {
   #|   try {
   #|     srv.close(() => resolve(undefined));
@@ -105,9 +100,9 @@ pub fn nodehttp_server_on_upgrade(
 ///|
 extern "js" fn ffi_nodedgram_bind_port(
   sock : Any,
-  port : Int,
+  port : Int32,
   address : Any,
-) -> Promise[Int] =
+) -> Promise[Int32] =
   #| (sock, port, address) => new Promise((resolve, reject) => {
   #|   const onErr = (err) => reject(err);
   #|   sock.once("error", onErr);
@@ -125,9 +120,9 @@ extern "js" fn ffi_nodedgram_bind_port(
 /// and resolve with the actual bound UDP port.
 pub fn nodedgram_bind_port(
   sock : Any,
-  port : Int,
+  port : Int32,
   address : Any,
-) -> Promise[Int] {
+) -> Promise[Int32] {
   ffi_nodedgram_bind_port(sock, port, address)
 }
 

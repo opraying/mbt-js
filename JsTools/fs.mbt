@@ -52,7 +52,10 @@ pub fn read_utf8_file(path : String) -> Result[String, String] {
 }
 
 ///|
-pub fn write_utf8_file(path : String, contents : String) -> Result[Unit, String] {
+pub fn write_utf8_file(
+  path : String,
+  contents : String,
+) -> Result[Unit, String] {
   if ffi_write_file(path, contents) {
     Ok(())
   } else {

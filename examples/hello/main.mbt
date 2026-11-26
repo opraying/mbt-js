@@ -3,18 +3,22 @@
 /// browsers) after `moon run examples/hello --target js`.
 /// Uses `async fn main` so `Promise.wait` / `fetch` share `moonbitlang/async`.
 async fn main {
-  let obj = @JsRuntime.from_entries(
-    [("platform", @JsRuntime.any("js")), ("runtime", @JsRuntime.any("host"))],
-  )
+  let obj = @JsRuntime.from_entries([
+    ("platform", @JsRuntime.any("js")),
+    ("runtime", @JsRuntime.any("host")),
+  ])
   let j = @JsRuntime.json_stringify(obj) catch { e => abort("json: \{e}") }
   println("json=\{j}")
 
   obj.set("n", @JsRuntime.any(1))
-  let n : Int = obj.get("n").cast()
+  let n : Int32 = obj.get("n").cast()
   println("n=\{n}")
 
   let missing : String? = @JsRuntime.identity_option(obj.get("nope"))
-  println("missing=\{missing is None}")
+  match missing {
+    None => println("missing=true")
+    Some(value) => abort("missing \{value}")
+  }
 
   let ok = @JsRuntime.try_sync(fn() { @JsRuntime.any("ok") }) catch {
     e => abort("try_sync: \{e}")
@@ -22,13 +26,14 @@ async fn main {
   let s : String = ok.cast()
   println("try_sync=\{s}")
 
-  let v : Int = @JsRuntime.Promise::resolve(7).wait() catch { _ => panic() }
+  let v : Int32 = @JsRuntime.Promise::resolve(7).wait() catch { _ => panic() }
   println("promise=\{v}")
-  let body = try {
-    @Fetch.fetch("data:text/plain,hello").text()
-  } catch {
+  let body = @Fetch.fetch("data:text/plain,hello").text() catch {
     _ => abort("fetch")
   }
-  println("fetch=\{body}")
+  match body {
+    "hello" => println("fetch=\{body}")
+    other => abort("fetch \{other}")
+  }
   println("hello: ok")
 }

@@ -16,6 +16,8 @@ test "resolve relative parse sep" {
   assert_eq(@NodePath.extname("a/b.txt"), ".txt")
   assert_eq(@NodePath.is_absolute("/a"), true)
   ignore(@NodePath.normalize("a/./b"))
-  ignore(@NodePath.format(@JsRuntime.json_parse("{\"dir\":\"a\",\"base\":\"b\"}")))
+  ignore(
+    @NodePath.format(@JsRuntime.json_parse("{\"dir\":\"a\",\"base\":\"b\"}")),
+  )
   assert_true(@NodePath.delimiter().length() > 0)
 }

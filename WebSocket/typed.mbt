@@ -52,18 +52,16 @@ pub fn WebSocket::on_message(
   self : WebSocket,
   handler : (WebSocketMessage) -> Unit,
 ) -> @JsRuntime.Subscription {
-  self.as_event_target().on("message", fn(ev) {
+  self
+  .as_event_target()
+  .on("message", fn(ev) {
     let data = ev.as_any()["data"]
     if @JsRuntime.js_typeof(data) == "string" {
       handler(Text(data.cast()))
     } else {
-      let msg = try {
-        Binary(@JsRuntime.bytes_from_uint8_array(data))
-      } catch {
+      let msg = Binary(@JsRuntime.bytes_from_uint8_array(data)) catch {
         _ =>
-          try {
-            Binary(@JsRuntime.bytes_from_array_buffer(data))
-          } catch {
+          Binary(@JsRuntime.bytes_from_array_buffer(data)) catch {
             _ => Other(data)
           }
       }
@@ -88,11 +86,13 @@ pub fn WebSocket::on_error(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/close_event
 pub fn WebSocket::on_close(
   self : WebSocket,
-  handler : (Int, String, Bool) -> Unit,
+  handler : (Int32, String, Bool) -> Unit,
 ) -> @JsRuntime.Subscription {
-  self.as_event_target().on("close", fn(ev) {
+  self
+  .as_event_target()
+  .on("close", fn(ev) {
     let raw = ev.as_any()
-    let code : Int = match @JsRuntime.identity_option(raw["code"]) {
+    let code : Int32 = match @JsRuntime.identity_option(raw["code"]) {
       Some(c) => c
       None => 0
     }

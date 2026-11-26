@@ -3,7 +3,7 @@ extern "js" fn wb_missing_global() -> Any =
   #| () => __mbt_js_no_such_global__
 
 ///|
-extern "js" fn wb_timeout_promise(ms : Int) -> Promise[Any] =
+extern "js" fn wb_timeout_promise(ms : Int32) -> Promise[Any] =
   #| (ms) => new Promise((_, reject) => {
   #|   const s = AbortSignal.timeout(ms);
   #|   s.addEventListener("abort", () => reject(s.reason));
@@ -18,9 +18,7 @@ extern "js" fn wb_abortable(sig : Any, flag : Any) -> Promise[Any] =
 ///|
 test "sync TypeError keeps name, message and value" {
   let e = try {
-    ignore(
-      try_sync(fn() { js_new(global_this()["URL"], [any("not a url")]) }),
-    )
+    ignore(try_sync(fn() { js_new(global_this()["URL"], [any("not a url")]) }))
     panic()
   } catch {
     e => e
@@ -121,12 +119,10 @@ async test "with_timeout passes results and errors through" {
     7
   })
   assert_eq(v, 7)
-  let e = try {
-    with_timeout(1000, async fn() -> Int raise {
-      yield_now()
-      raise JsError::new("DataError", "boom")
-    })
-  } catch {
+  let e = with_timeout(1000, async fn() -> Int32 {
+    yield_now()
+    raise JsError::new("DataError", "boom")
+  }) catch {
     e => {
       assert_eq(e.name(), "DataError")
       0
@@ -137,18 +133,33 @@ async test "with_timeout passes results and errors through" {
 
 ///|
 async test "all_async any_async sleep_ms yield_now" {
-  let xs = all_async([async fn() { sleep_ms(5); 1 }, async fn() {
-    yield_now()
-    2
-  }])
+  let xs = all_async([
+    async fn() {
+      sleep_ms(5)
+      1
+    },
+    async fn() {
+      yield_now()
+      2
+    },
+  ])
   assert_eq(xs, [1, 2])
-  let first = any_async([async fn() { sleep_ms(50); 1 }, async fn() { yield_now(); 2 }])
+  let first = any_async([
+    async fn() {
+      sleep_ms(50)
+      1
+    },
+    async fn() {
+      yield_now()
+      2
+    },
+  ])
   assert_eq(first, 2)
 }
 
 ///|
 async test "run_async starts a root task" {
-  let hit : Ref[Int] = { val: 0 }
+  let hit : Ref[Int32] = { val: 0, }
   run_async(async fn() {
     sleep_ms(1)
     hit.val += 1
@@ -159,7 +170,7 @@ async test "run_async starts a root task" {
 
 ///|
 async test "Subscription on_timeout once and cancel" {
-  let n : Ref[Int] = { val: 0 }
+  let n : Ref[Int32] = { val: 0, }
   let once = on_timeout(1, fn() { n.val += 1 }, once=true)
   sleep_ms(20)
   assert_eq(n.val, 1)
@@ -177,7 +188,7 @@ async test "Subscription on_timeout once and cancel" {
 
 ///|
 test "Subscription::new cancel is idempotent" {
-  let n : Ref[Int] = { val: 0 }
+  let n : Ref[Int32] = { val: 0, }
   let s = Subscription::new(fn() { n.val += 1 })
   assert_true(s.is_active())
   s.cancel()
@@ -226,7 +237,12 @@ extern "js" fn wb_make_null_proto_circular() -> Any =
 ///|
 test "ffi_error_message formats plain objects with JSON.stringify and guards circular refs" {
   let e1 = try {
-    ignore(try_sync(fn() { wb_throw_val(wb_make_plain_err_obj()); any(0) }))
+    ignore(
+      try_sync(fn() {
+        wb_throw_val(wb_make_plain_err_obj())
+        any(0)
+      }),
+    )
     panic()
   } catch {
     e => e
@@ -235,7 +251,12 @@ test "ffi_error_message formats plain objects with JSON.stringify and guards cir
   assert_eq(e1.message(), "{\"code\":\"ERR_TEST\",\"detail\":42}")
 
   let e2 = try {
-    ignore(try_sync(fn() { wb_throw_val(wb_make_circular_obj()); any(0) }))
+    ignore(
+      try_sync(fn() {
+        wb_throw_val(wb_make_circular_obj())
+        any(0)
+      }),
+    )
     panic()
   } catch {
     e => e
@@ -243,7 +264,12 @@ test "ffi_error_message formats plain objects with JSON.stringify and guards cir
   assert_eq(e2.message(), "[object Object]")
 
   let e3 = try {
-    ignore(try_sync(fn() { wb_throw_val(wb_make_null_proto_circular()); any(0) }))
+    ignore(
+      try_sync(fn() {
+        wb_throw_val(wb_make_null_proto_circular())
+        any(0)
+      }),
+    )
     panic()
   } catch {
     e => e
@@ -256,10 +282,15 @@ test "try_sync handles falsy/undefined returns and primitive throws" {
   assert_true(is_undefined(try_sync(fn() { undefined() })))
   assert_true(is_null(try_sync(fn() { null() })))
   assert_eq((try_sync(fn() { any(false) }).cast() : Bool), false)
-  assert_eq((try_sync(fn() { any(0) }).cast() : Int), 0)
+  assert_eq((try_sync(fn() { any(0) }).cast() : Int32), 0)
 
   let caught_undef = try {
-    ignore(try_sync(fn() { wb_throw_val(undefined()); any(0) }))
+    ignore(
+      try_sync(fn() {
+        wb_throw_val(undefined())
+        any(0)
+      }),
+    )
     ""
   } catch {
     e => e.message()
@@ -267,7 +298,12 @@ test "try_sync handles falsy/undefined returns and primitive throws" {
   assert_eq(caught_undef, "undefined")
 
   let caught_zero = try {
-    ignore(try_sync(fn() { wb_throw_val(any(0)); any(0) }))
+    ignore(
+      try_sync(fn() {
+        wb_throw_val(any(0))
+        any(0)
+      }),
+    )
     ""
   } catch {
     e => e.message()
@@ -280,7 +316,12 @@ test "try_sync nested re-entrancy isolates inner and outer error state" {
   // 1. Outer succeeds when inner fails and is caught inside outer
   let r1 = try_sync(fn() {
     let inner_msg = try {
-      ignore(try_sync(fn() { throw_error("inner-boom"); any(0) }))
+      ignore(
+        try_sync(fn() {
+          throw_error("inner-boom")
+          any(0)
+        }),
+      )
       "no"
     } catch {
       e => e.message()
@@ -290,13 +331,11 @@ test "try_sync nested re-entrancy isolates inner and outer error state" {
   assert_eq((r1.cast() : String), "outer-ok:inner-boom")
 
   // 2. Inner succeeds, then outer throws
-  let inner_seen : Ref[Int] = { val: 0 }
+  let inner_seen : Ref[Int32] = { val: 0, }
   let e2 = try {
     ignore(
       try_sync(fn() {
-        inner_seen.val = try {
-          (try_sync(fn() { any(7) }).cast() : Int)
-        } catch {
+        inner_seen.val = (try_sync(fn() { any(7) }).cast() : Int32) catch {
           _ => -1
         }
         throw_error("outer-boom")
@@ -311,12 +350,17 @@ test "try_sync nested re-entrancy isolates inner and outer error state" {
   assert_eq(e2, "outer-boom")
 
   // 3. Inner fails and is caught, then outer also throws -> outer sees its own error
-  let inner_seen3 : Ref[String] = { val: "" }
+  let inner_seen3 : Ref[String] = { val: "", }
   let e3 = try {
     ignore(
       try_sync(fn() {
         inner_seen3.val = try {
-          ignore(try_sync(fn() { throw_error("inner-first"); any(0) }))
+          ignore(
+            try_sync(fn() {
+              throw_error("inner-first")
+              any(0)
+            }),
+          )
           ""
         } catch {
           e => e.message()
@@ -333,14 +377,15 @@ test "try_sync nested re-entrancy isolates inner and outer error state" {
   assert_eq(e3, "outer-second")
 
   // 4. Subsequent try_sync still succeeds cleanly after nested throws
-  let r4 : Int = try_sync(fn() {
-    let a = try {
-      (try_sync(fn() { any(20) }).cast() : Int)
-    } catch {
-      _ => 0
-    }
+  let r4 : Int32 = try_sync(fn() {
+    let a = (try_sync(fn() { any(20) }).cast() : Int32) catch { _ => 0 }
     let b = try {
-      ignore(try_sync(fn() { wb_throw_val(any("fail")); any(0) }))
+      ignore(
+        try_sync(fn() {
+          wb_throw_val(any("fail"))
+          any(0)
+        }),
+      )
       0
     } catch {
       _ => 22

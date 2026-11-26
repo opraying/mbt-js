@@ -1,38 +1,10 @@
 ///|
-fn ascii_lower_char(ch : Char) -> Char {
-  let c = ch.to_int()
-  if c >= 65 && c <= 90 {
-    Int::unsafe_to_char(c + 32)
-  } else {
-    ch
-  }
-}
-
-///|
 fn ascii_lower_string(s : String) -> String {
   let out = StringBuilder()
   for ch in s {
-    out.write_char(ascii_lower_char(ch))
+    out.write_char(ch.to_ascii_lowercase())
   }
   out.to_string()
-}
-
-///|
-fn is_ascii_upper(ch : Char) -> Bool {
-  let c = ch.to_int()
-  c >= 65 && c <= 90
-}
-
-///|
-fn is_ascii_lower(ch : Char) -> Bool {
-  let c = ch.to_int()
-  c >= 97 && c <= 122
-}
-
-///|
-fn is_ascii_digit(ch : Char) -> Bool {
-  let c = ch.to_int()
-  c >= 48 && c <= 57
 }
 
 ///|
@@ -41,10 +13,9 @@ fn is_ascii_digit(ch : Char) -> Bool {
 fn is_screaming_snake(raw : String) -> Bool {
   let mut has_letter = false
   for ch in raw {
-    let c = ch.to_int()
-    if c >= 65 && c <= 90 {
+    if ch.is_ascii_uppercase() {
       has_letter = true
-    } else if c == 95 || (c >= 48 && c <= 57) {
+    } else if ch == '_' || ch.is_ascii_digit() {
       ()
     } else {
       return false
@@ -71,16 +42,20 @@ pub fn to_snake_case(raw : String) -> String {
         prev_underscore = true
       }
     } else {
-      let c = ch.to_int()
-      if c >= 65 && c <= 90 {
-        let prev_digit = i > 0 && is_ascii_digit(chars[i - 1])
-        let prev_lower = i > 0 && !is_ascii_upper(chars[i - 1]) && chars[i - 1] != '_' && !prev_digit
-        let next_lower = i + 1 < chars.length() && is_ascii_lower(chars[i + 1])
-        let prev_upper = i > 0 && is_ascii_upper(chars[i - 1])
-        if !prev_underscore && (prev_lower || ((prev_upper || prev_digit) && next_lower)) {
+      if ch.is_ascii_uppercase() {
+        let prev_digit = i > 0 && chars[i - 1].is_ascii_digit()
+        let prev_lower = i > 0 &&
+          !chars[i - 1].is_ascii_uppercase() &&
+          chars[i - 1] != '_' &&
+          !prev_digit
+        let next_lower = i + 1 < chars.length() &&
+          chars[i + 1].is_ascii_lowercase()
+        let prev_upper = i > 0 && chars[i - 1].is_ascii_uppercase()
+        if !prev_underscore &&
+          (prev_lower || ((prev_upper || prev_digit) && next_lower)) {
           out.write_char('_')
         }
-        out.write_char(ascii_lower_char(ch))
+        out.write_char(ch.to_ascii_lowercase())
         prev_underscore = false
       } else {
         out.write_char(ch)
@@ -142,15 +117,62 @@ fn fix_known_snake(s : String) -> String {
 ///|
 pub fn escape_mbt_ident(raw : String) -> String {
   match raw {
-    "type" | "ref" | "fn" | "priv" | "pub" | "async" | "await" | "raise" | "trait"
-    | "assert" | "test" | "match" | "if" | "else" | "loop" | "break" | "continue"
-    | "return" | "try" | "catch" | "struct" | "enum" | "let" | "mut" | "guard"
-    |     "method" | "impl" | "with" | "as" | "is" | "not" | "and" | "or" | "for"
-    | "in" | "self" | "extern" | "main" | "derive" | "where"
-    | "defer" | "use" | "move" | "module" | "resume" | "constructor"
-    | "errdefer" | "noraise" | "namespace" | "extend" | "using" | "package"
-    | "import" | "readonly" | "operator" | "define" =>
-      raw + "_"
+    "type"
+    | "ref"
+    | "fn"
+    | "priv"
+    | "pub"
+    | "async"
+    | "await"
+    | "raise"
+    | "trait"
+    | "assert"
+    | "test"
+    | "match"
+    | "if"
+    | "else"
+    | "loop"
+    | "break"
+    | "continue"
+    | "return"
+    | "try"
+    | "catch"
+    | "struct"
+    | "enum"
+    | "let"
+    | "mut"
+    | "guard"
+    | "method"
+    | "impl"
+    | "with"
+    | "as"
+    | "is"
+    | "not"
+    | "and"
+    | "or"
+    | "for"
+    | "in"
+    | "self"
+    | "extern"
+    | "main"
+    | "derive"
+    | "where"
+    | "defer"
+    | "use"
+    | "move"
+    | "module"
+    | "resume"
+    | "constructor"
+    | "errdefer"
+    | "noraise"
+    | "namespace"
+    | "extend"
+    | "using"
+    | "package"
+    | "import"
+    | "readonly"
+    | "operator"
+    | "define" => raw + "_"
     "delete" => "delete_"
     _ => raw
   }
@@ -163,26 +185,15 @@ pub fn mbt_type_name(raw : String) -> String {
   if raw.is_empty() {
     return "T"
   }
-  let c = raw[0].to_int()
-  let name = if c >= 97 && c <= 122 {
-    let up = Int::unsafe_to_char(c - 32)
-    up.to_string() + raw[1:].to_owned()
+  let c = raw[0].to_int().unsafe_to_char()
+  let name = if c.is_ascii_lowercase() {
+    c.to_ascii_uppercase().to_string() + raw[1:].to_owned()
   } else {
     raw
   }
   match name {
     "Error" => "ErrorObject"
     _ => name
-  }
-}
-
-///|
-fn ascii_upper_char(ch : Char) -> Char {
-  let c = ch.to_int()
-  if c >= 97 && c <= 122 {
-    Int::unsafe_to_char(c - 32)
-  } else {
-    ch
   }
 }
 
@@ -196,9 +207,9 @@ pub fn enum_variant_name(raw : String) -> String {
   let out = StringBuilder()
   let mut cap_next = true
   for ch in raw {
-    if is_ascii_upper(ch) || is_ascii_lower(ch) || is_ascii_digit(ch) {
+    if ch.is_ascii_alphabetic() || ch.is_ascii_digit() {
       if cap_next {
-        out.write_char(ascii_upper_char(ch))
+        out.write_char(ch.to_ascii_uppercase())
         cap_next = false
       } else {
         out.write_char(ch)
@@ -211,7 +222,7 @@ pub fn enum_variant_name(raw : String) -> String {
   if s == "" {
     return "Empty"
   }
-  if is_ascii_digit(s[0].to_int().unsafe_to_char()) {
+  if s[0].to_int().unsafe_to_char().is_ascii_digit() {
     "V" + s
   } else {
     s

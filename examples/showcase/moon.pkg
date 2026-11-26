@@ -23,9 +23,5 @@ pkgtype(kind: "executable")
 supported_targets = "js"
 
 options(
-  link: {
-    "js": {
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

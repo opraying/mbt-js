@@ -60,17 +60,15 @@ test "indexedDB skipped when missing" {
 ///|
 async test "indexedDB async helpers compile-checked skip when missing" {
   if @IndexedDB.is_available() {
-    let db = @IndexedDB.open_async(
-      "mbt-js-async-test",
-      version=1,
-      on_upgrade=fn(d, _old_v, _new_v) {
-        try {
-          ignore(d.create_object_store("items", key_path="id"))
-        } catch {
-          _ => ()
-        }
-      },
-    )
+    let db = @IndexedDB.open_async("mbt-js-async-test", version=1, on_upgrade=fn(
+      d,
+      _old_v,
+      _new_v,
+    ) {
+      ignore(d.create_object_store("items", key_path="id")) catch {
+        _ => ()
+      }
+    })
     let tx = db.transaction_many(["items"], mode="readwrite")
     let store = tx.object_store("items")
     let put_req : @IndexedDB.IDBRequest = @JsRuntime.from_any(
@@ -82,6 +80,7 @@ async test "indexedDB async helpers compile-checked skip when missing" {
     ignore(@IndexedDB.delete_database("mbt-js-async-test"))
   }
 }
+
 ///|
 test "feature detection: IndexedDB absent on Node raises is_unavailable" {
   if @IndexedDB.is_available() {

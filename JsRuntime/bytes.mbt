@@ -17,8 +17,8 @@ pub fn bytes_to_uint8_array(bytes : Bytes) -> Any {
 ///|
 extern "js" fn ffi_bytes_view_to_uint8_array(
   bytes : Bytes,
-  off : Int,
-  len : Int,
+  off : Int32,
+  len : Int32,
 ) -> Any =
   #| (bytes, off, len) => bytes.slice(off, off + len)
 
@@ -32,8 +32,8 @@ pub fn bytes_view_to_uint8_array(view : BytesView) -> Any {
 ///|
 extern "js" fn ffi_bytes_view_as_readonly_uint8_array(
   bytes : Bytes,
-  off : Int,
-  len : Int,
+  off : Int32,
+  len : Int32,
 ) -> Any =
   #| (bytes, off, len) => bytes.subarray(off, off + len)
 
@@ -136,7 +136,7 @@ pub fn bytes_from_chunk(chunk : Any) -> Bytes {
 ///|
 extern "js" fn ffi_concat_bytes(
   chunks : FixedArray[Bytes],
-  total : Int,
+  total : Int32,
 ) -> Bytes =
   #| (chunks, total) => {
   #|   const out = new Uint8Array(total);

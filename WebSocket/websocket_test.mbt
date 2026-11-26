@@ -3,9 +3,9 @@ test "WebSocket skipped when missing" {
   if @JsRuntime.is_undefined(@JsRuntime.global_this().get("WebSocket")) {
     ()
   } else {
-    let ws = try {
-      Some(@WebSocket.WebSocket::new("ws://127.0.0.1:1", protocols=["chat"]))
-    } catch {
+    let ws = Some(
+      @WebSocket.WebSocket::new("ws://127.0.0.1:1", protocols=["chat"]),
+    ) catch {
       _ => None
     }
     match ws {
@@ -36,9 +36,7 @@ test "WebSocket skipped when missing" {
         } catch {
           _ => ()
         }
-        try {
-          socket.close()
-        } catch {
+        socket.close() catch {
           _ => ()
         }
       }

@@ -37,7 +37,10 @@ pub async fn IncomingMessage::read_body_bytes(
 ///|
 /// Read a request/response HTTP header (case-insensitive) as `String?`.
 /// Docs: https://nodejs.org/api/http.html#messageheaders
-pub fn IncomingMessage::header(self : IncomingMessage, name : String) -> String? {
+pub fn IncomingMessage::header(
+  self : IncomingMessage,
+  name : String,
+) -> String? {
   let raw = self.headers().get(name.to_lower())
   if @JsRuntime.is_nullish(raw) {
     None
@@ -49,7 +52,7 @@ pub fn IncomingMessage::header(self : IncomingMessage, name : String) -> String?
 ///|
 /// Read `IncomingMessage.statusCode` as `Int?` (`None` on server requests where Node sets `null`).
 /// Docs: https://nodejs.org/api/http.html#messagestatuscode
-pub fn IncomingMessage::status_code_opt(self : IncomingMessage) -> Int? {
+pub fn IncomingMessage::status_code_opt(self : IncomingMessage) -> Int32? {
   let raw = self.as_any().get("statusCode")
   if @JsRuntime.is_nullish(raw) {
     None
@@ -73,9 +76,9 @@ pub fn create_typed_server(
 /// Docs: https://nodejs.org/api/http.html#serverlisten
 pub async fn Server::listen_port(
   self : Server,
-  port : Int,
+  port : Int32,
   host? : String,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   @JsRuntime.nodehttp_server_listen_port(
     self.as_any(),
     port,
@@ -104,7 +107,7 @@ pub fn ServerResponse::on_close(
   let listener = @JsRuntime.from_fn0(handler)
   let raw = self.as_any()
   ignore(raw.call("on", [@JsRuntime.any("close"), listener]))
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -124,7 +127,7 @@ pub fn IncomingMessage::on_close(
   let listener = @JsRuntime.from_fn0(handler)
   let raw = self.as_any()
   ignore(raw.call("on", [@JsRuntime.any("close"), listener]))
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -150,7 +153,7 @@ pub fn Server::on_upgrade(
   ) {
     handler(@JsRuntime.from_any(req_raw), @JsRuntime.from_any(sock_raw), head)
   })
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -163,6 +166,8 @@ pub fn Server::on_upgrade(
 ///|
 /// Close this `http.Server` and await completion of its close callback.
 /// Docs: https://nodejs.org/api/http.html#serverclosecallback
-pub async fn Server::close_async(self : Server) -> Unit raise @JsRuntime.JsError {
+pub async fn Server::close_async(
+  self : Server,
+) -> Unit raise @JsRuntime.JsError {
   @JsRuntime.nodehttp_server_close_async(self.as_any()).wait()
 }

@@ -47,7 +47,10 @@ test "find some every reduce sort splice shift unshift flat forEach lastIndexOf"
     @Array.find(host, @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { true })),
   )
   assert_eq(
-    @Array.find_index(host, @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { true })),
+    @Array.find_index(
+      host,
+      @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { true }),
+    ),
     0,
   )
   assert_eq(
@@ -73,7 +76,10 @@ test "find some every reduce sort splice shift unshift flat forEach lastIndexOf"
   assert_eq(@Array.flat(nested).length(), 2)
   @Array.for_each(host, @JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }))
   assert_eq(
-    @Array.last_index_of(@JsRuntime.json_parse("[1,2,3]"), @JsRuntime.json_parse("3")),
+    @Array.last_index_of(
+      @JsRuntime.json_parse("[1,2,3]"),
+      @JsRuntime.json_parse("3"),
+    ),
     2,
   )
 }
@@ -84,9 +90,17 @@ test "toSorted toReversed with toSpliced" {
   assert_eq(sorted.length(), 3)
   let rev = @Array.to_reversed(@JsRuntime.json_parse("[1,2]"))
   assert_eq(rev.length(), 2)
-  let replaced = @Array.with_(@JsRuntime.json_parse("[1,2,3]"), 1, @JsRuntime.any(9))
+  let replaced = @Array.with_(
+    @JsRuntime.json_parse("[1,2,3]"),
+    1,
+    @JsRuntime.any(9),
+  )
   assert_eq(replaced.length(), 3)
-  let spliced = @Array.to_spliced(@JsRuntime.json_parse("[1,2,3]"), 1, delete_count=1)
+  let spliced = @Array.to_spliced(
+    @JsRuntime.json_parse("[1,2,3]"),
+    1,
+    delete_count=1,
+  )
   assert_eq(spliced.length(), 2)
   ignore(@Array.fill(@JsRuntime.json_parse("[1,2]"), @JsRuntime.any(0)))
   ignore(@Array.copy_within(@JsRuntime.json_parse("[1,2,3]"), 0, 1))

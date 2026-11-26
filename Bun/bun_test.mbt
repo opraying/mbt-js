@@ -18,15 +18,26 @@ test "Bun is_available guard on non-Bun hosts" {
   assert_eq(@Bun.escape_html("<a>&\"b'"), "&lt;a&gt;&amp;&quot;b&#x27;")
   assert_eq(@Bun.string_width("hello"), 5)
   assert_eq(@Bun.strip_ansi("\u001b[31mred\u001b[0m"), "red")
-  assert_true(@Bun.deep_equals(@JsRuntime.any([1, 2]), @JsRuntime.any([1, 2]), strict=true))
+  assert_true(
+    @Bun.deep_equals(
+      @JsRuntime.any([1, 2]),
+      @JsRuntime.any([1, 2]),
+      strict=true,
+    ),
+  )
   assert_true(@Bun.random_uuid_v7().length() == 36)
-  assert_eq(@Bun.random_uuid_v5("hello", "6ba7b810-9dad-11d1-80b4-00c04fd430c8").length(), 36)
+  assert_eq(
+    @Bun.random_uuid_v5("hello", "6ba7b810-9dad-11d1-80b4-00c04fd430c8").length(),
+    36,
+  )
   assert_true(@Bun.which("bun") is Some(_))
   assert_eq(@Bun.color("rebeccapurple"), Some("#663399"))
   assert_true(@Bun.color("not-a-valid-color-xyz") is None)
   let tok = @Bun.csrf_generate("mbt-js-csrf-secret-key-32-bytes!!")
   assert_true(@Bun.csrf_verify(tok, secret="mbt-js-csrf-secret-key-32-bytes!!"))
-  assert_false(@Bun.csrf_verify("invalid", secret="mbt-js-csrf-secret-key-32-bytes!!"))
+  assert_false(
+    @Bun.csrf_verify("invalid", secret="mbt-js-csrf-secret-key-32-bytes!!"),
+  )
 }
 
 ///|
@@ -37,7 +48,10 @@ test "Bun compression, hashing, formats, semver, glob, transpiler, cookies" {
   let raw = b"hello-bun-mbt-js"
   assert_eq(@Bun.gunzip_sync(@Bun.gzip_sync(raw)), raw)
   assert_eq(@Bun.inflate_sync(@Bun.deflate_sync(raw)), raw)
-  assert_eq(@Bun.zstd_decompress_sync(@Bun.zstd_compress_sync(raw, level=3)), raw)
+  assert_eq(
+    @Bun.zstd_decompress_sync(@Bun.zstd_compress_sync(raw, level=3)),
+    raw,
+  )
 
   assert_eq(@Bun.sha(raw).length(), 32)
   assert_true(@Bun.hash(b"hello") != 0L)
@@ -61,15 +75,24 @@ test "Bun compression, hashing, formats, semver, glob, transpiler, cookies" {
 
   let toml_obj = @Bun.toml_parse("title = \"bun\"\ncount = 3")
   assert_eq((toml_obj.get("title").cast() : String), "bun")
-  assert_eq((@Bun.json5_parse("{a: 1,}").get("a").cast() : Int), 1)
-  assert_eq((@Bun.jsonc_parse("{\"k\": /* c */ true}").get("k").cast() : Bool), true)
+  assert_eq((@Bun.json5_parse("{a: 1,}").get("a").cast() : Int32), 1)
+  assert_eq(
+    (@Bun.jsonc_parse("{\"k\": /* c */ true}").get("k").cast() : Bool),
+    true,
+  )
   assert_eq((@Bun.yaml_parse("name: mbt").get("name").cast() : String), "mbt")
 
   let hashed = @Bun.password_hash_sync("s3cr3t", algorithm="bcrypt", cost=4)
   assert_true(@Bun.password_verify_sync("s3cr3t", hashed))
   assert_false(@Bun.password_verify_sync("wrong", hashed))
 
-  let cookie = @Bun.Cookie::new("sid", "xyz", http_only=true, secure=true, path="/")
+  let cookie = @Bun.Cookie::new(
+    "sid",
+    "xyz",
+    http_only=true,
+    secure=true,
+    path="/",
+  )
   assert_eq(cookie.name(), "sid")
   assert_eq(cookie.value(), "xyz")
   assert_true(cookie.http_only())
@@ -156,7 +179,7 @@ async test "Bun async file I/O, zstd, spawn, and serve_fetch" {
   let ws_srv = @Bun.serve_websocket(
     fn(req, s) {
       let u = @Url.URL::new(req.url()) catch { _ => return None }
-      if u.pathname() == "/ws" && (try { s.upgrade(req) } catch { _ => false }) {
+      if u.pathname() == "/ws" && (s.upgrade(req) catch { _ => false }) {
         None
       } else {
         Some(@Fetch.Response::new(body=@Fetch.BodyInit::Text("http-fallback"))) catch {
@@ -172,11 +195,16 @@ async test "Bun async file I/O, zstd, spawn, and serve_fetch" {
     port=0,
     hostname="127.0.0.1",
   )
-  assert_eq(@Fetch.fetch_text("http://127.0.0.1:\{ws_srv.port()}/other"), "http-fallback")
+  assert_eq(
+    @Fetch.fetch_text("http://127.0.0.1:\{ws_srv.port()}/other"),
+    "http-fallback",
+  )
   let client = @WebSocket.WebSocket::new("ws://127.0.0.1:\{ws_srv.port()}/ws")
   let ws_bag = @JsRuntime.Promise::with_resolvers()
   let open_sub = client.on_open(fn(_e) {
-    client.send("hi-ws") catch { _ => () }
+    client.send("hi-ws") catch {
+      _ => ()
+    }
   })
   let msg_sub = client.on_message(fn(m) {
     match m {
@@ -192,10 +220,12 @@ async test "Bun async file I/O, zstd, spawn, and serve_fetch" {
   ws_srv.stop(close_active_connections=true)
 
   // Archive, FileSystemRouter, and Bun.dns inspection
-  let arch = @Bun.Archive::new(@JsRuntime.from_entries([("hello.txt", @JsRuntime.any("arch-ok"))]))
+  let arch = @Bun.Archive::new(
+    @JsRuntime.from_entries([("hello.txt", @JsRuntime.any("arch-ok"))]),
+  )
   assert_true(arch.bytes().length() > 0)
   let rdir = @NodeFs.mkdtemp_sync(@NodePath.join(@NodeOs.tmpdir(), "mbt-fsr-"))
-  defer (try { @NodeFs.rm_sync(rdir, recursive=true, force=true) } catch { _ => () })
+  defer (@NodeFs.rm_sync(rdir, recursive=true, force=true) catch { _ => () })
   @NodeFs.write_file_sync(@NodePath.join(rdir, "index.ts"), "export default 1;")
   let router = @Bun.FileSystemRouter::new(style="nextjs", dir=rdir)
   assert_true(router.match_("/") is Some(_))

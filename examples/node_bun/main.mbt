@@ -15,7 +15,9 @@ async fn main {
     let ins = db.prepare("INSERT INTO items (name) VALUES (?)")
     let ch = ins.run_params([@NodeSqlite.Text("esm")])
     let sel = db.prepare("SELECT name FROM items WHERE id = ?")
-    let row = sel.get_params([@NodeSqlite.Int64(ch.last_insert_rowid_i64())]).unwrap()
+    let row = sel
+      .get_params([@NodeSqlite.Int64(ch.last_insert_rowid_i64())])
+      .unwrap()
     let n : String = row.get("name").cast()
     db.close()
     n
@@ -26,7 +28,11 @@ async fn main {
   if @Bun.is_available() {
     let bdb = @BunSqlite.Database::in_memory()
     ignore(bdb.exec("CREATE TABLE t (v TEXT)"))
-    ignore(bdb.prepare("INSERT INTO t VALUES (?)").run_params([@BunSqlite.Text("bun")]))
+    ignore(
+      bdb
+      .prepare("INSERT INTO t VALUES (?)")
+      .run_params([@BunSqlite.Text("bun")]),
+    )
     let brow = bdb.query("SELECT v FROM t").get().unwrap()
     let bv : String = brow.get("v").cast()
     bdb.close()

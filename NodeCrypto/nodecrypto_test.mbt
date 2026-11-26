@@ -101,6 +101,10 @@ test "EC P-256 PEM helper generate_ec_key_pair_pem sign/verify round-trip" {
   let msg = b"es256-jwt-payload"
   let sig = @NodeCrypto.sign_pem(msg, kp.private_key, algorithm="sha256")
   assert_true(sig.length() > 0)
-  assert_true(@NodeCrypto.verify_pem(msg, kp.public_key, sig, algorithm="sha256"))
-  assert_false(@NodeCrypto.verify_pem(b"tampered", kp.public_key, sig, algorithm="sha256"))
+  assert_true(
+    @NodeCrypto.verify_pem(msg, kp.public_key, sig, algorithm="sha256"),
+  )
+  assert_false(
+    @NodeCrypto.verify_pem(b"tampered", kp.public_key, sig, algorithm="sha256"),
+  )
 }

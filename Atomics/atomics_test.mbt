@@ -5,9 +5,7 @@ test "is_lock_free for 4-byte cells" {
 
 ///|
 test "store load add on int32 shared buffer" {
-  let sab = try {
-    Some(@ArrayBuffer.SharedArrayBuffer::new(4))
-  } catch {
+  let sab = Some(@ArrayBuffer.SharedArrayBuffer::new(4)) catch {
     @JsRuntime.JsError::Thrown(..) => None
   }
   match sab {

@@ -9,19 +9,13 @@ async test "caches skipped when missing" {
     ignore(cache.keys())
     ignore(cache.match_all())
     ignore(cache.delete_(@JsRuntime.any("/")))
-    try {
-      ignore(cache.add(@JsRuntime.any("data:text/plain,mbt-js")))
-    } catch {
+    ignore(cache.add(@JsRuntime.any("data:text/plain,mbt-js"))) catch {
       _ => ()
     }
-    try {
-      ignore(cache.add_all(@JsRuntime.json_parse("[]")))
-    } catch {
+    ignore(cache.add_all(@JsRuntime.json_parse("[]"))) catch {
       _ => ()
     }
-    try {
-      ignore(cache.put(@JsRuntime.any("/"), @JsRuntime.any("x")))
-    } catch {
+    ignore(cache.put(@JsRuntime.any("/"), @JsRuntime.any("x"))) catch {
       _ => ()
     }
   }

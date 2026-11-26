@@ -11,7 +11,7 @@ pub(all) struct HostApi {
   spec : String
   name : String
   pkg : String
-  phase : Int
+  phase : Int32
 }
 
 ///|
@@ -30,13 +30,13 @@ pub fn pkg(api : HostApi) -> String {
 }
 
 ///|
-pub fn phase(api : HostApi) -> Int {
+pub fn phase(api : HostApi) -> Int32 {
   api.phase
 }
 
 ///|
-fn api(spec : String, name : String, pkg : String, phase : Int) -> HostApi {
-  { spec, name, pkg, phase }
+fn api(spec : String, name : String, pkg : String, phase : Int32) -> HostApi {
+  { spec, name, pkg, phase, }
 }
 
 ///|
@@ -358,27 +358,13 @@ pub fn bun_apis() -> Array[HostApi] {
 /// below `Geometry`, rank 1) so they never import browser DOM packages.
 pub fn browser_dom_packages() -> Array[String] {
   [
-    "Geometry",
-    "Dom",
-    "Css",
-    "UiEvent",
-    "Animation",
-    "Observer",
-    "Svg",
-    "Html",
-    "Canvas",
-    "Window",
-    "WebGL",
-    "WebGPU",
-    "Media",
-    "WebAudio",
-    "Gamepad",
-    "BrowserSystem",
+    "Geometry", "Dom", "Css", "UiEvent", "Animation", "Observer", "Svg", "Html",
+    "Canvas", "Window", "WebGL", "WebGPU", "Media", "WebAudio", "Gamepad", "BrowserSystem",
   ]
 }
 
 ///|
-pub fn pkg_rank(pkg : String) -> Int {
+pub fn pkg_rank(pkg : String) -> Int32 {
   let pkgs = browser_dom_packages()
   for i, p in pkgs {
     if p == pkg {
@@ -392,55 +378,15 @@ pub fn pkg_rank(pkg : String) -> Int {
 /// All w3c/webref idlparsed spec names used by the 16 browser DOM packages.
 pub fn all_browser_idl_specs() -> Array[String] {
   [
-    "geometry-1",
-    "dom",
-    "html",
-    "cssom-1",
-    "cssom-view-1",
-    "css-font-loading-3",
-    "css-conditional-3",
-    "css-animations-1",
-    "css-transitions-1",
-    "uievents",
-    "pointerevents4",
-    "touch-events",
-    "input-events-2",
-    "clipboard-apis",
-    "selection-api",
-    "web-animations-1",
-    "web-animations-2",
-    "resize-observer-1",
-    "intersection-observer",
-    "performance-timeline",
-    "hr-time-3",
-    "SVG2",
-    "svg-animations",
-    "svg-paths",
-    "webgl1",
-    "webgl2",
-    "webgpu",
-    "webaudio-1.1",
-    "mediacapture-streams",
-    "mediastream-recording",
-    "media-source-2",
-    "webrtc",
-    "gamepad",
-    "permissions",
-    "notifications",
-    "screen-wake-lock",
-    "fs",
-    "file-system-access",
-    "geolocation",
-    "FileAPI",
-    "fullscreen",
-    "eyedropper-api",
-    "fetch",
-    "url",
-    "streams",
-    "webidl",
-    "xhr",
-    "encoding",
-    "requestidlecallback",
+    "geometry-1", "dom", "html", "cssom-1", "cssom-view-1", "css-font-loading-3",
+    "css-conditional-3", "css-animations-1", "css-transitions-1", "uievents", "pointerevents4",
+    "touch-events", "input-events-2", "clipboard-apis", "selection-api", "web-animations-1",
+    "web-animations-2", "resize-observer-1", "intersection-observer", "performance-timeline",
+    "hr-time-3", "SVG2", "svg-animations", "svg-paths", "webgl1", "webgl2", "webgpu",
+    "webaudio-1.1", "mediacapture-streams", "mediastream-recording", "media-source-2",
+    "webrtc", "gamepad", "permissions", "notifications", "screen-wake-lock", "fs",
+    "file-system-access", "geolocation", "FileAPI", "fullscreen", "eyedropper-api",
+    "fetch", "url", "streams", "webidl", "xhr", "encoding", "requestidlecallback",
     "wai-aria-1.3",
   ]
 }

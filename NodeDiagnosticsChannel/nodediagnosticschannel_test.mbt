@@ -30,18 +30,24 @@ test "NodeDiagnosticsChannel subscribe_typed, publish, and cancel" {
 ///|
 async test "TracingChannel trace_sync and trace_promise catch synchronous throws" {
   let tc = @NodeDiagnosticsChannel.tracing_channel("mbt-js:trace")
-  let ok_val : Int = tc.trace_sync(@JsRuntime.from_fn0(fn() { 21 })).cast()
+  let ok_val : Int32 = tc.trace_sync(@JsRuntime.from_fn0(fn() { 21 })).cast()
   assert_eq(ok_val, 21)
   if !@JsRuntime.is_bun() {
-    let p_ok : Int = tc.trace_promise(@JsRuntime.from_fn0(fn() {
-      @JsRuntime.Promise::resolve(99)
-    })).cast()
+    let p_ok : Int32 = tc
+      .trace_promise(
+        @JsRuntime.from_fn0(fn() { @JsRuntime.Promise::resolve(99) }),
+      )
+      .cast()
     assert_eq(p_ok, 99)
     let sync_err = try {
-      ignore(tc.trace_promise(@JsRuntime.from_fn0(fn() {
-        @JsRuntime.throw_error("sync-boom")
-        @JsRuntime.undefined()
-      })))
+      ignore(
+        tc.trace_promise(
+          @JsRuntime.from_fn0(fn() {
+            @JsRuntime.throw_error("sync-boom")
+            @JsRuntime.undefined()
+          }),
+        ),
+      )
       false
     } catch {
       _ => true

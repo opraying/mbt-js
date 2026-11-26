@@ -11,9 +11,9 @@ pub struct Subscription {
 /// underlying registration is still live (defaults to "not cancelled yet").
 pub fn Subscription::new(
   cancel : () -> Unit,
-  is_active? : () -> Bool = fn() { true },
+  is_active~ : () -> Bool = fn() { true },
 ) -> Subscription {
-  { cancel_fn: { val: Some(cancel) }, active_fn: is_active }
+  { cancel_fn: { val: Some(cancel), }, active_fn: is_active, }
 }
 
 ///|
@@ -69,11 +69,11 @@ pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
 /// Call `f` every `interval_ms` milliseconds (`setInterval`; `once=true`:
 /// a single `setTimeout`) until the subscription is cancelled.
 pub fn on_timeout(
-  interval_ms : Int,
+  interval_ms : Int32,
   f : () -> Unit,
-  once? : Bool = false,
+  once~ : Bool = false,
 ) -> Subscription {
-  let alive : Ref[Bool] = { val: true }
+  let alive : Ref[Bool] = { val: true, }
   if once {
     let id = set_timeout(
       fn() {
@@ -118,7 +118,7 @@ pub struct MainLoopWaker {
 /// Create a new active `MainLoopWaker` that invokes `on_wake` on the next
 /// microtask when woken.
 pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
-  { active: { val: true }, pending: { val: false }, on_wake }
+  { active: { val: true, }, pending: { val: false, }, on_wake, }
 }
 
 ///|

@@ -18,16 +18,12 @@ async test "access appendFile unlink smoke" {
   assert_true(got.contains("ab"))
   ignore(@NodeFsPromises.lstat(path))
   ignore(@NodeFsPromises.realpath(path))
-  try {
-    @NodeFsPromises.chmod(path, 420)
-  } catch {
+  @NodeFsPromises.chmod(path, 420) catch {
     _ => ()
   }
   @NodeFsPromises.unlink(path)
   let dir = @NodeFsPromises.mkdtemp("mbt-js-p14-")
-  try {
-    @NodeFsPromises.rmdir(dir)
-  } catch {
+  @NodeFsPromises.rmdir(dir) catch {
     _ => ()
   }
 }
@@ -35,9 +31,7 @@ async test "access appendFile unlink smoke" {
 ///|
 async test "NodeFsPromises bytes, recursive mkdir/rm, Stats, Dirent, symlink, truncate, utimes" {
   let root = "._mbt_js_web03_fsp"
-  try {
-    @NodeFsPromises.rm(root, recursive=true, force=true)
-  } catch {
+  @NodeFsPromises.rm(root, recursive=true, force=true) catch {
     _ => ()
   }
   let nested = "\{root}/sub"

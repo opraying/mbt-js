@@ -17,10 +17,7 @@ pub extend StorageEstimateSnapshot with Eq::{equal, not_equal}
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StorageManager/estimate
 pub async fn estimate_typed() -> StorageEstimateSnapshot raise @JsRuntime.JsError {
   let raw = estimate()
-  {
-    usage: raw.usage().unwrap_or(0.0),
-    quota: raw.quota().unwrap_or(0.0),
-  }
+  { usage: raw.usage().unwrap_or(0.0), quota: raw.quota().unwrap_or(0.0), }
 }
 
 ///|

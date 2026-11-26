@@ -44,7 +44,9 @@ async fn tour() -> Unit raise @JsRuntime.JsError {
     let underlying = @JsRuntime.from_entries([
       (
         "start",
-        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+        @JsRuntime.from_fn1(fn(
+          ctrl : @Streams.ReadableStreamDefaultController,
+        ) {
           try {
             ctrl.enqueue(chunk=@JsRuntime.any("a"))
             ctrl.enqueue(chunk=@JsRuntime.any("b"))
@@ -70,20 +72,23 @@ async fn tour() -> Unit raise @JsRuntime.JsError {
   println("sha256(abc): \{hex(digest)}")
 
   // with_timeout_ms: None and the slow operation is cancelled
-  match @JsRuntime.with_timeout_ms(20, async fn() {
-    @JsRuntime.sleep_ms(1000)
-    "late"
-  }) {
+  match
+    @JsRuntime.with_timeout_ms(20, async fn() {
+      @JsRuntime.sleep_ms(1000)
+      "late"
+    }) {
     Some(v) => println("timeout: unexpected \{v}")
     None => println("timeout: none after 20 ms")
   }
 
   // with_timeout: raises a JsError with is_timeout()
-  let timed = @JsRuntime.with_timeout(20, async fn() {
-    @Fetch.fetch("data:,x", signal=@Abort.AbortSignal::timeout(1000)).text()
-    |> ignore
-    @JsRuntime.sleep_ms(1000)
-  }) catch {
+  let timed = try
+    @JsRuntime.with_timeout(20, async fn() {
+      @Fetch.fetch("data:,x", signal=@Abort.AbortSignal::timeout(1000)).text()
+      |> ignore
+      @JsRuntime.sleep_ms(1000)
+    })
+  catch {
     e => describe(e)
   } noraise {
     _ => "finished"

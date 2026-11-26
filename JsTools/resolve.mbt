@@ -26,7 +26,11 @@ fn has_pkg(xs : Array[String], p : String) -> Bool {
 ///|
 fn specs_for_package(target_pkg : String) -> Array[String] {
   let out : Array[String] = []
-  let apis = if pkg_rank(target_pkg) > 0 { browser_dom_apis() } else { phase1() }
+  let apis = if pkg_rank(target_pkg) > 0 {
+    browser_dom_apis()
+  } else {
+    phase1()
+  }
   for api in apis {
     if pkg(api) == target_pkg {
       let s = spec(api)
@@ -125,7 +129,7 @@ pub fn known_package_set() -> Map[String, Bool] {
 let iface_parent : Map[String, String] = Map([])
 
 ///|
-let resolve_world : Ref[IrWorld?] = { val: None }
+let resolve_world : Ref[IrWorld?] = { val: None, }
 
 ///|
 pub fn resolve_package(world : IrWorld, target_pkg : String) -> IrPackage {
@@ -148,15 +152,12 @@ pub fn resolve_package(world : IrWorld, target_pkg : String) -> IrPackage {
       continue
     }
     match world.ifaces.get(n) {
-      Some(i) =>
-        if i.pkg == target_pkg {
-          ifaces.push(i)
-        }
+      Some(i) => if i.pkg == target_pkg { ifaces.push(i) }
       None => ()
     }
   }
   let cfg = read_config(target_pkg)
-  { name: target_pkg, ifaces, docs_url: cfg.docs_url }
+  { name: target_pkg, ifaces, docs_url: cfg.docs_url, }
 }
 
 ///|
@@ -230,7 +231,11 @@ fn qualify_type_str(
   } else {
     core
   }
-  if q { out + "?" } else { out }
+  if q {
+    out + "?"
+  } else {
+    out
+  }
 }
 
 ///|
@@ -460,8 +465,13 @@ pub fn promote_inherited_members(world : IrWorld) -> Unit {
         None => break
       }
       if anc.kind is Interface &&
-        (anc.pkg == iface.pkg ||
-          (anc.pkg != "" && can_import_dep_acyclic(pkg_deps, iface.pkg, anc.pkg))) {
+        (
+          anc.pkg == iface.pkg ||
+          (
+            anc.pkg != "" &&
+            can_import_dep_acyclic(pkg_deps, iface.pkg, anc.pkg)
+          )
+        ) {
         let anc_cfg = read_config(anc.pkg)
         let src_types = pkg_types.get(anc.pkg).unwrap_or(Map([]))
         let added_this_anc : Array[String] = []
@@ -524,7 +534,8 @@ pub fn promote_inherited_members(world : IrWorld) -> Unit {
           let deps = member_referenced_pkgs(qm)
           let mut dep_ok = true
           for dep in deps {
-            if dep != iface.pkg && !can_import_dep_acyclic(pkg_deps, iface.pkg, dep) {
+            if dep != iface.pkg &&
+              !can_import_dep_acyclic(pkg_deps, iface.pkg, dep) {
               dep_ok = false
               break
             }

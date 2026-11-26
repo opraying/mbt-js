@@ -1,18 +1,12 @@
 ///|
 test "from string and to_array" {
-  let it = try {
-    Some(@Iterator.Iterator::from(@JsRuntime.any("ab")))
-  } catch {
+  let it = Some(@Iterator.Iterator::from(@JsRuntime.any("ab"))) catch {
     _ => None
   }
   match it {
     None => ()
     Some(iter) => {
-      let out = try {
-        Some(iter.to_array())
-      } catch {
-        _ => None
-      }
+      let out = Some(iter.to_array()) catch { _ => None }
       match out {
         None => ()
         Some(xs) => assert_eq(xs.length(), 2)
@@ -23,9 +17,7 @@ test "from string and to_array" {
 
 ///|
 test "iter trait equivalent walks a fresh iterator" {
-  let it = try {
-    Some(@Iterator.Iterator::from(@JsRuntime.any("ab")))
-  } catch {
+  let it = Some(@Iterator.Iterator::from(@JsRuntime.any("ab"))) catch {
     _ => None
   }
   match it {

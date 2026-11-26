@@ -34,9 +34,9 @@ pub fn spawn_args(
 /// Docs: https://nodejs.org/api/child_process.html
 pub async fn ChildProcess::wait_exit(
   self : ChildProcess,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   let raw = self.as_any()
-  if (@JsRuntime.identity_option(raw["exitCode"]) : Int?) is Some(code) {
+  if (@JsRuntime.identity_option(raw["exitCode"]) : Int32?) is Some(code) {
     return code
   }
   let bag = @JsRuntime.Promise::with_resolvers()
@@ -44,7 +44,7 @@ pub async fn ChildProcess::wait_exit(
     raw.call("once", [
       @JsRuntime.any("exit"),
       @JsRuntime.from_fn2(fn(code : @JsRuntime.Any, _sig : @JsRuntime.Any) {
-        let c : Int = match @JsRuntime.identity_option(code) {
+        let c : Int32 = match @JsRuntime.identity_option(code) {
           Some(n) => n
           None => 0
         }
@@ -60,7 +60,7 @@ pub async fn ChildProcess::wait_exit(
       }),
     ]),
   )
-  let p : @JsRuntime.Promise[Int] = bag["promise"].cast()
+  let p : @JsRuntime.Promise[Int32] = bag["promise"].cast()
   p.wait()
 }
 
@@ -91,7 +91,7 @@ pub fn exec_file_sync_args_bytes(
 ///|
 /// Read `child.exitCode` when the child has exited with a numeric code.
 /// Docs: https://nodejs.org/api/child_process.html
-pub fn ChildProcess::exit_code(self : ChildProcess) -> Int? {
+pub fn ChildProcess::exit_code(self : ChildProcess) -> Int32? {
   let v = self.as_any()["exitCode"]
   if @JsRuntime.js_typeof(v) == "number" {
     Some(@JsRuntime.to_int32(v))

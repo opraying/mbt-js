@@ -25,7 +25,10 @@ test "event target dispatches event" {
 ///|
 test "event target add_event_listener" {
   let target = @Event.EventTarget::new()
-  target.add_event_listener("ping", @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }))
+  target.add_event_listener(
+    "ping",
+    @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
+  )
   target.add_event_listener(
     "ping",
     @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
@@ -100,9 +103,9 @@ test "Event target/current_target/source_element hit and miss" {
   assert_true(ev.current_target() is None)
   assert_true(ev.source_element() is None)
   let t = @Event.EventTarget::new()
-  let seen : Ref[Bool] = { val: false }
-  let saw_target : Ref[Bool] = { val: false }
-  let saw_cur : Ref[Bool] = { val: false }
+  let seen : Ref[Bool] = { val: false, }
+  let saw_target : Ref[Bool] = { val: false, }
+  let saw_cur : Ref[Bool] = { val: false, }
   let sub = t.on("ping", fn(e) {
     saw_target.val = e.target() is Some(_)
     saw_cur.val = e.current_target() is Some(_)
@@ -120,23 +123,21 @@ test "Event target/current_target/source_element hit and miss" {
 ///|
 test "promise rejection event constructor" {
   if @JsRuntime.is_undefined(
-    @JsRuntime.global_this().get("PromiseRejectionEvent"),
-  ) {
+      @JsRuntime.global_this().get("PromiseRejectionEvent"),
+    ) {
     ()
   } else {
     let p = @JsRuntime.Promise::resolve(1).to_any()
-    let ev = @Event.PromiseRejectionEvent::new(
-      "unhandledrejection",
-      promise=p,
-    )
+    let ev = @Event.PromiseRejectionEvent::new("unhandledrejection", promise=p)
     ignore(ev.promise())
     ignore(ev.reason())
   }
 }
+
 ///|
 test "EventTarget::on: dispatch twice, cancel, dispatch -> count 2" {
   let target = @Event.EventTarget::new()
-  let count : Ref[Int] = { val: 0 }
+  let count : Ref[Int32] = { val: 0, }
   let types : Array[String] = []
   let sub = target.on("click", fn(e) {
     types.push(e.type_())
@@ -156,7 +157,7 @@ test "EventTarget::on: dispatch twice, cancel, dispatch -> count 2" {
 ///|
 test "EventTarget::on once" {
   let target = @Event.EventTarget::new()
-  let count : Ref[Int] = { val: 0 }
+  let count : Ref[Int32] = { val: 0, }
   let sub = target.on("ping", fn(_e) { count.val += 1 }, once=true)
   ignore(target.dispatch_event(@Event.Event::new("ping")))
   ignore(target.dispatch_event(@Event.Event::new("ping")))

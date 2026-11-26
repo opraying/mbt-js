@@ -42,7 +42,9 @@ fn render_ui() -> Unit raise @JsRuntime.JsError {
 }
 
 ///|
-fn draw_canvas(canvas : @Canvas.HTMLCanvasElement) -> Unit raise @JsRuntime.JsError {
+fn draw_canvas(
+  canvas : @Canvas.HTMLCanvasElement,
+) -> Unit raise @JsRuntime.JsError {
   match canvas.get_context_2d() {
     Some(ctx) => {
       ctx.set_fill_color("#3366ff")
@@ -87,7 +89,7 @@ async fn fetch_or_timeout(url : String) -> Bytes raise @JsRuntime.JsError {
 
 ///|
 /// §3.4 Handle a "click": an `EventTarget` stands in for the button.
-fn click_twice(count : Ref[Int]) -> Unit raise @JsRuntime.JsError {
+fn click_twice(count : Ref[Int32]) -> Unit raise @JsRuntime.JsError {
   let target = @Event.EventTarget::new()
   let _sub = target.on("click", fn(_e) { count.val += 1 })
   ignore(target.dispatch_event(@Event.Event::new("click")))
@@ -129,12 +131,18 @@ async fn main {
   ignore(draw_canvas)
   ignore(check_html_doc)
   if @env.args().contains("--run") {
-    render_ui() catch { e => abort(describe(e)) }
+    render_ui() catch {
+      e => abort(describe(e))
+    }
     let _raf = @JsRuntime.has_animation_frame()
-    let count : Ref[Int] = { val: 0 }
-    click_twice(count) catch { e => abort(describe(e)) }
+    let count : Ref[Int32] = { val: 0, }
+    click_twice(count) catch {
+      e => abort(describe(e))
+    }
     println("clicks=\{count.val}")
-    let body = fetch_or_timeout("data:,habits") catch { e => abort(describe(e)) }
+    let body = fetch_or_timeout("data:,habits") catch {
+      e => abort(describe(e))
+    }
     println("fetched \{body.length()} bytes")
     if @NodeFsPromises.is_available() {
       let text = read_text("moon.mod") catch { e => abort(describe(e)) }

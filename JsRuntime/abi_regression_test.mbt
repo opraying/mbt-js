@@ -25,16 +25,14 @@ extern "js" fn test_has_own_proto_value(obj : @JsRuntime.Any) -> String =
 ///|
 test "re-entrant try_sync preserves inner and outer error isolation" {
   // 1. Inner catches while outer succeeds
-  let inner_seen : Ref[String] = { val: "" }
+  let inner_seen : Ref[String] = { val: "", }
   let outer_ok : String = @JsRuntime.try_sync(fn() {
-    let inner_res : Result[@JsRuntime.Any, @JsRuntime.JsError] = try {
-      Ok(
-        @JsRuntime.try_sync(fn() {
-          @JsRuntime.throw_error("inner-boom")
-          @JsRuntime.undefined()
-        }),
-      )
-    } catch {
+    let inner_res : Result[@JsRuntime.Any, @JsRuntime.JsError] = Ok(
+      @JsRuntime.try_sync(fn() {
+        @JsRuntime.throw_error("inner-boom")
+        @JsRuntime.undefined()
+      }),
+    ) catch {
       e => Err(e)
     }
     match inner_res {
@@ -49,13 +47,11 @@ test "re-entrant try_sync preserves inner and outer error isolation" {
   assert_eq(outer_ok, "outer-recovered")
 
   // 2. Inner succeeds while outer throws afterwards
-  let inner_ok : Ref[Int] = { val: 0 }
+  let inner_ok : Ref[Int32] = { val: 0, }
   let outer_err = try {
     ignore(
       @JsRuntime.try_sync(fn() {
-        let inner_v : Int = (try {
-          @JsRuntime.try_sync(fn() { @JsRuntime.any(42) })
-        } catch {
+        let inner_v : Int32 = (@JsRuntime.try_sync(fn() { @JsRuntime.any(42) }) catch {
           _ => @JsRuntime.any(-1)
         }).cast()
         inner_ok.val = inner_v
@@ -71,7 +67,7 @@ test "re-entrant try_sync preserves inner and outer error isolation" {
   assert_eq(outer_err.message(), "outer-after-inner")
 
   // 3. Both inner and outer catch distinct errors without clobbering
-  let inner_caught : Ref[String] = { val: "" }
+  let inner_caught : Ref[String] = { val: "", }
   let both_err = try {
     ignore(
       @JsRuntime.try_sync(fn() {
@@ -149,8 +145,10 @@ test "from_entries with __proto__ key does not pollute Object.prototype" {
     ("safe", @JsRuntime.any(1)),
   ])
   assert_false(test_object_prototype_polluted())
-  assert_eq((malicious.get_prop("safe").cast() : Int), 1)
-  let own_proto = @JsRuntime.from_entries([("__proto__", @JsRuntime.any("own-val"))])
+  assert_eq((malicious.get_prop("safe").cast() : Int32), 1)
+  let own_proto = @JsRuntime.from_entries([
+    ("__proto__", @JsRuntime.any("own-val")),
+  ])
   assert_eq(test_has_own_proto_value(own_proto), "own-val")
   assert_false(test_object_prototype_polluted())
 }

@@ -37,7 +37,10 @@ pub fn hrtime_bigint() -> BigInt raise @JsRuntime.JsError {
 /// the variable is unset.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn env_or(key : String, default : String) -> String raise @JsRuntime.JsError {
+pub fn env_or(
+  key : String,
+  default : String,
+) -> String raise @JsRuntime.JsError {
   match get_env(key) {
     Some(v) => v
     None => default
@@ -85,10 +88,8 @@ pub fn user_args() -> Array[String] raise @JsRuntime.JsError {
 ///|
 /// Read `process.pid`, returning `default` if `NodeProcess` is unavailable.
 /// Docs: https://nodejs.org/api/process.html
-pub fn pid_or(default : Int) -> Int {
-  try {
-    pid()
-  } catch {
+pub fn pid_or(default : Int32) -> Int32 {
+  pid() catch {
     _ => default
   }
 }
@@ -97,9 +98,7 @@ pub fn pid_or(default : Int) -> Int {
 /// Read `process.cwd()`, returning `None` if unavailable or throwing.
 /// Docs: https://nodejs.org/api/process.html
 pub fn cwd_safe() -> String? {
-  try {
-    Some(cwd())
-  } catch {
+  Some(cwd()) catch {
     _ => None
   }
 }
@@ -108,7 +107,7 @@ pub fn cwd_safe() -> String? {
 /// Read `process.exitCode` as an `Int?` when it is set to a numeric code.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn exit_code_int() -> Int? raise @JsRuntime.JsError {
+pub fn exit_code_int() -> Int32? raise @JsRuntime.JsError {
   match exit_code() {
     Some(v) =>
       if @JsRuntime.js_typeof(v) == "number" {
@@ -124,7 +123,7 @@ pub fn exit_code_int() -> Int? raise @JsRuntime.JsError {
 /// Set `process.exitCode` to `code`.
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
-pub fn set_exit_code(code : Int) -> Unit raise @JsRuntime.JsError {
+pub fn set_exit_code(code : Int32) -> Unit raise @JsRuntime.JsError {
   ignore(pid())
   @JsRuntime.global_this()["process"].set_prop_safe(
     "exitCode",
@@ -144,9 +143,7 @@ pub fn node_version() -> String? raise @JsRuntime.JsError {
 /// Return `true` when `process.platform == "win32"` (or `false` if unavailable).
 /// Docs: https://nodejs.org/api/process.html
 pub fn is_windows() -> Bool {
-  try {
-    platform() == "win32"
-  } catch {
+  try platform() == "win32" catch {
     _ => false
   }
 }

@@ -48,25 +48,17 @@ async test "http2 loopback connect close" {
   ignore(server.listen(0, host="127.0.0.1"))
   let ac = @Abort.AbortController::new()
   let timeout_id = @JsRuntime.set_timeout(
-    fn() {
-      try {
-        ac.abort()
-      } catch {
-        _ => ()
-      }
-    },
+    fn() { ac.abort() catch { _ => () } },
     3000,
   )
-  let p : @JsRuntime.Promise[Int] = bag.get("promise").cast()
+  let p : @JsRuntime.Promise[Int32] = bag.get("promise").cast()
   try {
     ignore(p.wait(abort_controller=ac.as_any()))
     @JsRuntime.clear_timeout(timeout_id)
   } catch {
     _ => {
       @JsRuntime.clear_timeout(timeout_id)
-      try {
-        server.close()
-      } catch {
+      server.close() catch {
         _ => ()
       }
       return
@@ -79,14 +71,11 @@ async test "http2 loopback connect close" {
       return
     }
   }
-  let port : Int = addr.get("port").cast()
+  let port : Int32 = addr.get("port").cast()
   try {
     let session = @NodeHttp2.connect("http://127.0.0.1:\{port}")
     ignore(
-      session.on(
-        "error",
-        @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
-      ),
+      session.on("error", @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () })),
     )
     session.close()
   } catch {

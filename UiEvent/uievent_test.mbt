@@ -53,7 +53,12 @@ test "UiEvent is_available guard and synthetic MouseEvent/KeyboardEvent" {
   }
   install_fake_uievents()
   assert_true(@UiEvent.is_available())
-  let me = @UiEvent.MouseEvent::new("click", client_x=42, client_y=84, bubbles=true)
+  let me = @UiEvent.MouseEvent::new(
+    "click",
+    client_x=42,
+    client_y=84,
+    bubbles=true,
+  )
   assert_eq(me.client_x(), 42)
   assert_eq(me.client_y(), 84)
   assert_eq(me.as_event().type_(), "click")

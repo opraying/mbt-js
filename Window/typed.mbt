@@ -112,8 +112,7 @@ pub fn create_hidden_realm(
     Some(f) => f
     None =>
       raise @JsRuntime.JsError::new(
-        "InvalidStateError",
-        "createElement(\"iframe\") did not produce an HTMLIFrameElement",
+        "InvalidStateError", "createElement(\"iframe\") did not produce an HTMLIFrameElement",
       )
   }
   let raw_el = el.as_any()
@@ -136,8 +135,7 @@ pub fn create_hidden_realm(
         Some(de) => de.as_any()
         None =>
           raise @JsRuntime.JsError::new(
-            "InvalidStateError",
-            "Document has neither body nor documentElement",
+            "InvalidStateError", "Document has neither body nor documentElement",
           )
       }
   }
@@ -146,8 +144,7 @@ pub fn create_hidden_realm(
   if !@JsRuntime.is_window_like(cw_opt) {
     safe_remove_el(raw_el)
     raise @JsRuntime.JsError::new(
-      "InvalidStateError",
-      "Failed to obtain contentWindow from hidden iframe realm",
+      "InvalidStateError", "Failed to obtain contentWindow from hidden iframe realm",
     )
   }
   let realm_win : Window = @JsRuntime.from_any(cw_opt)
@@ -184,8 +181,8 @@ pub fn Window::set_slot(
 /// Install a deterministic virtual clock on this `Window` Realm.
 pub fn Window::install_virtual_clock(
   self : Window,
-  start_ms? : Double = 0.0,
-  frame_ms? : Double = 1000.0 / 60.0,
+  start_ms~ : Double = 0.0,
+  frame_ms~ : Double = 1000.0 / 60.0,
 ) -> @JsRuntime.VirtualClock raise @JsRuntime.JsError {
   @JsRuntime.install_virtual_clock_on(self.as_any(), start_ms~, frame_ms~)
 }
@@ -242,7 +239,9 @@ pub fn Window::on_color_scheme_change(
       if @JsRuntime.js_typeof(mql.as_any()["addEventListener"]) != "function" {
         @JsRuntime.Subscription::empty()
       } else {
-        mql.as_event_target().on("change", fn(ev) {
+        mql
+        .as_event_target()
+        .on("change", fn(ev) {
           let m = ev.as_any().get_prop("matches")
           if @JsRuntime.js_typeof(m) == "boolean" {
             handler(m.cast())
@@ -277,12 +276,10 @@ pub fn Window::user_locale(self : Window) -> String {
 
 ///|
 fn window_event_target(win : Window) -> @Event.EventTarget? {
-  if !@JsRuntime.is_object(win.as_any()) {
-    return None
-  }
+  guard @JsRuntime.is_object(win.as_any()) else { return None }
   let et = win.as_event_target()
-  if !@JsRuntime.is_object(et.as_any()) ||
-    @JsRuntime.js_typeof(et.as_any()["addEventListener"]) != "function" {
+  guard @JsRuntime.is_object(et.as_any()) &&
+    @JsRuntime.js_typeof(et.as_any()["addEventListener"]) == "function" else {
     return None
   }
   Some(et)
@@ -333,7 +330,11 @@ pub fn Window::on_hashchange(
   self : Window,
   handler : (HashChangeEvent) -> Unit,
 ) -> @JsRuntime.Subscription {
-  self.on_cast_event("hashchange", fn(ev) { HashChangeEvent::cast(ev) }, handler)
+  self.on_cast_event(
+    "hashchange",
+    fn(ev) { HashChangeEvent::cast(ev) },
+    handler,
+  )
 }
 
 ///|
@@ -386,7 +387,7 @@ pub fn Window::on_animation_frame(
     "function" {
     return @JsRuntime.Subscription::empty()
   }
-  let alive : Ref[Bool] = { val: true }
+  let alive : Ref[Bool] = { val: true, }
   let cb = @JsRuntime.from_fn1(fn(ts : Double) {
     if alive.val {
       alive.val = false

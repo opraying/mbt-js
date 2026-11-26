@@ -370,10 +370,11 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     @JsRuntime.global_this().get_prop("navigator"),
   )
   assert_true(@WebGPU.navigator_gpu(nav) is Some(_))
-  assert_eq(gpu.get_preferred_canvas_format(), @WebGPU.GPUTextureFormat::Bgra8unorm)
-  assert_true(
-    gpu.request_adapter_opt(feature_level="missing") is None,
+  assert_eq(
+    gpu.get_preferred_canvas_format(),
+    @WebGPU.GPUTextureFormat::Bgra8unorm,
   )
+  assert_true(gpu.request_adapter_opt(feature_level="missing") is None)
   let adapter = match
     gpu.request_adapter_opt(
       power_preference=@WebGPU.GPUPowerPreference::HighPerformance,
@@ -390,7 +391,7 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
   assert_eq(device.label(), "main-device")
   device.push_error_scope(@WebGPU.GPUErrorFilter::Validation)
   assert_true(device.pop_error_scope_opt() is None)
-  let uncaptured_msg : Ref[String] = { val: "" }
+  let uncaptured_msg : Ref[String] = { val: "", }
   let err_sub = device.on_uncaptured_error(fn(err_opt) {
     match err_opt {
       Some(err) => uncaptured_msg.val = err.message()
@@ -448,69 +449,49 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     code="@vertex fn vs() -> @builtin(position) vec4<f32> { return vec4(0.0); }",
   )
   assert_eq(shader.label(), "shader🚀")
-  let bgl = device.create_bind_group_layout_typed(
-    label="bgl",
-    entries=[
-      @WebGPU.GPUBindGroupLayoutEntry::buffer(
-        binding=0,
-        visibility=@WebGPU.SHADER_STAGE_VERTEX,
-        type_="uniform",
-      ),
-      @WebGPU.GPUBindGroupLayoutEntry::sampler(
-        binding=1,
-        visibility=@WebGPU.SHADER_STAGE_FRAGMENT,
-      ),
-      @WebGPU.GPUBindGroupLayoutEntry::texture(
-        binding=2,
-        visibility=@WebGPU.SHADER_STAGE_FRAGMENT,
-      ),
-    ],
-  )
+  let bgl = device.create_bind_group_layout_typed(label="bgl", entries=[
+    @WebGPU.GPUBindGroupLayoutEntry::buffer(
+      binding=0,
+      visibility=@WebGPU.SHADER_STAGE_VERTEX,
+      type_="uniform",
+    ),
+    @WebGPU.GPUBindGroupLayoutEntry::sampler(
+      binding=1,
+      visibility=@WebGPU.SHADER_STAGE_FRAGMENT,
+    ),
+    @WebGPU.GPUBindGroupLayoutEntry::texture(
+      binding=2,
+      visibility=@WebGPU.SHADER_STAGE_FRAGMENT,
+    ),
+  ])
   let ubuf = device.create_buffer(
     size=16.0,
     usage=@WebGPU.BUFFER_USAGE_UNIFORM | @WebGPU.BUFFER_USAGE_COPY_DST,
   )
-  let bg = device.create_bind_group_typed(
-    layout=bgl,
-    entries=[
-      @WebGPU.GPUBindGroupEntry::buffer(binding=0, buffer=ubuf),
-      @WebGPU.GPUBindGroupEntry::sampler(binding=1, sampler~),
-      @WebGPU.GPUBindGroupEntry::texture_view(
-        binding=2,
-        view=tex.create_view(),
-      ),
-    ],
-  )
+  let bg = device.create_bind_group_typed(layout=bgl, entries=[
+    @WebGPU.GPUBindGroupEntry::buffer(binding=0, buffer=ubuf),
+    @WebGPU.GPUBindGroupEntry::sampler(binding=1, sampler~),
+    @WebGPU.GPUBindGroupEntry::texture_view(binding=2, view=tex.create_view()),
+  ])
   let pl = device.create_pipeline_layout(bind_group_layouts=[bgl])
-  let vertex = @WebGPU.GPUVertexState::new(
-    shader~,
-    entry_point="vs",
-    buffers=[
-      @WebGPU.GPUVertexBufferLayout::new(
-        array_stride=12,
-        attributes=[
-          @WebGPU.GPUVertexAttribute::new(
-            format="float32x3",
-            offset=0,
-            shader_location=0,
-          ),
-        ],
+  let vertex = @WebGPU.GPUVertexState::new(shader~, entry_point="vs", buffers=[
+    @WebGPU.GPUVertexBufferLayout::new(array_stride=12, attributes=[
+      @WebGPU.GPUVertexAttribute::new(
+        format="float32x3",
+        offset=0,
+        shader_location=0,
       ),
-    ],
-  )
-  let fragment = @WebGPU.GPUFragmentState::new(
-    shader~,
-    entry_point="fs",
-    targets=[
-      Some(
-        @WebGPU.GPUColorTargetState::new(
-          format=@WebGPU.GPUTextureFormat::Bgra8unorm,
-          blend=@WebGPU.GPUBlendState::alpha_blending(),
-          write_mask=@WebGPU.COLOR_WRITE_ALL,
-        ),
+    ]),
+  ])
+  let fragment = @WebGPU.GPUFragmentState::new(shader~, entry_point="fs", targets=[
+    Some(
+      @WebGPU.GPUColorTargetState::new(
+        format=@WebGPU.GPUTextureFormat::Bgra8unorm,
+        blend=@WebGPU.GPUBlendState::alpha_blending(),
+        write_mask=@WebGPU.COLOR_WRITE_ALL,
       ),
-    ],
-  )
+    ),
+  ])
   let pipeline = device.create_render_pipeline_typed(
     label="tri",
     layout=@WebGPU.GPUPipelineLayoutMode::Explicit(pl),
@@ -537,19 +518,16 @@ async test "WebGPU adapter/device acquisition, render pipeline, and canvas surfa
     rows_per_image=4,
   )
   let encoder = device.create_command_encoder(label="frame")
-  let pass = encoder.begin_render_pass_typed(
-    label="main-pass",
-    color_attachments=[
-      Some(
-        @WebGPU.GPURenderPassColorAttachment::new(
-          view=ctx.current_texture_view(),
-          clear_value=@WebGPU.GPUColor::new(0.1, 0.2, 0.3, 1.0),
-          load_op=@WebGPU.GPULoadOp::Clear,
-          store_op=@WebGPU.GPUStoreOp::Store,
-        ),
+  let pass = encoder.begin_render_pass_typed(label="main-pass", color_attachments=[
+    Some(
+      @WebGPU.GPURenderPassColorAttachment::new(
+        view=ctx.current_texture_view(),
+        clear_value=@WebGPU.GPUColor::new(0.1, 0.2, 0.3, 1.0),
+        load_op=@WebGPU.GPULoadOp::Clear,
+        store_op=@WebGPU.GPUStoreOp::Store,
       ),
-    ],
-  )
+    ),
+  ])
   pass.set_pipeline(pipeline)
   pass.set_bind_group(0, bg)
   pass.set_vertex_buffer(0, vbuf)
@@ -586,9 +564,9 @@ async test "WebGPU compute pipeline, mapped range Bytes survival, and bounds val
       @WebGPU.BUFFER_USAGE_COPY_DST,
     mapped_at_creation=true,
   )
-  let payload = Bytes::from_array([
-    b'\x10', b'\x20', b'\x30', b'\x40', b'\x50', b'\x60', b'\x70', b'\x80',
-  ][:])
+  let payload = Bytes::from_array(
+    [b'\x10', b'\x20', b'\x30', b'\x40', b'\x50', b'\x60', b'\x70', b'\x80'][:],
+  )
   src.write_mapped_range(payload)
   let snap = src.get_mapped_range_bytes()
   src.unmap()

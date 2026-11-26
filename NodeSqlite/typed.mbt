@@ -5,7 +5,7 @@
 pub(all) enum SqlParam {
   Null
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   Int64(Int64)
   Float(Double)
   Text(String)
@@ -63,9 +63,7 @@ pub fn StatementSync::run_raw_params(
   self : StatementSync,
   params : ArrayView[@JsRuntime.Any],
 ) -> StatementResultingChanges raise @JsRuntime.JsError {
-  @JsRuntime.from_any(
-    self.as_any().call_method("run", params.to_owned()),
-  )
+  @JsRuntime.from_any(self.as_any().call_method("run", params.to_owned()))
 }
 
 ///|
@@ -137,6 +135,7 @@ pub fn StatementSync::iterate_raw_params(
   @JsRuntime.iter_of(it)
 }
 
+///|
 fn DatabaseSync::rollback_quiet(self : DatabaseSync) -> Unit {
   self.exec("ROLLBACK") catch {
     _ => ()

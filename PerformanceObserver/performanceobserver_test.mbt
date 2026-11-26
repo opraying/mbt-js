@@ -1,8 +1,8 @@
 ///|
 test "PerformanceObserver skipped when missing" {
   if @JsRuntime.is_undefined(
-    @JsRuntime.global_this().get("PerformanceObserver"),
-  ) {
+      @JsRuntime.global_this().get("PerformanceObserver"),
+    ) {
     ()
   } else {
     let obs = @PerformanceObserver.PerformanceObserver::new(

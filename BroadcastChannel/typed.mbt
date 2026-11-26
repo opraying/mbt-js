@@ -6,9 +6,9 @@ pub fn BroadcastChannel::on_message(
   self : BroadcastChannel,
   handler : (@Event.MessageEvent) -> Unit,
 ) -> @JsRuntime.Subscription {
-  self.as_event_target().on("message", fn(ev) {
-    handler(@JsRuntime.from_any(ev.as_any()))
-  })
+  self
+  .as_event_target()
+  .on("message", fn(ev) { handler(@JsRuntime.from_any(ev.as_any())) })
 }
 
 ///|

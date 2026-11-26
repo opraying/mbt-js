@@ -87,7 +87,7 @@ pub async fn Response::read_body_chunks(
     None => return
   }
   let reader = stream.get_reader()
-  let abort_cb : Ref[@JsRuntime.Any?] = { val: None }
+  let abort_cb : Ref[@JsRuntime.Any?] = { val: None, }
   if signal is Some(sig) {
     let cb = @JsRuntime.from_fn0(fn() {
       cancel_reader_silent(reader, sig.reason())

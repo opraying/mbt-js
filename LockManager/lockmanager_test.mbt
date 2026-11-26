@@ -5,14 +5,12 @@ async test "navigator.locks skipped when missing" {
     ()
   } else {
     ignore(@LockManager.query())
-    try {
-      ignore(
-        @LockManager.request(
-          "mbt-js-lock",
-          @JsRuntime.from_fn1(fn(_lock : @JsRuntime.Any) { () }),
-        ),
-      )
-    } catch {
+    ignore(
+      @LockManager.request(
+        "mbt-js-lock",
+        @JsRuntime.from_fn1(fn(_lock : @JsRuntime.Any) { () }),
+      ),
+    ) catch {
       _ => ()
     }
     let _lock : @LockManager.Lock? = None

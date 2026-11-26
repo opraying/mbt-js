@@ -31,12 +31,11 @@ fn read_finite_double_opt(obj : @JsRuntime.Any, key : String) -> Double? {
 
 ///|
 fn new_float32_array(
-  len : Int,
+  len : Int32,
 ) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
   if len < 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "Float32Array length must be non-negative",
+      "RangeError", "Float32Array length must be non-negative",
     )
   }
   @JsRuntime.from_any(
@@ -73,10 +72,10 @@ fn float32_array_from_floats(
 }
 
 ///|
-fn js_array_length(raw : @JsRuntime.Any) -> Int {
+fn js_array_length(raw : @JsRuntime.Any) -> Int32 {
   let len_any = raw.get_prop("length")
   if @JsRuntime.js_typeof(len_any) == "number" {
-    let n : Int = len_any.cast()
+    let n : Int32 = len_any.cast()
     if n > 0 {
       n
     } else {
@@ -166,7 +165,7 @@ pub fn AudioContextOptions::new(
   sink_id? : String,
   render_size_hint? : String,
 ) -> AudioContextOptions {
-  { latency_hint, sample_rate, sink_id, render_size_hint }
+  { latency_hint, sample_rate, sink_id, render_size_hint, }
 }
 
 ///|
@@ -174,8 +173,8 @@ pub fn AudioContextOptions::new(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/OfflineAudioContext
 #derive(Eq)
 pub(all) struct OfflineAudioContextOptions {
-  number_of_channels : Int
-  length : Int
+  number_of_channels : Int32
+  length : Int32
   sample_rate : Double
 }
 
@@ -184,11 +183,11 @@ pub extend OfflineAudioContextOptions with Eq::{equal, not_equal}
 
 ///|
 pub fn OfflineAudioContextOptions::new(
-  number_of_channels? : Int = 1,
-  length~ : Int,
+  number_of_channels~ : Int32 = 1,
+  length~ : Int32,
   sample_rate~ : Double,
 ) -> OfflineAudioContextOptions {
-  { number_of_channels, length, sample_rate }
+  { number_of_channels, length, sample_rate, }
 }
 
 ///|
@@ -224,10 +223,10 @@ pub fn AudioContext::new_with_options(
     None => None
   }
   AudioContext::new(
-    latency_hint?=latency_hint,
+    latency_hint?,
     sample_rate?=options.sample_rate,
-    sink_id?=sink_id,
-    render_size_hint?=render_size_hint,
+    sink_id?,
+    render_size_hint?,
   )
 }
 
@@ -317,9 +316,7 @@ fn decode_audio_ab_promise(
   ctx : @JsRuntime.Any,
   audio_data : @ArrayBuffer.ArrayBuffer,
 ) -> @JsRuntime.Promise[AudioBuffer] raise @JsRuntime.JsError {
-  @JsRuntime.from_any(
-    ctx.call_method("decodeAudioData", [audio_data.as_any()]),
-  )
+  @JsRuntime.from_any(ctx.call_method("decodeAudioData", [audio_data.as_any()]))
 }
 
 ///|
@@ -387,8 +384,8 @@ pub async fn OfflineAudioContext::decode_audio_array_buffer(
 
 ///|
 fn validate_offline_params(
-  number_of_channels : Int,
-  length : Int,
+  number_of_channels : Int32,
+  length : Int32,
   sample_rate : Double,
 ) -> Unit raise @JsRuntime.JsError {
   if number_of_channels <= 0 ||
@@ -396,8 +393,7 @@ fn validate_offline_params(
     sample_rate <= 0.0 ||
     sample_rate - sample_rate != 0.0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "OfflineAudioContext parameters must be positive",
+      "RangeError", "OfflineAudioContext parameters must be positive",
     )
   }
 }
@@ -407,8 +403,8 @@ fn validate_offline_params(
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/OfflineAudioContext
 pub fn OfflineAudioContext::create(
-  number_of_channels : Int,
-  length : Int,
+  number_of_channels : Int32,
+  length : Int32,
   sample_rate : Double,
 ) -> OfflineAudioContext raise @JsRuntime.JsError {
   require_available()
@@ -441,7 +437,7 @@ pub fn OfflineAudioContext::new_with_options(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/startRendering
 pub fn OfflineAudioContext::start_rendering_promise(
   self : OfflineAudioContext,
-  chunk_size? : Int,
+  chunk_size? : Int32,
 ) -> @JsRuntime.Promise[AudioBuffer] raise @JsRuntime.JsError {
   let args : Array[@JsRuntime.Any] = match chunk_size {
     Some(cs) => [@JsRuntime.any(cs)]
@@ -488,7 +484,9 @@ pub fn OfflineAudioContext::on_complete(
   self : OfflineAudioContext,
   handler : (AudioBuffer?) -> Unit,
 ) -> @JsRuntime.Subscription {
-  self.as_event_target().on("complete", fn(ev) {
+  self
+  .as_event_target()
+  .on("complete", fn(ev) {
     let buf : AudioBuffer? = @JsRuntime.identity_option(
       ev.as_any().get_prop("renderedBuffer"),
     )
@@ -533,8 +531,8 @@ pub fn OscillatorNode::on_ended(
 pub fn[Src : IsAudioNode, Dst : IsAudioNode] connect_nodes(
   src : Src,
   dst : Dst,
-  output? : Int,
-  input? : Int,
+  output? : Int32,
+  input? : Int32,
 ) -> Dst raise @JsRuntime.JsError {
   ignore(src.as_audio_node().connect(dst.as_audio_node(), output?, input?))
   dst
@@ -546,7 +544,7 @@ pub fn[Src : IsAudioNode, Dst : IsAudioNode] connect_nodes(
 pub fn[Src : IsAudioNode] connect_param(
   src : Src,
   dst : AudioParam,
-  output? : Int,
+  output? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   src.as_audio_node().connect_audio_param(dst, output?)
 }
@@ -557,8 +555,8 @@ pub fn[Src : IsAudioNode] connect_param(
 pub fn[T : IsAudioNode] AudioNode::connect_to(
   self : AudioNode,
   dst : T,
-  output? : Int,
-  input? : Int,
+  output? : Int32,
+  input? : Int32,
 ) -> T raise @JsRuntime.JsError {
   ignore(self.connect(dst.as_audio_node(), output?, input?))
   dst
@@ -637,8 +635,7 @@ pub fn BiquadFilterNode::get_frequency_response_doubles(
   let n = frequency_hz.length()
   if mag_response.length() != n || phase_response.length() != n {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "get_frequency_response_doubles requires equal-length arrays",
+      "RangeError", "get_frequency_response_doubles requires equal-length arrays",
     )
   }
   let freq_f32 = float32_array_from_doubles(frequency_hz)
@@ -676,7 +673,9 @@ pub fn AudioParam::set_value_curve_f32(
   duration : Double,
 ) -> AudioParam raise @JsRuntime.JsError {
   @JsRuntime.from_any(
-    self.as_any().call_method("setValueCurveAtTime", [
+    self
+    .as_any()
+    .call_method("setValueCurveAtTime", [
       values.as_any(),
       @JsRuntime.any(start_time),
       @JsRuntime.any(duration),
@@ -757,7 +756,7 @@ pub fn ConvolverNode::set_buffer_opt(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/getChannelData
 pub fn AudioBuffer::get_channel_float32(
   self : AudioBuffer,
-  channel : Int,
+  channel : Int32,
 ) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
   @JsRuntime.from_any(self.get_channel_data(channel).as_any())
 }
@@ -768,8 +767,8 @@ pub fn AudioBuffer::get_channel_float32(
 pub fn AudioBuffer::copy_from_channel_float32(
   self : AudioBuffer,
   destination : @ArrayBuffer.Float32Array,
-  channel_number : Int,
-  buffer_offset? : Int,
+  channel_number : Int32,
+  buffer_offset? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   self.copy_from_channel(destination, channel_number, buffer_offset?)
 }
@@ -780,8 +779,8 @@ pub fn AudioBuffer::copy_from_channel_float32(
 pub fn AudioBuffer::copy_to_channel_float32(
   self : AudioBuffer,
   source : @ArrayBuffer.Float32Array,
-  channel_number : Int,
-  buffer_offset? : Int,
+  channel_number : Int32,
+  buffer_offset? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   self.copy_to_channel(source, channel_number, buffer_offset?)
 }
@@ -791,7 +790,7 @@ pub fn AudioBuffer::copy_to_channel_float32(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/getChannelData
 pub fn AudioBuffer::get_channel_doubles(
   self : AudioBuffer,
-  channel : Int,
+  channel : Int32,
 ) -> FixedArray[Double] raise @JsRuntime.JsError {
   read_f32_as_doubles(self.get_channel_data(channel).as_any())
 }
@@ -802,8 +801,8 @@ pub fn AudioBuffer::get_channel_doubles(
 pub fn AudioBuffer::copy_from_channel_doubles(
   self : AudioBuffer,
   destination : FixedArray[Double],
-  channel_number : Int,
-  buffer_offset? : Int,
+  channel_number : Int32,
+  buffer_offset? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   let tmp = new_float32_array(destination.length())
   self.copy_from_channel_float32(tmp, channel_number, buffer_offset?)
@@ -816,8 +815,8 @@ pub fn AudioBuffer::copy_from_channel_doubles(
 pub fn AudioBuffer::copy_to_channel_doubles(
   self : AudioBuffer,
   source : FixedArray[Double],
-  channel_number : Int,
-  buffer_offset? : Int,
+  channel_number : Int32,
+  buffer_offset? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   let tmp = float32_array_from_doubles(source)
   self.copy_to_channel_float32(tmp, channel_number, buffer_offset?)
@@ -828,7 +827,7 @@ pub fn AudioBuffer::copy_to_channel_doubles(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/getChannelData
 pub fn AudioBuffer::get_channel_floats(
   self : AudioBuffer,
-  channel : Int,
+  channel : Int32,
 ) -> FixedArray[Float] raise @JsRuntime.JsError {
   read_f32_as_floats(self.get_channel_data(channel).as_any())
 }
@@ -839,8 +838,8 @@ pub fn AudioBuffer::get_channel_floats(
 pub fn AudioBuffer::copy_from_channel_floats(
   self : AudioBuffer,
   destination : FixedArray[Float],
-  channel_number : Int,
-  buffer_offset? : Int,
+  channel_number : Int32,
+  buffer_offset? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   let tmp = new_float32_array(destination.length())
   self.copy_from_channel_float32(tmp, channel_number, buffer_offset?)
@@ -853,8 +852,8 @@ pub fn AudioBuffer::copy_from_channel_floats(
 pub fn AudioBuffer::copy_to_channel_floats(
   self : AudioBuffer,
   source : FixedArray[Float],
-  channel_number : Int,
-  buffer_offset? : Int,
+  channel_number : Int32,
+  buffer_offset? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   let tmp = float32_array_from_floats(source)
   self.copy_to_channel_float32(tmp, channel_number, buffer_offset?)
@@ -1073,7 +1072,7 @@ pub type PannerNode
 pub fn PannerNode::as_any(self : PannerNode) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for PannerNode with as_any(self : PannerNode) {
+pub impl @JsRuntime.JsValue for PannerNode with fn as_any(self : PannerNode) {
   self.as_any()
 }
 
@@ -1081,7 +1080,7 @@ pub impl @JsRuntime.JsValue for PannerNode with as_any(self : PannerNode) {
 pub fn PannerNode::as_audio_node(self : PannerNode) -> AudioNode = "%identity"
 
 ///|
-pub impl IsAudioNode for PannerNode with as_audio_node(self : PannerNode) {
+pub impl IsAudioNode for PannerNode with fn as_audio_node(self : PannerNode) {
   @JsRuntime.from_any(self.as_any())
 }
 
@@ -1355,7 +1354,9 @@ pub fn PannerNode::set_position(
   z : Double,
 ) -> Unit raise @JsRuntime.JsError {
   ignore(
-    self.as_any().call_method("setPosition", [
+    self
+    .as_any()
+    .call_method("setPosition", [
       @JsRuntime.any(x),
       @JsRuntime.any(y),
       @JsRuntime.any(z),
@@ -1371,7 +1372,9 @@ pub fn PannerNode::set_orientation(
   z : Double,
 ) -> Unit raise @JsRuntime.JsError {
   ignore(
-    self.as_any().call_method("setOrientation", [
+    self
+    .as_any()
+    .call_method("setOrientation", [
       @JsRuntime.any(x),
       @JsRuntime.any(y),
       @JsRuntime.any(z),
@@ -1422,11 +1425,12 @@ pub fn BaseAudioContext::create_periodic_wave_f32(
   disable_normalization? : Bool,
 ) -> PeriodicWave raise @JsRuntime.JsError {
   let args : Array[@JsRuntime.Any] = match disable_normalization {
-    Some(dn) => [
-      real.as_any(),
-      imag.as_any(),
-      @JsRuntime.from_entries([("disableNormalization", @JsRuntime.any(dn))]),
-    ]
+    Some(dn) =>
+      [
+        real.as_any(),
+        imag.as_any(),
+        @JsRuntime.from_entries([("disableNormalization", @JsRuntime.any(dn))]),
+      ]
     None => [real.as_any(), imag.as_any()]
   }
   @JsRuntime.from_any(self.as_any().call_method("createPeriodicWave", args))
@@ -1441,11 +1445,9 @@ pub fn AudioContext::create_periodic_wave_f32(
   imag : @ArrayBuffer.Float32Array,
   disable_normalization? : Bool,
 ) -> PeriodicWave raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_periodic_wave_f32(
-    real,
-    imag,
-    disable_normalization?=disable_normalization,
-  )
+  self
+  .as_base_audio_context()
+  .create_periodic_wave_f32(real, imag, disable_normalization?)
 }
 
 ///|
@@ -1457,11 +1459,9 @@ pub fn OfflineAudioContext::create_periodic_wave_f32(
   imag : @ArrayBuffer.Float32Array,
   disable_normalization? : Bool,
 ) -> PeriodicWave raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_periodic_wave_f32(
-    real,
-    imag,
-    disable_normalization?=disable_normalization,
-  )
+  self
+  .as_base_audio_context()
+  .create_periodic_wave_f32(real, imag, disable_normalization?)
 }
 
 ///|
@@ -1476,7 +1476,7 @@ pub fn ChannelSplitterNode::as_any(
 ) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for ChannelSplitterNode with as_any(
+pub impl @JsRuntime.JsValue for ChannelSplitterNode with fn as_any(
   self : ChannelSplitterNode,
 ) {
   self.as_any()
@@ -1488,7 +1488,7 @@ pub fn ChannelSplitterNode::as_audio_node(
 ) -> AudioNode = "%identity"
 
 ///|
-pub impl IsAudioNode for ChannelSplitterNode with as_audio_node(
+pub impl IsAudioNode for ChannelSplitterNode with fn as_audio_node(
   self : ChannelSplitterNode,
 ) {
   @JsRuntime.from_any(self.as_any())
@@ -1517,13 +1517,12 @@ pub fn[S : @JsRuntime.JsValue] ChannelSplitterNode::cast(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ChannelSplitterNode/ChannelSplitterNode
 pub fn ChannelSplitterNode::new(
   context : BaseAudioContext,
-  number_of_outputs? : Int,
+  number_of_outputs? : Int32,
 ) -> ChannelSplitterNode raise @JsRuntime.JsError {
   require_available()
   if number_of_outputs is Some(n) && n <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "ChannelSplitterNode number_of_outputs must be positive",
+      "RangeError", "ChannelSplitterNode number_of_outputs must be positive",
     )
   }
   let raw = match number_of_outputs {
@@ -1542,12 +1541,11 @@ pub fn ChannelSplitterNode::new(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createChannelSplitter
 pub fn BaseAudioContext::create_channel_splitter(
   self : BaseAudioContext,
-  number_of_outputs? : Int,
+  number_of_outputs? : Int32,
 ) -> ChannelSplitterNode raise @JsRuntime.JsError {
   if number_of_outputs is Some(n) && n <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "create_channel_splitter number_of_outputs must be positive",
+      "RangeError", "create_channel_splitter number_of_outputs must be positive",
     )
   }
   let args : Array[@JsRuntime.Any] = match number_of_outputs {
@@ -1562,11 +1560,9 @@ pub fn BaseAudioContext::create_channel_splitter(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createChannelSplitter
 pub fn AudioContext::create_channel_splitter(
   self : AudioContext,
-  number_of_outputs? : Int,
+  number_of_outputs? : Int32,
 ) -> ChannelSplitterNode raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_channel_splitter(
-    number_of_outputs?=number_of_outputs,
-  )
+  self.as_base_audio_context().create_channel_splitter(number_of_outputs?)
 }
 
 ///|
@@ -1574,15 +1570,15 @@ pub fn AudioContext::create_channel_splitter(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createChannelSplitter
 pub fn OfflineAudioContext::create_channel_splitter(
   self : OfflineAudioContext,
-  number_of_outputs? : Int,
+  number_of_outputs? : Int32,
 ) -> ChannelSplitterNode raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_channel_splitter(
-    number_of_outputs?=number_of_outputs,
-  )
+  self.as_base_audio_context().create_channel_splitter(number_of_outputs?)
 }
 
 ///|
-pub fn ChannelSplitterNode::number_of_outputs(self : ChannelSplitterNode) -> Int {
+pub fn ChannelSplitterNode::number_of_outputs(
+  self : ChannelSplitterNode,
+) -> Int32 {
   self.as_audio_node().number_of_outputs()
 }
 
@@ -1596,7 +1592,7 @@ pub type ChannelMergerNode
 pub fn ChannelMergerNode::as_any(self : ChannelMergerNode) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for ChannelMergerNode with as_any(
+pub impl @JsRuntime.JsValue for ChannelMergerNode with fn as_any(
   self : ChannelMergerNode,
 ) {
   self.as_any()
@@ -1606,7 +1602,7 @@ pub impl @JsRuntime.JsValue for ChannelMergerNode with as_any(
 pub fn ChannelMergerNode::as_audio_node(self : ChannelMergerNode) -> AudioNode = "%identity"
 
 ///|
-pub impl IsAudioNode for ChannelMergerNode with as_audio_node(
+pub impl IsAudioNode for ChannelMergerNode with fn as_audio_node(
   self : ChannelMergerNode,
 ) {
   @JsRuntime.from_any(self.as_any())
@@ -1635,13 +1631,12 @@ pub fn[S : @JsRuntime.JsValue] ChannelMergerNode::cast(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ChannelMergerNode/ChannelMergerNode
 pub fn ChannelMergerNode::new(
   context : BaseAudioContext,
-  number_of_inputs? : Int,
+  number_of_inputs? : Int32,
 ) -> ChannelMergerNode raise @JsRuntime.JsError {
   require_available()
   if number_of_inputs is Some(n) && n <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "ChannelMergerNode number_of_inputs must be positive",
+      "RangeError", "ChannelMergerNode number_of_inputs must be positive",
     )
   }
   let raw = match number_of_inputs {
@@ -1660,12 +1655,11 @@ pub fn ChannelMergerNode::new(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createChannelMerger
 pub fn BaseAudioContext::create_channel_merger(
   self : BaseAudioContext,
-  number_of_inputs? : Int,
+  number_of_inputs? : Int32,
 ) -> ChannelMergerNode raise @JsRuntime.JsError {
   if number_of_inputs is Some(n) && n <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "create_channel_merger number_of_inputs must be positive",
+      "RangeError", "create_channel_merger number_of_inputs must be positive",
     )
   }
   let args : Array[@JsRuntime.Any] = match number_of_inputs {
@@ -1680,11 +1674,9 @@ pub fn BaseAudioContext::create_channel_merger(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createChannelMerger
 pub fn AudioContext::create_channel_merger(
   self : AudioContext,
-  number_of_inputs? : Int,
+  number_of_inputs? : Int32,
 ) -> ChannelMergerNode raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_channel_merger(
-    number_of_inputs?=number_of_inputs,
-  )
+  self.as_base_audio_context().create_channel_merger(number_of_inputs?)
 }
 
 ///|
@@ -1692,15 +1684,13 @@ pub fn AudioContext::create_channel_merger(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/createChannelMerger
 pub fn OfflineAudioContext::create_channel_merger(
   self : OfflineAudioContext,
-  number_of_inputs? : Int,
+  number_of_inputs? : Int32,
 ) -> ChannelMergerNode raise @JsRuntime.JsError {
-  self.as_base_audio_context().create_channel_merger(
-    number_of_inputs?=number_of_inputs,
-  )
+  self.as_base_audio_context().create_channel_merger(number_of_inputs?)
 }
 
 ///|
-pub fn ChannelMergerNode::number_of_inputs(self : ChannelMergerNode) -> Int {
+pub fn ChannelMergerNode::number_of_inputs(self : ChannelMergerNode) -> Int32 {
   self.as_audio_node().number_of_inputs()
 }
 
@@ -1746,7 +1736,7 @@ pub type WaveShaperNode
 pub fn WaveShaperNode::as_any(self : WaveShaperNode) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for WaveShaperNode with as_any(
+pub impl @JsRuntime.JsValue for WaveShaperNode with fn as_any(
   self : WaveShaperNode,
 ) {
   self.as_any()
@@ -1756,7 +1746,7 @@ pub impl @JsRuntime.JsValue for WaveShaperNode with as_any(
 pub fn WaveShaperNode::as_audio_node(self : WaveShaperNode) -> AudioNode = "%identity"
 
 ///|
-pub impl IsAudioNode for WaveShaperNode with as_audio_node(
+pub impl IsAudioNode for WaveShaperNode with fn as_audio_node(
   self : WaveShaperNode,
 ) {
   @JsRuntime.from_any(self.as_any())
@@ -1907,7 +1897,7 @@ pub type AudioWorklet
 pub fn AudioWorklet::as_any(self : AudioWorklet) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for AudioWorklet with as_any(self : AudioWorklet) {
+pub impl @JsRuntime.JsValue for AudioWorklet with fn as_any(self : AudioWorklet) {
   self.as_any()
 }
 
@@ -1930,10 +1920,11 @@ pub async fn AudioWorklet::add_module(
   credentials? : String,
 ) -> Unit raise @JsRuntime.JsError {
   let args : Array[@JsRuntime.Any] = match credentials {
-    Some(c) => [
-      @JsRuntime.any(module_url),
-      @JsRuntime.from_entries([("credentials", @JsRuntime.any(c))]),
-    ]
+    Some(c) =>
+      [
+        @JsRuntime.any(module_url),
+        @JsRuntime.from_entries([("credentials", @JsRuntime.any(c))]),
+      ]
     None => [@JsRuntime.any(module_url)]
   }
   let promise : @JsRuntime.Promise[Unit] = @JsRuntime.from_any(
@@ -1985,7 +1976,9 @@ pub type AudioParamMap
 pub fn AudioParamMap::as_any(self : AudioParamMap) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for AudioParamMap with as_any(self : AudioParamMap) {
+pub impl @JsRuntime.JsValue for AudioParamMap with fn as_any(
+  self : AudioParamMap,
+) {
   self.as_any()
 }
 
@@ -2018,7 +2011,7 @@ pub fn AudioParamMap::has(
 }
 
 ///|
-pub fn AudioParamMap::size(self : AudioParamMap) -> Int {
+pub fn AudioParamMap::size(self : AudioParamMap) -> Int32 {
   let s = self.as_any().get_prop("size")
   if @JsRuntime.js_typeof(s) == "number" {
     s.cast()
@@ -2055,12 +2048,12 @@ pub fn AudioWorkletNodeOptions::as_any(
 
 ///|
 pub fn AudioWorkletNodeOptions::new(
-  number_of_inputs? : Int,
-  number_of_outputs? : Int,
-  output_channel_count? : ArrayView[Int],
+  number_of_inputs? : Int32,
+  number_of_outputs? : Int32,
+  output_channel_count? : ArrayView[Int32],
   parameter_data? : ArrayView[(String, Double)],
   processor_options? : @JsRuntime.Any,
-  channel_count? : Int,
+  channel_count? : Int32,
   channel_count_mode? : String,
   channel_interpretation? : String,
 ) -> AudioWorkletNodeOptions {
@@ -2096,7 +2089,7 @@ pub fn AudioWorkletNodeOptions::new(
   if channel_interpretation is Some(ci) {
     obj.set_prop("channelInterpretation", @JsRuntime.any(ci))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -2109,7 +2102,7 @@ pub type AudioWorkletNode
 pub fn AudioWorkletNode::as_any(self : AudioWorkletNode) -> @JsRuntime.Any = "%identity"
 
 ///|
-pub impl @JsRuntime.JsValue for AudioWorkletNode with as_any(
+pub impl @JsRuntime.JsValue for AudioWorkletNode with fn as_any(
   self : AudioWorkletNode,
 ) {
   self.as_any()
@@ -2119,7 +2112,7 @@ pub impl @JsRuntime.JsValue for AudioWorkletNode with as_any(
 pub fn AudioWorkletNode::as_audio_node(self : AudioWorkletNode) -> AudioNode = "%identity"
 
 ///|
-pub impl IsAudioNode for AudioWorkletNode with as_audio_node(
+pub impl IsAudioNode for AudioWorkletNode with fn as_audio_node(
   self : AudioWorkletNode,
 ) {
   @JsRuntime.from_any(self.as_any())
@@ -2149,19 +2142,19 @@ pub fn[S : @JsRuntime.JsValue] AudioWorkletNode::cast(
 pub fn AudioWorkletNode::new(
   context : BaseAudioContext,
   name : String,
-  number_of_inputs? : Int,
-  number_of_outputs? : Int,
-  output_channel_count? : ArrayView[Int],
+  number_of_inputs? : Int32,
+  number_of_outputs? : Int32,
+  output_channel_count? : ArrayView[Int32],
   parameter_data? : ArrayView[(String, Double)],
   processor_options? : @JsRuntime.Any,
 ) -> AudioWorkletNode raise @JsRuntime.JsError {
   require_available()
   let opts = AudioWorkletNodeOptions::new(
-    number_of_inputs?=number_of_inputs,
-    number_of_outputs?=number_of_outputs,
-    output_channel_count?=output_channel_count,
-    parameter_data?=parameter_data,
-    processor_options?=processor_options,
+    number_of_inputs?,
+    number_of_outputs?,
+    output_channel_count?,
+    parameter_data?,
+    processor_options?,
   )
   @JsRuntime.from_any(
     construct_global("AudioWorkletNode", [

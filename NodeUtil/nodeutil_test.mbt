@@ -5,10 +5,14 @@ test "inspect returns a string" {
 
 ///|
 test "promisify and parseArgs" {
-  ignore(@NodeUtil.promisify(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })))
+  ignore(
+    @NodeUtil.promisify(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () })),
+  )
   ignore(
     @NodeUtil.parse_args(
-      @JsRuntime.json_parse("{\"args\":[\"--help\"],\"options\":{\"help\":{\"type\":\"boolean\"}}}"),
+      @JsRuntime.json_parse(
+        "{\"args\":[\"--help\"],\"options\":{\"help\":{\"type\":\"boolean\"}}}",
+      ),
     ),
   )
   assert_true(@NodeUtil.format("mbt-js").length() > 0)

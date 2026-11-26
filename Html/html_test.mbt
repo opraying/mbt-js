@@ -69,6 +69,7 @@ extern "js" fn install_fake_ui_events() -> @JsRuntime.Any =
   #|   };
   #| }
   #|
+
 ///|
 extern "js" fn uninstall_fake_ui_events() -> Unit =
   #| () => {
@@ -88,15 +89,17 @@ test "Html typed UI event helpers (on_click, on_keydown, on_input, on_change, on
   let input : @Html.HTMLInputElement = @JsRuntime.from_any(bag["input"])
   let form : @Html.HTMLFormElement = @JsRuntime.from_any(bag["form"])
 
-  let coords : Array[(Int, Int)] = []
-  let sub_click = btn.on_click(fn(me) { coords.push((me.client_x(), me.client_y())) })
+  let coords : Array[(Int32, Int32)] = []
+  let sub_click = btn.on_click(fn(me) {
+    coords.push((me.client_x(), me.client_y()))
+  })
   let keys : Array[String] = []
   let sub_key = btn.on_keydown(fn(ke) { keys.push(ke.key()) })
   let inputs : Array[String?] = []
   let sub_in = input.on_input(fn(ie) { inputs.push(ie.data()) })
-  let changed : Ref[Int] = { val: 0 }
+  let changed : Ref[Int32] = { val: 0, }
   let sub_chg = input.on_change(fn(_e) { changed.val += 1 })
-  let submitted : Ref[Int] = { val: 0 }
+  let submitted : Ref[Int32] = { val: 0, }
   let sub_sub = form.on_submit(fn(_e) { submitted.val += 1 })
 
   let click_ev : @Event.Event = @JsRuntime.from_any(
@@ -134,7 +137,9 @@ test "Html typed IME composition helpers (on_composition_start, on_composition_u
   let bag = install_fake_ui_events()
   let el : @Html.HTMLElement = @JsRuntime.from_any(bag["div"])
   let input : @Html.HTMLInputElement = @JsRuntime.from_any(bag["input"])
-  let textarea : @Html.HTMLTextAreaElement = @JsRuntime.from_any(bag["textarea"])
+  let textarea : @Html.HTMLTextAreaElement = @JsRuntime.from_any(
+    bag["textarea"],
+  )
 
   let el_log : Array[String] = []
   let input_log : Array[String] = []
@@ -152,7 +157,11 @@ test "Html typed IME composition helpers (on_composition_start, on_composition_u
     textarea.on_composition_end(fn(ce) { ta_log.push("end:" + ce.data()) }),
   ]
 
-  let send = fn(target : @Html.HTMLElement, kind : String, data : String) raise {
+  let send = fn(
+    target : @Html.HTMLElement,
+    kind : String,
+    data : String,
+  ) raise {
     let ev : @Event.Event = @JsRuntime.from_any(
       bag.call("makeComp", [@JsRuntime.any(kind), @JsRuntime.any(data)]),
     )
@@ -190,7 +199,7 @@ test "Html typed IME composition helpers (on_composition_start, on_composition_u
 test "Html generated .on(...) Subscription and AddEventListenerOptions.signal" {
   let bag = install_fake_ui_events()
   let btn : @Html.HTMLButtonElement = @JsRuntime.from_any(bag["btn"])
-  let pings : Ref[Int] = { val: 0 }
+  let pings : Ref[Int32] = { val: 0, }
   let sub = btn.on("ping", fn(_ev) { pings.val += 1 })
   assert_true(sub.is_active())
   ignore(btn.dispatch_event(@Event.Event::new("ping")))
@@ -201,7 +210,7 @@ test "Html generated .on(...) Subscription and AddEventListenerOptions.signal" {
   assert_eq(pings.val, 1)
 
   let ctrl = @Abort.AbortController::new()
-  let pongs : Ref[Int] = { val: 0 }
+  let pongs : Ref[Int32] = { val: 0, }
   btn.add_event_listener(
     "pong",
     @JsRuntime.from_fn1(fn(_ev : @Event.Event) { pongs.val += 1 }),

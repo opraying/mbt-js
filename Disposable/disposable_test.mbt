@@ -1,10 +1,6 @@
 ///|
 test "stack defer runs on dispose" {
-  let stack = try {
-    Some(@Disposable.DisposableStack::new())
-  } catch {
-    _ => None
-  }
+  let stack = Some(@Disposable.DisposableStack::new()) catch { _ => None }
   match stack {
     None => ()
     Some(s) => {
@@ -18,11 +14,7 @@ test "stack defer runs on dispose" {
 
 ///|
 async test "async stack defer runs on dispose" {
-  let stack = try {
-    Some(@Disposable.AsyncDisposableStack::new())
-  } catch {
-    _ => None
-  }
+  let stack = Some(@Disposable.AsyncDisposableStack::new()) catch { _ => None }
   match stack {
     None => ()
     Some(s) => {

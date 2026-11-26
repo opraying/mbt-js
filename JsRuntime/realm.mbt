@@ -159,8 +159,8 @@ extern "js" fn ffi_install_virtual_clock_on(
 /// `performance.now` strictly on `target_global`.
 pub fn install_virtual_clock_on(
   target_global : Any,
-  start_ms? : Double = 0.0,
-  frame_ms? : Double = 1000.0 / 60.0,
+  start_ms~ : Double = 0.0,
+  frame_ms~ : Double = 1000.0 / 60.0,
 ) -> VirtualClock raise JsError {
   from_any(
     try_sync(fn() {
@@ -176,7 +176,7 @@ pub extern "js" fn VirtualClock::now(self : VirtualClock) -> Double =
 
 ///|
 /// Number of frames stepped so far (starts at `0`).
-pub extern "js" fn VirtualClock::frame(self : VirtualClock) -> Int =
+pub extern "js" fn VirtualClock::frame(self : VirtualClock) -> Int32 =
   #| (state) => state.frame | 0
 
 ///|
@@ -186,7 +186,7 @@ pub extern "js" fn VirtualClock::frame_ms(self : VirtualClock) -> Double =
 
 ///|
 /// Number of currently queued `requestAnimationFrame` callbacks.
-pub extern "js" fn VirtualClock::pending_count(self : VirtualClock) -> Int =
+pub extern "js" fn VirtualClock::pending_count(self : VirtualClock) -> Int32 =
   #| (state) => state.queue.size | 0
 
 ///|
@@ -205,7 +205,7 @@ pub extern "js" fn VirtualClock::set_now(
 ///|
 extern "js" fn ffi_virtual_clock_step_frames(
   state : VirtualClock,
-  count : Int,
+  count : Int32,
 ) -> Double =
   #| (state, count) => {
   #|   const n = count | 0;
@@ -237,11 +237,9 @@ extern "js" fn ffi_virtual_clock_step_frames(
 /// Callbacks scheduled during a frame run on the next frame.
 pub fn VirtualClock::step_frames(
   self : VirtualClock,
-  count? : Int = 1,
+  count~ : Int32 = 1,
 ) -> Double raise JsError {
-  from_any(
-    try_sync(fn() { any(ffi_virtual_clock_step_frames(self, count)) }),
-  )
+  from_any(try_sync(fn() { any(ffi_virtual_clock_step_frames(self, count)) }))
 }
 
 ///|

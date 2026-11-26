@@ -104,15 +104,13 @@ pub async fn show_directory_picker(
 fn require_clipboard() -> Clipboard raise @JsRuntime.JsError {
   if !is_available() {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "BrowserSystem clipboard is not available on this host",
+      "NotSupportedError", "BrowserSystem clipboard is not available on this host",
     )
   }
   let nav_any = @JsRuntime.global_this()["navigator"]
   if !@JsRuntime.is_object(nav_any) {
     raise @JsRuntime.JsError::new(
-      "NotSupportedError",
-      "navigator is not available on this host",
+      "NotSupportedError", "navigator is not available on this host",
     )
   }
   let nav : @Navigator.Navigator = @JsRuntime.from_any(nav_any)
@@ -120,8 +118,7 @@ fn require_clipboard() -> Clipboard raise @JsRuntime.JsError {
     Some(cb) => cb
     None =>
       raise @JsRuntime.JsError::new(
-        "NotSupportedError",
-        "navigator.clipboard is not available",
+        "NotSupportedError", "navigator.clipboard is not available",
       )
   }
 }

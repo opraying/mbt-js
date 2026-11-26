@@ -20,29 +20,25 @@ test "once off listener_count" {
 async test "events.once wait" {
   let ee = @NodeEvents.EventEmitter::new()
   ignore(
-    @JsRuntime.set_timeout(
-      fn() {
-        try {
-          ignore(ee.emit("x"))
-        } catch {
-          _ => ()
-        }
-      },
-      0,
-    ),
+    @JsRuntime.set_timeout(fn() { ignore(ee.emit("x")) catch { _ => () } }, 0),
   )
   ignore(@NodeEvents.once(ee.as_any(), "x"))
 }
+
 ///|
 test "EventEmitter::on_event receives the emitted arguments" {
   let ee = @NodeEvents.EventEmitter::new()
-  let seen : Array[Int] = []
+  let seen : Array[Int32] = []
   let sub = ee.on_event("data", fn(args) {
     for a in args {
       seen.push(a.cast())
     }
   })
-  ignore(ee.as_any().call("emit", [@JsRuntime.any("data"), @JsRuntime.any(1), @JsRuntime.any(2)]))
+  ignore(
+    ee
+    .as_any()
+    .call("emit", [@JsRuntime.any("data"), @JsRuntime.any(1), @JsRuntime.any(2)]),
+  )
   sub.cancel()
   ignore(ee.as_any().call("emit", [@JsRuntime.any("data"), @JsRuntime.any(3)]))
   assert_eq(seen, [1, 2])
@@ -54,10 +50,10 @@ test "EventEmitter::on_event receives the emitted arguments" {
 test "EventEmitter emit_args, set_max_listeners, event_names" {
   let ee = @NodeEvents.EventEmitter::new()
   ignore(ee.set_max_listeners(20))
-  let got : Array[Int] = []
+  let got : Array[Int32] = []
   let sub = ee.on_event("sum", fn(args) {
-    let a : Int = args[0].cast()
-    let b : Int = args[1].cast()
+    let a : Int32 = args[0].cast()
+    let b : Int32 = args[1].cast()
     got.push(a + b)
   })
   assert_eq(ee.event_names().length(), 1)

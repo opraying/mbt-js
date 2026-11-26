@@ -10,7 +10,7 @@ pub fn subscribe_typed(
 ) -> @JsRuntime.Subscription raise @JsRuntime.JsError {
   let listener = @JsRuntime.from_fn2(handler)
   subscribe(name, listener)
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -30,7 +30,7 @@ pub fn DiagnosticsChannel::subscribe_typed(
 ) -> @JsRuntime.Subscription raise @JsRuntime.JsError {
   let listener = @JsRuntime.from_fn2(handler)
   self.subscribe(listener)
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false

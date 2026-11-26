@@ -16,6 +16,7 @@ pub fn[A, B, C, D, E] from_fn4(f : (A, B, C, D) -> E) -> Any = "%identity"
 
 ///|
 pub fn[A, B, C, D, E, F] from_fn5(f : (A, B, C, D, E) -> F) -> Any = "%identity"
+
 ///|
 extern "js" fn ffi_from_fn_rest(f : (FixedArray[Any]) -> Unit) -> Any =
   #| (f) => (...args) => f(args)

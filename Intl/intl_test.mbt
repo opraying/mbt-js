@@ -18,9 +18,7 @@ test "DateTimeFormat and NumberFormat" {
 ///|
 test "ListFormat DisplayNames Segmenter Locale" {
   let lf = @Intl.ListFormat::new(locale="en", type_="conjunction")
-  assert_true(
-    lf.format(@JsRuntime.json_parse("[\"a\",\"b\"]")).length() > 0,
-  )
+  assert_true(lf.format(@JsRuntime.json_parse("[\"a\",\"b\"]")).length() > 0)
   ignore(lf.format_to_parts(@JsRuntime.json_parse("[\"a\",\"b\"]")))
   let dn = @Intl.DisplayNames::new(locale="en", type_="language")
   assert_true(dn.of("en") is Some(_))

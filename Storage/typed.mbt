@@ -57,7 +57,9 @@ fn real_local_storage() -> @JsRuntime.Any? {
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
 pub fn safe_storage_get(key : String) -> String? {
   if real_local_storage() is Some(ls) {
-    let res = @JsRuntime.try_sync(fn() { ls.call("getItem", [@JsRuntime.any(key)]) }) catch {
+    let res = @JsRuntime.try_sync(fn() {
+      ls.call("getItem", [@JsRuntime.any(key)])
+    }) catch {
       _ => @JsRuntime.undefined()
     }
     if @JsRuntime.identity_option(res) is Some(v) {
@@ -75,9 +77,11 @@ pub fn safe_storage_get(key : String) -> String? {
 pub fn safe_storage_set(key : String, value : String) -> Unit {
   if real_local_storage() is Some(ls) {
     let ok = try {
-      ignore(@JsRuntime.try_sync(fn() {
-        ls.call("setItem", [@JsRuntime.any(key), @JsRuntime.any(value)])
-      }))
+      ignore(
+        @JsRuntime.try_sync(fn() {
+          ls.call("setItem", [@JsRuntime.any(key), @JsRuntime.any(value)])
+        }),
+      )
       true
     } catch {
       _ => false
@@ -121,7 +125,7 @@ pub fn safe_storage_clear() -> Unit {
 }
 
 ///|
-fn parse_int_strict(s : String) -> Int? {
+fn parse_int_strict(s : String) -> Int32? {
   let len = s.length()
   if len == 0 {
     return None
@@ -196,7 +200,7 @@ pub fn Storage::has(
 pub fn Storage::get_int(
   self : Storage,
   key : String,
-) -> Int? raise @JsRuntime.JsError {
+) -> Int32? raise @JsRuntime.JsError {
   match self.get_item(key) {
     Some(v) => parse_int_strict(v)
     None => None
@@ -209,7 +213,7 @@ pub fn Storage::get_int(
 pub fn Storage::set_int(
   self : Storage,
   key : String,
-  value : Int,
+  value : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   self.set_item(key, value.to_string())
 }
@@ -241,9 +245,7 @@ pub fn Storage::set_bool(
 ///|
 /// All keys currently stored in this `Storage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/key
-pub fn Storage::keys(
-  self : Storage,
-) -> Array[String] raise @JsRuntime.JsError {
+pub fn Storage::keys(self : Storage) -> Array[String] raise @JsRuntime.JsError {
   let n = self.length()
   let out : Array[String] = []
   for i in 0..<n {
@@ -316,7 +318,7 @@ pub fn safe_storage_has(key : String) -> Bool {
 ///|
 /// Read `key` via `safe_storage_get` and parse strictly as a decimal `Int`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem
-pub fn safe_storage_get_int(key : String) -> Int? {
+pub fn safe_storage_get_int(key : String) -> Int32? {
   match safe_storage_get(key) {
     Some(v) => parse_int_strict(v)
     None => None
@@ -326,7 +328,7 @@ pub fn safe_storage_get_int(key : String) -> Int? {
 ///|
 /// Store `value.to_string()` under `key` via `safe_storage_set`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem
-pub fn safe_storage_set_int(key : String, value : Int) -> Unit {
+pub fn safe_storage_set_int(key : String, value : Int32) -> Unit {
   safe_storage_set(key, value.to_string())
 }
 

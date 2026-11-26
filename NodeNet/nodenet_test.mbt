@@ -13,7 +13,7 @@ test "create_server returns a handle" {
     ignore(server.listen(0))
     match server.address() {
       Some(a) => {
-        let port : Int = a.get("port").cast()
+        let port : Int32 = a.get("port").cast()
         let sock = @NodeNet.connect(port, host="127.0.0.1")
         ignore(sock.unref())
         sock.destroy()
@@ -37,22 +37,20 @@ async test "NetServer listen host and on_connection loopback" {
   let recv_bag = @JsRuntime.Promise::with_resolvers()
   let listen_bag = @JsRuntime.Promise::with_resolvers()
   let sub = server.on_connection(fn(sock) {
-    try {
-      ignore(
-        sock.on(
-          "data",
-          @JsRuntime.from_fn1(fn(chunk : @JsRuntime.Any) {
-            try {
-              let bs = @JsRuntime.bytes_from_uint8_array(chunk)
-              ignore(recv_bag["resolve"].invoke([@JsRuntime.any(bs)]))
-              sock.end()
-            } catch {
-              _ => ()
-            }
-          }),
-        ),
-      )
-    } catch {
+    ignore(
+      sock.on(
+        "data",
+        @JsRuntime.from_fn1(fn(chunk : @JsRuntime.Any) {
+          try {
+            let bs = @JsRuntime.bytes_from_uint8_array(chunk)
+            ignore(recv_bag["resolve"].invoke([@JsRuntime.any(bs)]))
+            sock.end()
+          } catch {
+            _ => ()
+          }
+        }),
+      ),
+    ) catch {
       _ => ()
     }
   })
@@ -65,10 +63,10 @@ async test "NetServer listen host and on_connection loopback" {
     ),
   )
   ignore(server.listen(0, host="127.0.0.1"))
-  let lp : @JsRuntime.Promise[Int] = listen_bag["promise"].cast()
+  let lp : @JsRuntime.Promise[Int32] = listen_bag["promise"].cast()
   ignore(lp.wait())
   let addr = server.address().unwrap()
-  let port : Int = addr["port"].cast()
+  let port : Int32 = addr["port"].cast()
   let client = @NodeNet.connect(port, host="127.0.0.1")
   ignore(client.write(@JsRuntime.bytes_to_uint8_array(b"ping-net")))
   let rp : @JsRuntime.Promise[Bytes] = recv_bag["promise"].cast()

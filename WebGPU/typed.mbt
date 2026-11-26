@@ -1,83 +1,85 @@
 ///|
 /// - **Overlay**: builder-values
-pub const BUFFER_USAGE_MAP_READ : Int = 0x0001
+pub const BUFFER_USAGE_MAP_READ : Int32 = 0x0001
 
 ///|
-pub const BUFFER_USAGE_MAP_WRITE : Int = 0x0002
+pub const BUFFER_USAGE_MAP_WRITE : Int32 = 0x0002
 
 ///|
-pub const BUFFER_USAGE_COPY_SRC : Int = 0x0004
+pub const BUFFER_USAGE_COPY_SRC : Int32 = 0x0004
 
 ///|
-pub const BUFFER_USAGE_COPY_DST : Int = 0x0008
+pub const BUFFER_USAGE_COPY_DST : Int32 = 0x0008
 
 ///|
-pub const BUFFER_USAGE_INDEX : Int = 0x0010
+pub const BUFFER_USAGE_INDEX : Int32 = 0x0010
 
 ///|
-pub const BUFFER_USAGE_VERTEX : Int = 0x0020
+pub const BUFFER_USAGE_VERTEX : Int32 = 0x0020
 
 ///|
-pub const BUFFER_USAGE_UNIFORM : Int = 0x0040
+pub const BUFFER_USAGE_UNIFORM : Int32 = 0x0040
 
 ///|
-pub const BUFFER_USAGE_STORAGE : Int = 0x0080
+pub const BUFFER_USAGE_STORAGE : Int32 = 0x0080
 
 ///|
-pub const BUFFER_USAGE_INDIRECT : Int = 0x0100
+pub const BUFFER_USAGE_INDIRECT : Int32 = 0x0100
 
 ///|
-pub const BUFFER_USAGE_QUERY_RESOLVE : Int = 0x0200
+pub const BUFFER_USAGE_QUERY_RESOLVE : Int32 = 0x0200
 
 ///|
-pub const TEXTURE_USAGE_COPY_SRC : Int = 0x01
+pub const TEXTURE_USAGE_COPY_SRC : Int32 = 0x01
 
 ///|
-pub const TEXTURE_USAGE_COPY_DST : Int = 0x02
+pub const TEXTURE_USAGE_COPY_DST : Int32 = 0x02
 
 ///|
-pub const TEXTURE_USAGE_TEXTURE_BINDING : Int = 0x04
+pub const TEXTURE_USAGE_TEXTURE_BINDING : Int32 = 0x04
 
 ///|
-pub const TEXTURE_USAGE_STORAGE_BINDING : Int = 0x08
+pub const TEXTURE_USAGE_STORAGE_BINDING : Int32 = 0x08
 
 ///|
-pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int = 0x10
+pub const TEXTURE_USAGE_RENDER_ATTACHMENT : Int32 = 0x10
 
 ///|
-pub const SHADER_STAGE_VERTEX : Int = 0x1
+pub const SHADER_STAGE_VERTEX : Int32 = 0x1
 
 ///|
-pub const SHADER_STAGE_FRAGMENT : Int = 0x2
+pub const SHADER_STAGE_FRAGMENT : Int32 = 0x2
 
 ///|
-pub const SHADER_STAGE_COMPUTE : Int = 0x4
+pub const SHADER_STAGE_COMPUTE : Int32 = 0x4
 
 ///|
-pub const MAP_MODE_READ : Int = 0x0001
+pub const MAP_MODE_READ : Int32 = 0x0001
 
 ///|
-pub const MAP_MODE_WRITE : Int = 0x0002
+pub const MAP_MODE_WRITE : Int32 = 0x0002
 
 ///|
-pub const COLOR_WRITE_RED : Int = 0x1
+pub const COLOR_WRITE_RED : Int32 = 0x1
 
 ///|
-pub const COLOR_WRITE_GREEN : Int = 0x2
+pub const COLOR_WRITE_GREEN : Int32 = 0x2
 
 ///|
-pub const COLOR_WRITE_BLUE : Int = 0x4
+pub const COLOR_WRITE_BLUE : Int32 = 0x4
 
 ///|
-pub const COLOR_WRITE_ALPHA : Int = 0x8
+pub const COLOR_WRITE_ALPHA : Int32 = 0x8
 
 ///|
-pub const COLOR_WRITE_ALL : Int = 0xF
+pub const COLOR_WRITE_ALL : Int32 = 0xF
 
 ///|
 /// Read `navigator.gpu`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/gpu
-pub fn navigator_gpu(nav : @Navigator.Navigator) -> GPU? raise @JsRuntime.JsError {
+pub fn navigator_gpu(
+  nav : @Navigator.Navigator,
+) -> GPU? raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.identity_option(nav.as_any()["gpu"])
 }
@@ -179,8 +181,8 @@ pub async fn GPUAdapter::request_device_typed(
     Some(ql) => Some(@JsRuntime.from_entries([("label", @JsRuntime.any(ql))]))
   }
   self.request_device(
-    label?=label,
-    required_features?=required_features,
+    label?,
+    required_features?,
     required_limits?=limits_opt,
     default_queue?=queue_opt,
   )
@@ -205,7 +207,9 @@ pub fn GPUDevice::on_uncaptured_error(
   self : GPUDevice,
   handler : (GPUError?) -> Unit,
 ) -> @JsRuntime.Subscription {
-  self.as_event_target().on("uncapturederror", fn(ev) {
+  self
+  .as_event_target()
+  .on("uncapturederror", fn(ev) {
     let err : GPUError? = @JsRuntime.identity_option(
       ev.as_any().get_prop("error"),
     )
@@ -228,8 +232,13 @@ pub(all) struct GPUColor {
 pub extend GPUColor with Eq::{equal, not_equal}
 
 ///|
-pub fn GPUColor::new(r : Double, g : Double, b : Double, a : Double) -> GPUColor {
-  { r, g, b, a }
+pub fn GPUColor::new(
+  r : Double,
+  g : Double,
+  b : Double,
+  a : Double,
+) -> GPUColor {
+  { r, g, b, a, }
 }
 
 ///|
@@ -247,9 +256,9 @@ pub fn GPUColor::to_js_any(self : GPUColor) -> @JsRuntime.Any {
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createTexture
 #derive(Eq)
 pub(all) struct GPUExtent3D {
-  width : Int
-  height : Int
-  depth_or_array_layers : Int
+  width : Int32
+  height : Int32
+  depth_or_array_layers : Int32
 }
 
 ///|
@@ -257,11 +266,11 @@ pub extend GPUExtent3D with Eq::{equal, not_equal}
 
 ///|
 pub fn GPUExtent3D::new(
-  width~ : Int,
-  height? : Int = 1,
-  depth_or_array_layers? : Int = 1,
+  width~ : Int32,
+  height~ : Int32 = 1,
+  depth_or_array_layers~ : Int32 = 1,
 ) -> GPUExtent3D {
-  { width, height, depth_or_array_layers }
+  { width, height, depth_or_array_layers, }
 }
 
 ///|
@@ -278,17 +287,21 @@ pub fn GPUExtent3D::to_js_any(self : GPUExtent3D) -> @JsRuntime.Any {
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUQueue/writeTexture
 #derive(Eq)
 pub(all) struct GPUOrigin3D {
-  x : Int
-  y : Int
-  z : Int
+  x : Int32
+  y : Int32
+  z : Int32
 }
 
 ///|
 pub extend GPUOrigin3D with Eq::{equal, not_equal}
 
 ///|
-pub fn GPUOrigin3D::new(x? : Int = 0, y? : Int = 0, z? : Int = 0) -> GPUOrigin3D {
-  { x, y, z }
+pub fn GPUOrigin3D::new(
+  x~ : Int32 = 0,
+  y~ : Int32 = 0,
+  z~ : Int32 = 0,
+) -> GPUOrigin3D {
+  { x, y, z, }
 }
 
 ///|
@@ -306,7 +319,7 @@ pub fn GPUOrigin3D::to_js_any(self : GPUOrigin3D) -> @JsRuntime.Any {
 pub(all) struct GPUCanvasConfiguration {
   device : GPUDevice
   format : GPUTextureFormat
-  usage : Int?
+  usage : Int32?
   view_formats : ArrayView[GPUTextureFormat]?
   color_space : @Canvas.PredefinedColorSpace?
   tone_mapping_mode : String?
@@ -317,7 +330,7 @@ pub(all) struct GPUCanvasConfiguration {
 pub fn GPUCanvasConfiguration::new(
   device~ : GPUDevice,
   format~ : GPUTextureFormat,
-  usage? : Int,
+  usage? : Int32,
   view_formats? : ArrayView[GPUTextureFormat],
   color_space? : @Canvas.PredefinedColorSpace,
   tone_mapping_mode? : String,
@@ -343,7 +356,8 @@ pub fn GPUCanvasContext::configure_typed(
 ) -> Unit raise @JsRuntime.JsError {
   let tone_mapping : @JsRuntime.Any? = match config.tone_mapping_mode {
     None => None
-    Some(mode) => Some(@JsRuntime.from_entries([("mode", @JsRuntime.any(mode))]))
+    Some(mode) =>
+      Some(@JsRuntime.from_entries([("mode", @JsRuntime.any(mode))]))
   }
   self.configure(
     device=config.device,
@@ -351,7 +365,7 @@ pub fn GPUCanvasContext::configure_typed(
     usage?=config.usage,
     view_formats?=config.view_formats,
     color_space?=config.color_space,
-    tone_mapping?=tone_mapping,
+    tone_mapping?,
     alpha_mode?=config.alpha_mode,
   )
 }
@@ -372,13 +386,13 @@ pub fn GPUCanvasContext::current_texture_view(
 pub fn GPUDevice::create_buffer_init(
   self : GPUDevice,
   label? : String,
-  usage~ : Int,
+  usage~ : Int32,
   data~ : Bytes,
 ) -> GPUBuffer raise @JsRuntime.JsError {
   let len = data.length()
   let aligned = if len == 0 { 0 } else { (len + 3) / 4 * 4 }
   let buf = self.create_buffer(
-    label?=label,
+    label?,
     size=aligned.to_double(),
     usage~,
     mapped_at_creation=true,
@@ -400,32 +414,31 @@ pub fn GPUDevice::create_buffer_init(
 pub fn GPUDevice::create_texture_2d(
   self : GPUDevice,
   label? : String,
-  width~ : Int,
-  height~ : Int,
-  depth_or_array_layers? : Int = 1,
-  mip_level_count? : Int,
-  sample_count? : Int,
+  width~ : Int32,
+  height~ : Int32,
+  depth_or_array_layers~ : Int32 = 1,
+  mip_level_count? : Int32,
+  sample_count? : Int32,
   dimension? : GPUTextureDimension,
   format~ : GPUTextureFormat,
-  usage~ : Int,
+  usage~ : Int32,
   view_formats? : ArrayView[GPUTextureFormat],
 ) -> GPUTexture raise @JsRuntime.JsError {
   if width <= 0 || height <= 0 || depth_or_array_layers <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "Texture dimensions must be positive",
+      "RangeError", "Texture dimensions must be positive",
     )
   }
   let size = GPUExtent3D::new(width~, height~, depth_or_array_layers~).to_js_any()
   self.create_texture(
-    label?=label,
+    label?,
     size~,
-    mip_level_count?=mip_level_count,
-    sample_count?=sample_count,
-    dimension?=dimension,
+    mip_level_count?,
+    sample_count?,
+    dimension?,
     format~,
     usage~,
-    view_formats?=view_formats,
+    view_formats?,
   )
 }
 
@@ -445,11 +458,11 @@ pub fn GPUBindGroupLayoutEntry::as_any(
 
 ///|
 pub fn GPUBindGroupLayoutEntry::buffer(
-  binding~ : Int,
-  visibility~ : Int,
+  binding~ : Int32,
+  visibility~ : Int32,
   type_? : String,
   has_dynamic_offset? : Bool,
-  min_binding_size? : Int,
+  min_binding_size? : Int32,
 ) -> GPUBindGroupLayoutEntry {
   let buf = @JsRuntime.new_object()
   if type_ is Some(t) {
@@ -472,8 +485,8 @@ pub fn GPUBindGroupLayoutEntry::buffer(
 
 ///|
 pub fn GPUBindGroupLayoutEntry::sampler(
-  binding~ : Int,
-  visibility~ : Int,
+  binding~ : Int32,
+  visibility~ : Int32,
   type_? : String,
 ) -> GPUBindGroupLayoutEntry {
   let smp = @JsRuntime.new_object()
@@ -491,8 +504,8 @@ pub fn GPUBindGroupLayoutEntry::sampler(
 
 ///|
 pub fn GPUBindGroupLayoutEntry::texture(
-  binding~ : Int,
-  visibility~ : Int,
+  binding~ : Int32,
+  visibility~ : Int32,
   sample_type? : String,
   view_dimension? : String,
   multisampled? : Bool,
@@ -518,8 +531,8 @@ pub fn GPUBindGroupLayoutEntry::texture(
 
 ///|
 pub fn GPUBindGroupLayoutEntry::storage_texture(
-  binding~ : Int,
-  visibility~ : Int,
+  binding~ : Int32,
+  visibility~ : Int32,
   access? : String,
   format~ : String,
   view_dimension? : String,
@@ -552,7 +565,7 @@ pub fn GPUDevice::create_bind_group_layout_typed(
   for e in entries {
     raw_entries.push(e.as_any())
   }
-  self.create_bind_group_layout(label?=label, entries=raw_entries)
+  self.create_bind_group_layout(label?, entries=raw_entries)
 }
 
 ///|
@@ -569,10 +582,10 @@ pub fn GPUBindGroupEntry::as_any(self : GPUBindGroupEntry) -> @JsRuntime.Any {
 
 ///|
 pub fn GPUBindGroupEntry::buffer(
-  binding~ : Int,
+  binding~ : Int32,
   buffer~ : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> GPUBindGroupEntry {
   let res = @JsRuntime.from_entries([("buffer", buffer.as_any())])
   if offset is Some(o) {
@@ -591,7 +604,7 @@ pub fn GPUBindGroupEntry::buffer(
 
 ///|
 pub fn GPUBindGroupEntry::sampler(
-  binding~ : Int,
+  binding~ : Int32,
   sampler~ : GPUSampler,
 ) -> GPUBindGroupEntry {
   {
@@ -604,7 +617,7 @@ pub fn GPUBindGroupEntry::sampler(
 
 ///|
 pub fn GPUBindGroupEntry::texture_view(
-  binding~ : Int,
+  binding~ : Int32,
   view~ : GPUTextureView,
 ) -> GPUBindGroupEntry {
   {
@@ -628,7 +641,7 @@ pub fn GPUDevice::create_bind_group_typed(
   for e in entries {
     raw_entries.push(e.as_any())
   }
-  self.create_bind_group(label?=label, layout~, entries=raw_entries)
+  self.create_bind_group(label?, layout~, entries=raw_entries)
 }
 
 ///|
@@ -675,8 +688,8 @@ pub fn GPUVertexAttribute::as_any(self : GPUVertexAttribute) -> @JsRuntime.Any {
 ///|
 pub fn GPUVertexAttribute::new(
   format~ : String,
-  offset~ : Int,
-  shader_location~ : Int,
+  offset~ : Int32,
+  shader_location~ : Int32,
 ) -> GPUVertexAttribute {
   {
     raw: @JsRuntime.from_entries([
@@ -703,7 +716,7 @@ pub fn GPUVertexBufferLayout::as_any(
 
 ///|
 pub fn GPUVertexBufferLayout::new(
-  array_stride~ : Int,
+  array_stride~ : Int32,
   step_mode? : String,
   attributes~ : ArrayView[GPUVertexAttribute],
 ) -> GPUVertexBufferLayout {
@@ -717,7 +730,7 @@ pub fn GPUVertexBufferLayout::new(
   if step_mode is Some(sm) {
     obj.set_prop("stepMode", @JsRuntime.any(sm))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -750,7 +763,7 @@ pub fn GPUVertexState::new(
   if constants is Some(cs) {
     obj.set_prop("constants", constants_to_js_any(cs))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -781,7 +794,7 @@ pub fn GPUBlendComponent::new(
   if dst_factor is Some(df) {
     obj.set_prop("dstFactor", @JsRuntime.any(df))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -851,7 +864,9 @@ pub struct GPUColorTargetState {
 }
 
 ///|
-pub fn GPUColorTargetState::as_any(self : GPUColorTargetState) -> @JsRuntime.Any {
+pub fn GPUColorTargetState::as_any(
+  self : GPUColorTargetState,
+) -> @JsRuntime.Any {
   self.raw
 }
 
@@ -859,7 +874,7 @@ pub fn GPUColorTargetState::as_any(self : GPUColorTargetState) -> @JsRuntime.Any
 pub fn GPUColorTargetState::new(
   format~ : GPUTextureFormat,
   blend? : GPUBlendState,
-  write_mask? : Int,
+  write_mask? : Int32,
 ) -> GPUColorTargetState {
   let obj = @JsRuntime.from_entries([
     ("format", @JsRuntime.any(format.to_string())),
@@ -870,7 +885,7 @@ pub fn GPUColorTargetState::new(
   if write_mask is Some(wm) {
     obj.set_prop("writeMask", @JsRuntime.any(wm))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -908,7 +923,7 @@ pub fn GPUFragmentState::new(
   if constants is Some(cs) {
     obj.set_prop("constants", constants_to_js_any(cs))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -947,7 +962,7 @@ pub fn GPUPrimitiveState::new(
   if unclipped_depth is Some(ud) {
     obj.set_prop("unclippedDepth", @JsRuntime.any(ud))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -969,7 +984,7 @@ pub fn GPUDepthStencilState::new(
   format~ : GPUTextureFormat,
   depth_write_enabled? : Bool,
   depth_compare? : GPUCompareFunction,
-  depth_bias? : Int,
+  depth_bias? : Int32,
   depth_bias_slope_scale? : Double,
   depth_bias_clamp? : Double,
 ) -> GPUDepthStencilState {
@@ -991,7 +1006,7 @@ pub fn GPUDepthStencilState::new(
   if depth_bias_clamp is Some(dbc) {
     obj.set_prop("depthBiasClamp", @JsRuntime.any(dbc))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -1002,14 +1017,16 @@ pub struct GPUMultisampleState {
 }
 
 ///|
-pub fn GPUMultisampleState::as_any(self : GPUMultisampleState) -> @JsRuntime.Any {
+pub fn GPUMultisampleState::as_any(
+  self : GPUMultisampleState,
+) -> @JsRuntime.Any {
   self.raw
 }
 
 ///|
 pub fn GPUMultisampleState::new(
-  count? : Int,
-  mask? : Int,
+  count? : Int32,
+  mask? : Int32,
   alpha_to_coverage_enabled? : Bool,
 ) -> GPUMultisampleState {
   let obj = @JsRuntime.new_object()
@@ -1022,7 +1039,7 @@ pub fn GPUMultisampleState::new(
   if alpha_to_coverage_enabled is Some(a) {
     obj.set_prop("alphaToCoverageEnabled", @JsRuntime.any(a))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -1031,7 +1048,7 @@ pub fn GPUMultisampleState::new(
 pub fn GPUDevice::create_render_pipeline_typed(
   self : GPUDevice,
   label? : String,
-  layout? : GPUPipelineLayoutMode = Auto,
+  layout~ : GPUPipelineLayoutMode = Auto,
   vertex~ : GPUVertexState,
   primitive? : GPUPrimitiveState,
   depth_stencil? : GPUDepthStencilState,
@@ -1039,7 +1056,7 @@ pub fn GPUDevice::create_render_pipeline_typed(
   fragment? : GPUFragmentState,
 ) -> GPURenderPipeline raise @JsRuntime.JsError {
   self.create_render_pipeline(
-    label?=label,
+    label?,
     layout=layout.to_js_any(),
     vertex=vertex.as_any(),
     primitive?=primitive.map(fn(p) { p.as_any() }),
@@ -1055,7 +1072,7 @@ pub fn GPUDevice::create_render_pipeline_typed(
 pub async fn GPUDevice::create_render_pipeline_async_typed(
   self : GPUDevice,
   label? : String,
-  layout? : GPUPipelineLayoutMode = Auto,
+  layout~ : GPUPipelineLayoutMode = Auto,
   vertex~ : GPUVertexState,
   primitive? : GPUPrimitiveState,
   depth_stencil? : GPUDepthStencilState,
@@ -1063,7 +1080,7 @@ pub async fn GPUDevice::create_render_pipeline_async_typed(
   fragment? : GPUFragmentState,
 ) -> GPURenderPipeline raise @JsRuntime.JsError {
   self.create_render_pipeline_async(
-    label?=label,
+    label?,
     layout=layout.to_js_any(),
     vertex=vertex.as_any(),
     primitive?=primitive.map(fn(p) { p.as_any() }),
@@ -1095,17 +1112,13 @@ fn build_compute_stage(
 pub fn GPUDevice::create_compute_pipeline_typed(
   self : GPUDevice,
   label? : String,
-  layout? : GPUPipelineLayoutMode = Auto,
+  layout~ : GPUPipelineLayoutMode = Auto,
   shader~ : GPUShaderModule,
   entry_point? : String,
   constants? : ArrayView[(String, Double)],
 ) -> GPUComputePipeline raise @JsRuntime.JsError {
   let compute = build_compute_stage(shader, entry_point, constants)
-  self.create_compute_pipeline(
-    label?=label,
-    layout=layout.to_js_any(),
-    compute~,
-  )
+  self.create_compute_pipeline(label?, layout=layout.to_js_any(), compute~)
 }
 
 ///|
@@ -1114,14 +1127,14 @@ pub fn GPUDevice::create_compute_pipeline_typed(
 pub async fn GPUDevice::create_compute_pipeline_async_typed(
   self : GPUDevice,
   label? : String,
-  layout? : GPUPipelineLayoutMode = Auto,
+  layout~ : GPUPipelineLayoutMode = Auto,
   shader~ : GPUShaderModule,
   entry_point? : String,
   constants? : ArrayView[(String, Double)],
 ) -> GPUComputePipeline raise @JsRuntime.JsError {
   let compute = build_compute_stage(shader, entry_point, constants)
   self.create_compute_pipeline_async(
-    label?=label,
+    label?,
     layout=layout.to_js_any(),
     compute~,
   )
@@ -1148,7 +1161,7 @@ pub fn GPURenderPassColorAttachment::new(
   clear_value? : GPUColor,
   load_op~ : GPULoadOp,
   store_op~ : GPUStoreOp,
-  depth_slice? : Int,
+  depth_slice? : Int32,
 ) -> GPURenderPassColorAttachment {
   let obj = @JsRuntime.from_entries([
     ("view", view.as_any()),
@@ -1164,7 +1177,7 @@ pub fn GPURenderPassColorAttachment::new(
   if depth_slice is Some(ds) {
     obj.set_prop("depthSlice", @JsRuntime.any(ds))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -1188,7 +1201,7 @@ pub fn GPURenderPassDepthStencilAttachment::new(
   depth_load_op? : GPULoadOp,
   depth_store_op? : GPUStoreOp,
   depth_read_only? : Bool,
-  stencil_clear_value? : Int,
+  stencil_clear_value? : Int32,
   stencil_load_op? : GPULoadOp,
   stencil_store_op? : GPUStoreOp,
   stencil_read_only? : Bool,
@@ -1218,7 +1231,7 @@ pub fn GPURenderPassDepthStencilAttachment::new(
   if stencil_read_only is Some(ro) {
     obj.set_prop("stencilReadOnly", @JsRuntime.any(ro))
   }
-  { raw: obj }
+  { raw: obj, }
 }
 
 ///|
@@ -1241,10 +1254,10 @@ pub fn GPUCommandEncoder::begin_render_pass_typed(
     }
   }
   self.begin_render_pass(
-    label?=label,
+    label?,
     color_attachments=raw_colors,
     depth_stencil_attachment?=depth_stencil_attachment.map(fn(d) { d.as_any() }),
-    max_draw_count?=max_draw_count,
+    max_draw_count?,
   )
 }
 
@@ -1255,23 +1268,23 @@ pub fn GPUCommandEncoder::copy_buffer_to_texture_typed(
   self : GPUCommandEncoder,
   buffer~ : GPUBuffer,
   offset? : Double,
-  bytes_per_row? : Int,
-  rows_per_image? : Int,
+  bytes_per_row? : Int32,
+  rows_per_image? : Int32,
   texture~ : GPUTexture,
-  mip_level? : Int,
+  mip_level? : Int32,
   origin? : GPUOrigin3D,
   aspect? : GPUTextureAspect,
   copy_size~ : GPUExtent3D,
 ) -> Unit raise @JsRuntime.JsError {
   self.copy_buffer_to_texture(
-    offset?=offset,
-    bytes_per_row?=bytes_per_row,
-    rows_per_image?=rows_per_image,
+    offset?,
+    bytes_per_row?,
+    rows_per_image?,
     buffer~,
     texture~,
-    mip_level?=mip_level,
+    mip_level?,
     origin?=origin.map(fn(o) { o.to_js_any() }),
-    aspect?=aspect,
+    aspect?,
     copy_size.to_js_any(),
   )
 }
@@ -1282,23 +1295,23 @@ pub fn GPUCommandEncoder::copy_buffer_to_texture_typed(
 pub fn GPUCommandEncoder::copy_texture_to_buffer_typed(
   self : GPUCommandEncoder,
   texture~ : GPUTexture,
-  mip_level? : Int,
+  mip_level? : Int32,
   origin? : GPUOrigin3D,
   aspect? : GPUTextureAspect,
   buffer~ : GPUBuffer,
   offset? : Double,
-  bytes_per_row? : Int,
-  rows_per_image? : Int,
+  bytes_per_row? : Int32,
+  rows_per_image? : Int32,
   copy_size~ : GPUExtent3D,
 ) -> Unit raise @JsRuntime.JsError {
   self.copy_texture_to_buffer(
     texture~,
-    mip_level?=mip_level,
+    mip_level?,
     origin?=origin.map(fn(o) { o.to_js_any() }),
-    aspect?=aspect,
-    offset?=offset,
-    bytes_per_row?=bytes_per_row,
-    rows_per_image?=rows_per_image,
+    aspect?,
+    offset?,
+    bytes_per_row?,
+    rows_per_image?,
     buffer~,
     copy_size.to_js_any(),
   )
@@ -1310,11 +1323,11 @@ pub fn GPUCommandEncoder::copy_texture_to_buffer_typed(
 pub fn GPUCommandEncoder::copy_texture_to_texture_typed(
   self : GPUCommandEncoder,
   source~ : GPUTexture,
-  source_mip_level? : Int,
+  source_mip_level? : Int32,
   source_origin? : GPUOrigin3D,
   source_aspect? : GPUTextureAspect,
   destination~ : GPUTexture,
-  destination_mip_level? : Int,
+  destination_mip_level? : Int32,
   destination_origin? : GPUOrigin3D,
   destination_aspect? : GPUTextureAspect,
   copy_size~ : GPUExtent3D,
@@ -1325,9 +1338,9 @@ pub fn GPUCommandEncoder::copy_texture_to_texture_typed(
     origin?=source_origin.map(fn(o) { o.to_js_any() }),
     aspect?=source_aspect,
     destination_texture=destination,
-    destination_mip_level?=destination_mip_level,
+    destination_mip_level?,
     destination_origin?=destination_origin.map(fn(o) { o.to_js_any() }),
-    destination_aspect?=destination_aspect,
+    destination_aspect?,
     copy_size.to_js_any(),
   )
 }
@@ -1348,8 +1361,8 @@ pub fn GPURenderPassEncoder::set_blend_constant_color(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/getMappedRange
 pub fn GPUBuffer::get_mapped_range_bytes(
   self : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Bytes raise @JsRuntime.JsError {
   let mapped = self.get_mapped_range(
     offset?=offset.map(fn(v) { v.to_double() }),
@@ -1365,13 +1378,12 @@ pub fn GPUBuffer::get_mapped_range_bytes(
 pub fn GPUBuffer::write_mapped_range(
   self : GPUBuffer,
   data : Bytes,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   if offset is Some(o) && o < 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "Mapped range offset must be non-negative",
+      "RangeError", "Mapped range offset must be non-negative",
     )
   }
   let n = match size {
@@ -1407,20 +1419,16 @@ pub fn GPUBuffer::write_mapped_range(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/mapAsync
 pub async fn GPUBuffer::read_mapped_bytes(
   self : GPUBuffer,
-  offset? : Int,
-  size? : Int,
+  offset? : Int32,
+  size? : Int32,
 ) -> Bytes raise @JsRuntime.JsError {
   self.map_async(
     MAP_MODE_READ,
     offset?=offset.map(fn(v) { v.to_double() }),
     size?=size.map(fn(v) { v.to_double() }),
   )
-  errdefer {
-    self.unmap() catch {
-      _ => ()
-    }
-  }
-  let out = self.get_mapped_range_bytes(offset?=offset, size?=size)
+  errdefer (self.unmap() catch { _ => () })
+  let out = self.get_mapped_range_bytes(offset?, size?)
   self.unmap()
   out
 }
@@ -1444,13 +1452,12 @@ pub fn GPUQueue::write_buffer_bytes(
   buffer : GPUBuffer,
   buffer_offset : Double,
   data : Bytes,
-  data_offset? : Int,
-  size? : Int,
+  data_offset? : Int32,
+  size? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   if buffer_offset < 0.0 || buffer_offset.is_nan() {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "buffer_offset must be non-negative",
+      "RangeError", "buffer_offset must be non-negative",
     )
   }
   let off = match data_offset {
@@ -1489,26 +1496,24 @@ pub fn GPUQueue::write_texture_bytes(
   self : GPUQueue,
   texture~ : GPUTexture,
   data~ : Bytes,
-  width~ : Int,
-  height~ : Int,
-  depth_or_array_layers? : Int = 1,
-  bytes_per_row~ : Int,
-  rows_per_image? : Int,
-  data_offset? : Int,
-  mip_level? : Int,
+  width~ : Int32,
+  height~ : Int32,
+  depth_or_array_layers~ : Int32 = 1,
+  bytes_per_row~ : Int32,
+  rows_per_image? : Int32,
+  data_offset? : Int32,
+  mip_level? : Int32,
   origin? : GPUOrigin3D,
   aspect? : GPUTextureAspect,
 ) -> Unit raise @JsRuntime.JsError {
   if width <= 0 || height <= 0 || depth_or_array_layers <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "write_texture_bytes dimensions must be positive",
+      "RangeError", "write_texture_bytes dimensions must be positive",
     )
   }
   if bytes_per_row <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "bytes_per_row must be positive",
+      "RangeError", "bytes_per_row must be positive",
     )
   }
   if data_offset is Some(o) && (o < 0 || o > data.length()) {
@@ -1520,13 +1525,13 @@ pub fn GPUQueue::write_texture_bytes(
   let size = GPUExtent3D::new(width~, height~, depth_or_array_layers~).to_js_any()
   self.write_texture(
     texture~,
-    mip_level?=mip_level,
+    mip_level?,
     origin?=origin.map(fn(o) { o.to_js_any() }),
-    aspect?=aspect,
+    aspect?,
     data,
     offset?=data_offset.map(fn(v) { v.to_double() }),
     bytes_per_row~,
-    rows_per_image?=rows_per_image,
+    rows_per_image?,
     size,
   )
 }

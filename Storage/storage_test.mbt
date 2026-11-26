@@ -151,7 +151,13 @@ test "Storage::* typed helpers and safe_storage_* typed helpers" {
   let st : @Storage.Storage = @JsRuntime.from_any(make_mock_storage())
   assert_false(st.has("missing"))
   assert_eq(st.get_or("missing", "fallback"), "fallback")
-  st.set_many([("a", "1"), ("b", "-42"), ("flag", "true"), ("off", "false"), ("bad", "12x")])
+  st.set_many([
+    ("a", "1"),
+    ("b", "-42"),
+    ("flag", "true"),
+    ("off", "false"),
+    ("bad", "12x"),
+  ])
   assert_true(st.has("a"))
   assert_eq(st.get_or("a", "fallback"), "1")
   assert_eq(st.get_int("a"), Some(1))

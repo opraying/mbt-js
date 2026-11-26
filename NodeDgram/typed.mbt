@@ -6,8 +6,8 @@
 pub(all) struct RemoteInfo {
   address : String
   family : String
-  port : Int
-  size : Int
+  port : Int32
+  size : Int32
 }
 
 ///|
@@ -28,9 +28,9 @@ pub extend RemoteInfo with Show::{to_string, output}
 /// Docs: https://nodejs.org/api/dgram.html#socketbindport-address-callback
 pub async fn DgramSocket::bind_port(
   self : DgramSocket,
-  port? : Int = 0,
+  port~ : Int32 = 0,
   address? : String,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   @JsRuntime.nodedgram_bind_port(
     self.as_any(),
     port,
@@ -53,17 +53,14 @@ pub fn DgramSocket::on_message(
     port_raw,
     size_raw,
   ) {
-    handler(
-      bytes,
-      {
-        address,
-        family,
-        port: @JsRuntime.to_int32(port_raw),
-        size: @JsRuntime.to_int32(size_raw),
-      },
-    )
+    handler(bytes, {
+      address,
+      family,
+      port: @JsRuntime.to_int32(port_raw),
+      size: @JsRuntime.to_int32(size_raw),
+    })
   })
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false
@@ -109,13 +106,17 @@ pub fn DgramSocket::add_membership(
 
 ///|
 /// Allow the Node/Bun event loop to exit if this UDP socket is the only active handle.
-pub fn DgramSocket::unref_unit(self : DgramSocket) -> Unit raise @JsRuntime.JsError {
+pub fn DgramSocket::unref_unit(
+  self : DgramSocket,
+) -> Unit raise @JsRuntime.JsError {
   ignore(self.unref())
 }
 
 ///|
 /// Keep the Node/Bun event loop alive while this UDP socket is open.
-pub fn DgramSocket::ref_unit(self : DgramSocket) -> Unit raise @JsRuntime.JsError {
+pub fn DgramSocket::ref_unit(
+  self : DgramSocket,
+) -> Unit raise @JsRuntime.JsError {
   ignore(self.ref_())
 }
 

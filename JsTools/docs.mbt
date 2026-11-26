@@ -83,7 +83,8 @@ pub fn feature_probe(pkg : String) -> String {
   }
   match pkg {
     "IndexedDB" => "typeof indexedDB === \"object\" && indexedDB !== null"
-    "Storage" => "(typeof sessionStorage === \"object\" && sessionStorage !== null) || (typeof localStorage === \"object\" && localStorage !== null)"
+    "Storage" =>
+      "(typeof sessionStorage === \"object\" && sessionStorage !== null) || (typeof localStorage === \"object\" && localStorage !== null)"
     "WebSocket" => typeof_fn("WebSocket")
     "Worker" => typeof_fn("Worker")
     "SharedWorker" => typeof_fn("SharedWorker")
@@ -98,20 +99,29 @@ pub fn feature_probe(pkg : String) -> String {
     "StorageManager" => nav_has("storage")
     "LockManager" => nav_has("locks")
     "Permissions" => nav_has("permissions")
-    "Geometry" => "\{typeof_fn("DOMPoint")} || \{typeof_fn("DOMRect")} || \{typeof_fn("DOMMatrix")}"
-    "Dom" => "\{typeof_fn("Document")} && \{typeof_fn("Node")} && \{typeof_fn("Element")}"
-    "Css" => "\{typeof_fn("CSSStyleDeclaration")} || \{typeof_fn("CSSStyleSheet")}"
-    "UiEvent" => "\{typeof_fn("UIEvent")} || \{typeof_fn("MouseEvent")} || \{typeof_fn("KeyboardEvent")}"
+    "Geometry" =>
+      "\{typeof_fn("DOMPoint")} || \{typeof_fn("DOMRect")} || \{typeof_fn("DOMMatrix")}"
+    "Dom" =>
+      "\{typeof_fn("Document")} && \{typeof_fn("Node")} && \{typeof_fn("Element")}"
+    "Css" =>
+      "\{typeof_fn("CSSStyleDeclaration")} || \{typeof_fn("CSSStyleSheet")}"
+    "UiEvent" =>
+      "\{typeof_fn("UIEvent")} || \{typeof_fn("MouseEvent")} || \{typeof_fn("KeyboardEvent")}"
     "Animation" => "\{typeof_fn("Animation")} || \{typeof_fn("KeyframeEffect")}"
-    "Observer" => "\{typeof_fn("ResizeObserver")} || \{typeof_fn("IntersectionObserver")}"
+    "Observer" =>
+      "\{typeof_fn("ResizeObserver")} || \{typeof_fn("IntersectionObserver")}"
     "Svg" => "\{typeof_fn("SVGElement")} || \{typeof_fn("SVGSVGElement")}"
     "Html" => typeof_fn("HTMLElement")
-    "Canvas" => "\{typeof_fn("HTMLCanvasElement")} || \{typeof_fn("OffscreenCanvas")}"
-    "Window" => "typeof window === \"object\" && window !== null && \{typeof_fn("Window")}"
-    "WebGL" => "\{typeof_fn("WebGLRenderingContext")} || \{typeof_fn("WebGL2RenderingContext")}"
+    "Canvas" =>
+      "\{typeof_fn("HTMLCanvasElement")} || \{typeof_fn("OffscreenCanvas")}"
+    "Window" =>
+      "typeof window === \"object\" && window !== null && \{typeof_fn("Window")}"
+    "WebGL" =>
+      "\{typeof_fn("WebGLRenderingContext")} || \{typeof_fn("WebGL2RenderingContext")}"
     "WebGPU" => "\{nav_has("gpu")} || \{typeof_fn("GPUDevice")}"
     "Media" => "\{nav_has("mediaDevices")} || \{typeof_fn("MediaStream")}"
-    "WebAudio" => "\{typeof_fn("AudioContext")} || \{typeof_fn("BaseAudioContext")}"
+    "WebAudio" =>
+      "\{typeof_fn("AudioContext")} || \{typeof_fn("BaseAudioContext")}"
     "Gamepad" => "\{typeof_fn("Gamepad")} || \{typeof_fn("GamepadEvent")}"
     "BrowserSystem" =>
       "(\{nav_has("clipboard")} || \{nav_has("permissions")} || \{nav_has("geolocation")}) || \{typeof_fn("Notification")} || \{typeof_fn("FileReader")}"
@@ -195,7 +205,11 @@ pub fn iface_docs_url(iface : IrIface) -> String {
 
 ///|
 /// Docs URL of one member. `static_m`: MDN web pages use `<m>_static`.
-pub fn member_docs_url(iface : IrIface, js_member : String, static_m : Bool) -> String {
+pub fn member_docs_url(
+  iface : IrIface,
+  js_member : String,
+  static_m : Bool,
+) -> String {
   if is_node_pkg(iface.pkg) || is_bun_pkg(iface.pkg) {
     return read_config(iface.pkg).docs_url
   }
@@ -304,12 +318,13 @@ fn glue_doc(iface : IrIface, text : String) -> String {
 /// static method and constant (a `pub fn` without `self`) gets
 /// `require_available()` as its first statement and raises `JsError`; its doc
 /// block gets the `Since:` line. Returns the source and the guard count.
-pub fn apply_feature_guards(src : String) -> (String, Int) {
+pub fn apply_feature_guards(src : String) -> (String, Int32) {
   let out : Array[String] = []
   let mut n = 0
   for raw in src.split("\n") {
     let line = raw.to_owned()
-    let is_pub_fn = line.has_prefix("pub fn ") || line.has_prefix("pub async fn ")
+    let is_pub_fn = line.has_prefix("pub fn ") ||
+      line.has_prefix("pub async fn ")
     if is_pub_fn &&
       !line.contains("self : ") &&
       !line.contains("::cast(") &&
@@ -337,7 +352,11 @@ pub fn apply_feature_guards(src : String) -> (String, Int) {
 
 ///|
 /// `is_available()` + the private guard for a non-baseline package.
-pub fn emit_feature_detection(buf : StringBuilder, pkg : String, guards : Int) -> Unit {
+pub fn emit_feature_detection(
+  buf : StringBuilder,
+  pkg : String,
+  guards : Int32,
+) -> Unit {
   let probe = feature_probe(pkg)
   let what = if is_node_pkg(pkg) {
     "Node.js built-ins"

@@ -3,9 +3,7 @@
 /// Create a `Readable` stream backed by `data` (via a closed `PassThrough`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/stream.html
-pub fn Readable::from_bytes(
-  data : Bytes,
-) -> Readable raise @JsRuntime.JsError {
+pub fn Readable::from_bytes(data : Bytes) -> Readable raise @JsRuntime.JsError {
   let pt = PassThrough::new()
   ignore(pt.as_any().call("end", [@JsRuntime.bytes_to_uint8_array(data)]))
   pt.as_readable()

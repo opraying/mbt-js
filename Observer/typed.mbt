@@ -1,6 +1,6 @@
 ///|
 /// - **Overlay**: raii-async
-fn read_entries_length(entries : @JsRuntime.Any) -> Int? {
+fn read_entries_length(entries : @JsRuntime.Any) -> Int32? {
   let len_val = entries.get_prop("length")
   if @JsRuntime.js_typeof(len_val) == "number" {
     let d : Double = len_val.cast()
@@ -25,7 +25,7 @@ fn observe_element(
   if @JsRuntime.js_typeof(ctor) != "function" {
     return @JsRuntime.Subscription::empty()
   }
-  let alive : Ref[Bool] = { val: true }
+  let alive : Ref[Bool] = { val: true, }
   let cb = @JsRuntime.from_fn1(fn(entries : @JsRuntime.Any) {
     if !alive.val || !@JsRuntime.is_object(entries) {
       return
@@ -96,7 +96,9 @@ pub fn ResizeObserver::observe_box(
   target : @Dom.Element,
   handler : (Double, Double) -> Unit,
 ) -> @JsRuntime.Subscription {
-  observe_element("ResizeObserver", target, @JsRuntime.undefined(), fn(raw_entry) {
+  observe_element("ResizeObserver", target, @JsRuntime.undefined(), fn(
+    raw_entry,
+  ) {
     if @JsRuntime.is_object(raw_entry["contentRect"]) {
       let entry : ResizeObserverEntry = @JsRuntime.from_any(raw_entry)
       let rect = entry.content_rect()
@@ -114,7 +116,7 @@ pub fn ResizeObserver::observe_box(
 pub fn IntersectionObserver::observe_ratio(
   target : @Dom.Element,
   handler : (Bool, Double) -> Unit,
-  threshold? : Double = 0.0,
+  threshold~ : Double = 0.0,
 ) -> @JsRuntime.Subscription {
   observe_element(
     "IntersectionObserver",

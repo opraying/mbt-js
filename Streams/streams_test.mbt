@@ -56,9 +56,7 @@ test "pipe_through transform" {
 test "queuing strategy constructors" {
   let count = @Streams.CountQueuingStrategy::new(high_water_mark=1.0)
   ignore(count.as_any())
-  let bytes = @Streams.ByteLengthQueuingStrategy::new(
-    high_water_mark=1.0,
-  )
+  let bytes = @Streams.ByteLengthQueuingStrategy::new(high_water_mark=1.0)
   ignore(bytes.as_any())
 }
 
@@ -121,15 +119,10 @@ async test "cancel and writer write close" {
     writer.write(chunk=@JsRuntime.any("x"))
     writer.close()
   } catch {
-    _ => {
-      try {
-        writer.release_lock()
-      } catch {
-        _ => ()
-      }
-    }
+    _ => writer.release_lock() catch { _ => () }
   }
 }
+
 ///|
 async test "ReadableStream::next drains chunks then None" {
   let rs = @JsRuntime.global_this().get("ReadableStream")
@@ -141,7 +134,9 @@ async test "ReadableStream::next drains chunks then None" {
     let underlying = @JsRuntime.from_entries([
       (
         "start",
-        @JsRuntime.from_fn1(fn(ctrl : @Streams.ReadableStreamDefaultController) {
+        @JsRuntime.from_fn1(fn(
+          ctrl : @Streams.ReadableStreamDefaultController,
+        ) {
           try {
             ctrl.enqueue(chunk=@JsRuntime.any(1))
             ctrl.enqueue(chunk=@JsRuntime.any(2))
@@ -155,7 +150,7 @@ async test "ReadableStream::next drains chunks then None" {
     ])
     @Streams.ReadableStream::new(underlying_source=underlying)
   }
-  let got : Array[Int] = []
+  let got : Array[Int32] = []
   while stream.next() is Some(v) {
     got.push(v.cast())
   }
@@ -224,10 +219,7 @@ async test "StreamReader read_until with and without delimiter across chunks" {
   let stream = stream_from_chunks([b"alpha-", b"-beta--ga", b"mma"])
   let reader = @Streams.StreamReader::new(stream)
   assert_eq(reader.read_until(b"--"), Some(b"alpha"))
-  assert_eq(
-    reader.read_until(b"--", include_delimiter=true),
-    Some(b"beta--"),
-  )
+  assert_eq(reader.read_until(b"--", include_delimiter=true), Some(b"beta--"))
   assert_eq(reader.read_until(b"--"), Some(b"gamma"))
   assert_eq(reader.read_until(b"--"), None)
 }

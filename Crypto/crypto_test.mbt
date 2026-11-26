@@ -5,9 +5,7 @@ fn global_crypto() -> @Crypto.Crypto {
 
 ///|
 test "random_uuid length 36 contains hyphen" {
-  let uuid = try {
-    Some(global_crypto().random_uuid())
-  } catch {
+  let uuid = Some(global_crypto().random_uuid()) catch {
     @JsRuntime.JsError::Thrown(message~, ..) => {
       ignore(message)
       None
@@ -46,9 +44,7 @@ test "random_bytes returns immutable Bytes" {
 ///|
 async test "subtle digest sha-256" {
   let data = b"hi"
-  let hash = global_crypto()
-    .subtle()
-    .digest("SHA-256", data)
+  let hash = global_crypto().subtle().digest("SHA-256", data)
   assert_eq(hash.length(), 32)
 }
 
@@ -202,4 +198,3 @@ async test "pbkdf2_hmac_sha256 RFC 6070 / NIST vector and aes_gcm_encrypt/decryp
   }
   assert_true(bad_aad)
 }
-

@@ -105,14 +105,13 @@ pub fn OffscreenCanvasRenderingContext2D::set_fill_pattern(
 
 ///|
 fn validate_rgba_dims(
-  byte_len : Int,
-  width : Int,
-  height : Int,
+  byte_len : Int32,
+  width : Int32,
+  height : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   if width <= 0 || height <= 0 {
     raise @JsRuntime.JsError::new(
-      "RangeError",
-      "ImageData dimensions must be positive",
+      "RangeError", "ImageData dimensions must be positive",
     )
   }
   let expected = width.to_int64() * height.to_int64() * 4L
@@ -127,8 +126,8 @@ fn validate_rgba_dims(
 ///|
 fn image_data_from_clamped_source(
   source : @JsRuntime.Any,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> ImageData raise @JsRuntime.JsError {
   let clamped = @JsRuntime.try_sync(fn() {
     let u8_cls = @JsRuntime.global_this()["Uint8ClampedArray"]
@@ -153,8 +152,8 @@ fn image_data_from_clamped_source(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/ImageData
 pub fn ImageData::from_rgba_bytes(
   bytes : Bytes,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> ImageData raise @JsRuntime.JsError {
   require_available()
   validate_rgba_dims(bytes.length(), width, height)
@@ -167,8 +166,8 @@ pub fn ImageData::from_rgba_bytes(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ImageData/ImageData
 pub fn ImageData::from_rgba_fixed(
   data : FixedArray[Byte],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> ImageData raise @JsRuntime.JsError {
   require_available()
   validate_rgba_dims(data.length(), width, height)
@@ -193,10 +192,10 @@ pub fn ImageData::to_rgba_bytes(
 pub fn CanvasRenderingContext2D::put_rgba_bytes(
   self : CanvasRenderingContext2D,
   bytes : Bytes,
-  width : Int,
-  height : Int,
-  dx? : Double = 0.0,
-  dy? : Double = 0.0,
+  width : Int32,
+  height : Int32,
+  dx~ : Double = 0.0,
+  dy~ : Double = 0.0,
 ) -> Unit raise @JsRuntime.JsError {
   let img = ImageData::from_rgba_bytes(bytes, width, height)
   self.put_image_data(img, dx.to_int(), dy.to_int())
@@ -209,10 +208,10 @@ pub fn CanvasRenderingContext2D::put_rgba_bytes(
 pub fn OffscreenCanvasRenderingContext2D::put_rgba_bytes(
   self : OffscreenCanvasRenderingContext2D,
   bytes : Bytes,
-  width : Int,
-  height : Int,
-  dx? : Double = 0.0,
-  dy? : Double = 0.0,
+  width : Int32,
+  height : Int32,
+  dx~ : Double = 0.0,
+  dy~ : Double = 0.0,
 ) -> Unit raise @JsRuntime.JsError {
   let img = ImageData::from_rgba_bytes(bytes, width, height)
   self.put_image_data(img, dx.to_int(), dy.to_int())
@@ -225,14 +224,14 @@ pub fn OffscreenCanvasRenderingContext2D::put_rgba_bytes(
 pub fn CanvasRenderingContext2D::put_image_data_rgba(
   self : CanvasRenderingContext2D,
   rgba : Bytes,
-  width : Int,
-  height : Int,
-  dx? : Int = 0,
-  dy? : Int = 0,
-  dirty_x? : Int,
-  dirty_y? : Int,
-  dirty_width? : Int,
-  dirty_height? : Int,
+  width : Int32,
+  height : Int32,
+  dx~ : Int32 = 0,
+  dy~ : Int32 = 0,
+  dirty_x? : Int32,
+  dirty_y? : Int32,
+  dirty_width? : Int32,
+  dirty_height? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   let img = ImageData::from_rgba_bytes(rgba, width, height)
   if dirty_x is Some(_) ||
@@ -260,14 +259,14 @@ pub fn CanvasRenderingContext2D::put_image_data_rgba(
 pub fn OffscreenCanvasRenderingContext2D::put_image_data_rgba(
   self : OffscreenCanvasRenderingContext2D,
   rgba : Bytes,
-  width : Int,
-  height : Int,
-  dx? : Int = 0,
-  dy? : Int = 0,
-  dirty_x? : Int,
-  dirty_y? : Int,
-  dirty_width? : Int,
-  dirty_height? : Int,
+  width : Int32,
+  height : Int32,
+  dx~ : Int32 = 0,
+  dy~ : Int32 = 0,
+  dirty_x? : Int32,
+  dirty_y? : Int32,
+  dirty_width? : Int32,
+  dirty_height? : Int32,
 ) -> Unit raise @JsRuntime.JsError {
   let img = ImageData::from_rgba_bytes(rgba, width, height)
   if dirty_x is Some(_) ||
@@ -358,9 +357,7 @@ pub fn TextMetrics::to_measured(self : TextMetrics) -> MeasuredText {
   {
     width: read_finite_double(raw, "width"),
     actual_bounding_box_left: read_finite_double(raw, "actualBoundingBoxLeft"),
-    actual_bounding_box_right: read_finite_double(
-      raw, "actualBoundingBoxRight",
-    ),
+    actual_bounding_box_right: read_finite_double(raw, "actualBoundingBoxRight"),
     actual_bounding_box_ascent: read_finite_double(
       raw, "actualBoundingBoxAscent",
     ),
@@ -368,9 +365,7 @@ pub fn TextMetrics::to_measured(self : TextMetrics) -> MeasuredText {
       raw, "actualBoundingBoxDescent",
     ),
     font_bounding_box_ascent: read_finite_double(raw, "fontBoundingBoxAscent"),
-    font_bounding_box_descent: read_finite_double(
-      raw, "fontBoundingBoxDescent",
-    ),
+    font_bounding_box_descent: read_finite_double(raw, "fontBoundingBoxDescent"),
     em_height_ascent: read_finite_double(raw, "emHeightAscent"),
     em_height_descent: read_finite_double(raw, "emHeightDescent"),
     alphabetic_baseline: read_finite_double(raw, "alphabeticBaseline"),
@@ -425,148 +420,148 @@ pub fn OffscreenCanvasRenderingContext2D::measure_text_metrics(
 }
 
 ///|
-pub const OP_SAVE : Int = 1
+pub const OP_SAVE : Int32 = 1
 
 ///|
-pub const OP_RESTORE : Int = 2
+pub const OP_RESTORE : Int32 = 2
 
 ///|
-pub const OP_RESET_TRANSFORM : Int = 3
+pub const OP_RESET_TRANSFORM : Int32 = 3
 
 ///|
-pub const OP_TRANSLATE : Int = 4
+pub const OP_TRANSLATE : Int32 = 4
 
 ///|
-pub const OP_SCALE : Int = 5
+pub const OP_SCALE : Int32 = 5
 
 ///|
-pub const OP_ROTATE : Int = 6
+pub const OP_ROTATE : Int32 = 6
 
 ///|
-pub const OP_TRANSFORM : Int = 7
+pub const OP_TRANSFORM : Int32 = 7
 
 ///|
-pub const OP_SET_TRANSFORM : Int = 8
+pub const OP_SET_TRANSFORM : Int32 = 8
 
 ///|
-pub const OP_SET_FILL_COLOR : Int = 9
+pub const OP_SET_FILL_COLOR : Int32 = 9
 
 ///|
-pub const OP_SET_STROKE_COLOR : Int = 10
+pub const OP_SET_STROKE_COLOR : Int32 = 10
 
 ///|
-pub const OP_SET_GLOBAL_ALPHA : Int = 11
+pub const OP_SET_GLOBAL_ALPHA : Int32 = 11
 
 ///|
-pub const OP_SET_COMPOSITE_OP : Int = 12
+pub const OP_SET_COMPOSITE_OP : Int32 = 12
 
 ///|
-pub const OP_SET_LINE_WIDTH : Int = 13
+pub const OP_SET_LINE_WIDTH : Int32 = 13
 
 ///|
-pub const OP_SET_LINE_CAP : Int = 14
+pub const OP_SET_LINE_CAP : Int32 = 14
 
 ///|
-pub const OP_SET_LINE_JOIN : Int = 15
+pub const OP_SET_LINE_JOIN : Int32 = 15
 
 ///|
-pub const OP_SET_MITER_LIMIT : Int = 16
+pub const OP_SET_MITER_LIMIT : Int32 = 16
 
 ///|
-pub const OP_SET_LINE_DASH : Int = 17
+pub const OP_SET_LINE_DASH : Int32 = 17
 
 ///|
-pub const OP_SET_LINE_DASH_OFFSET : Int = 18
+pub const OP_SET_LINE_DASH_OFFSET : Int32 = 18
 
 ///|
-pub const OP_SET_SHADOW : Int = 19
+pub const OP_SET_SHADOW : Int32 = 19
 
 ///|
-pub const OP_SET_FONT : Int = 20
+pub const OP_SET_FONT : Int32 = 20
 
 ///|
-pub const OP_SET_TEXT_ALIGN : Int = 21
+pub const OP_SET_TEXT_ALIGN : Int32 = 21
 
 ///|
-pub const OP_SET_TEXT_BASELINE : Int = 22
+pub const OP_SET_TEXT_BASELINE : Int32 = 22
 
 ///|
-pub const OP_CLEAR_RECT : Int = 23
+pub const OP_CLEAR_RECT : Int32 = 23
 
 ///|
-pub const OP_FILL_RECT : Int = 24
+pub const OP_FILL_RECT : Int32 = 24
 
 ///|
-pub const OP_STROKE_RECT : Int = 25
+pub const OP_STROKE_RECT : Int32 = 25
 
 ///|
-pub const OP_BEGIN_PATH : Int = 26
+pub const OP_BEGIN_PATH : Int32 = 26
 
 ///|
-pub const OP_CLOSE_PATH : Int = 27
+pub const OP_CLOSE_PATH : Int32 = 27
 
 ///|
-pub const OP_MOVE_TO : Int = 28
+pub const OP_MOVE_TO : Int32 = 28
 
 ///|
-pub const OP_LINE_TO : Int = 29
+pub const OP_LINE_TO : Int32 = 29
 
 ///|
-pub const OP_QUADRATIC_CURVE_TO : Int = 30
+pub const OP_QUADRATIC_CURVE_TO : Int32 = 30
 
 ///|
-pub const OP_BEZIER_CURVE_TO : Int = 31
+pub const OP_BEZIER_CURVE_TO : Int32 = 31
 
 ///|
-pub const OP_ARC : Int = 32
+pub const OP_ARC : Int32 = 32
 
 ///|
-pub const OP_ELLIPSE : Int = 33
+pub const OP_ELLIPSE : Int32 = 33
 
 ///|
-pub const OP_RECT : Int = 34
+pub const OP_RECT : Int32 = 34
 
 ///|
-pub const OP_ROUND_RECT : Int = 35
+pub const OP_ROUND_RECT : Int32 = 35
 
 ///|
-pub const OP_FILL : Int = 36
+pub const OP_FILL : Int32 = 36
 
 ///|
-pub const OP_FILL_EVENODD : Int = 37
+pub const OP_FILL_EVENODD : Int32 = 37
 
 ///|
-pub const OP_STROKE : Int = 38
+pub const OP_STROKE : Int32 = 38
 
 ///|
-pub const OP_CLIP : Int = 39
+pub const OP_CLIP : Int32 = 39
 
 ///|
-pub const OP_CLIP_EVENODD : Int = 40
+pub const OP_CLIP_EVENODD : Int32 = 40
 
 ///|
-pub const OP_FILL_TEXT : Int = 41
+pub const OP_FILL_TEXT : Int32 = 41
 
 ///|
-pub const OP_FILL_TEXT_MAX : Int = 42
+pub const OP_FILL_TEXT_MAX : Int32 = 42
 
 ///|
-pub const OP_STROKE_TEXT : Int = 43
+pub const OP_STROKE_TEXT : Int32 = 43
 
 ///|
-pub const OP_STROKE_TEXT_MAX : Int = 44
+pub const OP_STROKE_TEXT_MAX : Int32 = 44
 
 ///|
 /// Compact draw-command list (`ops`, `nums`, `strs`) for batched 2D Canvas replay.
 pub struct DrawBatch {
-  priv ops : Array[Int]
+  priv ops : Array[Int32]
   priv nums : Array[Double]
   priv strs : Array[String]
 }
 
 ///|
 /// Create a reusable `DrawBatch` buffer.
-pub fn DrawBatch::new(capacity? : Int = 0) -> DrawBatch {
+pub fn DrawBatch::new(capacity~ : Int32 = 0) -> DrawBatch {
   let cap = if capacity > 0 { capacity } else { 0 }
   {
     ops: Array(capacity=cap),
@@ -585,7 +580,7 @@ pub fn DrawBatch::clear(self : DrawBatch) -> Unit {
 
 ///|
 /// Number of encoded commands in this batch.
-pub fn DrawBatch::len(self : DrawBatch) -> Int {
+pub fn DrawBatch::len(self : DrawBatch) -> Int32 {
   self.ops.length()
 }
 
@@ -597,7 +592,7 @@ pub fn DrawBatch::is_empty(self : DrawBatch) -> Bool {
 
 ///|
 /// View the encoded opcode stream.
-pub fn DrawBatch::opcodes(self : DrawBatch) -> ArrayView[Int] {
+pub fn DrawBatch::opcodes(self : DrawBatch) -> ArrayView[Int32] {
   self.ops[:]
 }
 
@@ -763,8 +758,8 @@ pub fn DrawBatch::set_shadow(
   self : DrawBatch,
   color : String,
   blur : Double,
-  offset_x? : Double = 0.0,
-  offset_y? : Double = 0.0,
+  offset_x~ : Double = 0.0,
+  offset_y~ : Double = 0.0,
 ) -> Unit {
   self.ops.push(OP_SET_SHADOW)
   self.strs.push(color)
@@ -905,7 +900,7 @@ pub fn DrawBatch::arc(
   radius : Double,
   start_angle : Double,
   end_angle : Double,
-  counterclockwise? : Bool = false,
+  counterclockwise~ : Bool = false,
 ) -> Unit {
   self.ops.push(OP_ARC)
   self.nums.push(x)
@@ -926,7 +921,7 @@ pub fn DrawBatch::ellipse(
   rotation : Double,
   start_angle : Double,
   end_angle : Double,
-  counterclockwise? : Bool = false,
+  counterclockwise~ : Bool = false,
 ) -> Unit {
   self.ops.push(OP_ELLIPSE)
   self.nums.push(x)
@@ -961,7 +956,7 @@ pub fn DrawBatch::round_rect(
   y : Double,
   w : Double,
   h : Double,
-  radius? : Double = 0.0,
+  radius~ : Double = 0.0,
 ) -> Unit {
   self.ops.push(OP_ROUND_RECT)
   self.nums.push(x)
@@ -978,7 +973,7 @@ pub fn DrawBatch::fill_round_rect(
   y : Double,
   w : Double,
   h : Double,
-  radius? : Double = 0.0,
+  radius~ : Double = 0.0,
 ) -> Unit {
   self.begin_path()
   self.round_rect(x, y, w, h, radius~)
@@ -992,7 +987,7 @@ pub fn DrawBatch::stroke_round_rect(
   y : Double,
   w : Double,
   h : Double,
-  radius? : Double = 0.0,
+  radius~ : Double = 0.0,
 ) -> Unit {
   self.begin_path()
   self.round_rect(x, y, w, h, radius~)
@@ -1000,7 +995,7 @@ pub fn DrawBatch::stroke_round_rect(
 }
 
 ///|
-pub fn DrawBatch::fill(self : DrawBatch, evenodd? : Bool = false) -> Unit {
+pub fn DrawBatch::fill(self : DrawBatch, evenodd~ : Bool = false) -> Unit {
   self.ops.push(if evenodd { OP_FILL_EVENODD } else { OP_FILL })
 }
 
@@ -1010,7 +1005,7 @@ pub fn DrawBatch::stroke(self : DrawBatch) -> Unit {
 }
 
 ///|
-pub fn DrawBatch::clip(self : DrawBatch, evenodd? : Bool = false) -> Unit {
+pub fn DrawBatch::clip(self : DrawBatch, evenodd~ : Bool = false) -> Unit {
   self.ops.push(if evenodd { OP_CLIP_EVENODD } else { OP_CLIP })
 }
 
@@ -1056,83 +1051,93 @@ pub fn DrawBatch::stroke_text(
 
 ///|
 priv trait Draw2DTarget {
-  save_state(Self) -> Unit raise @JsRuntime.JsError
-  restore_state(Self) -> Unit raise @JsRuntime.JsError
-  reset_xform(Self) -> Unit raise @JsRuntime.JsError
-  translate_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
-  scale_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
-  rotate_rad(Self, Double) -> Unit raise @JsRuntime.JsError
-  apply_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  assign_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  put_fill_color(Self, String) -> Unit
-  put_stroke_color(Self, String) -> Unit
-  put_global_alpha(Self, Double) -> Unit
-  put_composite_op(Self, String) -> Unit
-  put_line_width(Self, Double) -> Unit
-  put_line_cap(Self, String) -> Unit
-  put_line_join(Self, String) -> Unit
-  put_miter_limit(Self, Double) -> Unit
-  put_line_dash(Self, ArrayView[Double]) -> Unit raise @JsRuntime.JsError
-  put_line_dash_offset(Self, Double) -> Unit
-  put_shadow_color(Self, String) -> Unit
-  put_shadow_blur(Self, Double) -> Unit
-  put_shadow_offset_x(Self, Double) -> Unit
-  put_shadow_offset_y(Self, Double) -> Unit
-  put_font(Self, String) -> Unit
-  put_text_align(Self, String) -> Unit
-  put_text_baseline(Self, String) -> Unit
-  clear_rect_xywh(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  fill_rect_xywh(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  stroke_rect_xywh(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  begin_subpath(Self) -> Unit raise @JsRuntime.JsError
-  close_subpath(Self) -> Unit raise @JsRuntime.JsError
-  move_to_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
-  line_to_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
-  quad_curve_to(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  cubic_curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  arc_seg(Self, Double, Double, Double, Double, Double, Bool) -> Unit raise @JsRuntime.JsError
-  ellipse_seg(Self, Double, Double, Double, Double, Double, Double, Double, Bool) -> Unit raise @JsRuntime.JsError
-  rect_seg(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  round_rect_seg(Self, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
-  fill_path(Self, fill_rule? : String) -> Unit raise @JsRuntime.JsError
-  stroke_path(Self) -> Unit raise @JsRuntime.JsError
-  clip_path(Self, fill_rule? : String) -> Unit raise @JsRuntime.JsError
-  fill_text_at(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
-  stroke_text_at(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
+  fn save_state(Self) -> Unit raise @JsRuntime.JsError
+  fn restore_state(Self) -> Unit raise @JsRuntime.JsError
+  fn reset_xform(Self) -> Unit raise @JsRuntime.JsError
+  fn translate_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn scale_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn rotate_rad(Self, Double) -> Unit raise @JsRuntime.JsError
+  fn apply_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn assign_transform(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn put_fill_color(Self, String) -> Unit
+  fn put_stroke_color(Self, String) -> Unit
+  fn put_global_alpha(Self, Double) -> Unit
+  fn put_composite_op(Self, String) -> Unit
+  fn put_line_width(Self, Double) -> Unit
+  fn put_line_cap(Self, String) -> Unit
+  fn put_line_join(Self, String) -> Unit
+  fn put_miter_limit(Self, Double) -> Unit
+  fn put_line_dash(Self, ArrayView[Double]) -> Unit raise @JsRuntime.JsError
+  fn put_line_dash_offset(Self, Double) -> Unit
+  fn put_shadow_color(Self, String) -> Unit
+  fn put_shadow_blur(Self, Double) -> Unit
+  fn put_shadow_offset_x(Self, Double) -> Unit
+  fn put_shadow_offset_y(Self, Double) -> Unit
+  fn put_font(Self, String) -> Unit
+  fn put_text_align(Self, String) -> Unit
+  fn put_text_baseline(Self, String) -> Unit
+  fn clear_rect_xywh(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn fill_rect_xywh(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn stroke_rect_xywh(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn begin_subpath(Self) -> Unit raise @JsRuntime.JsError
+  fn close_subpath(Self) -> Unit raise @JsRuntime.JsError
+  fn move_to_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn line_to_xy(Self, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn quad_curve_to(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn cubic_curve_to(Self, Double, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn arc_seg(Self, Double, Double, Double, Double, Double, Bool) -> Unit raise @JsRuntime.JsError
+  fn ellipse_seg(
+    Self,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Bool,
+  ) -> Unit raise @JsRuntime.JsError
+  fn rect_seg(Self, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn round_rect_seg(Self, Double, Double, Double, Double, Double) -> Unit raise @JsRuntime.JsError
+  fn fill_path(Self, fill_rule? : String) -> Unit raise @JsRuntime.JsError
+  fn stroke_path(Self) -> Unit raise @JsRuntime.JsError
+  fn clip_path(Self, fill_rule? : String) -> Unit raise @JsRuntime.JsError
+  fn fill_text_at(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
+  fn stroke_text_at(Self, String, Double, Double, max_width? : Double) -> Unit raise @JsRuntime.JsError
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with save_state(self) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn save_state(self) {
   self.save()
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with restore_state(self) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn restore_state(self) {
   self.restore()
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with reset_xform(self) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn reset_xform(self) {
   self.reset_transform()
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with translate_xy(self, x, y) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn translate_xy(self, x, y) {
   self.translate(x, y)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with scale_xy(self, x, y) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn scale_xy(self, x, y) {
   self.scale(x, y)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with rotate_rad(self, a) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn rotate_rad(self, a) {
   self.rotate(a)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with apply_transform(
+impl Draw2DTarget for CanvasRenderingContext2D with fn apply_transform(
   self,
   a,
   b,
@@ -1145,7 +1150,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with apply_transform(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with assign_transform(
+impl Draw2DTarget for CanvasRenderingContext2D with fn assign_transform(
   self,
   a,
   b,
@@ -1158,56 +1163,59 @@ impl Draw2DTarget for CanvasRenderingContext2D with assign_transform(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_fill_color(self, c) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_fill_color(self, c) {
   self.set_fill_color(c)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_stroke_color(self, c) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_stroke_color(self, c) {
   self.set_stroke_color(c)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_global_alpha(self, a) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_global_alpha(self, a) {
   self.set_global_alpha(a)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_composite_op(self, op) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_composite_op(
+  self,
+  op,
+) {
   self.set_global_composite_operation(op)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_line_width(self, w) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_line_width(self, w) {
   self.set_line_width(w)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_line_cap(self, c) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_line_cap(self, c) {
   if CanvasLineCap::from_string(c) is Some(cap) {
     self.set_line_cap(cap)
   }
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_line_join(self, j) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_line_join(self, j) {
   if CanvasLineJoin::from_string(j) is Some(join) {
     self.set_line_join(join)
   }
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_miter_limit(self, m) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_miter_limit(self, m) {
   self.set_miter_limit(m)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_line_dash(self, segs) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_line_dash(self, segs) {
   self.set_line_dash(segs)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_line_dash_offset(
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_line_dash_offset(
   self,
   off,
 ) {
@@ -1215,46 +1223,55 @@ impl Draw2DTarget for CanvasRenderingContext2D with put_line_dash_offset(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_shadow_color(self, c) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_shadow_color(self, c) {
   self.set_shadow_color(c)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_shadow_blur(self, b) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_shadow_blur(self, b) {
   self.set_shadow_blur(b)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_shadow_offset_x(self, x) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_shadow_offset_x(
+  self,
+  x,
+) {
   self.set_shadow_offset_x(x)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_shadow_offset_y(self, y) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_shadow_offset_y(
+  self,
+  y,
+) {
   self.set_shadow_offset_y(y)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_font(self, f) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_font(self, f) {
   self.set_font(f)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_text_align(self, a) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_text_align(self, a) {
   if CanvasTextAlign::from_string(a) is Some(align) {
     self.set_text_align(align)
   }
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with put_text_baseline(self, b) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn put_text_baseline(
+  self,
+  b,
+) {
   if CanvasTextBaseline::from_string(b) is Some(base) {
     self.set_text_baseline(base)
   }
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with clear_rect_xywh(
+impl Draw2DTarget for CanvasRenderingContext2D with fn clear_rect_xywh(
   self,
   x,
   y,
@@ -1265,7 +1282,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with clear_rect_xywh(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with fill_rect_xywh(
+impl Draw2DTarget for CanvasRenderingContext2D with fn fill_rect_xywh(
   self,
   x,
   y,
@@ -1276,7 +1293,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with fill_rect_xywh(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with stroke_rect_xywh(
+impl Draw2DTarget for CanvasRenderingContext2D with fn stroke_rect_xywh(
   self,
   x,
   y,
@@ -1287,27 +1304,27 @@ impl Draw2DTarget for CanvasRenderingContext2D with stroke_rect_xywh(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with begin_subpath(self) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn begin_subpath(self) {
   self.begin_path()
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with close_subpath(self) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn close_subpath(self) {
   self.close_path()
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with move_to_xy(self, x, y) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn move_to_xy(self, x, y) {
   self.move_to(x, y)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with line_to_xy(self, x, y) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn line_to_xy(self, x, y) {
   self.line_to(x, y)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with quad_curve_to(
+impl Draw2DTarget for CanvasRenderingContext2D with fn quad_curve_to(
   self,
   cpx,
   cpy,
@@ -1318,7 +1335,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with quad_curve_to(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with cubic_curve_to(
+impl Draw2DTarget for CanvasRenderingContext2D with fn cubic_curve_to(
   self,
   cp1x,
   cp1y,
@@ -1331,7 +1348,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with cubic_curve_to(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with arc_seg(
+impl Draw2DTarget for CanvasRenderingContext2D with fn arc_seg(
   self,
   x,
   y,
@@ -1344,7 +1361,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with arc_seg(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with ellipse_seg(
+impl Draw2DTarget for CanvasRenderingContext2D with fn ellipse_seg(
   self,
   x,
   y,
@@ -1359,12 +1376,18 @@ impl Draw2DTarget for CanvasRenderingContext2D with ellipse_seg(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with rect_seg(self, x, y, w, h) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn rect_seg(
+  self,
+  x,
+  y,
+  w,
+  h,
+) {
   self.rect(x, y, w, h)
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with round_rect_seg(
+impl Draw2DTarget for CanvasRenderingContext2D with fn round_rect_seg(
   self,
   x,
   y,
@@ -1376,22 +1399,28 @@ impl Draw2DTarget for CanvasRenderingContext2D with round_rect_seg(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with fill_path(self, fill_rule?) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn fill_path(
+  self,
+  fill_rule?,
+) {
   self.fill(fill_rule?=fill_rule.bind(CanvasFillRule::from_string))
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with stroke_path(self) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn stroke_path(self) {
   self.stroke()
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with clip_path(self, fill_rule?) {
+impl Draw2DTarget for CanvasRenderingContext2D with fn clip_path(
+  self,
+  fill_rule?,
+) {
   self.clip(fill_rule?=fill_rule.bind(CanvasFillRule::from_string))
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with fill_text_at(
+impl Draw2DTarget for CanvasRenderingContext2D with fn fill_text_at(
   self,
   text,
   x,
@@ -1402,7 +1431,7 @@ impl Draw2DTarget for CanvasRenderingContext2D with fill_text_at(
 }
 
 ///|
-impl Draw2DTarget for CanvasRenderingContext2D with stroke_text_at(
+impl Draw2DTarget for CanvasRenderingContext2D with fn stroke_text_at(
   self,
   text,
   x,
@@ -1413,22 +1442,26 @@ impl Draw2DTarget for CanvasRenderingContext2D with stroke_text_at(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with save_state(self) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn save_state(self) {
   self.save()
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with restore_state(self) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn restore_state(
+  self,
+) {
   self.restore()
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with reset_xform(self) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn reset_xform(
+  self,
+) {
   self.reset_transform()
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with translate_xy(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn translate_xy(
   self,
   x,
   y,
@@ -1437,17 +1470,24 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with translate_xy(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with scale_xy(self, x, y) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn scale_xy(
+  self,
+  x,
+  y,
+) {
   self.scale(x, y)
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with rotate_rad(self, a) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn rotate_rad(
+  self,
+  a,
+) {
   self.rotate(a)
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with apply_transform(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn apply_transform(
   self,
   a,
   b,
@@ -1460,7 +1500,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with apply_transform(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with assign_transform(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn assign_transform(
   self,
   a,
   b,
@@ -1473,7 +1513,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with assign_transform(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_fill_color(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_fill_color(
   self,
   c,
 ) {
@@ -1481,7 +1521,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_fill_color(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_stroke_color(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_stroke_color(
   self,
   c,
 ) {
@@ -1489,7 +1529,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_stroke_color(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_global_alpha(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_global_alpha(
   self,
   a,
 ) {
@@ -1497,7 +1537,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_global_alpha(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_composite_op(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_composite_op(
   self,
   op,
 ) {
@@ -1505,7 +1545,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_composite_op(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_width(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_line_width(
   self,
   w,
 ) {
@@ -1513,7 +1553,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_width(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_cap(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_line_cap(
   self,
   c,
 ) {
@@ -1523,7 +1563,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_cap(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_join(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_line_join(
   self,
   j,
 ) {
@@ -1533,7 +1573,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_join(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_miter_limit(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_miter_limit(
   self,
   m,
 ) {
@@ -1541,7 +1581,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_miter_limit(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_dash(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_line_dash(
   self,
   segs,
 ) {
@@ -1549,7 +1589,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_dash(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_dash_offset(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_line_dash_offset(
   self,
   off,
 ) {
@@ -1557,7 +1597,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_line_dash_offse
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_color(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_shadow_color(
   self,
   c,
 ) {
@@ -1565,7 +1605,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_color(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_blur(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_shadow_blur(
   self,
   b,
 ) {
@@ -1573,7 +1613,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_blur(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_offset_x(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_shadow_offset_x(
   self,
   x,
 ) {
@@ -1581,7 +1621,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_offset_x
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_offset_y(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_shadow_offset_y(
   self,
   y,
 ) {
@@ -1589,12 +1629,15 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_shadow_offset_y
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_font(self, f) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_font(
+  self,
+  f,
+) {
   self.set_font(f)
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_text_align(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_text_align(
   self,
   a,
 ) {
@@ -1604,7 +1647,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_text_align(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_text_baseline(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn put_text_baseline(
   self,
   b,
 ) {
@@ -1614,7 +1657,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with put_text_baseline(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with clear_rect_xywh(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn clear_rect_xywh(
   self,
   x,
   y,
@@ -1625,7 +1668,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with clear_rect_xywh(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_rect_xywh(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn fill_rect_xywh(
   self,
   x,
   y,
@@ -1636,7 +1679,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_rect_xywh(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with stroke_rect_xywh(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn stroke_rect_xywh(
   self,
   x,
   y,
@@ -1647,17 +1690,21 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with stroke_rect_xywh(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with begin_subpath(self) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn begin_subpath(
+  self,
+) {
   self.begin_path()
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with close_subpath(self) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn close_subpath(
+  self,
+) {
   self.close_path()
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with move_to_xy(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn move_to_xy(
   self,
   x,
   y,
@@ -1666,7 +1713,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with move_to_xy(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with line_to_xy(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn line_to_xy(
   self,
   x,
   y,
@@ -1675,7 +1722,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with line_to_xy(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with quad_curve_to(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn quad_curve_to(
   self,
   cpx,
   cpy,
@@ -1686,7 +1733,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with quad_curve_to(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with cubic_curve_to(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn cubic_curve_to(
   self,
   cp1x,
   cp1y,
@@ -1699,7 +1746,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with cubic_curve_to(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with arc_seg(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn arc_seg(
   self,
   x,
   y,
@@ -1712,7 +1759,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with arc_seg(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with ellipse_seg(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn ellipse_seg(
   self,
   x,
   y,
@@ -1727,7 +1774,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with ellipse_seg(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with rect_seg(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn rect_seg(
   self,
   x,
   y,
@@ -1738,7 +1785,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with rect_seg(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with round_rect_seg(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn round_rect_seg(
   self,
   x,
   y,
@@ -1750,7 +1797,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with round_rect_seg(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_path(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn fill_path(
   self,
   fill_rule?,
 ) {
@@ -1758,12 +1805,14 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_path(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with stroke_path(self) {
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn stroke_path(
+  self,
+) {
   self.stroke()
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with clip_path(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn clip_path(
   self,
   fill_rule?,
 ) {
@@ -1771,7 +1820,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with clip_path(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_text_at(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn fill_text_at(
   self,
   text,
   x,
@@ -1782,7 +1831,7 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fill_text_at(
 }
 
 ///|
-impl Draw2DTarget for OffscreenCanvasRenderingContext2D with stroke_text_at(
+impl Draw2DTarget for OffscreenCanvasRenderingContext2D with fn stroke_text_at(
   self,
   text,
   x,
@@ -1795,8 +1844,8 @@ impl Draw2DTarget for OffscreenCanvasRenderingContext2D with stroke_text_at(
 ///|
 fn take_num(
   nums : ArrayView[Double],
-  ni : Ref[Int],
-  op : Int,
+  ni : Ref[Int32],
+  op : Int32,
 ) -> Double raise @JsRuntime.JsError {
   let idx = ni.val
   if idx >= nums.length() {
@@ -1812,8 +1861,8 @@ fn take_num(
 ///|
 fn take_str(
   strs : ArrayView[String],
-  si : Ref[Int],
-  op : Int,
+  si : Ref[Int32],
+  op : Int32,
 ) -> String raise @JsRuntime.JsError {
   let idx = si.val
   if idx >= strs.length() {
@@ -1829,12 +1878,12 @@ fn take_str(
 ///|
 fn[C : Draw2DTarget] replay_opcodes_impl(
   ctx : C,
-  ops : ArrayView[Int],
+  ops : ArrayView[Int32],
   nums : ArrayView[Double],
   strs : ArrayView[String],
-) -> Int raise @JsRuntime.JsError {
-  let ni : Ref[Int] = { val: 0 }
-  let si : Ref[Int] = { val: 0 }
+) -> Int32 raise @JsRuntime.JsError {
+  let ni : Ref[Int32] = { val: 0, }
+  let si : Ref[Int32] = { val: 0, }
   let mut count = 0
   for op in ops {
     match op {
@@ -2040,7 +2089,7 @@ fn[C : Draw2DTarget] replay_opcodes_impl(
 pub fn DrawBatch::replay(
   self : DrawBatch,
   ctx : CanvasRenderingContext2D,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   ctx.replay_batch(self)
 }
 
@@ -2050,7 +2099,7 @@ pub fn DrawBatch::replay(
 pub fn DrawBatch::replay_offscreen(
   self : DrawBatch,
   ctx : OffscreenCanvasRenderingContext2D,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   ctx.replay_batch(self)
 }
 
@@ -2060,7 +2109,7 @@ pub fn DrawBatch::replay_offscreen(
 pub fn CanvasRenderingContext2D::replay_batch(
   self : CanvasRenderingContext2D,
   batch : DrawBatch,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   replay_opcodes_impl(self, batch.ops[:], batch.nums[:], batch.strs[:])
 }
 
@@ -2069,10 +2118,10 @@ pub fn CanvasRenderingContext2D::replay_batch(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D
 pub fn CanvasRenderingContext2D::replay_opcodes(
   self : CanvasRenderingContext2D,
-  ops : ArrayView[Int],
+  ops : ArrayView[Int32],
   nums : ArrayView[Double],
   strs : ArrayView[String],
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   replay_opcodes_impl(self, ops, nums, strs)
 }
 
@@ -2082,7 +2131,7 @@ pub fn CanvasRenderingContext2D::replay_opcodes(
 pub fn OffscreenCanvasRenderingContext2D::replay_batch(
   self : OffscreenCanvasRenderingContext2D,
   batch : DrawBatch,
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   replay_opcodes_impl(self, batch.ops[:], batch.nums[:], batch.strs[:])
 }
 
@@ -2091,9 +2140,9 @@ pub fn OffscreenCanvasRenderingContext2D::replay_batch(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvasRenderingContext2D
 pub fn OffscreenCanvasRenderingContext2D::replay_opcodes(
   self : OffscreenCanvasRenderingContext2D,
-  ops : ArrayView[Int],
+  ops : ArrayView[Int32],
   nums : ArrayView[Double],
   strs : ArrayView[String],
-) -> Int raise @JsRuntime.JsError {
+) -> Int32 raise @JsRuntime.JsError {
   replay_opcodes_impl(self, ops, nums, strs)
 }

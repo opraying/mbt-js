@@ -8,9 +8,9 @@ pub fn EventEmitter::on_event(
   self : EventEmitter,
   name : String,
   handler : (Array[@JsRuntime.Any]) -> Unit,
-  once? : Bool = false,
+  once~ : Bool = false,
 ) -> @JsRuntime.Subscription {
-  let fired : Ref[Bool] = { val: false }
+  let fired : Ref[Bool] = { val: false, }
   let listener = @JsRuntime.from_fn_rest(fn(args) {
     if once {
       fired.val = true
@@ -21,7 +21,7 @@ pub fn EventEmitter::on_event(
   ignore(
     raw.call(if once { "once" } else { "on" }, [@JsRuntime.any(name), listener]),
   )
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false

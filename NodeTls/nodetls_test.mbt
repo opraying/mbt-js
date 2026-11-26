@@ -7,9 +7,7 @@ test "root_certificates is non-empty" {
 test "connect is a function" {
   ignore(@NodeTls.connect)
   assert_true(@NodeTls.get_ciphers().length() > 0)
-  try {
-    ignore(@NodeTls.create_server())
-  } catch {
+  ignore(@NodeTls.create_server()) catch {
     _ => ()
   }
 }

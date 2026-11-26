@@ -23,7 +23,7 @@ test "cluster fork then kill dummy exec" {
     settings.set("args", @JsRuntime.json_parse("[\"-e\",\"process.exit(0)\"]"))
     settings.set("execArgv", @JsRuntime.json_parse("[]"))
     settings.set("silent", @JsRuntime.any(true))
-    @NodeCluster.setup_primary(settings=settings)
+    @NodeCluster.setup_primary(settings~)
     let worker = @NodeCluster.fork()
     worker.kill()
   } catch {

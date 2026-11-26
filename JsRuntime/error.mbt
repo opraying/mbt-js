@@ -19,7 +19,7 @@ pub extend JsError with @debug.Debug::{to_repr}
 
 ///|
 /// `"<name>: <message>"`, like `Error.prototype.toString`.
-pub impl Show for JsError with output(self, logger) {
+pub impl Show for JsError with fn output(self, logger) {
   let Thrown(name~, message~, ..) = self
   logger.write_string(name)
   if message != "" {
@@ -104,14 +104,14 @@ pub fn JsError::domain(self : JsError) -> String {
 }
 
 ///|
-extern "js" fn ffi_error_code(e : Any) -> Int =
+extern "js" fn ffi_error_code(e : Any) -> Int32 =
   #| (e) => (e != null && typeof e.code === "number") ? (e.code | 0) : 0
 
 ///|
 /// The legacy `DOMException.code` (e.g. 20 for `AbortError`), or 0 when the
 /// thrown value carries no numeric code (Node's string `code` stays on
 /// `value()`).
-pub fn JsError::code(self : JsError) -> Int {
+pub fn JsError::code(self : JsError) -> Int32 {
   let Thrown(value~, ..) = self
   ffi_error_code(value)
 }

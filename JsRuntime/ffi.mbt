@@ -7,7 +7,7 @@ pub extern "js" fn Any::get(self : Any, key : String) -> Any =
 
 ///|
 /// `obj[index]`.
-pub extern "js" fn Any::get_index(self : Any, index : Int) -> Any =
+pub extern "js" fn Any::get_index(self : Any, index : Int32) -> Any =
   #| (obj, index) => obj[index]
 
 ///|
@@ -81,7 +81,7 @@ pub extern "js" fn js_equal(a : Any, b : Any) -> Bool =
   #| (a, b) => a === b
 
 ///|
-pub impl Eq for Any with equal(self, other) {
+pub impl Eq for Any with fn equal(self, other) {
   js_equal(self, other)
 }
 
@@ -110,18 +110,18 @@ pub extern "js" fn i64_to_js(x : Int64) -> Any =
 ///|
 /// Normalize a MoonBit `UInt` to an unsigned 32-bit JS number (`>>> 0`).
 /// MoonBit `--target js` stores `UInt` values >= 2^31 in signed int32 form.
-pub extern "js" fn u32_to_js(x : UInt) -> Any =
+pub extern "js" fn u32_to_js(x : UInt32) -> Any =
   #| (x) => x >>> 0
 
 ///|
 /// Truncate a JS numeric value to a canonical 32-bit signed integer (`v | 0`).
-pub extern "js" fn to_int32(v : Any) -> Int =
+pub extern "js" fn to_int32(v : Any) -> Int32 =
   #| (v) => v | 0
 
 ///|
 /// Normalize a JS unsigned 32-bit number to MoonBit's internal `UInt`
 /// representation (`v | 0`).
-pub extern "js" fn to_u32(v : Any) -> UInt =
+pub extern "js" fn to_u32(v : Any) -> UInt32 =
   #| (v) => v | 0
 
 ///|

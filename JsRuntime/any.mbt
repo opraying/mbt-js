@@ -45,14 +45,14 @@ pub fn[T] TypeOf::as_any(self : TypeOf[T]) -> Any = "%identity"
 /// interface type and `Any` itself implement this trait, enabling polymorphic
 /// `T::cast` and generic helpers.
 pub(open) trait JsValue {
-  as_any(Self) -> Any
+  fn as_any(Self) -> Any
 }
 
 ///|
 pub fn Any::as_any(self : Any) -> Any = "%identity"
 
 ///|
-pub impl JsValue for Any with as_any(self : Any) -> Any {
+pub impl JsValue for Any with fn as_any(self : Any) -> Any {
   self
 }
 

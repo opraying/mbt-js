@@ -38,7 +38,7 @@ pub fn FSWatcher::on_change(
   })
   let raw = self.as_any()
   ignore(raw.call("on", [@JsRuntime.any("change"), listener]))
-  let active : Ref[Bool] = { val: true }
+  let active : Ref[Bool] = { val: true, }
   @JsRuntime.Subscription::new(
     fn() {
       active.val = false

@@ -37,7 +37,7 @@ pub fn structured_clone(value : Any) -> Any raise JsError {
 }
 
 ///|
-extern "js" fn ffi_set_timeout(cb : Any, ms : Int) -> Int =
+extern "js" fn ffi_set_timeout(cb : Any, ms : Int32) -> Int32 =
   #| (cb, ms) => {
   #|   const g = globalThis;
   #|   const map = g.__mbt_timers || (g.__mbt_timers = new Map());
@@ -56,12 +56,12 @@ extern "js" fn ffi_set_timeout(cb : Any, ms : Int) -> Int =
   #| }
 
 ///|
-pub fn set_timeout(cb : () -> Unit, ms : Int) -> Int {
+pub fn set_timeout(cb : () -> Unit, ms : Int32) -> Int32 {
   ffi_set_timeout(from_fn0(cb), ms)
 }
 
 ///|
-pub extern "js" fn clear_timeout(id : Int) -> Unit =
+pub extern "js" fn clear_timeout(id : Int32) -> Unit =
   #| (id) => {
   #|   if (id < 0) {
   #|     const map = globalThis.__mbt_timers;
@@ -76,7 +76,7 @@ pub extern "js" fn clear_timeout(id : Int) -> Unit =
   #| }
 
 ///|
-extern "js" fn ffi_set_interval(cb : Any, ms : Int) -> Int =
+extern "js" fn ffi_set_interval(cb : Any, ms : Int32) -> Int32 =
   #| (cb, ms) => {
   #|   const t = setInterval(cb, ms);
   #|   if (typeof t === "number") return t | 0;
@@ -90,12 +90,12 @@ extern "js" fn ffi_set_interval(cb : Any, ms : Int) -> Int =
   #| }
 
 ///|
-pub fn set_interval(cb : () -> Unit, ms : Int) -> Int {
+pub fn set_interval(cb : () -> Unit, ms : Int32) -> Int32 {
   ffi_set_interval(from_fn0(cb), ms)
 }
 
 ///|
-pub extern "js" fn clear_interval(id : Int) -> Unit =
+pub extern "js" fn clear_interval(id : Int32) -> Unit =
   #| (id) => {
   #|   if (id < 0) {
   #|     const map = globalThis.__mbt_timers;

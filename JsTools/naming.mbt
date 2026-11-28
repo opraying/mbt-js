@@ -41,26 +41,24 @@ pub fn to_snake_case(raw : String) -> String {
         out.write_char('_')
         prev_underscore = true
       }
-    } else {
-      if ch.is_ascii_uppercase() {
-        let prev_digit = i > 0 && chars[i - 1].is_ascii_digit()
-        let prev_lower = i > 0 &&
-          !chars[i - 1].is_ascii_uppercase() &&
-          chars[i - 1] != '_' &&
-          !prev_digit
-        let next_lower = i + 1 < chars.length() &&
-          chars[i + 1].is_ascii_lowercase()
-        let prev_upper = i > 0 && chars[i - 1].is_ascii_uppercase()
-        if !prev_underscore &&
-          (prev_lower || ((prev_upper || prev_digit) && next_lower)) {
-          out.write_char('_')
-        }
-        out.write_char(ch.to_ascii_lowercase())
-        prev_underscore = false
-      } else {
-        out.write_char(ch)
-        prev_underscore = false
+    } else if ch.is_ascii_uppercase() {
+      let prev_digit = i > 0 && chars[i - 1].is_ascii_digit()
+      let prev_lower = i > 0 &&
+        !chars[i - 1].is_ascii_uppercase() &&
+        chars[i - 1] != '_' &&
+        !prev_digit
+      let next_lower = i + 1 < chars.length() &&
+        chars[i + 1].is_ascii_lowercase()
+      let prev_upper = i > 0 && chars[i - 1].is_ascii_uppercase()
+      if !prev_underscore &&
+        (prev_lower || ((prev_upper || prev_digit) && next_lower)) {
+        out.write_char('_')
       }
+      out.write_char(ch.to_ascii_lowercase())
+      prev_underscore = false
+    } else {
+      out.write_char(ch)
+      prev_underscore = false
     }
   }
   let mut s = out.to_string()

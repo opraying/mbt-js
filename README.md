@@ -17,7 +17,7 @@ Add `opraying/js` in your `moon.mod` (or resolve a local checkout / unpacked SDK
 ```
 // moon.mod
 import {
-  "opraying/js@0.1.3",
+  "opraying/js@0.2.0",
 }
 ```
 

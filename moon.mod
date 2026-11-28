@@ -21,7 +21,3 @@ preferred_target = "js"
 supported_targets = "js"
 
 description = "JavaScript host bindings for MoonBit (ECMAScript + Minimum Common Web API)"
-
-import {
-  "moonbitlang/async@0.22.10",
-}

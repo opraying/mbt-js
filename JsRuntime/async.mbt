@@ -1,6 +1,6 @@
 ///|
 /// Async kit (API_CONSISTENCY.md D7): the same names as every other
-/// `<P>Runtime`, wrapping `moonbitlang/async` so apps never import it
+/// `<P>Runtime`, wrapping `moonbitlang/core/async` so apps never import it
 /// directly. The scheduler is the host event loop.
 
 ///|
@@ -77,7 +77,7 @@ pub async fn[X] all_async(
 ) -> Array[X] {
   @async.all(
     fs.map(fn(f) { async fn() { propagate_cancel(f) } }),
-    max_concurrent?,
+    max_concurrency?=max_concurrent,
   )
 }
 
@@ -91,7 +91,7 @@ pub async fn[X] any_async(
 ) -> X {
   @async.any(
     fs.map(fn(f) { async fn() { propagate_cancel(f) } }),
-    max_concurrent?,
+    max_concurrency?=max_concurrent,
     allow_failure?,
   )
 }
@@ -102,7 +102,7 @@ pub async fn[X] any_async(
 /// `yield_now` are `noraise`. The structured-concurrency kit above needs the
 /// runtime's own cancellation signal, so each child thunk is wrapped: once
 /// the task is being cancelled, any outcome is turned back into the
-/// `moonbitlang/async` cancellation (`pause()` raises it immediately).
+/// `moonbitlang/core/async` cancellation (`pause()` raises it immediately).
 async fn[X] propagate_cancel(f : async () -> X) -> X {
   let r : Result[X, Error] = Ok(f()) catch { e => Err(e) }
   if @async.is_being_cancelled() {
@@ -115,7 +115,7 @@ async fn[X] propagate_cancel(f : async () -> X) -> X {
 }
 
 ///|
-/// Bounded or unbounded cooperative MPMC async queue backed by `moonbitlang/async`.
+/// Bounded or unbounded cooperative MPMC async queue backed by `moonbitlang/core/async`.
 pub struct AsyncQueue[X] {
   priv inner : @async.Queue[X]
 }
@@ -191,9 +191,9 @@ pub fn[X] AsyncTask::cancel(self : AsyncTask[X]) -> Unit {
 
 ///|
 /// Structured-concurrency task scope wrapping `@async.TaskGroup`, usable from
-/// generated or app packages without importing `moonbitlang/async` directly.
+/// generated or app packages without importing `moonbitlang/core/async` directly.
 pub struct AsyncScope {
-  priv inner : @async.TaskGroup[Unit]
+  priv inner : @async.TaskGroup
 }
 
 ///|
@@ -230,7 +230,7 @@ pub fn AsyncScope::add_defer(
 
 ///|
 pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit {
-  self.inner.return_immediately(())
+  self.inner.return_immediately()
 }
 
 ///|

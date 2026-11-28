@@ -98,8 +98,6 @@ with open(os.path.join(repo_root, "moon.mod"), "r", encoding="utf-8") as f:
     mod_txt = f.read()
 m_ver = re.search(r'version\s*=\s*"([^"]+)"', mod_txt)
 js_ver = m_ver.group(1) if m_ver else "0.1.3"
-m_async = re.search(r'"(moonbitlang/async@[^"]+)"', mod_txt)
-async_dep = m_async.group(1) if m_async else "moonbitlang/async@0.22.10"
 
 # Strip // comments, #| lines, and "..." strings (preserving \{...} interpolations) before scanning @Pkg. refs.
 cleaned_lines = []
@@ -153,18 +151,18 @@ cleaned = "\n".join(cleaned_lines)
 
 refs = sorted(set(re.findall(r'(?<![A-Za-z0-9_])@([A-Za-z_][A-Za-z0-9_]*)\.', cleaned)))
 imports = []
-needs_async_mod = bool(re.search(r'\basync\s+fn\s+main\b', cleaned))
 uses_async_pkg = False
 for ref in refs:
     if ref == "env":
         imports.append("moonbitlang/core/env")
     elif ref == "async":
         uses_async_pkg = True
-        needs_async_mod = True
     elif os.path.isdir(os.path.join(repo_root, ref)) and os.path.isfile(os.path.join(repo_root, ref, "moon.pkg")):
         imports.append(f"opraying/js/{ref}")
-if uses_async_pkg and "moonbitlang/async" not in imports:
-    imports.append("moonbitlang/async")
+# @async.* is the toolchain's moonbitlang/core/async (no module dep; it is
+# experimental, so the generated moon.pkg acknowledges it below).
+if uses_async_pkg and "moonbitlang/core/async" not in imports:
+    imports.append("moonbitlang/core/async")
 
 key = hashlib.sha256(src_file.encode("utf-8")).hexdigest()[:12]
 work_dir = os.path.join(repo_root, "_build", "standalone", key)
@@ -180,13 +178,11 @@ def write_if_changed(path, content):
         f.write(content)
 
 work_txt = 'members = [\n  "../../..",\n  "app",\n]\n'
-async_line = f'  "{async_dep}",\n' if needs_async_mod else ""
 mod_out = (
     'name = "standalone/app"\n'
     'version = "0.1.0"\n'
     'import {\n'
     f'  "opraying/js@{js_ver}",\n'
-    f'{async_line}'
     '}\n'
     'preferred_target = "js"\n'
     'supported_targets = "js"\n'
@@ -204,7 +200,8 @@ pkg_out = (
     '      "format": "esm",\n'
     '    },\n'
     '  },\n'
-    ')\n'
+    + ('  "allow-experimental-packages": [ "moonbitlang/core/async" ],\n' if uses_async_pkg else '')
+    + ')\n'
 )
 
 write_if_changed(os.path.join(work_dir, "moon.work"), work_txt)

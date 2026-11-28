@@ -40,7 +40,7 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 | **Opaque JS handles** | Can (runtime) | `#external pub type T` in `JsRuntime`; generated types follow the same rule. Zero-field `struct T {}` is **Cannot** (ZST, returns `undefined`) |
 | **`extern "js"` in generated code** | Can | Emitter writes `generated/<Pkg>/*.generated.mbt` and symlinks under `<Pkg>/`. User packages never write `extern "js"` |
 | **`Nullable[T]` / `Nullish[T]`** | Can (runtime) | Struct fields that are `T \| null` / `T \| null \| undefined`. `T?` only at function params/returns after `identity_option` |
-| **Promises** | Can (runtime) | Private FFI returns `Promise[T]`; public API is `async fn` + `wait()` on `moonbitlang/async`. `fetch` uses `run_js_promise` so cancel aborts the host `AbortSignal`. |
+| **Promises** | Can (runtime) | Private FFI returns `Promise[T]`; public API is `async fn` + `wait()` on `moonbitlang/core/async`. `fetch` uses `run_js_promise` so cancel aborts the host `AbortSignal`. |
 | **Errors** | Can (runtime) | Host throws → `raise JsError`; MoonBit `raise` exported to JS via `export_sync` |
 | **FixedArray in FFI** | Can (runtime) | `extern "js"` takes `FixedArray[T]`; public wrappers may return `Array[T]`. Mutable pixel/GL/audio/GPU buffers stay `FixedArray[Byte]` |
 | **Browser DOM / CSSOM / Canvas / WebGL / WebGPU / WebAudio / Media / System** | Can (phase 2) | 16 topologically layered packages (`Geometry` -> ... -> `BrowserSystem`) from `w3c/webref` `idlparsed` JSONs, deduplicated against Phase-1 & ECMA-seeded packages |
@@ -67,7 +67,7 @@ Fetch scripts (to be added with the emitter): `scripts/fetch-metadata.sh`.
 | `Array<T>` (FFI) | `FixedArray[T]` | `extern "js"` only. Public params/returns are `Array[T]` via `from_array` / `from_fixed_array` |
 | `Uint8Array` | `Bytes` | Identity on the JS backend |
 | `ArrayBuffer` (WinterTC return) | `Bytes` | JS coerces with `new Uint8Array(x)` so `Bytes::length` works. WebAssembly `Memory.buffer` / `toFixedLengthBuffer` / `toResizableBuffer` stay `@ArrayBuffer.ArrayBuffer` |
-| `Promise<T>` | `@JsRuntime.Promise[T]` internally; public `async fn -> T raise JsError` via `moonbitlang/async/js_async` | Rejection and task cancellation map to `JsError` / `AbortSignal` |
+| `Promise<T>` | `@JsRuntime.Promise[T]` internally; public `async fn -> T raise JsError` via `moonbitlang/core/async/js_async` | Rejection and task cancellation map to `JsError` / `AbortSignal` |
 | Opaque host object | `#external pub type T` | **Never** `pub(all) struct T {}` |
 | Dictionary / init object | labelled optional args (`method(url, method?, headers?)`) | Do not emit an `Options` struct per method unless the dictionary is reused |
 

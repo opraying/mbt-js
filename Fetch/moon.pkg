@@ -11,6 +11,10 @@ import {
 
 supported_targets = "js"
 
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)
+
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"

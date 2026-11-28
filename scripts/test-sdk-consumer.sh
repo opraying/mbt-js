@@ -69,7 +69,7 @@ EOF
 
 # Habit-shaped consumer: T::new, EventTarget::on -> Subscription, iter2,
 # JsError classification, feature detection, and run_async (no direct
-# moonbitlang/async import needed without `async fn main`).
+# moonbitlang/core/async import needed without `async fn main`).
 cat > "${DEMO}/main.mbt" <<'EOF'
 fn main {
   let count : Ref[Int] = { val: 0 }

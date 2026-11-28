@@ -6,7 +6,7 @@ pub type Promise[T]
 
 ///|
 /// MoonBit builtin `%async.suspend`. Escape hatch; prefer `Promise::wait`
-/// so rejection and cancellation go through `moonbitlang/async`.
+/// so rejection and cancellation go through `moonbitlang/core/async`.
 pub async fn[T, E : Error] suspend(
   f : ((T) -> Unit, (E) -> Unit) -> Unit,
 ) -> T raise E = "%async.suspend"
@@ -125,7 +125,7 @@ pub fn JsError::from_error(err : Error) -> JsError {
 }
 
 ///|
-/// Await a JavaScript Promise on the `moonbitlang/async` coroutine runtime.
+/// Await a JavaScript Promise on the `moonbitlang/core/async` coroutine runtime.
 /// Rejection becomes `raise JsError` carrying the rejection value. If
 /// `abort_controller` is a host `AbortController`, MoonBit cancellation calls
 /// `.abort()` so `fetch` and friends stop on the JS side too, and the wait
@@ -162,7 +162,7 @@ pub async fn[T] run_js_promise(make : (Any) -> Promise[T]) -> T raise JsError {
 
 ///|
 /// Convert an async MoonBit function to a JavaScript Promise via
-/// `moonbitlang/async/js_async` (exports to the host; no structured
+/// `moonbitlang/core/async/js_async` (exports to the host; no structured
 /// concurrency on the JS side).
 pub fn[A] from_async(f : async () -> A) -> Promise[A] noraise {
   identity(@js_async.Promise::from_async(f))

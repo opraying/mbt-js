@@ -1,7 +1,7 @@
 ///|
 /// JsRuntime smoke example. Runs on any ECMA-429 host (Node 18+, Deno, Bun,
 /// browsers) after `moon run examples/hello --target js`.
-/// Uses `async fn main` so `Promise.wait` / `fetch` share `moonbitlang/async`.
+/// Uses `async fn main` so `Promise.wait` / `fetch` share `moonbitlang/core/async`.
 async fn main {
   let obj = @JsRuntime.from_entries([
     ("platform", @JsRuntime.any("js")),

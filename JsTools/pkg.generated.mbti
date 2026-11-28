@@ -38,7 +38,7 @@ pub fn ecma_builtins() -> Array[HostApi]
 
 pub fn emit_feature_detection(StringBuilder, String, Int32) -> Unit
 
-pub fn emit_moon_pkg(String, String, Array[String], Bool, uses_debug? : Bool) -> String
+pub fn emit_moon_pkg(String, String, Array[String], Bool, uses_debug? : Bool, allow_async? : Bool) -> String
 
 pub fn emit_package_sources(IrPackage) -> String
 

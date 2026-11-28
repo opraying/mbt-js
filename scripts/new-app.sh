@@ -25,7 +25,6 @@ mkdir -p "${DIR}"
 
 cat > "${DIR}/moon.pkg" <<'EOF'
 import {
-  "moonbitlang/async",
   "moonbitlang/core/env",
   "opraying/js/JsRuntime",
   "opraying/js/Event",

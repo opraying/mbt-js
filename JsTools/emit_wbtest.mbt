@@ -98,7 +98,7 @@ test "Body mixin and global fetch are emitted" {
     fail("fetch must take an optional AbortSignal")
   }
   if !src.contains("run_js_promise") {
-    fail("fetch must wait through moonbitlang/async cancellation")
+    fail("fetch must wait through moonbitlang/core/async cancellation")
   }
 }
 

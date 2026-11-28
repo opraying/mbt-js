@@ -49,7 +49,7 @@ moon run examples/hello --target js
 
 Built-in host modules (`node:*`, `bun:*`) load synchronously via `process.getBuiltinModule(...)` (with `require(...)` fallback) so generated packages work in pure ESM without `createRequire`. For dynamic ESM imports (`import("./mod.js")` or `data:` URLs) and pure-ESM module resolution, use `@JsRuntime.import_module(specifier)` and `@JsRuntime.resolve_module(specifier, parent?)`.
 
-`async fn main` needs `"moonbitlang/async"` in the app's `moon.pkg` (a toolchain rule). Without it, start async work from `fn main` with `@JsRuntime.run_async(async fn() { ... })`.
+`async fn main` runs on the toolchain's `moonbitlang/core/async` (no module dependency). Apps that call `@async.*` directly import `"moonbitlang/core/async"` and acknowledge the experimental package with `options("allow-experimental-packages": [ "moonbitlang/core/async" ])` in their `moon.pkg`. Without `async fn main`, start async work from `fn main` with `@JsRuntime.run_async(async fn() { ... })`.
 
 ## Habits
 
@@ -92,7 +92,7 @@ Errors: every host failure is `@JsRuntime.JsError` with `name()`/`domain()` (`Ty
 
 Feature detection: packages outside the WinterTC baseline (`IndexedDB`, `Storage`, `WebSocket`, `Worker`, `LockManager`, `Geometry`, `Dom`, `Css`, `UiEvent`, `Animation`, `Observer`, `Svg`, `Html`, `Canvas`, `Window`, `WebGL`, `WebGPU`, `Media`, `WebAudio`, `Gamepad`, `BrowserSystem`, …, every `Node*`, every `Bun*`) export `is_available() -> Bool`; on a host without the API their constructors, statics and free functions raise `NotSupportedError` (`is_unavailable()`). `@JsRuntime.has_animation_frame()` guards `request_animation_frame` / `on_animation_frame` / `next_animation_frame`. `@JsRuntime.{is_node, is_bun, is_deno, runtime_name, import_module, builtin_module, resolve_module}` inspect the host and resolve/load ESM and builtin modules cleanly.
 
-Async kit (`@JsRuntime`): `run_async`, `sleep_ms`, `yield_now`, `with_timeout_ms`, `with_timeout`, `all_async`, `any_async`, `on_timeout(ms, f) -> Subscription`. Apps do not import `moonbitlang/async` packages for these.
+Async kit (`@JsRuntime`): `run_async`, `sleep_ms`, `yield_now`, `with_timeout_ms`, `with_timeout`, `all_async`, `any_async`, `on_timeout(ms, f) -> Subscription`. Apps do not import `moonbitlang/core/async` packages for these.
 
 Naming: constructors are `T::new(...)` (later IDL overloads `T::from_<x>`); getters have no `get_`; labels are snake_case; overloads are suffixed by their distinguishing parameter (`FormData::append_blob`), statics that clash with an instance member get `from_` (`Response::from_json`); `T::cast(any) -> T?` checks `instanceof`; `x.as_<base>()` upcasts; iterable host objects have `iter()` / `iter2()`. Every generated item links its MDN / nodejs.org page (`/// Docs:`).
 

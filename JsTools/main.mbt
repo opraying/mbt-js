@@ -234,6 +234,7 @@ fn generate_one(
       imports,
       uses_runtime,
       uses_debug~,
+      allow_async=extra_tests.contains("\"moonbitlang/core/async"),
     ) +
     extra_tests
   ignore(write_if_changed(pkg_file, moon_pkg_txt))

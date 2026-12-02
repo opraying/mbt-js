@@ -1,0 +1,1 @@
+/Users/kee/Workspace/github/mbt-js/generated/EventSource/eventsource.generated.mbt

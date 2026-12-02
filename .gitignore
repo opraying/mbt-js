@@ -20,8 +20,7 @@ scratchpad/**
 /metadata/node/
 
 # `pkg.generated.mbti` is tracked: `moon check` writes the public interface.
-# Stubs and symlinks stay out of git. `./scripts/js-build.sh generate` recreates
-# them. `moon package` uses .moonignore and ships generated/ + symlinks.
+# Generated stubs live in the `generated/` git submodule (`opraying/mbt-generated`,
+# branch `js`). Package-level `<Pkg>/*.generated.mbt` are relative symlinks into
+# `../generated/<Pkg>/...` and ARE tracked by git.
 # The baseline copy also lives outside the repo (scripts/api-snapshot.sh).
-/generated/
-**/*.generated.mbt

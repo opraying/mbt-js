@@ -20,9 +20,9 @@
 # Generator input, not consumer input.
 /metadata/
 
-# Generated FFI ships. Negatives are here so a later exclude cannot drop them.
-!/generated/
-!/generated/**
+# Generated FFI ships via dereferenced `<Pkg>/*.generated.mbt` symlinks.
+# Exclude `/generated/` so the registry archive does not ship a duplicate copy.
+/generated/
 !**/*.generated.mbt
 
 # Generator toolchain and standalone examples do not ship in the registry archive.

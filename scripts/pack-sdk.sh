@@ -63,7 +63,7 @@ rsync -a \
   --exclude '/JsTools/' \
   --exclude '/examples/' \
   --exclude '/metadata/' \
-  --exclude '.git/' \
+  --exclude '.git' \
   --exclude '.direnv/' \
   --exclude '_build/' \
   --exclude '_cache/' \

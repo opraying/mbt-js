@@ -33,6 +33,14 @@ async fn main {
 
 ECMAScript built-ins, the WinterTC baseline, Node and Bun packages, and the browser DOM, canvas, and media packages. `Js` values that are `null` use `Nullable` and `Nullish`. They are not MoonBit `T?`.
 
+## Hand-written sources
+
+Most top-level ECMAScript/Web/Node/Bun directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `js`). Focus edits on the hand-written core and generator:
+
+- [JsRuntime/](JsRuntime/) — JS host runtime: `Any`, `Nullable`/`Nullish`, promises, callbacks, bytes, and errors.
+- [JsTools/](JsTools/) — ECMA/WebIDL/Node metadata parser and MoonBit binding generator.
+- [scripts/](scripts/) — build/CI entry points ([`js-build.sh`](scripts/js-build.sh), [`abi.mjs`](scripts/abi.mjs), [`fetch-metadata.sh`](scripts/fetch-metadata.sh)).
+
 ## License
 
 Apache-2.0. Copyright the opraying contributors.

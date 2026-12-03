@@ -14,7 +14,7 @@ pub fn navigator_clipboard(
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Navigator/permissions
 pub fn navigator_permissions(
   nav : @Navigator.Navigator,
-) -> @JsRuntime.Any? raise @JsRuntime.JsError {
+) -> @Permissions.Permissions? raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.identity_option(nav.as_any()["permissions"])
 }

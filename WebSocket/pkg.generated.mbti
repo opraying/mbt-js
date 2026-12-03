@@ -16,7 +16,7 @@ pub fn is_available() -> Bool
 // Types and methods
 #external
 pub type WebSocket
-pub fn WebSocket::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn WebSocket::as_any(Self) -> @JsRuntime.Any
 pub fn WebSocket::as_event_target(Self) -> @Event.EventTarget
 pub fn WebSocket::binary_type(Self) -> String
@@ -37,7 +37,7 @@ pub fn WebSocket::on_open(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscripti
 pub fn WebSocket::open() -> Int32 raise @JsRuntime.JsError
 pub fn WebSocket::protocol(Self) -> String
 pub fn WebSocket::ready_state(Self) -> Int32
-pub fn WebSocket::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn WebSocket::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn WebSocket::send(Self, String) -> Unit raise @JsRuntime.JsError
 pub fn WebSocket::send_blob(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
 pub fn WebSocket::send_bytes(Self, Bytes) -> Unit raise @JsRuntime.JsError

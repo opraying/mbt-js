@@ -115,7 +115,7 @@ pub impl Show for MediaDeviceKind
 
 #external
 pub type MediaDevices
-pub fn MediaDevices::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaDevices::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn MediaDevices::as_any(Self) -> @JsRuntime.Any
 pub fn MediaDevices::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] MediaDevices::cast(S) -> Self?
@@ -124,13 +124,13 @@ pub async fn MediaDevices::enumerate_devices(Self) -> Array[MediaDeviceInfo] rai
 pub fn MediaDevices::get_supported_constraints(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
 pub async fn MediaDevices::get_user_media(Self, video? : @JsRuntime.Any, audio? : @JsRuntime.Any) -> MediaStream raise @JsRuntime.JsError
 pub fn MediaDevices::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn MediaDevices::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaDevices::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaDevices::set_ondevicechange(Self, (@Event.Event) -> Unit) -> Unit
 pub impl @JsRuntime.JsValue for MediaDevices
 
 #external
 pub type MediaRecorder
-pub fn MediaRecorder::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn MediaRecorder::as_any(Self) -> @JsRuntime.Any
 pub fn MediaRecorder::as_event_target(Self) -> @Event.EventTarget
 pub fn MediaRecorder::audio_bitrate_mode(Self) -> BitrateMode
@@ -142,7 +142,7 @@ pub fn MediaRecorder::mime_type(Self) -> String
 pub fn MediaRecorder::new(MediaStream, mime_type? : String, audio_bits_per_second? : Int32, video_bits_per_second? : Int32, bits_per_second? : Int32, audio_bitrate_mode? : BitrateMode, video_key_frame_interval_duration? : Double, video_key_frame_interval_count? : Int32) -> Self raise @JsRuntime.JsError
 pub fn MediaRecorder::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn MediaRecorder::pause(Self) -> Unit raise @JsRuntime.JsError
-pub fn MediaRecorder::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaRecorder::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaRecorder::request_data(Self) -> Unit raise @JsRuntime.JsError
 pub fn MediaRecorder::resume_(Self) -> Unit raise @JsRuntime.JsError
 pub fn MediaRecorder::set_ondataavailable(Self, (@Event.Event) -> Unit) -> Unit
@@ -161,7 +161,7 @@ pub impl @JsRuntime.JsValue for MediaRecorder
 #external
 pub type MediaSource
 pub fn MediaSource::active_source_buffers(Self) -> SourceBufferList
-pub fn MediaSource::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn MediaSource::add_source_buffer(Self, String) -> SourceBuffer raise @JsRuntime.JsError
 pub fn MediaSource::as_any(Self) -> @JsRuntime.Any
 pub fn MediaSource::as_event_target(Self) -> @Event.EventTarget
@@ -175,7 +175,7 @@ pub fn MediaSource::is_type_supported(String) -> Bool raise @JsRuntime.JsError
 pub fn MediaSource::new() -> Self raise @JsRuntime.JsError
 pub fn MediaSource::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn MediaSource::ready_state(Self) -> ReadyState
-pub fn MediaSource::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaSource::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaSource::remove_source_buffer(Self, SourceBuffer) -> Unit raise @JsRuntime.JsError
 pub fn MediaSource::set_duration(Self, Double) -> Unit
 pub fn MediaSource::set_live_seekable_range(Self, Double, Double) -> Unit raise @JsRuntime.JsError
@@ -188,7 +188,7 @@ pub impl @JsRuntime.JsValue for MediaSource
 #external
 pub type MediaStream
 pub fn MediaStream::active(Self) -> Bool
-pub fn MediaStream::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaStream::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn MediaStream::add_track(Self, MediaStreamTrack) -> Unit raise @JsRuntime.JsError
 pub fn MediaStream::as_any(Self) -> @JsRuntime.Any
 pub fn MediaStream::as_event_target(Self) -> @Event.EventTarget
@@ -204,7 +204,7 @@ pub fn MediaStream::get_video_tracks(Self) -> Array[MediaStreamTrack] raise @JsR
 pub fn MediaStream::id(Self) -> String
 pub fn MediaStream::new() -> Self raise @JsRuntime.JsError
 pub fn MediaStream::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn MediaStream::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaStream::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaStream::remove_track(Self, MediaStreamTrack) -> Unit raise @JsRuntime.JsError
 pub fn MediaStream::set_onaddtrack(Self, (@Event.Event) -> Unit) -> Unit
 pub fn MediaStream::set_onremovetrack(Self, (@Event.Event) -> Unit) -> Unit
@@ -212,7 +212,7 @@ pub impl @JsRuntime.JsValue for MediaStream
 
 #external
 pub type MediaStreamTrack
-pub fn MediaStreamTrack::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamTrack::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub async fn MediaStreamTrack::apply_constraints(Self, width? : @JsRuntime.Any, height? : @JsRuntime.Any, aspect_ratio? : @JsRuntime.Any, frame_rate? : @JsRuntime.Any, facing_mode? : @JsRuntime.Any, resize_mode? : @JsRuntime.Any, sample_rate? : @JsRuntime.Any, sample_size? : @JsRuntime.Any, echo_cancellation? : @JsRuntime.Any, auto_gain_control? : @JsRuntime.Any, noise_suppression? : @JsRuntime.Any, latency? : @JsRuntime.Any, channel_count? : @JsRuntime.Any, device_id? : @JsRuntime.Any, group_id? : @JsRuntime.Any, background_blur? : @JsRuntime.Any, advanced? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
 pub fn MediaStreamTrack::as_any(Self) -> @JsRuntime.Any
 pub fn MediaStreamTrack::as_event_target(Self) -> @Event.EventTarget
@@ -229,7 +229,7 @@ pub fn MediaStreamTrack::label(Self) -> String
 pub fn MediaStreamTrack::muted(Self) -> Bool
 pub fn MediaStreamTrack::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn MediaStreamTrack::ready_state(Self) -> MediaStreamTrackState
-pub fn MediaStreamTrack::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamTrack::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaStreamTrack::set_enabled(Self, Bool) -> Unit
 pub fn MediaStreamTrack::set_onended(Self, (@Event.Event) -> Unit) -> Unit
 pub fn MediaStreamTrack::set_onmute(Self, (@Event.Event) -> Unit) -> Unit
@@ -266,7 +266,7 @@ pub impl Show for RTCBundlePolicy
 
 #external
 pub type RTCDataChannel
-pub fn RTCDataChannel::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn RTCDataChannel::as_any(Self) -> @JsRuntime.Any
 pub fn RTCDataChannel::as_event_target(Self) -> @Event.EventTarget
 pub fn RTCDataChannel::buffered_amount(Self) -> Int32
@@ -283,7 +283,7 @@ pub fn RTCDataChannel::on(Self, String, (@Event.Event) -> Unit, capture? : Bool,
 pub fn RTCDataChannel::ordered(Self) -> Bool
 pub fn RTCDataChannel::protocol(Self) -> String
 pub fn RTCDataChannel::ready_state(Self) -> RTCDataChannelState
-pub fn RTCDataChannel::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn RTCDataChannel::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn RTCDataChannel::send(Self, String) -> Unit raise @JsRuntime.JsError
 pub fn RTCDataChannel::send_blob(Self, @Blob.Blob) -> Unit raise @JsRuntime.JsError
 pub fn RTCDataChannel::send_bytes(Self, Bytes) -> Unit raise @JsRuntime.JsError
@@ -452,7 +452,7 @@ pub impl Show for RTCIceTransportPolicy
 
 #external
 pub type RTCPeerConnection
-pub fn RTCPeerConnection::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub async fn RTCPeerConnection::add_ice_candidate(Self, candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int32, username_fragment? : String) -> Unit raise @JsRuntime.JsError
 pub async fn RTCPeerConnection::add_ice_candidate_with_success_callback(Self, candidate? : String, sdp_mid? : String, sdp_m_line_index? : Int32, username_fragment? : String, @JsRuntime.Any, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn RTCPeerConnection::add_track(Self, MediaStreamTrack, ArrayView[MediaStream]) -> RTCRtpSender raise @JsRuntime.JsError
@@ -483,7 +483,7 @@ pub fn RTCPeerConnection::on(Self, String, (@Event.Event) -> Unit, capture? : Bo
 pub fn RTCPeerConnection::pending_local_description(Self) -> RTCSessionDescription?
 pub fn RTCPeerConnection::pending_remote_description(Self) -> RTCSessionDescription?
 pub fn RTCPeerConnection::remote_description(Self) -> RTCSessionDescription?
-pub fn RTCPeerConnection::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn RTCPeerConnection::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn RTCPeerConnection::remove_track(Self, RTCRtpSender) -> Unit raise @JsRuntime.JsError
 pub fn RTCPeerConnection::restart_ice(Self) -> Unit raise @JsRuntime.JsError
 pub fn RTCPeerConnection::set_configuration(Self, ice_servers? : ArrayView[@JsRuntime.Any], ice_transport_policy? : RTCIceTransportPolicy, bundle_policy? : RTCBundlePolicy, rtcp_mux_policy? : RTCRtcpMuxPolicy, ice_candidate_pool_size? : Int32) -> Unit raise @JsRuntime.JsError
@@ -660,7 +660,7 @@ pub impl Show for RecordingState
 #external
 pub type SourceBuffer
 pub fn SourceBuffer::abort(Self) -> Unit raise @JsRuntime.JsError
-pub fn SourceBuffer::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SourceBuffer::append_buffer(Self, Bytes) -> Unit raise @JsRuntime.JsError
 pub fn SourceBuffer::append_window_end(Self) -> Double
 pub fn SourceBuffer::append_window_start(Self) -> Double
@@ -673,7 +673,7 @@ pub fn SourceBuffer::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime
 pub fn SourceBuffer::mode(Self) -> AppendMode
 pub fn SourceBuffer::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn SourceBuffer::remove(Self, Double, Double) -> Unit raise @JsRuntime.JsError
-pub fn SourceBuffer::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SourceBuffer::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SourceBuffer::set_append_window_end(Self, Double) -> Unit
 pub fn SourceBuffer::set_append_window_start(Self, Double) -> Unit
 pub fn SourceBuffer::set_mode(Self, AppendMode) -> Unit
@@ -689,7 +689,7 @@ pub impl @JsRuntime.JsValue for SourceBuffer
 
 #external
 pub type SourceBufferList
-pub fn SourceBufferList::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SourceBufferList::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SourceBufferList::as_any(Self) -> @JsRuntime.Any
 pub fn SourceBufferList::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] SourceBufferList::cast(S) -> Self?
@@ -698,7 +698,7 @@ pub fn SourceBufferList::dispatch_event(Self, @Event.Event) -> Bool raise @JsRun
 pub fn SourceBufferList::item(Self, Int32) -> SourceBuffer
 pub fn SourceBufferList::length(Self) -> Int32
 pub fn SourceBufferList::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn SourceBufferList::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SourceBufferList::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SourceBufferList::set_onaddsourcebuffer(Self, (@Event.Event) -> Unit) -> Unit
 pub fn SourceBufferList::set_onremovesourcebuffer(Self, (@Event.Event) -> Unit) -> Unit
 pub impl @JsRuntime.JsValue for SourceBufferList

@@ -110,14 +110,22 @@ pub impl IsEvent for Event
 pub impl @JsRuntime.JsValue for Event
 
 #external
+pub type EventListener
+pub fn EventListener::as_any(Self) -> @JsRuntime.Any
+pub fn EventListener::from_fn((Event) -> Unit) -> Self
+pub fn EventListener::from_fn0(() -> Unit) -> Self
+pub fn EventListener::from_raw(@JsRuntime.Any) -> Self
+pub impl @JsRuntime.JsValue for EventListener
+
+#external
 pub type EventTarget
-pub fn EventTarget::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn EventTarget::add_event_listener(Self, String, EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn EventTarget::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] EventTarget::cast(S) -> Self?
 pub fn EventTarget::dispatch_event(Self, Event) -> Bool raise @JsRuntime.JsError
 pub fn EventTarget::new() -> Self raise @JsRuntime.JsError
 pub fn EventTarget::on(Self, String, (Event) -> Unit, once? : Bool, capture? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn EventTarget::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn EventTarget::remove_event_listener(Self, String, EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for EventTarget
 
 #external

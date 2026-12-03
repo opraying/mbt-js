@@ -7,7 +7,7 @@ test "EventSource skipped when missing" {
     ignore(src.url())
     ignore(src.ready_state())
     ignore(@EventSource.EventSource::connecting())
-    src.set_onmessage(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }))
+    src.set_onmessage(fn(_x) { () })
     let s1 = src.on_open(fn(_e) { () })
     let s2 = src.on_message(fn(_e) { () })
     let s3 = src.on_error(fn(_e) { () })

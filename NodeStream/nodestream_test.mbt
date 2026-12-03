@@ -7,7 +7,10 @@ test "readable and writable types exist" {
   ignore(@NodeStream.Readable::pause)
   ignore(@NodeStream.Readable::resume_)
   ignore(@NodeStream.Readable::destroy)
-  ignore(@NodeStream.Writable::write)
+  ignore(fn(w : @NodeStream.Writable) raise @JsRuntime.JsError {
+    ignore(w.write("hi"))
+    ignore(w.write(b"hi"))
+  })
   ignore(@NodeStream.Writable::end)
   ignore(@NodeStream.Writable::on)
   ignore(@NodeStream.Writable::cork)
@@ -35,4 +38,35 @@ async test "PassThrough write_bytes, to_bytes, Readable::from_bytes" {
   ignore(pt_str.as_any().call("setEncoding", [@JsRuntime.any("utf8")]))
   ignore(pt_str.as_any().call("end", [@JsRuntime.any("utf8-chunk-ok")]))
   assert_eq(pt_str.as_readable().to_bytes(), b"utf8-chunk-ok")
+  // Typed StreamListener + StreamChunk write/on round-trip.
+  let pt_ev = @NodeStream.PassThrough::new()
+  let seen : Array[Bytes] = []
+  let all_bytes : Ref[Bool] = { val: true, }
+  let bag = @JsRuntime.Promise::with_resolvers()
+  ignore(
+    pt_ev.on(
+      "data",
+      @NodeStream.StreamListener::Chunk(fn(chunk) {
+        if !chunk.is_bytes() {
+          all_bytes.val = false
+        }
+        seen.push(chunk.as_bytes())
+      }),
+    ),
+  )
+  ignore(
+    pt_ev.on(
+      "end",
+      @NodeStream.StreamListener::Unit(fn() {
+        ignore(bag["resolve"].invoke([@JsRuntime.undefined()]))
+      }),
+    ),
+  )
+  ignore(pt_ev.write_text("typed-"))
+  ignore(pt_ev.write(b"chunk"))
+  pt_ev.end()
+  let done : @JsRuntime.Promise[Unit] = bag["promise"].cast()
+  done.wait()
+  assert_true(all_bytes.val)
+  assert_eq(@JsRuntime.concat_bytes(seen), b"typed-chunk")
 }

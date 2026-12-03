@@ -24,17 +24,16 @@ pub impl @JsRuntime.JsValue for AbortController
 pub type AbortSignal
 pub fn AbortSignal::abort(reason? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
 pub fn AbortSignal::aborted(Self) -> Bool
-pub fn AbortSignal::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : Self) -> Unit raise @JsRuntime.JsError
+pub fn AbortSignal::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : Self) -> Unit raise @JsRuntime.JsError
 pub fn AbortSignal::any(ArrayView[Self]) -> Self raise @JsRuntime.JsError
 pub fn AbortSignal::as_any(Self) -> @JsRuntime.Any
 pub fn AbortSignal::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] AbortSignal::cast(S) -> Self?
 pub fn AbortSignal::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.JsError
 pub fn AbortSignal::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn AbortSignal::onabort(Self) -> @JsRuntime.Any
 pub fn AbortSignal::reason(Self) -> @JsRuntime.Any
-pub fn AbortSignal::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
-pub fn AbortSignal::set_onabort(Self, @JsRuntime.Any) -> Unit
+pub fn AbortSignal::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AbortSignal::set_onabort(Self, (@Event.Event) -> Unit) -> Unit
 pub fn AbortSignal::throw_if_aborted(Self) -> Unit raise @JsRuntime.JsError
 pub fn AbortSignal::timeout(Double) -> Self raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for AbortSignal

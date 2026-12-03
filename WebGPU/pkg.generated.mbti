@@ -455,7 +455,7 @@ pub fn GPUDepthStencilState::new(format~ : GPUTextureFormat, depth_write_enabled
 #external
 pub type GPUDevice
 pub fn GPUDevice::adapter_info(Self) -> GPUAdapterInfo
-pub fn GPUDevice::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn GPUDevice::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn GPUDevice::as_any(Self) -> @JsRuntime.Any
 pub fn GPUDevice::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] GPUDevice::cast(S) -> Self?
@@ -494,7 +494,7 @@ pub async fn GPUDevice::pop_error_scope(Self) -> GPUError raise @JsRuntime.JsErr
 pub async fn GPUDevice::pop_error_scope_opt(Self) -> GPUError? raise @JsRuntime.JsError
 pub fn GPUDevice::push_error_scope(Self, GPUErrorFilter) -> Unit raise @JsRuntime.JsError
 pub fn GPUDevice::queue(Self) -> GPUQueue
-pub fn GPUDevice::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn GPUDevice::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn GPUDevice::set_label(Self, String) -> Unit
 pub fn GPUDevice::set_onuncapturederror(Self, (@Event.Event) -> Unit) -> Unit
 pub impl @JsRuntime.JsValue for GPUDevice

@@ -14,14 +14,14 @@ test "argv env and next_tick" {
   ignore(@NodeProcess.stdin())
   assert_true(@NodeProcess.platform().length() > 0)
   assert_true(@NodeProcess.arch().length() > 0)
-  ignore(@NodeProcess.hrtime())
-  ignore(@NodeProcess.memory_usage())
+  assert_true(@NodeProcess.hrtime().length() >= 2)
+  assert_true(@NodeProcess.memory_usage().rss() > 0.0)
   assert_true(@NodeProcess.uptime() >= 0.0)
-  @NodeProcess.next_tick(@JsRuntime.from_fn0(fn() { () }))
+  @NodeProcess.next_tick(fn() { () })
   assert_true(@NodeProcess.exec_path().length() > 0)
   ignore(@NodeProcess.ppid())
   ignore(@NodeProcess.exit_code())
-  ignore(@NodeProcess.versions())
+  assert_true(@NodeProcess.versions().node() is Some(_))
 }
 
 ///|

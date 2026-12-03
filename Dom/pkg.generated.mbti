@@ -43,7 +43,7 @@ pub impl Show for AriaNotifyPriority
 
 #external
 pub type Attr
-pub fn Attr::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Attr::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Attr::append_child(Self, Node) -> Node raise @JsRuntime.JsError
 pub fn Attr::as_any(Self) -> @JsRuntime.Any
 pub fn Attr::as_event_target(Self) -> @Event.EventTarget
@@ -82,7 +82,7 @@ pub fn Attr::parent_node(Self) -> Node?
 pub fn Attr::prefix(Self) -> String?
 pub fn Attr::previous_sibling(Self) -> Node?
 pub fn Attr::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn Attr::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Attr::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Attr::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn Attr::set_node_value(Self, String) -> Unit
 pub fn Attr::set_text_content(Self, String) -> Unit
@@ -110,7 +110,7 @@ pub impl Show for CSSBoxType
 
 #external
 pub type CharacterData
-pub fn CharacterData::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn CharacterData::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn CharacterData::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn CharacterData::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -159,7 +159,7 @@ pub fn CharacterData::previous_element_sibling(Self) -> Element?
 pub fn CharacterData::previous_sibling(Self) -> Node?
 pub fn CharacterData::remove(Self) -> Unit raise @JsRuntime.JsError
 pub fn CharacterData::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn CharacterData::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn CharacterData::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn CharacterData::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn CharacterData::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
 pub fn CharacterData::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -182,7 +182,7 @@ pub impl @JsRuntime.JsValue for CharacterData
 
 #external
 pub type Comment
-pub fn Comment::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Comment::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Comment::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn Comment::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn Comment::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -232,7 +232,7 @@ pub fn Comment::previous_element_sibling(Self) -> Element?
 pub fn Comment::previous_sibling(Self) -> Node?
 pub fn Comment::remove(Self) -> Unit raise @JsRuntime.JsError
 pub fn Comment::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn Comment::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Comment::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Comment::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn Comment::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
 pub fn Comment::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -324,7 +324,7 @@ pub impl @JsRuntime.JsValue for DOMTokenList
 #external
 pub type Document
 pub fn Document::active_element(Self) -> Element?
-pub fn Document::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Document::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Document::adopt_node(Self, Node) -> Node raise @JsRuntime.JsError
 pub fn Document::adopted_style_sheets(Self) -> Array[@JsRuntime.Any]
 pub fn Document::alink_color(Self) -> String
@@ -450,7 +450,7 @@ pub fn Document::ready_state(Self) -> DocumentReadyState
 pub fn Document::referrer(Self) -> String
 pub fn Document::release_events(Self) -> Unit raise @JsRuntime.JsError
 pub fn Document::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn Document::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Document::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Document::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn Document::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn Document::root_element(Self) -> @JsRuntime.Any?
@@ -591,7 +591,7 @@ pub impl @JsRuntime.JsValue for Document
 
 #external
 pub type DocumentFragment
-pub fn DocumentFragment::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn DocumentFragment::append(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn DocumentFragment::append_child(Self, Node) -> Node raise @JsRuntime.JsError
 pub fn DocumentFragment::as_any(Self) -> @JsRuntime.Any
@@ -637,7 +637,7 @@ pub fn DocumentFragment::previous_sibling(Self) -> Node?
 pub fn DocumentFragment::query_selector(Self, String) -> Element? raise @JsRuntime.JsError
 pub fn DocumentFragment::query_selector_all(Self, String) -> NodeList raise @JsRuntime.JsError
 pub fn DocumentFragment::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn DocumentFragment::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DocumentFragment::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn DocumentFragment::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn DocumentFragment::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn DocumentFragment::set_node_value(Self, String) -> Unit
@@ -665,7 +665,7 @@ pub impl Show for DocumentReadyState
 
 #external
 pub type DocumentType
-pub fn DocumentType::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn DocumentType::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn DocumentType::append_child(Self, Node) -> Node raise @JsRuntime.JsError
 pub fn DocumentType::as_any(Self) -> @JsRuntime.Any
@@ -704,7 +704,7 @@ pub fn DocumentType::previous_sibling(Self) -> Node?
 pub fn DocumentType::public_id(Self) -> String
 pub fn DocumentType::remove(Self) -> Unit raise @JsRuntime.JsError
 pub fn DocumentType::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn DocumentType::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DocumentType::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn DocumentType::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn DocumentType::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn DocumentType::set_node_value(Self, String) -> Unit
@@ -738,7 +738,7 @@ pub impl ToDomNode for DomNodeArg
 
 #external
 pub type Element
-pub fn Element::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Element::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Element::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn Element::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn Element::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -899,7 +899,7 @@ pub fn Element::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsError
 pub fn Element::remove_attribute_node(Self, Attr) -> Attr raise @JsRuntime.JsError
 pub fn Element::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn Element::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn Element::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Element::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Element::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn Element::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn Element::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1102,7 +1102,7 @@ pub impl @JsRuntime.JsValue for NamedNodeMap
 
 #external
 pub type Node
-pub fn Node::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Node::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Node::append_child(Self, Self) -> Self raise @JsRuntime.JsError
 pub fn[T : IsNode] Node::append_node(Self, T) -> T raise @JsRuntime.JsError
 pub fn Node::as_any(Self) -> @JsRuntime.Any
@@ -1154,7 +1154,7 @@ pub fn Node::parent_node(Self) -> Self?
 pub fn Node::previous_sibling(Self) -> Self?
 pub fn Node::processing_instruction_node() -> Int32 raise @JsRuntime.JsError
 pub fn Node::remove_child(Self, Self) -> Self raise @JsRuntime.JsError
-pub fn Node::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Node::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Node::replace_child(Self, Self, Self) -> Self raise @JsRuntime.JsError
 pub fn Node::set_node_value(Self, String) -> Unit
 pub fn Node::set_text_content(Self, String) -> Unit
@@ -1229,7 +1229,7 @@ pub impl @JsRuntime.JsValue for NodeRange
 
 #external
 pub type ProcessingInstruction
-pub fn ProcessingInstruction::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1284,7 +1284,7 @@ pub fn ProcessingInstruction::previous_sibling(Self) -> Node?
 pub fn ProcessingInstruction::remove(Self) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn ProcessingInstruction::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ProcessingInstruction::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn ProcessingInstruction::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
 pub fn ProcessingInstruction::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1443,7 +1443,7 @@ pub impl @JsRuntime.JsValue for Selection
 #external
 pub type ShadowRoot
 pub fn ShadowRoot::active_element(Self) -> Element?
-pub fn ShadowRoot::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn ShadowRoot::adopted_style_sheets(Self) -> Array[@JsRuntime.Any]
 pub fn ShadowRoot::append(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn ShadowRoot::append_child(Self, Node) -> Node raise @JsRuntime.JsError
@@ -1502,7 +1502,7 @@ pub fn ShadowRoot::previous_sibling(Self) -> Node?
 pub fn ShadowRoot::query_selector(Self, String) -> Element? raise @JsRuntime.JsError
 pub fn ShadowRoot::query_selector_all(Self, String) -> NodeList raise @JsRuntime.JsError
 pub fn ShadowRoot::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn ShadowRoot::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ShadowRoot::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn ShadowRoot::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn ShadowRoot::replace_children(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn ShadowRoot::serializable(Self) -> Bool
@@ -1570,7 +1570,7 @@ pub impl @JsRuntime.JsValue for StaticRange
 
 #external
 pub type Text
-pub fn Text::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Text::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Text::after(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn Text::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn Text::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1625,7 +1625,7 @@ pub fn Text::previous_element_sibling(Self) -> Element?
 pub fn Text::previous_sibling(Self) -> Node?
 pub fn Text::remove(Self) -> Unit raise @JsRuntime.JsError
 pub fn Text::remove_child(Self, Node) -> Node raise @JsRuntime.JsError
-pub fn Text::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Text::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Text::replace_child(Self, Node, Node) -> Node raise @JsRuntime.JsError
 pub fn Text::replace_data(Self, Int32, Int32, String) -> Unit raise @JsRuntime.JsError
 pub fn Text::replace_with(Self, ArrayView[DomNodeArg]) -> Unit raise @JsRuntime.JsError

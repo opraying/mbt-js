@@ -9,18 +9,15 @@ test "indexedDB skipped when missing" {
     )
     ignore(req.result())
     ignore(@IndexedDB.delete_database("mbt-js-test"))
-    ignore(@IndexedDB.IDBKeyRange::only(@JsRuntime.any(1)))
+    ignore(@IndexedDB.IDBKeyRange::only(1))
     ignore(
-      @IndexedDB.IDBKeyRange::bound(
-        @JsRuntime.any(0),
-        @JsRuntime.any(2),
-        lower_open=true,
-        upper_open=false,
-      ),
+      @IndexedDB.IDBKeyRange::bound(0, 2, lower_open=true, upper_open=false),
     )
-    ignore(@IndexedDB.IDBKeyRange::lower_bound(@JsRuntime.any(0), open=true))
-    ignore(@IndexedDB.IDBKeyRange::upper_bound(@JsRuntime.any(2), open=true))
-    ignore(@IndexedDB.IDBIndex::get)
+    ignore(@IndexedDB.IDBKeyRange::lower_bound(0, open=true))
+    ignore(@IndexedDB.IDBKeyRange::upper_bound(2, open=true))
+    ignore(fn(idx : @IndexedDB.IDBIndex) raise @JsRuntime.JsError {
+      ignore(idx.get("k"))
+    })
     ignore(@IndexedDB.IDBIndex::name)
     ignore(@IndexedDB.IDBIndex::count)
     ignore(@IndexedDB.IDBCursor::continue_)
@@ -36,8 +33,8 @@ test "indexedDB skipped when missing" {
         auto_increment=true,
       )
       ignore(store.create_index("idx", "k", unique=true, multi_entry=false))
-      ignore(store.put(@JsRuntime.any(1), key=@JsRuntime.any("k1")))
-      ignore(store.add(@JsRuntime.any(2), key=@JsRuntime.any("k2")))
+      ignore(store.put(@JsRuntime.any(1), key=@IndexedDB.IDBKey::from("k1")))
+      ignore(store.add(@JsRuntime.any(2), key=@IndexedDB.IDBKey::from("k2")))
       let tx = db.transaction_many(["s"], mode="readwrite")
       ignore(tx)
     })
@@ -71,8 +68,8 @@ async test "indexedDB async helpers compile-checked skip when missing" {
     })
     let tx = db.transaction_many(["items"], mode="readwrite")
     let store = tx.object_store("items")
-    let put_req : @IndexedDB.IDBRequest = @JsRuntime.from_any(
-      store.put(@JsRuntime.from_entries([("id", @JsRuntime.any(1))])),
+    let put_req : @IndexedDB.IDBRequest = store.put(
+      @JsRuntime.from_entries([("id", @JsRuntime.any(1))]),
     )
     ignore(put_req.wait())
     tx.wait_complete()
@@ -85,7 +82,7 @@ async test "indexedDB async helpers compile-checked skip when missing" {
 test "feature detection: IndexedDB absent on Node raises is_unavailable" {
   if @IndexedDB.is_available() {
     // Browser / Deno host: the guard lets calls through.
-    ignore(@IndexedDB.IDBKeyRange::only(@JsRuntime.any(1)))
+    ignore(@IndexedDB.IDBKeyRange::only(1))
   } else {
     let e = try {
       ignore(@IndexedDB.open("mbt-js-feature-detection"))

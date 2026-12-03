@@ -50,18 +50,25 @@ fi
 echo "==> 5. feature-detection guards (non-baseline packages)"
 ./scripts/check-feature-guards.sh
 
+resolve_latest_baseline() {
+  local root="$1"
+  [[ -d "$root" ]] || return 1
+  local latest=""
+  latest="$(find "$root" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)"
+  [[ -n "$latest" ]] || return 1
+  printf '%s/%s\n' "$root" "$latest"
+}
 baseline="${API_BASELINE_DIR:-}"
 if [[ -z "$baseline" ]]; then
-  cand="$(cd ../.. && pwd)/mbt-platforms/api-baselines/js/0.1.0"
-  if [[ -d "$cand" ]]; then
-    baseline="$cand"
-  else
+  base_root="$(cd ../.. && pwd)/mbt-platforms/api-baselines/js"
+  if ! baseline="$(resolve_latest_baseline "$base_root")"; then
     common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
     primary_root="${common_dir%/.git}"
-    if [[ -n "$primary_root" && -d "$primary_root/../../mbt-platforms/api-baselines/js/0.1.0" ]]; then
-      baseline="$(cd "$primary_root/../.." && pwd)/mbt-platforms/api-baselines/js/0.1.0"
+    if [[ -n "$primary_root" ]]; then
+      alt_root="$(cd "$primary_root/../.." && pwd)/mbt-platforms/api-baselines/js"
+      baseline="$(resolve_latest_baseline "$alt_root" || printf '%s\n' "$base_root")"
     else
-      baseline="$cand"
+      baseline="$base_root"
     fi
   fi
 fi

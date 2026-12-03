@@ -403,6 +403,8 @@ pub fn promote_inherited_members(world : IrWorld) -> Unit {
         m.set("GeneratedKey", true)
         m.set("AlgorithmIdentifier", true)
       }
+      "Event" => m.set("EventListener", true)
+      "Permissions" => m.set("Permissions", true)
       _ => ()
     }
   }

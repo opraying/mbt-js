@@ -362,7 +362,7 @@ test "phase 3 host surfaces emit" {
   if !stream.contains("pub fn Readable::pipe(") {
     fail("expected Readable.pipe")
   }
-  if !stream.contains("pub fn Writable::write(") {
+  if !stream.contains("pub fn[C : ToStreamChunk] Writable::write(") {
     fail("expected Writable.write")
   }
 }

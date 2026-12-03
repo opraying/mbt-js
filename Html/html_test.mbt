@@ -213,7 +213,7 @@ test "Html generated .on(...) Subscription and AddEventListenerOptions.signal" {
   let pongs : Ref[Int32] = { val: 0, }
   btn.add_event_listener(
     "pong",
-    @JsRuntime.from_fn1(fn(_ev : @Event.Event) { pongs.val += 1 }),
+    @Event.EventListener::from_fn(fn(_ev) { pongs.val += 1 }),
     signal=ctrl.signal(),
   )
   ignore(btn.dispatch_event(@Event.Event::new("pong")))

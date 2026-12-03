@@ -27,11 +27,11 @@ test "event target add_event_listener" {
   let target = @Event.EventTarget::new()
   target.add_event_listener(
     "ping",
-    @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
+    @Event.EventListener::from_fn(fn(_e) { () }),
   )
   target.add_event_listener(
     "ping",
-    @JsRuntime.from_fn1(fn(_e : @JsRuntime.Any) { () }),
+    @Event.EventListener::from_fn(fn(_e) { () }),
     capture=true,
   )
   assert_eq(target.dispatch_event(@Event.Event::new("ping")), true)

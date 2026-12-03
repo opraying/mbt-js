@@ -19,17 +19,17 @@ pub fn Duplex::as_readable(Self) -> Readable
 pub fn Duplex::as_writable(Self) -> Writable
 pub fn[S : @JsRuntime.JsValue] Duplex::cast(S) -> Self?
 pub fn Duplex::cork(Self) -> Unit raise @JsRuntime.JsError
-pub fn Duplex::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Duplex::destroy(Self) -> Self raise @JsRuntime.JsError
 pub fn Duplex::end(Self) -> Unit raise @JsRuntime.JsError
-pub fn Duplex::new(options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
-pub fn Duplex::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Duplex::pause(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Duplex::pipe(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Duplex::read(Self, size? : Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Duplex::new(high_water_mark? : Int32, encoding? : String, object_mode? : Bool, decode_strings? : Bool, allow_half_open? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Duplex::on(Self, String, StreamListener) -> Self raise @JsRuntime.JsError
+pub fn Duplex::pause(Self) -> Self raise @JsRuntime.JsError
+pub fn Duplex::pipe(Self, Writable) -> Writable raise @JsRuntime.JsError
+pub fn Duplex::read(Self, size? : Int32) -> StreamChunk? raise @JsRuntime.JsError
 pub fn Duplex::readable(Self) -> Bool
-pub fn Duplex::resume_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Duplex::resume_(Self) -> Self raise @JsRuntime.JsError
 pub fn Duplex::uncork(Self) -> Unit raise @JsRuntime.JsError
-pub fn Duplex::write(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn[C : ToStreamChunk] Duplex::write(Self, C) -> Bool raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for Duplex
 
 #external
@@ -39,37 +39,65 @@ pub fn PassThrough::as_readable(Self) -> Readable
 pub fn PassThrough::as_writable(Self) -> Writable
 pub fn[S : @JsRuntime.JsValue] PassThrough::cast(S) -> Self?
 pub fn PassThrough::cork(Self) -> Unit raise @JsRuntime.JsError
-pub fn PassThrough::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn PassThrough::destroy(Self) -> Self raise @JsRuntime.JsError
 pub fn PassThrough::end(Self) -> Unit raise @JsRuntime.JsError
-pub fn PassThrough::new(options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
-pub fn PassThrough::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn PassThrough::pause(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn PassThrough::pipe(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn PassThrough::read(Self, size? : Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn PassThrough::new(high_water_mark? : Int32, encoding? : String, object_mode? : Bool, decode_strings? : Bool, allow_half_open? : Bool) -> Self raise @JsRuntime.JsError
+pub fn PassThrough::on(Self, String, StreamListener) -> Self raise @JsRuntime.JsError
+pub fn PassThrough::pause(Self) -> Self raise @JsRuntime.JsError
+pub fn PassThrough::pipe(Self, Writable) -> Writable raise @JsRuntime.JsError
+pub fn PassThrough::read(Self, size? : Int32) -> StreamChunk? raise @JsRuntime.JsError
 pub fn PassThrough::readable(Self) -> Bool
-pub fn PassThrough::resume_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn PassThrough::resume_(Self) -> Self raise @JsRuntime.JsError
 pub async fn PassThrough::to_bytes(Self) -> Bytes raise @JsRuntime.JsError
 pub fn PassThrough::uncork(Self) -> Unit raise @JsRuntime.JsError
-pub fn PassThrough::write(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn[C : ToStreamChunk] PassThrough::write(Self, C) -> Bool raise @JsRuntime.JsError
 pub fn PassThrough::write_bytes(Self, Bytes) -> Bool raise @JsRuntime.JsError
+pub fn PassThrough::write_text(Self, String) -> Bool raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for PassThrough
+
+#external
+pub type RawStreamChunk
+
+#external
+pub type RawStreamListener
 
 #external
 pub type Readable
 pub fn Readable::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] Readable::cast(S) -> Self?
-pub fn Readable::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Readable::destroy(Self) -> Self raise @JsRuntime.JsError
 pub fn Readable::from_bytes(Bytes) -> Self raise @JsRuntime.JsError
 pub fn Readable::from_web(@Streams.ReadableStream) -> Self raise @JsRuntime.JsError
-pub fn Readable::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Readable::pause(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Readable::pipe(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Readable::read(Self, size? : Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Readable::on(Self, String, StreamListener) -> Self raise @JsRuntime.JsError
+pub fn Readable::pause(Self) -> Self raise @JsRuntime.JsError
+pub fn Readable::pipe(Self, Writable) -> Writable raise @JsRuntime.JsError
+pub fn Readable::read(Self, size? : Int32) -> StreamChunk? raise @JsRuntime.JsError
 pub fn Readable::readable(Self) -> Bool
-pub fn Readable::resume_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Readable::resume_(Self) -> Self raise @JsRuntime.JsError
 pub async fn Readable::to_bytes(Self) -> Bytes raise @JsRuntime.JsError
 pub fn Readable::to_web(Self) -> @Streams.ReadableStream raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for Readable
+
+#external
+pub type StreamChunk
+pub fn StreamChunk::as_any(Self) -> @JsRuntime.Any
+pub fn StreamChunk::as_bytes(Self) -> Bytes
+pub fn StreamChunk::as_text(Self) -> String?
+pub fn[T : ToStreamChunk] StreamChunk::from(T) -> Self
+pub fn StreamChunk::is_bytes(Self) -> Bool
+pub fn StreamChunk::is_text(Self) -> Bool
+pub fn StreamChunk::to_stream_chunk(Self) -> RawStreamChunk
+pub impl @JsRuntime.JsValue for StreamChunk
+pub impl ToStreamChunk for StreamChunk
+
+pub(all) enum StreamListener {
+  Chunk((StreamChunk) -> Unit)
+  Unit(() -> Unit)
+  Raw(@JsRuntime.Any)
+}
+pub fn StreamListener::as_any(Self) -> @JsRuntime.Any
+pub fn StreamListener::to_stream_listener(Self) -> RawStreamListener
+pub impl @JsRuntime.JsValue for StreamListener
 
 #external
 pub type Transform
@@ -78,17 +106,17 @@ pub fn Transform::as_readable(Self) -> Readable
 pub fn Transform::as_writable(Self) -> Writable
 pub fn[S : @JsRuntime.JsValue] Transform::cast(S) -> Self?
 pub fn Transform::cork(Self) -> Unit raise @JsRuntime.JsError
-pub fn Transform::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Transform::destroy(Self) -> Self raise @JsRuntime.JsError
 pub fn Transform::end(Self) -> Unit raise @JsRuntime.JsError
-pub fn Transform::new(options? : @JsRuntime.Any) -> Self raise @JsRuntime.JsError
-pub fn Transform::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Transform::pause(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Transform::pipe(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn Transform::read(Self, size? : Int32) -> @JsRuntime.Any? raise @JsRuntime.JsError
+pub fn Transform::new(high_water_mark? : Int32, encoding? : String, object_mode? : Bool, decode_strings? : Bool, allow_half_open? : Bool) -> Self raise @JsRuntime.JsError
+pub fn Transform::on(Self, String, StreamListener) -> Self raise @JsRuntime.JsError
+pub fn Transform::pause(Self) -> Self raise @JsRuntime.JsError
+pub fn Transform::pipe(Self, Writable) -> Writable raise @JsRuntime.JsError
+pub fn Transform::read(Self, size? : Int32) -> StreamChunk? raise @JsRuntime.JsError
 pub fn Transform::readable(Self) -> Bool
-pub fn Transform::resume_(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Transform::resume_(Self) -> Self raise @JsRuntime.JsError
 pub fn Transform::uncork(Self) -> Unit raise @JsRuntime.JsError
-pub fn Transform::write(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn[C : ToStreamChunk] Transform::write(Self, C) -> Bool raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for Transform
 
 #external
@@ -96,16 +124,23 @@ pub type Writable
 pub fn Writable::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] Writable::cast(S) -> Self?
 pub fn Writable::cork(Self) -> Unit raise @JsRuntime.JsError
-pub fn Writable::destroy(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Writable::destroy(Self) -> Self raise @JsRuntime.JsError
 pub fn Writable::end(Self) -> Unit raise @JsRuntime.JsError
 pub fn Writable::from_web(@Streams.WritableStream) -> Self raise @JsRuntime.JsError
-pub fn Writable::on(Self, String, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn Writable::on(Self, String, StreamListener) -> Self raise @JsRuntime.JsError
 pub fn Writable::to_web(Self) -> @Streams.WritableStream raise @JsRuntime.JsError
 pub fn Writable::uncork(Self) -> Unit raise @JsRuntime.JsError
-pub fn Writable::write(Self, @JsRuntime.Any) -> Bool raise @JsRuntime.JsError
+pub fn[C : ToStreamChunk] Writable::write(Self, C) -> Bool raise @JsRuntime.JsError
 pub fn Writable::write_bytes(Self, Bytes) -> Bool raise @JsRuntime.JsError
+pub fn Writable::write_text(Self, String) -> Bool raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for Writable
 
 // Type aliases
 
 // Traits
+pub(open) trait ToStreamChunk {
+  fn to_stream_chunk(Self) -> RawStreamChunk
+}
+pub impl ToStreamChunk for String
+pub impl ToStreamChunk for FixedArray[Byte]
+pub impl ToStreamChunk for Bytes

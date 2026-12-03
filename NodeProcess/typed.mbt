@@ -108,15 +108,7 @@ pub fn cwd_safe() -> String? {
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
 pub fn exit_code_int() -> Int32? raise @JsRuntime.JsError {
-  match exit_code() {
-    Some(v) =>
-      if @JsRuntime.js_typeof(v) == "number" {
-        Some(@JsRuntime.to_int32(v))
-      } else {
-        None
-      }
-    None => None
-  }
+  exit_code()
 }
 
 ///|
@@ -136,7 +128,7 @@ pub fn set_exit_code(code : Int32) -> Unit raise @JsRuntime.JsError {
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
 pub fn node_version() -> String? raise @JsRuntime.JsError {
-  @JsRuntime.identity_option(versions()["node"])
+  versions().node()
 }
 
 ///|
@@ -153,5 +145,5 @@ pub fn is_windows() -> Bool {
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://nodejs.org/api/process.html
 pub fn next_tick_fn(callback : () -> Unit) -> Unit raise @JsRuntime.JsError {
-  next_tick(@JsRuntime.from_fn0(callback))
+  next_tick(callback)
 }

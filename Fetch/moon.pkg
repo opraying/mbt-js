@@ -6,6 +6,7 @@ import {
   "opraying/js/Url",
   "opraying/js/Blob",
   "opraying/js/Abort",
+  "opraying/js/Event",
   "opraying/js/Streams",
 }
 

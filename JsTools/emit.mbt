@@ -81,6 +81,11 @@ fn wrapper_trait_method(mbt : String) -> String? {
     "URLPatternInput" => Some("to_url_pattern_input")
     "DomNodeArg" | "@Dom.DomNodeArg" => Some("to_dom_node")
     "AlgorithmIdentifier" => Some("to_algorithm_identifier")
+    "StreamChunk" | "@NodeStream.StreamChunk" => Some("to_stream_chunk")
+    "StreamListener" | "@NodeStream.StreamListener" =>
+      Some("to_stream_listener")
+    "IDBKey" | "@IndexedDB.IDBKey" => Some("to_idb_key")
+    "IDBQuery" | "@IndexedDB.IDBQuery" => Some("to_idb_query")
     _ => None
   }
 }
@@ -140,6 +145,38 @@ fn witness_raw_type(mbt : String, cur_pkg : String) -> String? {
       )
     "DomNodeArg" | "@Dom.DomNodeArg" =>
       Some(if cur_pkg == "Dom" { "RawDomNode" } else { "@Dom.RawDomNode" })
+    "StreamChunk" | "@NodeStream.StreamChunk" =>
+      Some(
+        if cur_pkg == "NodeStream" {
+          "RawStreamChunk"
+        } else {
+          "@NodeStream.RawStreamChunk"
+        },
+      )
+    "StreamListener" | "@NodeStream.StreamListener" =>
+      Some(
+        if cur_pkg == "NodeStream" {
+          "RawStreamListener"
+        } else {
+          "@NodeStream.RawStreamListener"
+        },
+      )
+    "IDBKey" | "@IndexedDB.IDBKey" =>
+      Some(
+        if cur_pkg == "IndexedDB" {
+          "RawIDBKey"
+        } else {
+          "@IndexedDB.RawIDBKey"
+        },
+      )
+    "IDBQuery" | "@IndexedDB.IDBQuery" =>
+      Some(
+        if cur_pkg == "IndexedDB" {
+          "RawIDBQuery"
+        } else {
+          "@IndexedDB.RawIDBQuery"
+        },
+      )
     _ => None
   }
 }
@@ -177,6 +214,24 @@ fn trait_param_info(
     "URLPatternInput" =>
       if cur_pkg == "Url" {
         Some(("U", "ToURLPatternInput", "to_url_pattern_input()"))
+      } else {
+        None
+      }
+    "StreamChunk" =>
+      if cur_pkg == "NodeStream" {
+        Some(("C", "ToStreamChunk", "to_stream_chunk()"))
+      } else {
+        None
+      }
+    "IDBKey" =>
+      if cur_pkg == "IndexedDB" {
+        Some(("K", "ToIDBKey", "to_idb_key()"))
+      } else {
+        None
+      }
+    "IDBQuery" =>
+      if cur_pkg == "IndexedDB" {
+        Some(("Q", "ToIDBQuery", "to_idb_query()"))
       } else {
         None
       }
@@ -254,6 +309,8 @@ fn ffi_decl_args(
       chunks.push("\{p.name} : String")
     } else if witness_raw_type(ty, cur_pkg) is Some(raw_ty) {
       chunks.push("\{p.name} : \{raw_ty}")
+    } else if ty.contains("->") {
+      chunks.push("\{p.name} : @JsRuntime.Any")
     } else if ty == "Int64" || ty == "UInt" {
       chunks.push("\{p.name} : @JsRuntime.Any")
     } else if is_fixed_array_seq_ty(ty) {
@@ -290,6 +347,13 @@ fn dict_call_args(ps : Array[IrParam], cur_pkg : String) -> String {
         chunks.push(
           "@JsRuntime.from_option_undef(\{p.name}.map(fn(v) { v.\{m}() }))",
         )
+      } else if ty.contains("->") {
+        let wrap = if ty.has_prefix("() ->") {
+          "@JsRuntime.from_fn0"
+        } else {
+          "@JsRuntime.from_fn1"
+        }
+        chunks.push("@JsRuntime.from_option_undef(\{p.name}.map(\{wrap}))")
       } else if is_fixed_array_seq_ty(ty) {
         chunks.push("@JsRuntime.from_option_undef(\{to_ffi_expr(p, cur_pkg)})")
       } else if ty == "Int64" {
@@ -372,6 +436,12 @@ fn to_ffi_val(name : String, ty : String, cur_pkg : String) -> String {
     "\{name}.\{m}"
   } else if wrapper_trait_method(ty) is Some(m) {
     "\{name}.\{m}()"
+  } else if ty.contains("->") {
+    if ty.has_prefix("() ->") {
+      "@JsRuntime.from_fn0(\{name})"
+    } else {
+      "@JsRuntime.from_fn1(\{name})"
+    }
   } else if ty == "Int64" {
     "@JsRuntime.i64_to_js(\{name})"
   } else if ty == "UInt" {
@@ -1292,6 +1362,9 @@ fn emit_namespace_fn(
     ps.length() == 2 {
     let js_call = js_omit_trailing_undef("\{js_ns_recv}.execFileSync", ps)
     buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
+  } else if iface.pkg == "NodeChildProcess" && mem.name == "spawnRaw" {
+    let js_call = js_omit_trailing_undef("\{js_ns_recv}.spawn", ps)
+    buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
   } else if is_cp_promisify {
     let js_call = js_omit_trailing_undef("__u.promisify(__m.\{mem.name})", ps)
     buf.write_string("  #| \{js_params} => \{js_coerce(js_call, ret)}\n\n")
@@ -1898,11 +1971,16 @@ fn emit_setter(
   let ty = mbt_type_for_param(mem.params[0].ty)
   let recv = "\{iface.name.to_lower()}_self"
   if ty.contains("->") {
+    let wrap = if ty.has_prefix("() ->") {
+      "@JsRuntime.from_fn0(value)"
+    } else {
+      "@JsRuntime.from_fn1(value)"
+    }
     buf.write_string(
       "///|\nextern \"js\" fn \{sym}(\{recv} : \{tn}, value : @JsRuntime.Any) -> Unit =\n  #| (\{recv}, value) => { \{recv}.\{mem.name} = value; }\n\n",
     )
     buf.write_string(
-      "\{setter_doc(iface, mem)}pub fn \{tn}::\{fn_name}(self : \{tn}, value : \{ty}) -> Unit {\n  \{sym}(self, @JsRuntime.from_fn1(value))\n}\n\n",
+      "\{setter_doc(iface, mem)}pub fn \{tn}::\{fn_name}(self : \{tn}, value : \{ty}) -> Unit {\n  \{sym}(self, \{wrap})\n}\n\n",
     )
     return
   }

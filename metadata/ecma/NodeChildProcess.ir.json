@@ -41,14 +41,48 @@
               "name": "command",
               "ty": "string",
               "optional": false
+            },
+            {
+              "name": "args",
+              "ty": "string[]",
+              "optional": true
             }
           ],
-          "ret": "any",
+          "ret": "SpawnSyncResult",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "spawn",
+          "args": [
+            {
+              "name": "command",
+              "ty": "string",
+              "optional": false
+            },
+            {
+              "name": "args",
+              "ty": "string[]",
+              "optional": true
+            },
+            {
+              "name": "options",
+              "fields": [
+                { "name": "cwd", "ty": "string", "optional": true },
+                { "name": "shell", "ty": "boolean", "optional": true },
+                { "name": "stdio", "ty": "string", "optional": true },
+                { "name": "windowsHide", "mbt_name": "windows_hide", "ty": "boolean", "optional": true },
+                { "name": "detached", "ty": "boolean", "optional": true },
+                { "name": "timeout", "ty": "double", "optional": true }
+              ]
+            }
+          ],
+          "ret": "ChildProcess",
+          "nullable": false
+        },
+        {
+          "kind": "operation",
+          "name": "spawnRaw",
           "args": [
             {
               "name": "command",
@@ -80,11 +114,11 @@
             },
             {
               "name": "args",
-              "ty": "any",
+              "ty": "string[]",
               "optional": true
             }
           ],
-          "ret": "Promise<any>",
+          "ret": "Promise<ExecResult>",
           "nullable": false
         },
         {
@@ -98,7 +132,7 @@
             },
             {
               "name": "args",
-              "ty": "any",
+              "ty": "string[]",
               "optional": true
             }
           ],
@@ -116,7 +150,7 @@
             },
             {
               "name": "args",
-              "ty": "any",
+              "ty": "string[]",
               "optional": true
             }
           ],
@@ -133,7 +167,7 @@
               "optional": false
             }
           ],
-          "ret": "Promise<any>",
+          "ret": "Promise<ExecResult>",
           "nullable": false
         }
       ]
@@ -172,19 +206,19 @@
         {
           "kind": "attribute",
           "name": "stdin",
-          "ret": "any",
+          "ret": "@NodeStream.Writable",
           "nullable": true
         },
         {
           "kind": "attribute",
           "name": "stdout",
-          "ret": "any",
+          "ret": "@NodeStream.Readable",
           "nullable": true
         },
         {
           "kind": "attribute",
           "name": "stderr",
-          "ret": "any",
+          "ret": "@NodeStream.Readable",
           "nullable": true
         },
         {

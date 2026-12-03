@@ -38,7 +38,7 @@ pub impl Show for CanPlayTypeResult
 pub type HTMLAnchorElement
 pub fn HTMLAnchorElement::access_key(Self) -> String
 pub fn HTMLAnchorElement::access_key_label(Self) -> String
-pub fn HTMLAnchorElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLAnchorElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -240,7 +240,7 @@ pub fn HTMLAnchorElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLAnchorElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLAnchorElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLAnchorElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAnchorElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -517,7 +517,7 @@ pub impl @JsRuntime.JsValue for HTMLAnchorElement
 pub type HTMLAudioElement
 pub fn HTMLAudioElement::access_key(Self) -> String
 pub fn HTMLAudioElement::access_key_label(Self) -> String
-pub fn HTMLAudioElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLAudioElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAudioElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAudioElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAudioElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -729,7 +729,7 @@ pub fn HTMLAudioElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLAudioElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLAudioElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAudioElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLAudioElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLAudioElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAudioElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLAudioElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLAudioElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -997,7 +997,7 @@ pub impl @JsRuntime.JsValue for HTMLAudioElement
 pub type HTMLButtonElement
 pub fn HTMLButtonElement::access_key(Self) -> String
 pub fn HTMLButtonElement::access_key_label(Self) -> String
-pub fn HTMLButtonElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLButtonElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLButtonElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLButtonElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLButtonElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1205,7 +1205,7 @@ pub fn HTMLButtonElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLButtonElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLButtonElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLButtonElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLButtonElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLButtonElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLButtonElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLButtonElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLButtonElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1472,7 +1472,7 @@ pub impl @JsRuntime.JsValue for HTMLButtonElement
 pub type HTMLDialogElement
 pub fn HTMLDialogElement::access_key(Self) -> String
 pub fn HTMLDialogElement::access_key_label(Self) -> String
-pub fn HTMLDialogElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLDialogElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDialogElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDialogElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDialogElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1659,7 +1659,7 @@ pub fn HTMLDialogElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLDialogElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLDialogElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDialogElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLDialogElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLDialogElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDialogElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLDialogElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDialogElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1913,7 +1913,7 @@ pub impl @JsRuntime.JsValue for HTMLDialogElement
 pub type HTMLDivElement
 pub fn HTMLDivElement::access_key(Self) -> String
 pub fn HTMLDivElement::access_key_label(Self) -> String
-pub fn HTMLDivElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLDivElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDivElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDivElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDivElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -2098,7 +2098,7 @@ pub fn HTMLDivElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.J
 pub fn HTMLDivElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLDivElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDivElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLDivElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLDivElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDivElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLDivElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLDivElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -2346,7 +2346,7 @@ pub impl @JsRuntime.JsValue for HTMLDivElement
 pub type HTMLElement
 pub fn HTMLElement::access_key(Self) -> String
 pub fn HTMLElement::access_key_label(Self) -> String
-pub fn HTMLElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -2544,7 +2544,7 @@ pub fn HTMLElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsEr
 pub fn HTMLElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -2793,7 +2793,7 @@ pub fn HTMLFormElement::accept_charset(Self) -> String
 pub fn HTMLFormElement::access_key(Self) -> String
 pub fn HTMLFormElement::access_key_label(Self) -> String
 pub fn HTMLFormElement::action(Self) -> String
-pub fn HTMLFormElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLFormElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLFormElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLFormElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLFormElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -2990,7 +2990,7 @@ pub fn HTMLFormElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.
 pub fn HTMLFormElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLFormElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLFormElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLFormElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLFormElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLFormElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLFormElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLFormElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -3252,7 +3252,7 @@ pub impl @JsRuntime.JsValue for HTMLFormElement
 pub type HTMLHeadingElement
 pub fn HTMLHeadingElement::access_key(Self) -> String
 pub fn HTMLHeadingElement::access_key_label(Self) -> String
-pub fn HTMLHeadingElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLHeadingElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -3437,7 +3437,7 @@ pub fn HTMLHeadingElement::remove_attribute(Self, String) -> Unit raise @JsRunti
 pub fn HTMLHeadingElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLHeadingElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLHeadingElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLHeadingElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -3685,7 +3685,7 @@ pub impl @JsRuntime.JsValue for HTMLHeadingElement
 pub type HTMLIFrameElement
 pub fn HTMLIFrameElement::access_key(Self) -> String
 pub fn HTMLIFrameElement::access_key_label(Self) -> String
-pub fn HTMLIFrameElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLIFrameElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -3883,7 +3883,7 @@ pub fn HTMLIFrameElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLIFrameElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLIFrameElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLIFrameElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLIFrameElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -4150,7 +4150,7 @@ pub impl @JsRuntime.JsValue for HTMLIFrameElement
 pub type HTMLImageElement
 pub fn HTMLImageElement::access_key(Self) -> String
 pub fn HTMLImageElement::access_key_label(Self) -> String
-pub fn HTMLImageElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLImageElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLImageElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLImageElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLImageElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -4354,7 +4354,7 @@ pub fn HTMLImageElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLImageElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLImageElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLImageElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLImageElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLImageElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLImageElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLImageElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLImageElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -4631,7 +4631,7 @@ pub type HTMLInputElement
 pub fn HTMLInputElement::accept(Self) -> String
 pub fn HTMLInputElement::access_key(Self) -> String
 pub fn HTMLInputElement::access_key_label(Self) -> String
-pub fn HTMLInputElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLInputElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLInputElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLInputElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLInputElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -4863,7 +4863,7 @@ pub fn HTMLInputElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLInputElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLInputElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLInputElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLInputElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLInputElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLInputElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLInputElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLInputElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -5183,7 +5183,7 @@ pub impl @JsRuntime.JsValue for HTMLInputElement
 pub type HTMLLIElement
 pub fn HTMLLIElement::access_key(Self) -> String
 pub fn HTMLLIElement::access_key_label(Self) -> String
-pub fn HTMLLIElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLLIElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLIElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLIElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLIElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -5367,7 +5367,7 @@ pub fn HTMLLIElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.Js
 pub fn HTMLLIElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLLIElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLIElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLLIElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLLIElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLIElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLLIElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLIElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -5618,7 +5618,7 @@ pub impl @JsRuntime.JsValue for HTMLLIElement
 pub type HTMLLabelElement
 pub fn HTMLLabelElement::access_key(Self) -> String
 pub fn HTMLLabelElement::access_key_label(Self) -> String
-pub fn HTMLLabelElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLLabelElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLabelElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLabelElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLabelElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -5805,7 +5805,7 @@ pub fn HTMLLabelElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLLabelElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLLabelElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLabelElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLLabelElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLLabelElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLabelElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLLabelElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLLabelElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -6053,7 +6053,7 @@ pub impl @JsRuntime.JsValue for HTMLLabelElement
 pub type HTMLMediaElement
 pub fn HTMLMediaElement::access_key(Self) -> String
 pub fn HTMLMediaElement::access_key_label(Self) -> String
-pub fn HTMLMediaElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLMediaElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLMediaElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLMediaElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLMediaElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -6273,7 +6273,7 @@ pub fn HTMLMediaElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLMediaElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLMediaElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLMediaElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLMediaElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLMediaElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLMediaElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLMediaElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLMediaElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -6541,7 +6541,7 @@ pub impl @JsRuntime.JsValue for HTMLMediaElement
 pub type HTMLOListElement
 pub fn HTMLOListElement::access_key(Self) -> String
 pub fn HTMLOListElement::access_key_label(Self) -> String
-pub fn HTMLOListElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLOListElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOListElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOListElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOListElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -6726,7 +6726,7 @@ pub fn HTMLOListElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLOListElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLOListElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOListElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLOListElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLOListElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOListElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLOListElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOListElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -6980,7 +6980,7 @@ pub impl @JsRuntime.JsValue for HTMLOListElement
 pub type HTMLOptionElement
 pub fn HTMLOptionElement::access_key(Self) -> String
 pub fn HTMLOptionElement::access_key_label(Self) -> String
-pub fn HTMLOptionElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLOptionElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOptionElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOptionElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOptionElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -7169,7 +7169,7 @@ pub fn HTMLOptionElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLOptionElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLOptionElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOptionElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLOptionElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLOptionElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOptionElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLOptionElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLOptionElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -7441,7 +7441,7 @@ pub impl @JsRuntime.JsValue for HTMLOptionsCollection
 pub type HTMLParagraphElement
 pub fn HTMLParagraphElement::access_key(Self) -> String
 pub fn HTMLParagraphElement::access_key_label(Self) -> String
-pub fn HTMLParagraphElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLParagraphElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -7626,7 +7626,7 @@ pub fn HTMLParagraphElement::remove_attribute(Self, String) -> Unit raise @JsRun
 pub fn HTMLParagraphElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLParagraphElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLParagraphElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLParagraphElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -7874,7 +7874,7 @@ pub impl @JsRuntime.JsValue for HTMLParagraphElement
 pub type HTMLPreElement
 pub fn HTMLPreElement::access_key(Self) -> String
 pub fn HTMLPreElement::access_key_label(Self) -> String
-pub fn HTMLPreElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLPreElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLPreElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLPreElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLPreElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -8058,7 +8058,7 @@ pub fn HTMLPreElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.J
 pub fn HTMLPreElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLPreElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLPreElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLPreElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLPreElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLPreElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLPreElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLPreElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -8307,7 +8307,7 @@ pub impl @JsRuntime.JsValue for HTMLPreElement
 pub type HTMLScriptElement
 pub fn HTMLScriptElement::access_key(Self) -> String
 pub fn HTMLScriptElement::access_key_label(Self) -> String
-pub fn HTMLScriptElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLScriptElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLScriptElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLScriptElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLScriptElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -8502,7 +8502,7 @@ pub fn HTMLScriptElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLScriptElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLScriptElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLScriptElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLScriptElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLScriptElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLScriptElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLScriptElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLScriptElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -8767,7 +8767,7 @@ pub type HTMLSelectElement
 pub fn HTMLSelectElement::access_key(Self) -> String
 pub fn HTMLSelectElement::access_key_label(Self) -> String
 pub fn HTMLSelectElement::add(Self, @JsRuntime.Any, before? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
-pub fn HTMLSelectElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLSelectElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSelectElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSelectElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSelectElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -8974,7 +8974,7 @@ pub fn HTMLSelectElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLSelectElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLSelectElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSelectElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLSelectElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLSelectElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSelectElement::remove_int(Self, Int32) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSelectElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLSelectElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -9243,7 +9243,7 @@ pub impl @JsRuntime.JsValue for HTMLSelectElement
 pub type HTMLSlotElement
 pub fn HTMLSlotElement::access_key(Self) -> String
 pub fn HTMLSlotElement::access_key_label(Self) -> String
-pub fn HTMLSlotElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLSlotElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSlotElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSlotElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSlotElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -9431,7 +9431,7 @@ pub fn HTMLSlotElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.
 pub fn HTMLSlotElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLSlotElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSlotElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLSlotElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLSlotElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSlotElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLSlotElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSlotElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -9679,7 +9679,7 @@ pub impl @JsRuntime.JsValue for HTMLSlotElement
 pub type HTMLSpanElement
 pub fn HTMLSpanElement::access_key(Self) -> String
 pub fn HTMLSpanElement::access_key_label(Self) -> String
-pub fn HTMLSpanElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLSpanElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSpanElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSpanElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSpanElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -9863,7 +9863,7 @@ pub fn HTMLSpanElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.
 pub fn HTMLSpanElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLSpanElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSpanElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLSpanElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLSpanElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSpanElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLSpanElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLSpanElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -10110,7 +10110,7 @@ pub impl @JsRuntime.JsValue for HTMLSpanElement
 pub type HTMLStyleElement
 pub fn HTMLStyleElement::access_key(Self) -> String
 pub fn HTMLStyleElement::access_key_label(Self) -> String
-pub fn HTMLStyleElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLStyleElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLStyleElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLStyleElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLStyleElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -10297,7 +10297,7 @@ pub fn HTMLStyleElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLStyleElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLStyleElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLStyleElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLStyleElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLStyleElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLStyleElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLStyleElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLStyleElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -10550,7 +10550,7 @@ pub type HTMLTableCellElement
 pub fn HTMLTableCellElement::abbr(Self) -> String
 pub fn HTMLTableCellElement::access_key(Self) -> String
 pub fn HTMLTableCellElement::access_key_label(Self) -> String
-pub fn HTMLTableCellElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTableCellElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -10744,7 +10744,7 @@ pub fn HTMLTableCellElement::remove_attribute(Self, String) -> Unit raise @JsRun
 pub fn HTMLTableCellElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLTableCellElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTableCellElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableCellElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -11009,7 +11009,7 @@ pub impl @JsRuntime.JsValue for HTMLTableCellElement
 pub type HTMLTableElement
 pub fn HTMLTableElement::access_key(Self) -> String
 pub fn HTMLTableElement::access_key_label(Self) -> String
-pub fn HTMLTableElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTableElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -11204,7 +11204,7 @@ pub fn HTMLTableElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLTableElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLTableElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLTableElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTableElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLTableElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -11465,7 +11465,7 @@ pub impl @JsRuntime.JsValue for HTMLTableElement
 pub type HTMLTableRowElement
 pub fn HTMLTableRowElement::access_key(Self) -> String
 pub fn HTMLTableRowElement::access_key_label(Self) -> String
-pub fn HTMLTableRowElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTableRowElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -11656,7 +11656,7 @@ pub fn HTMLTableRowElement::remove_attribute(Self, String) -> Unit raise @JsRunt
 pub fn HTMLTableRowElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLTableRowElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTableRowElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTableRowElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -11911,7 +11911,7 @@ pub impl @JsRuntime.JsValue for HTMLTableRowElement
 pub type HTMLTemplateElement
 pub fn HTMLTemplateElement::access_key(Self) -> String
 pub fn HTMLTemplateElement::access_key_label(Self) -> String
-pub fn HTMLTemplateElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTemplateElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -12097,7 +12097,7 @@ pub fn HTMLTemplateElement::remove_attribute(Self, String) -> Unit raise @JsRunt
 pub fn HTMLTemplateElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLTemplateElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTemplateElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTemplateElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -12357,7 +12357,7 @@ pub impl @JsRuntime.JsValue for HTMLTemplateElement
 pub type HTMLTextAreaElement
 pub fn HTMLTextAreaElement::access_key(Self) -> String
 pub fn HTMLTextAreaElement::access_key_label(Self) -> String
-pub fn HTMLTextAreaElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTextAreaElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -12569,7 +12569,7 @@ pub fn HTMLTextAreaElement::remove_attribute(Self, String) -> Unit raise @JsRunt
 pub fn HTMLTextAreaElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLTextAreaElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLTextAreaElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLTextAreaElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -12851,7 +12851,7 @@ pub impl @JsRuntime.JsValue for HTMLTextAreaElement
 pub type HTMLUListElement
 pub fn HTMLUListElement::access_key(Self) -> String
 pub fn HTMLUListElement::access_key_label(Self) -> String
-pub fn HTMLUListElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLUListElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLUListElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLUListElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLUListElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -13036,7 +13036,7 @@ pub fn HTMLUListElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLUListElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLUListElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLUListElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLUListElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLUListElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLUListElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLUListElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLUListElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -13286,7 +13286,7 @@ pub impl @JsRuntime.JsValue for HTMLUListElement
 pub type HTMLVideoElement
 pub fn HTMLVideoElement::access_key(Self) -> String
 pub fn HTMLVideoElement::access_key_label(Self) -> String
-pub fn HTMLVideoElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLVideoElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLVideoElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLVideoElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLVideoElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -13501,7 +13501,7 @@ pub fn HTMLVideoElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn HTMLVideoElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLVideoElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLVideoElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLVideoElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLVideoElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLVideoElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLVideoElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLVideoElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError

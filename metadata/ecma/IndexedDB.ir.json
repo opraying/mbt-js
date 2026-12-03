@@ -35,7 +35,7 @@
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "IDBOpenDBRequest",
           "nullable": false
         }
       ]
@@ -176,11 +176,11 @@
             },
             {
               "name": "key",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": true
             }
           ],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         },
         {
@@ -194,11 +194,11 @@
             },
             {
               "name": "key",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": true
             }
           ],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         },
         {
@@ -207,11 +207,11 @@
           "args": [
             {
               "name": "key",
-              "ty": "any",
+              "ty": "IDBQuery",
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         },
         {
@@ -220,11 +220,11 @@
           "args": [
             {
               "name": "key",
-              "ty": "any",
+              "ty": "IDBQuery",
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         },
         {
@@ -269,7 +269,7 @@
           "args": [
             {
               "name": "query",
-              "ty": "any",
+              "ty": "IDBQuery",
               "optional": true
             }
           ],
@@ -320,7 +320,7 @@
         {
           "kind": "attribute",
           "name": "error",
-          "ret": "any",
+          "ret": "@DomException.DOMException",
           "nullable": true
         },
         {
@@ -335,7 +335,7 @@
           "args": [
             {
               "name": "value",
-              "ty": "any",
+              "ty": "EventHandler",
               "optional": false
             }
           ]
@@ -346,7 +346,7 @@
           "args": [
             {
               "name": "value",
-              "ty": "any",
+              "ty": "EventHandler",
               "optional": false
             }
           ]
@@ -367,7 +367,7 @@
         {
           "kind": "attribute",
           "name": "error",
-          "ret": "any",
+          "ret": "@DomException.DOMException",
           "nullable": true
         },
         {
@@ -376,7 +376,7 @@
           "args": [
             {
               "name": "value",
-              "ty": "any",
+              "ty": "EventHandler",
               "optional": false
             }
           ]
@@ -387,7 +387,7 @@
           "args": [
             {
               "name": "value",
-              "ty": "any",
+              "ty": "EventHandler",
               "optional": false
             }
           ]
@@ -398,7 +398,7 @@
           "args": [
             {
               "name": "value",
-              "ty": "any",
+              "ty": "EventHandler",
               "optional": false
             }
           ]
@@ -422,11 +422,11 @@
           "args": [
             {
               "name": "key",
-              "ty": "any",
+              "ty": "IDBQuery",
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         },
         {
@@ -435,18 +435,18 @@
           "args": [
             {
               "name": "query",
-              "ty": "any",
+              "ty": "IDBQuery",
               "optional": true
             }
           ],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "count",
           "args": [],
-          "ret": "any",
+          "ret": "IDBRequest",
           "nullable": false
         }
       ]
@@ -459,7 +459,7 @@
         {
           "kind": "attribute",
           "name": "key",
-          "ret": "any",
+          "ret": "IDBKey",
           "nullable": false
         },
         {
@@ -471,7 +471,7 @@
         {
           "kind": "attribute",
           "name": "primaryKey",
-          "ret": "any",
+          "ret": "IDBKey",
           "nullable": false
         },
         {
@@ -508,7 +508,7 @@
           "args": [
             {
               "name": "value",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": false
             }
           ],
@@ -522,12 +522,12 @@
           "args": [
             {
               "name": "lower",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": false
             },
             {
               "name": "upper",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": false
             },
             {
@@ -551,7 +551,7 @@
           "args": [
             {
               "name": "lower",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": false
             },
             {
@@ -570,7 +570,7 @@
           "args": [
             {
               "name": "upper",
-              "ty": "any",
+              "ty": "IDBKey",
               "optional": false
             },
             {

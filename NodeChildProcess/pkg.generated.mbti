@@ -3,20 +3,21 @@ package "opraying/js/NodeChildProcess"
 
 import {
   "opraying/js/JsRuntime",
+  "opraying/js/NodeStream",
 }
 
 // Values
-pub async fn exec(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn exec(String) -> ExecResult raise @JsRuntime.JsError
 
-pub async fn exec_file(String, args? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub async fn exec_file(String, args? : ArrayView[String]) -> ExecResult raise @JsRuntime.JsError
 
-pub fn exec_file_sync(String, args? : @JsRuntime.Any) -> String raise @JsRuntime.JsError
+pub fn exec_file_sync(String, args? : ArrayView[String]) -> String raise @JsRuntime.JsError
 
 pub fn exec_file_sync_args(String, ArrayView[String]) -> String raise @JsRuntime.JsError
 
 pub fn exec_file_sync_args_bytes(String, ArrayView[String]) -> Bytes raise @JsRuntime.JsError
 
-pub fn exec_file_sync_bytes(String, args? : @JsRuntime.Any) -> Bytes raise @JsRuntime.JsError
+pub fn exec_file_sync_bytes(String, args? : ArrayView[String]) -> Bytes raise @JsRuntime.JsError
 
 pub fn exec_sync(String) -> String raise @JsRuntime.JsError
 
@@ -24,11 +25,13 @@ pub fn exec_sync_bytes(String) -> Bytes raise @JsRuntime.JsError
 
 pub fn is_available() -> Bool
 
-pub fn spawn(String, args? : @JsRuntime.Any, options? : @JsRuntime.Any) -> ChildProcess raise @JsRuntime.JsError
+pub fn spawn(String, args? : ArrayView[String], cwd? : String, shell? : Bool, stdio? : String, windows_hide? : Bool, detached? : Bool, timeout? : Double) -> ChildProcess raise @JsRuntime.JsError
 
 pub fn spawn_args(String, ArrayView[String], cwd? : String, env? : ArrayView[(String, String)]) -> ChildProcess raise @JsRuntime.JsError
 
-pub fn spawn_sync(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn spawn_raw(String, args? : @JsRuntime.Any, options? : @JsRuntime.Any) -> ChildProcess raise @JsRuntime.JsError
+
+pub fn spawn_sync(String, args? : ArrayView[String]) -> SpawnSyncResult raise @JsRuntime.JsError
 
 // Errors
 
@@ -44,14 +47,31 @@ pub fn ChildProcess::kill_force(Self) -> Bool raise @JsRuntime.JsError
 pub fn ChildProcess::killed(Self) -> Bool
 pub fn ChildProcess::pid(Self) -> Int32?
 pub fn ChildProcess::signal_code(Self) -> String?
-pub fn ChildProcess::stderr(Self) -> @JsRuntime.Any?
-pub fn ChildProcess::stdin(Self) -> @JsRuntime.Any?
+pub fn ChildProcess::stderr(Self) -> @NodeStream.Readable?
+pub fn ChildProcess::stdin(Self) -> @NodeStream.Writable?
 pub fn ChildProcess::stdio(Self) -> @JsRuntime.Any?
-pub fn ChildProcess::stdout(Self) -> @JsRuntime.Any?
+pub fn ChildProcess::stdout(Self) -> @NodeStream.Readable?
 pub fn ChildProcess::terminate(Self) -> Bool raise @JsRuntime.JsError
 pub fn ChildProcess::unref(Self) -> Unit raise @JsRuntime.JsError
 pub async fn ChildProcess::wait_exit(Self) -> Int32 raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for ChildProcess
+
+#external
+pub type ExecResult
+pub fn ExecResult::as_any(Self) -> @JsRuntime.Any
+pub fn ExecResult::stderr(Self) -> String
+pub fn ExecResult::stdout(Self) -> String
+pub impl @JsRuntime.JsValue for ExecResult
+
+#external
+pub type SpawnSyncResult
+pub fn SpawnSyncResult::as_any(Self) -> @JsRuntime.Any
+pub fn SpawnSyncResult::pid(Self) -> Int32
+pub fn SpawnSyncResult::signal(Self) -> String?
+pub fn SpawnSyncResult::status(Self) -> Int32?
+pub fn SpawnSyncResult::stderr(Self) -> Bytes?
+pub fn SpawnSyncResult::stdout(Self) -> Bytes?
+pub impl @JsRuntime.JsValue for SpawnSyncResult
 
 // Type aliases
 

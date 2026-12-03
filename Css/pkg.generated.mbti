@@ -211,7 +211,7 @@ pub impl Show for FontFaceLoadStatus
 #external
 pub type FontFaceSet
 pub fn FontFaceSet::add(Self, FontFace) -> Self raise @JsRuntime.JsError
-pub fn FontFaceSet::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn FontFaceSet::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn FontFaceSet::as_any(Self) -> @JsRuntime.Any
 pub fn FontFaceSet::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] FontFaceSet::cast(S) -> Self?
@@ -223,7 +223,7 @@ pub fn FontFaceSet::iter(Self) -> Iter[FontFace]
 pub async fn FontFaceSet::load(Self, String, text? : String) -> Array[FontFace] raise @JsRuntime.JsError
 pub fn FontFaceSet::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub async fn FontFaceSet::ready(Self) -> Self raise @JsRuntime.JsError
-pub fn FontFaceSet::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn FontFaceSet::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn FontFaceSet::set_onloading(Self, (@Event.Event) -> Unit) -> Unit
 pub fn FontFaceSet::set_onloadingdone(Self, (@Event.Event) -> Unit) -> Unit
 pub fn FontFaceSet::set_onloadingerror(Self, (@Event.Event) -> Unit) -> Unit
@@ -287,8 +287,8 @@ pub impl @JsRuntime.JsValue for MediaList
 
 #external
 pub type MediaQueryList
-pub fn MediaQueryList::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
-pub fn MediaQueryList::add_listener(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn MediaQueryList::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaQueryList::add_listener(Self, @Event.EventListener) -> Unit raise @JsRuntime.JsError
 pub fn MediaQueryList::as_any(Self) -> @JsRuntime.Any
 pub fn MediaQueryList::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] MediaQueryList::cast(S) -> Self?
@@ -296,8 +296,8 @@ pub fn MediaQueryList::dispatch_event(Self, @Event.Event) -> Bool raise @JsRunti
 pub fn MediaQueryList::matches(Self) -> Bool
 pub fn MediaQueryList::media(Self) -> String
 pub fn MediaQueryList::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn MediaQueryList::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
-pub fn MediaQueryList::remove_listener(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
+pub fn MediaQueryList::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaQueryList::remove_listener(Self, @Event.EventListener) -> Unit raise @JsRuntime.JsError
 pub fn MediaQueryList::set_onchange(Self, (@Event.Event) -> Unit) -> Unit
 pub impl @JsRuntime.JsValue for MediaQueryList
 

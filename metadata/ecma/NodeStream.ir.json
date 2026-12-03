@@ -19,11 +19,11 @@
           "args": [
             {
               "name": "destination",
-              "ty": "any",
+              "ty": "Writable",
               "optional": false
             }
           ],
-          "ret": "any",
+          "ret": "Writable",
           "nullable": false
         },
         {
@@ -31,37 +31,37 @@
           "name": "on",
           "args": [
             { "name": "event", "ty": "string", "optional": false },
-            { "name": "listener", "ty": "any", "optional": false }
+            { "name": "listener", "ty": "StreamListener", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Readable",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "pause",
           "args": [],
-          "ret": "any",
+          "ret": "Readable",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "resume",
           "args": [],
-          "ret": "any",
+          "ret": "Readable",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "read",
           "args": [{ "name": "size", "ty": "long", "optional": true }],
-          "ret": "any",
+          "ret": "StreamChunk",
           "nullable": true
         },
         {
           "kind": "operation",
           "name": "destroy",
           "args": [],
-          "ret": "any",
+          "ret": "Readable",
           "nullable": false
         },
         {
@@ -93,7 +93,7 @@
           "args": [
             {
               "name": "chunk",
-              "ty": "any",
+              "ty": "StreamChunk",
               "optional": false
             }
           ],
@@ -112,16 +112,16 @@
           "name": "on",
           "args": [
             { "name": "event", "ty": "string", "optional": false },
-            { "name": "listener", "ty": "any", "optional": false }
+            { "name": "listener", "ty": "StreamListener", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Writable",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "destroy",
           "args": [],
-          "ret": "any",
+          "ret": "Writable",
           "nullable": false
         },
         {
@@ -164,7 +164,16 @@
         {
           "kind": "constructor",
           "args": [
-            { "name": "options", "ty": "any", "optional": true }
+            {
+              "name": "options",
+              "fields": [
+                { "name": "highWaterMark", "mbt_name": "high_water_mark", "ty": "long", "optional": true },
+                { "name": "encoding", "ty": "string", "optional": true },
+                { "name": "objectMode", "mbt_name": "object_mode", "ty": "boolean", "optional": true },
+                { "name": "decodeStrings", "mbt_name": "decode_strings", "ty": "boolean", "optional": true },
+                { "name": "allowHalfOpen", "mbt_name": "allow_half_open", "ty": "boolean", "optional": true }
+              ]
+            }
           ]
         },
         {
@@ -177,9 +186,9 @@
           "kind": "operation",
           "name": "pipe",
           "args": [
-            { "name": "destination", "ty": "any", "optional": false }
+            { "name": "destination", "ty": "Writable", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Writable",
           "nullable": false
         },
         {
@@ -187,37 +196,37 @@
           "name": "on",
           "args": [
             { "name": "event", "ty": "string", "optional": false },
-            { "name": "listener", "ty": "any", "optional": false }
+            { "name": "listener", "ty": "StreamListener", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Duplex",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "pause",
           "args": [],
-          "ret": "any",
+          "ret": "Duplex",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "resume",
           "args": [],
-          "ret": "any",
+          "ret": "Duplex",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "read",
           "args": [{ "name": "size", "ty": "long", "optional": true }],
-          "ret": "any",
+          "ret": "StreamChunk",
           "nullable": true
         },
         {
           "kind": "operation",
           "name": "write",
           "args": [
-            { "name": "chunk", "ty": "any", "optional": false }
+            { "name": "chunk", "ty": "StreamChunk", "optional": false }
           ],
           "ret": "boolean",
           "nullable": false
@@ -233,7 +242,7 @@
           "kind": "operation",
           "name": "destroy",
           "args": [],
-          "ret": "any",
+          "ret": "Duplex",
           "nullable": false
         },
         {
@@ -260,7 +269,16 @@
         {
           "kind": "constructor",
           "args": [
-            { "name": "options", "ty": "any", "optional": true }
+            {
+              "name": "options",
+              "fields": [
+                { "name": "highWaterMark", "mbt_name": "high_water_mark", "ty": "long", "optional": true },
+                { "name": "encoding", "ty": "string", "optional": true },
+                { "name": "objectMode", "mbt_name": "object_mode", "ty": "boolean", "optional": true },
+                { "name": "decodeStrings", "mbt_name": "decode_strings", "ty": "boolean", "optional": true },
+                { "name": "allowHalfOpen", "mbt_name": "allow_half_open", "ty": "boolean", "optional": true }
+              ]
+            }
           ]
         },
         {
@@ -273,9 +291,9 @@
           "kind": "operation",
           "name": "pipe",
           "args": [
-            { "name": "destination", "ty": "any", "optional": false }
+            { "name": "destination", "ty": "Writable", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Writable",
           "nullable": false
         },
         {
@@ -283,37 +301,37 @@
           "name": "on",
           "args": [
             { "name": "event", "ty": "string", "optional": false },
-            { "name": "listener", "ty": "any", "optional": false }
+            { "name": "listener", "ty": "StreamListener", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Transform",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "pause",
           "args": [],
-          "ret": "any",
+          "ret": "Transform",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "resume",
           "args": [],
-          "ret": "any",
+          "ret": "Transform",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "read",
           "args": [{ "name": "size", "ty": "long", "optional": true }],
-          "ret": "any",
+          "ret": "StreamChunk",
           "nullable": true
         },
         {
           "kind": "operation",
           "name": "write",
           "args": [
-            { "name": "chunk", "ty": "any", "optional": false }
+            { "name": "chunk", "ty": "StreamChunk", "optional": false }
           ],
           "ret": "boolean",
           "nullable": false
@@ -329,7 +347,7 @@
           "kind": "operation",
           "name": "destroy",
           "args": [],
-          "ret": "any",
+          "ret": "Transform",
           "nullable": false
         },
         {
@@ -356,7 +374,16 @@
         {
           "kind": "constructor",
           "args": [
-            { "name": "options", "ty": "any", "optional": true }
+            {
+              "name": "options",
+              "fields": [
+                { "name": "highWaterMark", "mbt_name": "high_water_mark", "ty": "long", "optional": true },
+                { "name": "encoding", "ty": "string", "optional": true },
+                { "name": "objectMode", "mbt_name": "object_mode", "ty": "boolean", "optional": true },
+                { "name": "decodeStrings", "mbt_name": "decode_strings", "ty": "boolean", "optional": true },
+                { "name": "allowHalfOpen", "mbt_name": "allow_half_open", "ty": "boolean", "optional": true }
+              ]
+            }
           ]
         },
         {
@@ -369,9 +396,9 @@
           "kind": "operation",
           "name": "pipe",
           "args": [
-            { "name": "destination", "ty": "any", "optional": false }
+            { "name": "destination", "ty": "Writable", "optional": false }
           ],
-          "ret": "any",
+          "ret": "Writable",
           "nullable": false
         },
         {
@@ -379,37 +406,37 @@
           "name": "on",
           "args": [
             { "name": "event", "ty": "string", "optional": false },
-            { "name": "listener", "ty": "any", "optional": false }
+            { "name": "listener", "ty": "StreamListener", "optional": false }
           ],
-          "ret": "any",
+          "ret": "PassThrough",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "pause",
           "args": [],
-          "ret": "any",
+          "ret": "PassThrough",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "resume",
           "args": [],
-          "ret": "any",
+          "ret": "PassThrough",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "read",
           "args": [{ "name": "size", "ty": "long", "optional": true }],
-          "ret": "any",
+          "ret": "StreamChunk",
           "nullable": true
         },
         {
           "kind": "operation",
           "name": "write",
           "args": [
-            { "name": "chunk", "ty": "any", "optional": false }
+            { "name": "chunk", "ty": "StreamChunk", "optional": false }
           ],
           "ret": "boolean",
           "nullable": false
@@ -425,7 +452,7 @@
           "kind": "operation",
           "name": "destroy",
           "args": [],
-          "ret": "any",
+          "ret": "PassThrough",
           "nullable": false
         },
         {

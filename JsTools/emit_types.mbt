@@ -647,6 +647,79 @@ fn typed_bags_for_pkg(pkg : String) -> Array[TypedBagDef] {
           ],
         },
       ]
+    "NodeChildProcess" =>
+      [
+        {
+          name: "ExecResult",
+          pkg,
+          docs_url: "https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback",
+          fields: [
+            bag_field("stdout", "stdout", "String", false),
+            bag_field("stderr", "stderr", "String", false),
+          ],
+        },
+        {
+          name: "SpawnSyncResult",
+          pkg,
+          docs_url: "https://nodejs.org/api/child_process.html#child_processspawnsynccommand-args-options",
+          fields: [
+            bag_field("pid", "pid", "Int", false),
+            bag_field("status", "status", "Int", true),
+            bag_field("signal", "signal", "String", true),
+            bag_field("stdout", "stdout", "Bytes", true),
+            bag_field("stderr", "stderr", "Bytes", true),
+          ],
+        },
+      ]
+    "NodeProcess" =>
+      [
+        {
+          name: "MemoryUsage",
+          pkg,
+          docs_url: "https://nodejs.org/api/process.html#processmemoryusage",
+          fields: [
+            bag_field("rss", "rss", "Double", false),
+            bag_field("heapTotal", "heap_total", "Double", false),
+            bag_field("heapUsed", "heap_used", "Double", false),
+            bag_field("external", "external", "Double", false),
+            bag_field("arrayBuffers", "array_buffers", "Double", true),
+          ],
+        },
+        {
+          name: "ProcessVersions",
+          pkg,
+          docs_url: "https://nodejs.org/api/process.html#processversions",
+          fields: [
+            bag_field("node", "node", "String", true),
+            bag_field("v8", "v8", "String", true),
+            bag_field("uv", "uv", "String", true),
+            bag_field("zlib", "zlib", "String", true),
+            bag_field("openssl", "openssl", "String", true),
+            bag_field("modules", "modules", "String", true),
+            bag_field("bun", "bun", "String", true),
+          ],
+        },
+      ]
+    "BrowserSystem" =>
+      [
+        {
+          name: "ColorSelectionResult",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open",
+          fields: [bag_field("sRGBHex", "s_rgb_hex", "String", false)],
+        },
+        {
+          name: "NotificationAction",
+          pkg,
+          docs_url: "https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions",
+          fields: [
+            bag_field("action", "action", "String", false),
+            bag_field("title", "title", "String", false),
+            bag_field("navigate", "navigate", "String", true),
+            bag_field("icon", "icon", "String", true),
+          ],
+        },
+      ]
     _ => []
   }
 }
@@ -1043,6 +1116,197 @@ fn emit_package_unions_and_traits(buf : StringBuilder, res : IrPackage) -> Unit 
         if is_local {
           buf.write_string(
             "\{doc_block("Expose `ToDomNode` method on `\{ty}`.", url)}pub extend \{ty} with ToDomNode::{to_dom_node}\n\n",
+          )
+        }
+      }
+    }
+    "Event" => {
+      buf.write_string(
+        "\{doc_block("Typed handle for a DOM `EventListener` callback or `{ handleEvent }` object.", url)}#external\npub type EventListener\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `EventListener` as an untyped `@JsRuntime.Any`.", url)}pub fn EventListener::as_any(self : EventListener) -> @JsRuntime.Any = \"%identity\"\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`EventListener` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for EventListener with as_any(self : EventListener) {\n  self.as_any()\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap a typed `(Event) -> Unit` closure as an `EventListener`.", url)}pub fn EventListener::from_fn(handler : (Event) -> Unit) -> EventListener {\n  @JsRuntime.from_any(@JsRuntime.from_fn1(handler))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap a zero-argument `() -> Unit` closure as an `EventListener`.", url)}pub fn EventListener::from_fn0(handler : () -> Unit) -> EventListener {\n  @JsRuntime.from_any(@JsRuntime.from_fn0(handler))\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap a raw JS callable or `{ handleEvent }` object as an `EventListener`.", url)}pub fn EventListener::from_raw(raw : @JsRuntime.Any) -> EventListener = \"%identity\"\n\n",
+      )
+    }
+    "Permissions" => {
+      buf.write_string(
+        "\{doc_block("Opaque handle to a JavaScript `Permissions` object (`navigator.permissions`).", url)}#external\npub type Permissions\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `Permissions` handle as an untyped `@JsRuntime.Any`.", url)}pub fn Permissions::as_any(self : Permissions) -> @JsRuntime.Any = \"%identity\"\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`Permissions` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for Permissions with as_any(self : Permissions) {\n  self.as_any()\n}\n\n",
+      )
+      buf.write_string(
+        "///|\nextern \"js\" fn permissions_permissions_cast(v : @JsRuntime.Any) -> Bool =\n  #| (v) => { try { const C = globalThis.Permissions; return typeof C === \"function\" && v instanceof C; } catch (_) { return false; } }\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Checked downcast: `Some` when the value is `instanceof Permissions` (`None` on hosts without it).", url)}pub fn[S : @JsRuntime.JsValue] Permissions::cast(value : S) -> Permissions? {\n  let raw = value.as_any()\n  if permissions_permissions_cast(raw) {\n    Some(@JsRuntime.from_any(raw))\n  } else {\n    None\n  }\n}\n\n",
+      )
+      buf.write_string(
+        "///|\nextern \"js\" fn permissions_permissions_method_query(permissions_self : Permissions, name : @JsRuntime.Any) -> @JsRuntime.Promise[PermissionStatus] =\n  #| (permissions_self, name) => permissions_self.query({ name })\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Calls `Permissions.prototype.query({ name })`.", url)}pub async fn Permissions::query(self : Permissions, name~ : String) -> PermissionStatus raise @JsRuntime.JsError {\n  @JsRuntime.try_promise(fn() { permissions_permissions_method_query(self, @JsRuntime.any(name)) }).wait()\n}\n\n",
+      )
+    }
+    "NodeStream" => {
+      emit_raw_witness(
+        buf, "RawStreamChunk", "Opaque JS witness produced by `ToStreamChunk`.",
+        url, true,
+      )
+      buf.write_string(
+        "\{doc_block("Values accepted as a Node stream chunk (`String`, `Bytes`, `FixedArray[Byte]`, `StreamChunk`).", url)}pub(open) trait ToStreamChunk {\n  to_stream_chunk(Self) -> RawStreamChunk\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Typed handle for a Node stream chunk (`String`, `Buffer`/`Uint8Array`, or object-mode value).", url)}#external\npub type StreamChunk\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `StreamChunk` as an untyped `@JsRuntime.Any`.", url)}pub fn StreamChunk::as_any(self : StreamChunk) -> @JsRuntime.Any = \"%identity\"\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`StreamChunk` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for StreamChunk with as_any(self : StreamChunk) {\n  self.as_any()\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToStreamChunk` value as a `StreamChunk`.", url)}pub fn[T : ToStreamChunk] StreamChunk::from(v : T) -> StreamChunk {\n  @JsRuntime.from_any(v.to_stream_chunk().as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `true` when this chunk is a JS `string`.", url)}pub fn StreamChunk::is_text(self : StreamChunk) -> Bool {\n  @JsRuntime.js_typeof(self.as_any()) == \"string\"\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `true` when this chunk is a `Uint8Array` / Node `Buffer`.", url)}pub fn StreamChunk::is_bytes(self : StreamChunk) -> Bool {\n  @JsRuntime.js_instanceof(self.as_any(), @JsRuntime.global_this()[\"Uint8Array\"])\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `Some(text)` when this chunk is a JS `string`.", url)}pub fn StreamChunk::as_text(self : StreamChunk) -> String? {\n  if self.is_text() {\n    Some(@JsRuntime.from_any(self.as_any()))\n  } else {\n    None\n  }\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Decode this chunk (`Buffer`, `Uint8Array`, or UTF-8 `string`) as `Bytes`.", url)}pub fn StreamChunk::as_bytes(self : StreamChunk) -> Bytes {\n  @JsRuntime.bytes_from_chunk(self.as_any())\n}\n\n",
+      )
+      for
+        pair in [
+          ("String", "@JsRuntime.any(self)", false),
+          ("Bytes", "@JsRuntime.bytes_to_uint8_array(self)", false),
+          ("FixedArray[Byte]", "@JsRuntime.any(self)", false),
+          ("StreamChunk", "self.as_any()", true),
+        ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToStreamChunk`.", url)}pub impl ToStreamChunk for \{ty} with to_stream_chunk(self : \{ty}) {\n  raw_stream_chunk_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToStreamChunk` method on `\{ty}`.", url)}pub extend \{ty} with ToStreamChunk::{to_stream_chunk}\n\n",
+          )
+        }
+      }
+      emit_raw_witness(
+        buf, "RawStreamListener", "Opaque JS witness produced by `StreamListener`.",
+        url, false,
+      )
+      buf.write_string(
+        "\{doc_block("Typed listener passed to Node stream `on(event, listener)`.", url)}pub(all) enum StreamListener {\n  Chunk((StreamChunk) -> Unit)\n  Unit(() -> Unit)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Convert this `StreamListener` into its JS callback witness.", url)}pub fn StreamListener::to_stream_listener(self : StreamListener) -> RawStreamListener {\n  raw_stream_listener_from_any(match self {\n    Chunk(f) => @JsRuntime.from_fn1(f)\n    Unit(f) => @JsRuntime.from_fn0(f)\n    Raw(a) => a\n  })\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `StreamListener` as an untyped `@JsRuntime.Any`.", url)}pub fn StreamListener::as_any(self : StreamListener) -> @JsRuntime.Any {\n  match self {\n    Chunk(f) => @JsRuntime.from_fn1(f)\n    Unit(f) => @JsRuntime.from_fn0(f)\n    Raw(a) => a\n  }\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`StreamListener` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for StreamListener with as_any(self : StreamListener) {\n  self.as_any()\n}\n\n",
+      )
+    }
+    "IndexedDB" => {
+      emit_raw_witness(
+        buf, "RawIDBKey", "Opaque JS witness produced by `ToIDBKey`.", url, true,
+      )
+      buf.write_string(
+        "\{doc_block("Values accepted as an IndexedDB valid key (`String`, `Int`, `Double`, `Bytes`, `IDBKey`).", url)}pub(open) trait ToIDBKey {\n  to_idb_key(Self) -> RawIDBKey\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Typed handle for an IndexedDB key (`String`, number, `Bytes`, `Date`, or key array).", url)}#external\npub type IDBKey\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("View this `IDBKey` as an untyped `@JsRuntime.Any`.", url)}pub fn IDBKey::as_any(self : IDBKey) -> @JsRuntime.Any = \"%identity\"\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("`IDBKey` implements `@JsRuntime.JsValue`.", url)}pub impl @JsRuntime.JsValue for IDBKey with as_any(self : IDBKey) {\n  self.as_any()\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToIDBKey` value as an `IDBKey`.", url)}pub fn[T : ToIDBKey] IDBKey::from(v : T) -> IDBKey {\n  @JsRuntime.from_any(v.to_idb_key().as_any())\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `Some(text)` when this key is a `String`.", url)}pub fn IDBKey::as_string(self : IDBKey) -> String? {\n  if @JsRuntime.js_typeof(self.as_any()) == \"string\" {\n    Some(@JsRuntime.from_any(self.as_any()))\n  } else {\n    None\n  }\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `Some(num)` when this key is a JS `number`.", url)}pub fn IDBKey::as_number(self : IDBKey) -> Double? {\n  if @JsRuntime.js_typeof(self.as_any()) == \"number\" {\n    Some(@JsRuntime.from_any(self.as_any()))\n  } else {\n    None\n  }\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Return `Some(bytes)` when this key is an `ArrayBuffer` or `Uint8Array`.", url)}pub fn IDBKey::as_bytes(self : IDBKey) -> Bytes? {\n  Some(@JsRuntime.bytes_from_array_buffer(self.as_any())) catch {\n    _ =>\n      Some(@JsRuntime.bytes_from_uint8_array(self.as_any())) catch {\n        _ => None\n      }\n  }\n}\n\n",
+      )
+      for
+        pair in [
+          ("String", "@JsRuntime.any(self)", false),
+          ("Int", "@JsRuntime.any(self)", false),
+          ("Double", "@JsRuntime.any(self)", false),
+          ("Bytes", "@JsRuntime.bytes_to_uint8_array(self)", false),
+          ("IDBKey", "self.as_any()", true),
+        ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToIDBKey`.", url)}pub impl ToIDBKey for \{ty} with to_idb_key(self : \{ty}) {\n  raw_idb_key_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToIDBKey` method on `\{ty}`.", url)}pub extend \{ty} with ToIDBKey::{to_idb_key}\n\n",
+          )
+        }
+      }
+      emit_raw_witness(
+        buf, "RawIDBQuery", "Opaque JS witness produced by `ToIDBQuery`.", url, true,
+      )
+      buf.write_string(
+        "\{doc_block("Values accepted as an IndexedDB query (`IDBKey`, `IDBKeyRange`, `String`, `Int`, `Double`, `Bytes`, `IDBQuery`).", url)}pub(open) trait ToIDBQuery {\n  to_idb_query(Self) -> RawIDBQuery\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Concrete wrapper for optional IndexedDB query parameters.", url)}pub(all) enum IDBQuery {\n  Key(IDBKey)\n  Range(IDBKeyRange)\n  Text(String)\n  Number(Double)\n  Raw(@JsRuntime.Any)\n}\n\n",
+      )
+      buf.write_string(
+        "\{doc_block("Wrap any `ToIDBQuery` value as an `IDBQuery`.", url)}pub fn[T : ToIDBQuery] IDBQuery::from(v : T) -> IDBQuery {\n  Raw(v.to_idb_query().as_any())\n}\n\n",
+      )
+      for
+        pair in [
+          ("String", "@JsRuntime.any(self)", false),
+          ("Int", "@JsRuntime.any(self)", false),
+          ("Double", "@JsRuntime.any(self)", false),
+          ("Bytes", "@JsRuntime.bytes_to_uint8_array(self)", false),
+          ("IDBKey", "self.as_any()", true),
+          ("IDBKeyRange", "self.as_any()", true),
+          (
+            "IDBQuery", "match self {\n    Key(k) => k.as_any()\n    Range(r) => r.as_any()\n    Text(s) => @JsRuntime.any(s)\n    Number(n) => @JsRuntime.any(n)\n    Raw(a) => a\n  }",
+            true,
+          ),
+        ] {
+        let (ty, expr, is_local) = pair
+        buf.write_string(
+          "\{doc_block("`\{ty}` implements `ToIDBQuery`.", url)}pub impl ToIDBQuery for \{ty} with to_idb_query(self : \{ty}) {\n  raw_idb_query_from_any(\{expr})\n}\n\n",
+        )
+        if is_local {
+          buf.write_string(
+            "\{doc_block("Expose `ToIDBQuery` method on `\{ty}`.", url)}pub extend \{ty} with ToIDBQuery::{to_idb_query}\n\n",
           )
         }
       }

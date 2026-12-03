@@ -24,7 +24,7 @@ pub fn is_available() -> Bool
 // Types and methods
 #external
 pub type AnalyserNode
-pub fn AnalyserNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn AnalyserNode::as_any(Self) -> @JsRuntime.Any
 pub fn AnalyserNode::as_audio_node(Self) -> AudioNode
 pub fn AnalyserNode::as_event_target(Self) -> @Event.EventTarget
@@ -65,7 +65,7 @@ pub fn AnalyserNode::read_byte_frequency_data(Self) -> FixedArray[Byte] raise @J
 pub fn AnalyserNode::read_byte_time_domain_data(Self) -> FixedArray[Byte] raise @JsRuntime.JsError
 pub fn AnalyserNode::read_float_frequency_data(Self) -> FixedArray[Double] raise @JsRuntime.JsError
 pub fn AnalyserNode::read_float_time_domain_data(Self) -> FixedArray[Double] raise @JsRuntime.JsError
-pub fn AnalyserNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AnalyserNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn AnalyserNode::set_channel_count(Self, Int32) -> Unit
 pub fn AnalyserNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn AnalyserNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -102,7 +102,7 @@ pub impl @JsRuntime.JsValue for AudioBuffer
 
 #external
 pub type AudioBufferSourceNode
-pub fn AudioBufferSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn AudioBufferSourceNode::as_any(Self) -> @JsRuntime.Any
 pub fn AudioBufferSourceNode::as_audio_node(Self) -> AudioNode
 pub fn AudioBufferSourceNode::as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
@@ -135,7 +135,7 @@ pub fn AudioBufferSourceNode::number_of_outputs(Self) -> Int32
 pub fn AudioBufferSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn AudioBufferSourceNode::on_ended(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
 pub fn AudioBufferSourceNode::playback_rate(Self) -> AudioParam
-pub fn AudioBufferSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioBufferSourceNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn AudioBufferSourceNode::set_buffer(Self, AudioBuffer) -> Unit
 pub fn AudioBufferSourceNode::set_buffer_opt(Self, AudioBuffer?) -> Unit
 pub fn AudioBufferSourceNode::set_channel_count(Self, Int32) -> Unit
@@ -154,7 +154,7 @@ pub impl IsAudioScheduledSourceNode for AudioBufferSourceNode
 
 #external
 pub type AudioContext
-pub fn AudioContext::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn AudioContext::as_any(Self) -> @JsRuntime.Any
 pub fn AudioContext::as_base_audio_context(Self) -> BaseAudioContext
 pub fn AudioContext::as_event_target(Self) -> @Event.EventTarget
@@ -196,7 +196,7 @@ pub fn AudioContext::on_state_change(Self, (@Event.Event) -> Unit) -> @JsRuntime
 pub fn AudioContext::output_latency(Self) -> Double
 pub fn AudioContext::output_latency_opt(Self) -> Double?
 pub fn AudioContext::output_timestamp(Self) -> AudioTimestamp raise @JsRuntime.JsError
-pub fn AudioContext::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioContext::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn AudioContext::render_quantum_size(Self) -> Int32
 pub async fn AudioContext::resume_(Self) -> Unit raise @JsRuntime.JsError
 pub fn AudioContext::sample_rate(Self) -> Double
@@ -279,7 +279,7 @@ pub impl Show for AudioContextState
 
 #external
 pub type AudioDestinationNode
-pub fn AudioDestinationNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn AudioDestinationNode::as_any(Self) -> @JsRuntime.Any
 pub fn AudioDestinationNode::as_audio_node(Self) -> AudioNode
 pub fn AudioDestinationNode::as_event_target(Self) -> @Event.EventTarget
@@ -302,7 +302,7 @@ pub fn AudioDestinationNode::max_channel_count(Self) -> Int32
 pub fn AudioDestinationNode::number_of_inputs(Self) -> Int32
 pub fn AudioDestinationNode::number_of_outputs(Self) -> Int32
 pub fn AudioDestinationNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn AudioDestinationNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioDestinationNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn AudioDestinationNode::set_channel_count(Self, Int32) -> Unit
 pub fn AudioDestinationNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn AudioDestinationNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -328,7 +328,7 @@ pub impl @JsRuntime.JsValue for AudioListener
 
 #external
 pub type AudioNode
-pub fn AudioNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn AudioNode::as_any(Self) -> @JsRuntime.Any
 pub fn AudioNode::as_audio_node(Self) -> Self
 pub fn AudioNode::as_event_target(Self) -> @Event.EventTarget
@@ -352,7 +352,7 @@ pub fn AudioNode::dispatch_event(Self, @Event.Event) -> Bool raise @JsRuntime.Js
 pub fn AudioNode::number_of_inputs(Self) -> Int32
 pub fn AudioNode::number_of_outputs(Self) -> Int32
 pub fn AudioNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn AudioNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn AudioNode::set_channel_count(Self, Int32) -> Unit
 pub fn AudioNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn AudioNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -395,7 +395,7 @@ pub impl @JsRuntime.JsValue for AudioParamMap
 
 #external
 pub type AudioScheduledSourceNode
-pub fn AudioScheduledSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn AudioScheduledSourceNode::as_any(Self) -> @JsRuntime.Any
 pub fn AudioScheduledSourceNode::as_audio_node(Self) -> AudioNode
 pub fn AudioScheduledSourceNode::as_audio_scheduled_source_node(Self) -> Self
@@ -419,7 +419,7 @@ pub fn AudioScheduledSourceNode::number_of_inputs(Self) -> Int32
 pub fn AudioScheduledSourceNode::number_of_outputs(Self) -> Int32
 pub fn AudioScheduledSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn AudioScheduledSourceNode::on_ended(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
-pub fn AudioScheduledSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn AudioScheduledSourceNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn AudioScheduledSourceNode::set_channel_count(Self, Int32) -> Unit
 pub fn AudioScheduledSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn AudioScheduledSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -483,7 +483,7 @@ pub impl Show for AutomationRate
 
 #external
 pub type BaseAudioContext
-pub fn BaseAudioContext::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn BaseAudioContext::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn BaseAudioContext::as_any(Self) -> @JsRuntime.Any
 pub fn BaseAudioContext::as_base_audio_context(Self) -> Self
 pub fn BaseAudioContext::as_event_target(Self) -> @Event.EventTarget
@@ -514,7 +514,7 @@ pub fn BaseAudioContext::dispatch_event(Self, @Event.Event) -> Bool raise @JsRun
 pub fn BaseAudioContext::listener(Self) -> AudioListener
 pub fn BaseAudioContext::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn BaseAudioContext::on_state_change(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
-pub fn BaseAudioContext::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BaseAudioContext::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn BaseAudioContext::render_quantum_size(Self) -> Int32
 pub fn BaseAudioContext::sample_rate(Self) -> Double
 pub fn BaseAudioContext::set_onstatechange(Self, (@Event.Event) -> Unit) -> Unit
@@ -525,7 +525,7 @@ pub impl IsBaseAudioContext for BaseAudioContext
 
 #external
 pub type BiquadFilterNode
-pub fn BiquadFilterNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn BiquadFilterNode::as_any(Self) -> @JsRuntime.Any
 pub fn BiquadFilterNode::as_audio_node(Self) -> AudioNode
 pub fn BiquadFilterNode::as_event_target(Self) -> @Event.EventTarget
@@ -556,7 +556,7 @@ pub fn BiquadFilterNode::number_of_inputs(Self) -> Int32
 pub fn BiquadFilterNode::number_of_outputs(Self) -> Int32
 pub fn BiquadFilterNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn BiquadFilterNode::q(Self) -> AudioParam
-pub fn BiquadFilterNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn BiquadFilterNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn BiquadFilterNode::set_channel_count(Self, Int32) -> Unit
 pub fn BiquadFilterNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn BiquadFilterNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -636,7 +636,7 @@ pub impl IsAudioNode for ChannelSplitterNode
 
 #external
 pub type ConvolverNode
-pub fn ConvolverNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn ConvolverNode::as_any(Self) -> @JsRuntime.Any
 pub fn ConvolverNode::as_audio_node(Self) -> AudioNode
 pub fn ConvolverNode::as_event_target(Self) -> @Event.EventTarget
@@ -661,7 +661,7 @@ pub fn ConvolverNode::normalize(Self) -> Bool
 pub fn ConvolverNode::number_of_inputs(Self) -> Int32
 pub fn ConvolverNode::number_of_outputs(Self) -> Int32
 pub fn ConvolverNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn ConvolverNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn ConvolverNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn ConvolverNode::set_buffer(Self, AudioBuffer) -> Unit
 pub fn ConvolverNode::set_buffer_opt(Self, AudioBuffer?) -> Unit
 pub fn ConvolverNode::set_channel_count(Self, Int32) -> Unit
@@ -673,7 +673,7 @@ pub impl IsAudioNode for ConvolverNode
 
 #external
 pub type DelayNode
-pub fn DelayNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn DelayNode::as_any(Self) -> @JsRuntime.Any
 pub fn DelayNode::as_audio_node(Self) -> AudioNode
 pub fn DelayNode::as_event_target(Self) -> @Event.EventTarget
@@ -697,7 +697,7 @@ pub fn DelayNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mo
 pub fn DelayNode::number_of_inputs(Self) -> Int32
 pub fn DelayNode::number_of_outputs(Self) -> Int32
 pub fn DelayNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn DelayNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DelayNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn DelayNode::set_channel_count(Self, Int32) -> Unit
 pub fn DelayNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn DelayNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -717,7 +717,7 @@ pub fn DistanceModelType::to_string(Self) -> String
 
 #external
 pub type DynamicsCompressorNode
-pub fn DynamicsCompressorNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn DynamicsCompressorNode::as_any(Self) -> @JsRuntime.Any
 pub fn DynamicsCompressorNode::as_audio_node(Self) -> AudioNode
 pub fn DynamicsCompressorNode::as_event_target(Self) -> @Event.EventTarget
@@ -746,7 +746,7 @@ pub fn DynamicsCompressorNode::on(Self, String, (@Event.Event) -> Unit, capture?
 pub fn DynamicsCompressorNode::ratio(Self) -> AudioParam
 pub fn DynamicsCompressorNode::reduction(Self) -> Double
 pub fn DynamicsCompressorNode::release(Self) -> AudioParam
-pub fn DynamicsCompressorNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn DynamicsCompressorNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn DynamicsCompressorNode::set_channel_count(Self, Int32) -> Unit
 pub fn DynamicsCompressorNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn DynamicsCompressorNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -756,7 +756,7 @@ pub impl IsAudioNode for DynamicsCompressorNode
 
 #external
 pub type GainNode
-pub fn GainNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn GainNode::as_any(Self) -> @JsRuntime.Any
 pub fn GainNode::as_audio_node(Self) -> AudioNode
 pub fn GainNode::as_event_target(Self) -> @Event.EventTarget
@@ -780,7 +780,7 @@ pub fn GainNode::new(BaseAudioContext, channel_count? : Int32, channel_count_mod
 pub fn GainNode::number_of_inputs(Self) -> Int32
 pub fn GainNode::number_of_outputs(Self) -> Int32
 pub fn GainNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn GainNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn GainNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn GainNode::set_channel_count(Self, Int32) -> Unit
 pub fn GainNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn GainNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -801,7 +801,7 @@ pub impl Show for MakeupGainOptions
 
 #external
 pub type MediaElementAudioSourceNode
-pub fn MediaElementAudioSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn MediaElementAudioSourceNode::as_any(Self) -> @JsRuntime.Any
 pub fn MediaElementAudioSourceNode::as_audio_node(Self) -> AudioNode
 pub fn MediaElementAudioSourceNode::as_event_target(Self) -> @Event.EventTarget
@@ -825,7 +825,7 @@ pub fn MediaElementAudioSourceNode::new(AudioContext, media_element~ : @Html.HTM
 pub fn MediaElementAudioSourceNode::number_of_inputs(Self) -> Int32
 pub fn MediaElementAudioSourceNode::number_of_outputs(Self) -> Int32
 pub fn MediaElementAudioSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn MediaElementAudioSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaElementAudioSourceNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaElementAudioSourceNode::set_channel_count(Self, Int32) -> Unit
 pub fn MediaElementAudioSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn MediaElementAudioSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -834,7 +834,7 @@ pub impl IsAudioNode for MediaElementAudioSourceNode
 
 #external
 pub type MediaStreamAudioSourceNode
-pub fn MediaStreamAudioSourceNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn MediaStreamAudioSourceNode::as_any(Self) -> @JsRuntime.Any
 pub fn MediaStreamAudioSourceNode::as_audio_node(Self) -> AudioNode
 pub fn MediaStreamAudioSourceNode::as_event_target(Self) -> @Event.EventTarget
@@ -858,7 +858,7 @@ pub fn MediaStreamAudioSourceNode::new(AudioContext, media_stream~ : @Media.Medi
 pub fn MediaStreamAudioSourceNode::number_of_inputs(Self) -> Int32
 pub fn MediaStreamAudioSourceNode::number_of_outputs(Self) -> Int32
 pub fn MediaStreamAudioSourceNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn MediaStreamAudioSourceNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn MediaStreamAudioSourceNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn MediaStreamAudioSourceNode::set_channel_count(Self, Int32) -> Unit
 pub fn MediaStreamAudioSourceNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn MediaStreamAudioSourceNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -867,7 +867,7 @@ pub impl IsAudioNode for MediaStreamAudioSourceNode
 
 #external
 pub type OfflineAudioContext
-pub fn OfflineAudioContext::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn OfflineAudioContext::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn OfflineAudioContext::as_any(Self) -> @JsRuntime.Any
 pub fn OfflineAudioContext::as_base_audio_context(Self) -> BaseAudioContext
 pub fn OfflineAudioContext::as_event_target(Self) -> @Event.EventTarget
@@ -905,7 +905,7 @@ pub fn OfflineAudioContext::new_with_options(OfflineAudioContextOptions) -> Self
 pub fn OfflineAudioContext::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn OfflineAudioContext::on_complete(Self, (AudioBuffer?) -> Unit) -> @JsRuntime.Subscription
 pub fn OfflineAudioContext::on_state_change(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
-pub fn OfflineAudioContext::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OfflineAudioContext::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn OfflineAudioContext::render_quantum_size(Self) -> Int32
 pub async fn OfflineAudioContext::resume_(Self) -> Unit raise @JsRuntime.JsError
 pub fn OfflineAudioContext::sample_rate(Self) -> Double
@@ -931,7 +931,7 @@ pub fn OfflineAudioContextOptions::not_equal(Self, Self) -> Bool
 
 #external
 pub type OscillatorNode
-pub fn OscillatorNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn OscillatorNode::as_any(Self) -> @JsRuntime.Any
 pub fn OscillatorNode::as_audio_node(Self) -> AudioNode
 pub fn OscillatorNode::as_audio_scheduled_source_node(Self) -> AudioScheduledSourceNode
@@ -959,7 +959,7 @@ pub fn OscillatorNode::number_of_outputs(Self) -> Int32
 pub fn OscillatorNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn OscillatorNode::on_ended(Self, (@Event.Event) -> Unit) -> @JsRuntime.Subscription
 pub fn OscillatorNode::oscillator_type(Self) -> OscillatorType?
-pub fn OscillatorNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OscillatorNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn OscillatorNode::set_channel_count(Self, Int32) -> Unit
 pub fn OscillatorNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn OscillatorNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit
@@ -1055,7 +1055,7 @@ pub impl @JsRuntime.JsValue for PeriodicWave
 
 #external
 pub type StereoPannerNode
-pub fn StereoPannerNode::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn StereoPannerNode::as_any(Self) -> @JsRuntime.Any
 pub fn StereoPannerNode::as_audio_node(Self) -> AudioNode
 pub fn StereoPannerNode::as_event_target(Self) -> @Event.EventTarget
@@ -1079,7 +1079,7 @@ pub fn StereoPannerNode::number_of_inputs(Self) -> Int32
 pub fn StereoPannerNode::number_of_outputs(Self) -> Int32
 pub fn StereoPannerNode::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn StereoPannerNode::pan(Self) -> AudioParam
-pub fn StereoPannerNode::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn StereoPannerNode::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn StereoPannerNode::set_channel_count(Self, Int32) -> Unit
 pub fn StereoPannerNode::set_channel_count_mode(Self, ChannelCountMode) -> Unit
 pub fn StereoPannerNode::set_channel_interpretation(Self, ChannelInterpretation) -> Unit

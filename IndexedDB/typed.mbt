@@ -7,25 +7,19 @@ pub async fn IDBRequest::wait(
 ) -> @JsRuntime.Any raise @JsRuntime.JsError {
   if self.ready_state() == "done" {
     match self.error() {
-      Some(err) => raise @JsRuntime.JsError::from_js(err)
+      Some(err) => raise @JsRuntime.JsError::from_js(err.as_any())
       None => return self.result()
     }
   }
   let bag = @JsRuntime.Promise::with_resolvers()
-  self.set_onsuccess(
-    @JsRuntime.from_fn1(fn(_ev : @JsRuntime.Any) {
-      ignore(bag["resolve"].invoke([self.result()]))
-    }),
-  )
-  self.set_onerror(
-    @JsRuntime.from_fn1(fn(_ev : @JsRuntime.Any) {
-      let err = match self.error() {
-        Some(e) => e
-        None => @JsRuntime.any("IDBRequest failed")
-      }
-      ignore(bag["reject"].invoke([err]))
-    }),
-  )
+  self.set_onsuccess(fn(_ev) { ignore(bag["resolve"].invoke([self.result()])) })
+  self.set_onerror(fn(_ev) {
+    let err = match self.error() {
+      Some(e) => e.as_any()
+      None => @JsRuntime.any("IDBRequest failed")
+    }
+    ignore(bag["reject"].invoke([err]))
+  })
   let p : @JsRuntime.Promise[@JsRuntime.Any] = bag["promise"].cast()
   p.wait()
 }
@@ -43,35 +37,30 @@ pub async fn open_async(
   let req = open(name, version?)
   let bag = @JsRuntime.Promise::with_resolvers()
   if on_upgrade is Some(cb) {
-    req.set_onupgradeneeded(
-      @JsRuntime.from_fn1(fn(ev : @JsRuntime.Any) {
-        let db : IDBDatabase = req.result().cast()
-        let old_v : Int32 = match @JsRuntime.identity_option(ev["oldVersion"]) {
-          Some(v) => v
-          None => 0
-        }
-        let new_v : Int32 = match @JsRuntime.identity_option(ev["newVersion"]) {
-          Some(v) => v
-          None => 0
-        }
-        cb(db, old_v, new_v)
-      }),
-    )
-  }
-  req.set_onsuccess(
-    @JsRuntime.from_fn1(fn(_ev : @JsRuntime.Any) {
-      ignore(bag["resolve"].invoke([req.result()]))
-    }),
-  )
-  req.set_onerror(
-    @JsRuntime.from_fn1(fn(_ev : @JsRuntime.Any) {
-      let err = match req.error() {
-        Some(e) => e
-        None => @JsRuntime.any("IDBOpenDBRequest failed")
+    req.set_onupgradeneeded(fn(ev) {
+      let db : IDBDatabase = req.result().cast()
+      let ev_raw = ev.as_any()
+      let old_v : Int32 = match
+        @JsRuntime.identity_option(ev_raw["oldVersion"]) {
+        Some(v) => v
+        None => 0
       }
-      ignore(bag["reject"].invoke([err]))
-    }),
-  )
+      let new_v : Int32 = match
+        @JsRuntime.identity_option(ev_raw["newVersion"]) {
+        Some(v) => v
+        None => 0
+      }
+      cb(db, old_v, new_v)
+    })
+  }
+  req.set_onsuccess(fn(_ev) { ignore(bag["resolve"].invoke([req.result()])) })
+  req.set_onerror(fn(_ev) {
+    let err = match req.error() {
+      Some(e) => e.as_any()
+      None => @JsRuntime.any("IDBOpenDBRequest failed")
+    }
+    ignore(bag["reject"].invoke([err]))
+  })
   let p : @JsRuntime.Promise[IDBDatabase] = bag["promise"].cast()
   p.wait()
 }

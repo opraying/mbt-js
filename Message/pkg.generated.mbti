@@ -26,8 +26,6 @@ pub fn[S : @JsRuntime.JsValue] MessagePort::cast(S) -> Self?
 pub fn MessagePort::close(Self) -> Unit raise @JsRuntime.JsError
 pub fn MessagePort::on_error(Self, (MessagePortEvent) -> Unit) -> @JsRuntime.Subscription
 pub fn MessagePort::on_message(Self, (MessagePortEvent) -> Unit) -> @JsRuntime.Subscription
-pub fn MessagePort::onmessage(Self) -> @JsRuntime.Any
-pub fn MessagePort::onmessageerror(Self) -> @JsRuntime.Any
 pub fn MessagePort::post_message(Self, @JsRuntime.Any, ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
 pub fn MessagePort::post_message_with_options(Self, @JsRuntime.Any, transfer? : ArrayView[@JsRuntime.Any]) -> Unit raise @JsRuntime.JsError
 pub fn MessagePort::set_onmessage(Self, @JsRuntime.Any) -> Unit

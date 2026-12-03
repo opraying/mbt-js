@@ -2,6 +2,8 @@
 
 import {
   "opraying/js/JsRuntime",
+  "opraying/js/Event",
+  "opraying/js/DomException",
 }
 
 supported_targets = "js"

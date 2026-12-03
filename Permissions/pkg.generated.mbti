@@ -36,6 +36,13 @@ pub fn PermissionStatus::name(Self) -> String
 pub fn PermissionStatus::state(Self) -> String
 pub impl @JsRuntime.JsValue for PermissionStatus
 
+#external
+pub type Permissions
+pub fn Permissions::as_any(Self) -> @JsRuntime.Any
+pub fn[S : @JsRuntime.JsValue] Permissions::cast(S) -> Self?
+pub async fn Permissions::query(Self, name~ : String) -> PermissionStatus raise @JsRuntime.JsError
+pub impl @JsRuntime.JsValue for Permissions
+
 // Type aliases
 
 // Traits

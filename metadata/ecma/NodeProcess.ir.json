@@ -57,7 +57,7 @@
           "args": [
             {
               "name": "cb",
-              "ty": "any",
+              "ty": "() -> Unit",
               "optional": false
             }
           ],
@@ -67,19 +67,19 @@
         {
           "kind": "attribute",
           "name": "stdout",
-          "ret": "any",
+          "ret": "@NodeStream.Writable",
           "nullable": false
         },
         {
           "kind": "attribute",
           "name": "stderr",
-          "ret": "any",
+          "ret": "@NodeStream.Writable",
           "nullable": false
         },
         {
           "kind": "attribute",
           "name": "stdin",
-          "ret": "any",
+          "ret": "@NodeStream.Readable",
           "nullable": false
         },
         {
@@ -98,14 +98,14 @@
           "kind": "operation",
           "name": "hrtime",
           "args": [],
-          "ret": "any",
+          "ret": "double[]",
           "nullable": false
         },
         {
           "kind": "operation",
           "name": "memoryUsage",
           "args": [],
-          "ret": "any",
+          "ret": "MemoryUsage",
           "nullable": false
         },
         {
@@ -130,13 +130,13 @@
         {
           "kind": "attribute",
           "name": "exitCode",
-          "ret": "any",
+          "ret": "long",
           "nullable": true
         },
         {
           "kind": "attribute",
           "name": "versions",
-          "ret": "any",
+          "ret": "ProcessVersions",
           "nullable": false
         },
         {

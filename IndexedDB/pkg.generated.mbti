@@ -2,11 +2,13 @@
 package "opraying/js/IndexedDB"
 
 import {
+  "opraying/js/DomException",
+  "opraying/js/Event",
   "opraying/js/JsRuntime",
 }
 
 // Values
-pub fn delete_database(String) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn delete_database(String) -> IDBOpenDBRequest raise @JsRuntime.JsError
 
 pub fn is_available() -> Bool
 
@@ -23,8 +25,8 @@ pub fn IDBCursor::advance(Self, Int32) -> Unit raise @JsRuntime.JsError
 pub fn IDBCursor::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] IDBCursor::cast(S) -> Self?
 pub fn IDBCursor::continue_(Self) -> Unit raise @JsRuntime.JsError
-pub fn IDBCursor::key(Self) -> @JsRuntime.Any
-pub fn IDBCursor::primary_key(Self) -> @JsRuntime.Any
+pub fn IDBCursor::key(Self) -> IDBKey
+pub fn IDBCursor::primary_key(Self) -> IDBKey
 pub fn IDBCursor::value(Self) -> @JsRuntime.Any?
 pub impl @JsRuntime.JsValue for IDBCursor
 
@@ -43,60 +45,86 @@ pub impl @JsRuntime.JsValue for IDBDatabase
 pub type IDBIndex
 pub fn IDBIndex::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] IDBIndex::cast(S) -> Self?
-pub fn IDBIndex::count(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn IDBIndex::get(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBIndex::count(Self) -> IDBRequest raise @JsRuntime.JsError
+pub fn[Q : ToIDBQuery] IDBIndex::get(Self, Q) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBIndex::name(Self) -> String
-pub fn IDBIndex::open_cursor(Self, query? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBIndex::open_cursor(Self, query? : IDBQuery) -> IDBRequest raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for IDBIndex
+
+#external
+pub type IDBKey
+pub fn IDBKey::as_any(Self) -> @JsRuntime.Any
+pub fn IDBKey::as_bytes(Self) -> Bytes?
+pub fn IDBKey::as_number(Self) -> Double?
+pub fn IDBKey::as_string(Self) -> String?
+pub fn[T : ToIDBKey] IDBKey::from(T) -> Self
+pub fn IDBKey::to_idb_key(Self) -> RawIDBKey
+pub fn IDBKey::to_idb_query(Self) -> RawIDBQuery
+pub impl ToIDBKey for IDBKey
+pub impl ToIDBQuery for IDBKey
+pub impl @JsRuntime.JsValue for IDBKey
 
 #external
 pub type IDBKeyRange
 pub fn IDBKeyRange::as_any(Self) -> @JsRuntime.Any
-pub fn IDBKeyRange::bound(@JsRuntime.Any, @JsRuntime.Any, lower_open? : Bool, upper_open? : Bool) -> Self raise @JsRuntime.JsError
+pub fn[K : ToIDBKey, K2 : ToIDBKey] IDBKeyRange::bound(K, K2, lower_open? : Bool, upper_open? : Bool) -> Self raise @JsRuntime.JsError
 pub fn[S : @JsRuntime.JsValue] IDBKeyRange::cast(S) -> Self?
-pub fn IDBKeyRange::lower_bound(@JsRuntime.Any, open? : Bool) -> Self raise @JsRuntime.JsError
-pub fn IDBKeyRange::only(@JsRuntime.Any) -> Self raise @JsRuntime.JsError
-pub fn IDBKeyRange::upper_bound(@JsRuntime.Any, open? : Bool) -> Self raise @JsRuntime.JsError
+pub fn[K : ToIDBKey] IDBKeyRange::lower_bound(K, open? : Bool) -> Self raise @JsRuntime.JsError
+pub fn[K : ToIDBKey] IDBKeyRange::only(K) -> Self raise @JsRuntime.JsError
+pub fn IDBKeyRange::to_idb_query(Self) -> RawIDBQuery
+pub fn[K : ToIDBKey] IDBKeyRange::upper_bound(K, open? : Bool) -> Self raise @JsRuntime.JsError
+pub impl ToIDBQuery for IDBKeyRange
 pub impl @JsRuntime.JsValue for IDBKeyRange
 
 #external
 pub type IDBObjectStore
-pub fn IDBObjectStore::add(Self, @JsRuntime.Any, key? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBObjectStore::add(Self, @JsRuntime.Any, key? : IDBKey) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBObjectStore::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] IDBObjectStore::cast(S) -> Self?
 pub fn IDBObjectStore::clear(Self) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBObjectStore::count(Self) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBObjectStore::create_index(Self, String, String, unique? : Bool, multi_entry? : Bool) -> IDBIndex raise @JsRuntime.JsError
-pub fn IDBObjectStore::delete_(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
-pub fn IDBObjectStore::get(Self, @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn[Q : ToIDBQuery] IDBObjectStore::delete_(Self, Q) -> IDBRequest raise @JsRuntime.JsError
+pub fn[Q : ToIDBQuery] IDBObjectStore::get(Self, Q) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBObjectStore::get_all(Self) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBObjectStore::get_all_keys(Self) -> IDBRequest raise @JsRuntime.JsError
 pub fn IDBObjectStore::index(Self, String) -> IDBIndex raise @JsRuntime.JsError
 pub fn IDBObjectStore::name(Self) -> String
-pub fn IDBObjectStore::open_cursor(Self, query? : @JsRuntime.Any) -> IDBRequest raise @JsRuntime.JsError
-pub fn IDBObjectStore::put(Self, @JsRuntime.Any, key? : @JsRuntime.Any) -> @JsRuntime.Any raise @JsRuntime.JsError
+pub fn IDBObjectStore::open_cursor(Self, query? : IDBQuery) -> IDBRequest raise @JsRuntime.JsError
+pub fn IDBObjectStore::put(Self, @JsRuntime.Any, key? : IDBKey) -> IDBRequest raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for IDBObjectStore
 
 #external
 pub type IDBOpenDBRequest
 pub fn IDBOpenDBRequest::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] IDBOpenDBRequest::cast(S) -> Self?
-pub fn IDBOpenDBRequest::error(Self) -> @JsRuntime.Any?
+pub fn IDBOpenDBRequest::error(Self) -> @DomException.DOMException?
 pub fn IDBOpenDBRequest::result(Self) -> @JsRuntime.Any
-pub fn IDBOpenDBRequest::set_onerror(Self, @JsRuntime.Any) -> Unit
-pub fn IDBOpenDBRequest::set_onsuccess(Self, @JsRuntime.Any) -> Unit
-pub fn IDBOpenDBRequest::set_onupgradeneeded(Self, @JsRuntime.Any) -> Unit
+pub fn IDBOpenDBRequest::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn IDBOpenDBRequest::set_onsuccess(Self, (@Event.Event) -> Unit) -> Unit
+pub fn IDBOpenDBRequest::set_onupgradeneeded(Self, (@Event.Event) -> Unit) -> Unit
 pub impl @JsRuntime.JsValue for IDBOpenDBRequest
+
+pub(all) enum IDBQuery {
+  Key(IDBKey)
+  Range(IDBKeyRange)
+  Text(String)
+  Number(Double)
+  Raw(@JsRuntime.Any)
+}
+pub fn[T : ToIDBQuery] IDBQuery::from(T) -> Self
+pub fn IDBQuery::to_idb_query(Self) -> RawIDBQuery
+pub impl ToIDBQuery for IDBQuery
 
 #external
 pub type IDBRequest
 pub fn IDBRequest::as_any(Self) -> @JsRuntime.Any
 pub fn[S : @JsRuntime.JsValue] IDBRequest::cast(S) -> Self?
-pub fn IDBRequest::error(Self) -> @JsRuntime.Any?
+pub fn IDBRequest::error(Self) -> @DomException.DOMException?
 pub fn IDBRequest::ready_state(Self) -> String
 pub fn IDBRequest::result(Self) -> @JsRuntime.Any
-pub fn IDBRequest::set_onerror(Self, @JsRuntime.Any) -> Unit
-pub fn IDBRequest::set_onsuccess(Self, @JsRuntime.Any) -> Unit
+pub fn IDBRequest::set_onerror(Self, (@Event.Event) -> Unit) -> Unit
+pub fn IDBRequest::set_onsuccess(Self, (@Event.Event) -> Unit) -> Unit
 pub async fn IDBRequest::wait(Self) -> @JsRuntime.Any raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for IDBRequest
 
@@ -111,6 +139,27 @@ pub fn IDBTransaction::object_store(Self, String) -> IDBObjectStore raise @JsRun
 pub async fn IDBTransaction::wait_complete(Self) -> Unit raise @JsRuntime.JsError
 pub impl @JsRuntime.JsValue for IDBTransaction
 
+#external
+pub type RawIDBKey
+
+#external
+pub type RawIDBQuery
+
 // Type aliases
 
 // Traits
+pub(open) trait ToIDBKey {
+  fn to_idb_key(Self) -> RawIDBKey
+}
+pub impl ToIDBKey for Int32
+pub impl ToIDBKey for Double
+pub impl ToIDBKey for String
+pub impl ToIDBKey for Bytes
+
+pub(open) trait ToIDBQuery {
+  fn to_idb_query(Self) -> RawIDBQuery
+}
+pub impl ToIDBQuery for Int32
+pub impl ToIDBQuery for Double
+pub impl ToIDBQuery for String
+pub impl ToIDBQuery for Bytes

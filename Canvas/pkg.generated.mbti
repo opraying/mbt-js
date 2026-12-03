@@ -490,7 +490,7 @@ pub fn DrawBatch::translate(Self, Double, Double) -> Unit
 pub type HTMLCanvasElement
 pub fn HTMLCanvasElement::access_key(Self) -> String
 pub fn HTMLCanvasElement::access_key_label(Self) -> String
-pub fn HTMLCanvasElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -677,7 +677,7 @@ pub fn HTMLCanvasElement::remove_attribute(Self, String) -> Unit raise @JsRuntim
 pub fn HTMLCanvasElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn HTMLCanvasElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn HTMLCanvasElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn HTMLCanvasElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1009,7 +1009,7 @@ pub fn MeasuredText::not_equal(Self, Self) -> Bool
 
 #external
 pub type OffscreenCanvas
-pub fn OffscreenCanvas::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvas::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn OffscreenCanvas::as_any(Self) -> @JsRuntime.Any
 pub fn OffscreenCanvas::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] OffscreenCanvas::cast(S) -> Self?
@@ -1020,7 +1020,7 @@ pub fn OffscreenCanvas::get_context_2d(Self) -> OffscreenCanvasRenderingContext2
 pub fn OffscreenCanvas::height(Self) -> Double
 pub fn OffscreenCanvas::new(Double, Double) -> Self raise @JsRuntime.JsError
 pub fn OffscreenCanvas::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
-pub fn OffscreenCanvas::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn OffscreenCanvas::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn OffscreenCanvas::set_height(Self, Double) -> Unit
 pub fn OffscreenCanvas::set_oncontextlost(Self, (@Event.Event) -> Unit) -> Unit
 pub fn OffscreenCanvas::set_oncontextrestored(Self, (@Event.Event) -> Unit) -> Unit

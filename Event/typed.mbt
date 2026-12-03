@@ -4,7 +4,7 @@
 /// closure and get a `Subscription` back. `cancel()` aborts the listener's
 /// private `AbortSignal` (no need to keep the closure for
 /// `remove_event_listener`); `once=true` detaches after the first event.
-/// The generated `add_event_listener` (raw `@JsRuntime.Any` callback) stays
+/// The generated `add_event_listener` (`EventListener` callback) stays
 /// available.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
 pub fn EventTarget::on(
@@ -21,7 +21,7 @@ pub fn EventTarget::on(
   )
   let signal = controller["signal"]
   let fired : Ref[Bool] = { val: false, }
-  let listener = @JsRuntime.from_fn1(fn(e : Event) {
+  let listener = EventListener::from_fn(fn(e : Event) {
     if once {
       fired.val = true
     }

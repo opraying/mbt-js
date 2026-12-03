@@ -292,7 +292,7 @@ pub impl @JsRuntime.JsValue for StorageEvent
 
 #external
 pub type VisualViewport
-pub fn VisualViewport::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn VisualViewport::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn VisualViewport::as_any(Self) -> @JsRuntime.Any
 pub fn VisualViewport::as_event_target(Self) -> @Event.EventTarget
 pub fn[S : @JsRuntime.JsValue] VisualViewport::cast(S) -> Self?
@@ -303,7 +303,7 @@ pub fn VisualViewport::offset_top(Self) -> Double
 pub fn VisualViewport::on(Self, String, (@Event.Event) -> Unit, capture? : Bool, once? : Bool, passive? : Bool) -> @JsRuntime.Subscription
 pub fn VisualViewport::page_left(Self) -> Double
 pub fn VisualViewport::page_top(Self) -> Double
-pub fn VisualViewport::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn VisualViewport::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn VisualViewport::scale(Self) -> Double
 pub fn VisualViewport::set_onresize(Self, (@Event.Event) -> Unit) -> Unit
 pub fn VisualViewport::set_onscroll(Self, (@Event.Event) -> Unit) -> Unit
@@ -330,7 +330,7 @@ pub impl Show for WellKnownDirectory
 
 #external
 pub type Window
-pub fn Window::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Window::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Window::alert(Self) -> Unit raise @JsRuntime.JsError
 pub fn Window::alert_string(Self, String) -> Unit raise @JsRuntime.JsError
 pub fn Window::as_any(Self) -> @JsRuntime.Any
@@ -407,7 +407,7 @@ pub fn Window::print(Self) -> Unit raise @JsRuntime.JsError
 pub fn Window::prompt(Self, message? : String, default? : String) -> String? raise @JsRuntime.JsError
 pub fn Window::queue_microtask(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn Window::release_events(Self) -> Unit raise @JsRuntime.JsError
-pub fn Window::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Window::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Window::report_error(Self, @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn Window::request_animation_frame(Self, @JsRuntime.Any) -> Int32 raise @JsRuntime.JsError
 pub fn Window::request_idle_callback(Self, @JsRuntime.Any, timeout? : Int32) -> Int32 raise @JsRuntime.JsError

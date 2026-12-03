@@ -21,7 +21,7 @@ pub fn is_available() -> Bool
 // Types and methods
 #external
 pub type Animation
-pub fn Animation::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn Animation::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn Animation::as_any(Self) -> @JsRuntime.Any
 pub fn Animation::as_event_target(Self) -> @Event.EventTarget
 pub fn Animation::cancel(Self) -> Unit raise @JsRuntime.JsError
@@ -43,7 +43,7 @@ pub fn Animation::play(Self) -> Unit raise @JsRuntime.JsError
 pub fn Animation::play_state(Self) -> AnimationPlayState
 pub fn Animation::playback_rate(Self) -> Double
 pub async fn Animation::ready(Self) -> Self raise @JsRuntime.JsError
-pub fn Animation::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn Animation::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn Animation::replace_state(Self) -> AnimationReplaceState
 pub fn Animation::reverse(Self) -> Unit raise @JsRuntime.JsError
 pub fn Animation::set_current_time(Self, Double) -> Unit

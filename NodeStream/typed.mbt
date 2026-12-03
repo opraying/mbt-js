@@ -31,7 +31,17 @@ pub fn Writable::write_bytes(
   self : Writable,
   data : Bytes,
 ) -> Bool raise @JsRuntime.JsError {
-  self.write(@JsRuntime.bytes_to_uint8_array(data))
+  self.write(data)
+}
+
+///|
+/// Write a UTF-8 `String` chunk to this `Writable` stream.
+/// Docs: https://nodejs.org/api/stream.html
+pub fn Writable::write_text(
+  self : Writable,
+  text : String,
+) -> Bool raise @JsRuntime.JsError {
+  self.write(text)
 }
 
 ///|
@@ -55,7 +65,17 @@ pub fn PassThrough::write_bytes(
   self : PassThrough,
   data : Bytes,
 ) -> Bool raise @JsRuntime.JsError {
-  self.write(@JsRuntime.bytes_to_uint8_array(data))
+  self.write(data)
+}
+
+///|
+/// Write a UTF-8 `String` chunk to this `PassThrough` stream.
+/// Docs: https://nodejs.org/api/stream.html
+pub fn PassThrough::write_text(
+  self : PassThrough,
+  text : String,
+) -> Bool raise @JsRuntime.JsError {
+  self.write(text)
 }
 
 ///|

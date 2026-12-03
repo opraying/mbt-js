@@ -15,18 +15,15 @@ test "exec_sync true and utf8 output" {
 
 ///|
 test "spawn_sync true" {
-  ignore(@NodeChildProcess.spawn_sync("true"))
+  let res = @NodeChildProcess.spawn_sync("true")
+  assert_eq(res.status(), Some(0))
 }
 
 ///|
 test "spawn true" {
   ignore(@NodeChildProcess.spawn("true"))
-  ignore(@NodeChildProcess.spawn("true", args=@JsRuntime.json_parse("[]")))
-  let child = @NodeChildProcess.spawn(
-    "true",
-    args=@JsRuntime.json_parse("[]"),
-    options=@JsRuntime.json_parse("{\"stdio\":\"ignore\"}"),
-  )
+  ignore(@NodeChildProcess.spawn("true", args=[]))
+  let child = @NodeChildProcess.spawn("true", args=[], stdio="ignore")
   child.unref()
   ignore(child.pid())
   ignore(child.stdout())
@@ -38,23 +35,23 @@ test "spawn true" {
 ///|
 test "execFileSync true and utf8 output" {
   assert_eq(@NodeChildProcess.exec_file_sync("true"), "")
-  let out = @NodeChildProcess.exec_file_sync(
-    "node",
-    args=@JsRuntime.json_parse("[\"-e\",\"process.stdout.write('hi-ef')\"]"),
-  )
+  let out = @NodeChildProcess.exec_file_sync("node", args=[
+    "-e", "process.stdout.write('hi-ef')",
+  ])
   assert_eq(out, "hi-ef")
   assert_true(out.contains("ef"))
-  let out_b = @NodeChildProcess.exec_file_sync_bytes(
-    "node",
-    args=@JsRuntime.json_parse("[\"-e\",\"process.stdout.write('hi-ef')\"]"),
-  )
+  let out_b = @NodeChildProcess.exec_file_sync_bytes("node", args=[
+    "-e", "process.stdout.write('hi-ef')",
+  ])
   assert_eq(out_b, b"hi-ef")
 }
 
 ///|
 async test "exec true" {
-  ignore(@NodeChildProcess.exec("true"))
-  ignore(@NodeChildProcess.exec_file("true"))
+  let r1 = @NodeChildProcess.exec("true")
+  assert_eq(r1.stdout(), "")
+  let r2 = @NodeChildProcess.exec_file("true")
+  assert_eq(r2.stdout(), "")
 }
 
 ///|

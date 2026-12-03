@@ -83,6 +83,8 @@ fn ir_type_from_ecma(ty : String, nullable : Bool) -> IrType {
     "StorageEstimate" => "StorageEstimate"
     "CookieListItem" => "CookieListItem"
     "LockManagerSnapshot" => "LockManagerSnapshot"
+    "EventHandler" => "(@Event.Event) -> Unit"
+    "() -> Unit" => "() -> Unit"
     _ =>
       if ty.length() > 0 {
         if ty[0].to_int().unsafe_to_char().is_ascii_uppercase() {

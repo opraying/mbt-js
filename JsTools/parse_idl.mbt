@@ -304,10 +304,18 @@ fn resolve_iface_type(
       } else {
         "String"
       }
+    "EventListener" | "EventListenerObject" =>
+      if cur_pkg == "Event" {
+        "EventListener"
+      } else if cur_pkg == "Message" {
+        "@JsRuntime.Any"
+      } else if cur_pkg == "" || can_import_pkg(cur_pkg, "Event") {
+        "@Event.EventListener"
+      } else {
+        "@JsRuntime.Any"
+      }
     "JsonWebKey"
     | "URLPatternInit"
-    | "EventListener"
-    | "EventListenerObject"
     | "EventHandler"
     | "OnErrorEventHandler"
     | "OnBeforeUnloadEventHandler"
@@ -1233,6 +1241,54 @@ fn parse_member(
         "attribute" => {
           let aname = opt_string(obj, "name")
           let ro = opt_bool(obj, "readonly")
+          let raw_idl_ty = match obj.get("idlType") {
+            Some(tj) =>
+              match json_object(tj) {
+                Ok(tobj) => opt_string(tobj, "idlType")
+                Err(_) => ""
+              }
+            None => ""
+          }
+          if raw_idl_ty == "EventHandler" {
+            if ro {
+              return []
+            }
+            let cb_ty = if cur_pkg == "Message" {
+              ir_ok("@JsRuntime.Any", false)
+            } else if cur_pkg == "Event" {
+              ir_ok("(Event) -> Unit", false)
+            } else {
+              ir_ok("(@Event.Event) -> Unit", false)
+            }
+            return [
+              {
+                kind: Setter,
+                name: aname,
+                params: [ir_param("value", cb_ty, false)],
+                ret: ir_ok("Unit", false),
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
+          }
+          if raw_idl_ty == "OnErrorEventHandler" ||
+            raw_idl_ty == "OnBeforeUnloadEventHandler" {
+            if ro {
+              return []
+            }
+            return [
+              {
+                kind: Setter,
+                name: aname,
+                params: [
+                  ir_param("value", ir_ok("@JsRuntime.Any", false), false),
+                ],
+                ret: ir_ok("Unit", false),
+                read_only: false,
+                skip_reason: "",
+              },
+            ]
+          }
           let ty = match obj.get("idlType") {
             Some(tj) => parse_type_node(tj, cur_pkg, pkg_map)
             None => ir_skip("attribute without type")
@@ -1376,6 +1432,9 @@ fn parse_iface(
 fn strip_pkg_qual(s : String, pkg : String) -> String {
   if pkg == "" {
     return s
+  }
+  if pkg == "Message" && s.contains("@Event.") {
+    return "@JsRuntime.Any"
   }
   s.replace_all(old="@\{pkg}.", new="")
 }
@@ -1766,11 +1825,31 @@ fn resolve_iface_type_dom(
     }
   }
   let mapped = match idl_name {
+    "EventListener" | "EventListenerObject" =>
+      if cur_pkg == "Event" {
+        "EventListener"
+      } else if cur_pkg == "Message" {
+        "@JsRuntime.Any"
+      } else if cur_pkg == "" || can_import_pkg(cur_pkg, "Event") {
+        "@Event.EventListener"
+      } else {
+        "@JsRuntime.Any"
+      }
+    "ColorSelectionResult" =>
+      if cur_pkg == "BrowserSystem" {
+        "ColorSelectionResult"
+      } else {
+        "@JsRuntime.Any"
+      }
+    "NotificationAction" =>
+      if cur_pkg == "BrowserSystem" {
+        "NotificationAction"
+      } else {
+        "@JsRuntime.Any"
+      }
     "EventHandler"
     | "OnErrorEventHandler"
     | "OnBeforeUnloadEventHandler"
-    | "EventListener"
-    | "EventListenerObject"
     | "Function"
     | "VoidFunction"
     | "MutationCallback"

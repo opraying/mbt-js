@@ -324,7 +324,9 @@ pub fn apply_feature_guards(src : String) -> (String, Int32) {
   for raw in src.split("\n") {
     let line = raw.to_owned()
     let is_pub_fn = line.has_prefix("pub fn ") ||
-      line.has_prefix("pub async fn ")
+      line.has_prefix("pub fn[") ||
+      line.has_prefix("pub async fn ") ||
+      line.has_prefix("pub async fn[")
     if is_pub_fn &&
       !line.contains("self : ") &&
       !line.contains("::cast(") &&

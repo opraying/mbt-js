@@ -74,7 +74,7 @@ pub impl @JsRuntime.JsValue for SVGAnimatedString
 
 #external
 pub type SVGCircleElement
-pub fn SVGCircleElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGCircleElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGCircleElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGCircleElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGCircleElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -247,7 +247,7 @@ pub fn SVGCircleElement::remove_attribute(Self, String) -> Unit raise @JsRuntime
 pub fn SVGCircleElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGCircleElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGCircleElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGCircleElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGCircleElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGCircleElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGCircleElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGCircleElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -468,7 +468,7 @@ pub impl IsSVGGraphicsElement for SVGCircleElement
 
 #external
 pub type SVGElement
-pub fn SVGElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -628,7 +628,7 @@ pub fn SVGElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsErr
 pub fn SVGElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -847,7 +847,7 @@ pub impl IsSVGElement for SVGElement
 
 #external
 pub type SVGGElement
-pub fn SVGGElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGGElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGGElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGGElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGGElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1011,7 +1011,7 @@ pub fn SVGGElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.JsEr
 pub fn SVGGElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGGElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGGElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGGElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGGElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGGElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGGElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGGElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1231,7 +1231,7 @@ pub impl IsSVGGraphicsElement for SVGGElement
 
 #external
 pub type SVGGeometryElement
-pub fn SVGGeometryElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGGeometryElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGGeometryElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGGeometryElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGGeometryElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1401,7 +1401,7 @@ pub fn SVGGeometryElement::remove_attribute(Self, String) -> Unit raise @JsRunti
 pub fn SVGGeometryElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGGeometryElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGGeometryElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGGeometryElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGGeometryElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGGeometryElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGGeometryElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGGeometryElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -1622,7 +1622,7 @@ pub impl IsSVGGraphicsElement for SVGGeometryElement
 
 #external
 pub type SVGGraphicsElement
-pub fn SVGGraphicsElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGGraphicsElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -1786,7 +1786,7 @@ pub fn SVGGraphicsElement::remove_attribute(Self, String) -> Unit raise @JsRunti
 pub fn SVGGraphicsElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGGraphicsElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGGraphicsElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGGraphicsElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -2040,7 +2040,7 @@ pub impl @JsRuntime.JsValue for SVGNumber
 
 #external
 pub type SVGPathElement
-pub fn SVGPathElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGPathElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGPathElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGPathElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGPathElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -2210,7 +2210,7 @@ pub fn SVGPathElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.J
 pub fn SVGPathElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGPathElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGPathElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGPathElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGPathElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGPathElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGPathElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGPathElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -2431,7 +2431,7 @@ pub impl IsSVGGraphicsElement for SVGPathElement
 
 #external
 pub type SVGRectElement
-pub fn SVGRectElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGRectElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGRectElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGRectElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGRectElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -2602,7 +2602,7 @@ pub fn SVGRectElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.J
 pub fn SVGRectElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGRectElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGRectElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGRectElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGRectElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGRectElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGRectElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGRectElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
@@ -2828,7 +2828,7 @@ pub impl IsSVGGraphicsElement for SVGRectElement
 
 #external
 pub type SVGSVGElement
-pub fn SVGSVGElement::add_event_listener(Self, String, @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
+pub fn SVGSVGElement::add_event_listener(Self, String, @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError
 pub fn SVGSVGElement::after(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGSVGElement::after_html(Self, String, sanitizer? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
 pub fn SVGSVGElement::after_html_unsafe(Self, String, options? : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError
@@ -3011,7 +3011,7 @@ pub fn SVGSVGElement::remove_attribute(Self, String) -> Unit raise @JsRuntime.Js
 pub fn SVGSVGElement::remove_attribute_node(Self, @Dom.Attr) -> @Dom.Attr raise @JsRuntime.JsError
 pub fn SVGSVGElement::remove_attribute_ns(Self, String, String) -> Unit raise @JsRuntime.JsError
 pub fn SVGSVGElement::remove_child(Self, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
-pub fn SVGSVGElement::remove_event_listener(Self, String, @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError
+pub fn SVGSVGElement::remove_event_listener(Self, String, @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError
 pub fn SVGSVGElement::replace_child(Self, @Dom.Node, @Dom.Node) -> @Dom.Node raise @JsRuntime.JsError
 pub fn SVGSVGElement::replace_children(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError
 pub fn SVGSVGElement::replace_with(Self, ArrayView[@Dom.DomNodeArg]) -> Unit raise @JsRuntime.JsError

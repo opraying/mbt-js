@@ -5,7 +5,7 @@ test "BroadcastChannel skipped when missing" {
   } else {
     let ch = @BroadcastChannel.BroadcastChannel::new("mbt-js")
     assert_eq(ch.name(), "mbt-js")
-    ch.set_onmessage(@JsRuntime.from_fn1(fn(_x : @JsRuntime.Any) { () }))
+    ch.set_onmessage(fn(_x) { () })
     let s1 = ch.on_message(fn(_ev) { () })
     let s2 = ch.on_error(fn(_ev) { () })
     s1.cancel()

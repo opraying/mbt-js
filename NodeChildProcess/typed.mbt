@@ -21,7 +21,7 @@ pub fn spawn_args(
     }
     opts["env"] = env_obj
   }
-  spawn(
+  spawn_raw(
     command,
     args=@JsRuntime.any(FixedArray::from_array(args)),
     options=opts,
@@ -73,7 +73,7 @@ pub fn exec_file_sync_args(
   file : String,
   args : ArrayView[String],
 ) -> String raise @JsRuntime.JsError {
-  exec_file_sync(file, args=@JsRuntime.any(FixedArray::from_array(args)))
+  exec_file_sync(file, args~)
 }
 
 ///|
@@ -85,7 +85,7 @@ pub fn exec_file_sync_args_bytes(
   file : String,
   args : ArrayView[String],
 ) -> Bytes raise @JsRuntime.JsError {
-  exec_file_sync_bytes(file, args=@JsRuntime.any(FixedArray::from_array(args)))
+  exec_file_sync_bytes(file, args~)
 }
 
 ///|

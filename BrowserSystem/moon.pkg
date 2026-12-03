@@ -7,6 +7,7 @@ import {
   "opraying/js/Abort",
   "opraying/js/Event",
   "opraying/js/Navigator",
+  "opraying/js/Permissions",
   "opraying/js/DomException",
   "opraying/js/StorageManager",
 }

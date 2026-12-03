@@ -11,6 +11,15 @@ pub extern "js" fn Any::get_index(self : Any, index : Int32) -> Any =
   #| (obj, index) => obj[index]
 
 ///|
+/// `obj[index] = value`.
+pub extern "js" fn Any::set_index(
+  self : Any,
+  index : Int32,
+  value : Any,
+) -> Unit =
+  #| (obj, index, value) => { obj[index] = value; }
+
+///|
 /// `obj[key] = value`.
 #alias("_[_]=_")
 pub extern "js" fn Any::set(self : Any, key : String, value : Any) -> Unit =

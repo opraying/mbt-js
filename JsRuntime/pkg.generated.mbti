@@ -18,6 +18,12 @@ pub async fn async_iter_next(Any) -> Any? raise JsError
 
 pub fn atob(String) -> String raise JsError
 
+pub fn bigint64_array_from_i64s(FixedArray[Int64]) -> Any raise JsError
+
+pub fn biguint64_array_from_u64s(FixedArray[UInt64]) -> Any raise JsError
+
+pub fn blit_chunk_into_fixed_array(Any, FixedArray[Byte], Int32, Int32) -> Int32 raise JsError
+
 pub fn btoa(String) -> String raise JsError
 
 pub fn builtin_module(String) -> Any?
@@ -49,6 +55,16 @@ pub fn clear_timeout(Int32) -> Unit
 pub fn concat_bytes(Array[Bytes]) -> Bytes
 
 pub fn export_sync(() -> Any raise) -> Any
+
+pub fn float32_array_copy_from_floats(Any, FixedArray[Float], Int32) -> Unit
+
+pub fn float32_array_copy_to_floats(Any, FixedArray[Float], Int32) -> Int32
+
+pub fn float32_array_from_doubles(FixedArray[Double]) -> Any raise JsError
+
+pub fn float32_array_from_floats(FixedArray[Float]) -> Any raise JsError
+
+pub fn float64_array_from_doubles(FixedArray[Double]) -> Any raise JsError
 
 pub fn[T] from_any(Any) -> T
 
@@ -89,6 +105,12 @@ pub fn[T] identity_option(Any) -> T?
 pub async fn import_module(String) -> Any raise JsError
 
 pub fn install_virtual_clock_on(Any, start_ms? : Double, frame_ms? : Double) -> VirtualClock raise JsError
+
+pub fn int16_array_from_ints(FixedArray[Int32]) -> Any raise JsError
+
+pub fn int32_array_from_ints(FixedArray[Int32]) -> Any raise JsError
+
+pub fn int8_array_from_ints(FixedArray[Int32]) -> Any raise JsError
 
 pub fn is_array(Any) -> Bool
 
@@ -138,6 +160,8 @@ pub async fn next_animation_frame() -> Double raise JsError
 
 pub fn nodedgram_bind_port(Any, Int32, Any) -> Promise[Int32]
 
+pub async fn nodedgram_bind_port_async(Any, Int32, Any) -> Int32 raise JsError
+
 pub fn nodedgram_close_async(Any) -> Promise[Unit]
 
 pub fn nodedgram_on_message(Any, (Bytes, String, String, Any, Any) -> Unit) -> Any
@@ -145,6 +169,8 @@ pub fn nodedgram_on_message(Any, (Bytes, String, String, Any, Any) -> Unit) -> A
 pub fn nodehttp_server_close_async(Any) -> Promise[Unit]
 
 pub fn nodehttp_server_listen_port(Any, Int32, Any) -> Promise[Int32]
+
+pub async fn nodehttp_server_listen_port_async(Any, Int32, Any) -> Int32 raise JsError
 
 pub fn nodehttp_server_on_upgrade(Any, (Any, Any, Bytes) -> Unit) -> Any
 
@@ -200,11 +226,15 @@ pub fn set_timeout(() -> Unit, Int32) -> Int32
 
 pub async fn sleep_ms(Int32) -> Unit noraise
 
+pub fn slice_chunk_tail(Any, Int32) -> Bytes
+
 pub fn structured_clone(Any) -> Any raise JsError
 
 pub async fn[T, E : Error] suspend(((T) -> Unit, (E) -> Unit) -> Unit) -> T raise E
 
 pub fn[T] tap(T, (T) -> Unit raise?) -> T raise?
+
+pub fn text_encoder_encode_into_packed(Any, String, FixedArray[Byte]) -> Int64 raise JsError
 
 pub fn throw_error(String) -> Unit
 
@@ -218,11 +248,65 @@ pub fn[T] try_promise(() -> Promise[T]) -> Promise[T] raise JsError
 
 pub fn try_sync(() -> Any) -> Any raise JsError
 
+pub fn typed_array_clamped_subarray(Any, Int32, Int32?) -> Any
+
+pub fn typed_array_copy_f32_to_doubles(Any, FixedArray[Double]) -> Unit
+
+pub fn typed_array_copy_f32_to_floats(Any, FixedArray[Float]) -> Unit
+
+pub fn typed_array_get_double(Any, Int32) -> Double
+
+pub fn typed_array_get_i64(Any, Int32) -> Int64
+
+pub fn typed_array_get_int(Any, Int32) -> Int32
+
+pub fn typed_array_get_u64(Any, Int32) -> UInt64
+
+pub fn typed_array_get_uint(Any, Int32) -> UInt32
+
+pub fn typed_array_read_f32_as_doubles(Any) -> FixedArray[Double]
+
+pub fn typed_array_read_f32_as_floats(Any) -> FixedArray[Float]
+
+pub fn typed_array_set_double(Any, Int32, Double) -> Unit
+
+pub fn typed_array_set_i64(Any, Int32, Int64) -> Unit
+
+pub fn typed_array_set_int(Any, Int32, Int32) -> Unit
+
+pub fn typed_array_set_u64(Any, Int32, UInt64) -> Unit
+
+pub fn typed_array_set_uint(Any, Int32, UInt32) -> Unit
+
+pub fn typed_array_to_doubles(Any) -> Array[Double]
+
+pub fn typed_array_to_i64s(Any) -> Array[Int64]
+
+pub fn typed_array_to_ints(Any) -> Array[Int32]
+
+pub fn typed_array_to_u64s(Any) -> Array[UInt64]
+
+pub fn typed_array_to_uints(Any) -> Array[UInt32]
+
 pub fn u32_to_js(UInt32) -> Any
+
+pub fn uint16_array_from_ints(FixedArray[Int32]) -> Any raise JsError
+
+pub fn uint32_array_from_uints(FixedArray[UInt32]) -> Any raise JsError
+
+pub fn uint8_clamped_array_from_ints(FixedArray[Int32]) -> Any raise JsError
 
 pub fn undefined() -> Any
 
 pub fn user_agent() -> String
+
+pub fn weak_map_delete(Any, Any) -> Bool
+
+pub fn weak_map_get(Any, Any) -> Any
+
+pub fn weak_map_new() -> Any
+
+pub fn weak_map_set(Any, Any, Any) -> Unit
 
 pub async fn with_async_scope(async (AsyncScope) -> Unit) -> Unit
 
@@ -276,6 +360,7 @@ pub fn Any::not_equal(Self, Self) -> Bool
 pub fn Any::output(Self, &Logger) -> Unit
 #alias("_[_]=_")
 pub fn Any::set(Self, String, Self) -> Unit
+pub fn Any::set_index(Self, Int32, Self) -> Unit
 pub fn Any::set_prop(Self, String, Self) -> Unit
 pub fn Any::set_prop_safe(Self, String, Self) -> Unit
 pub fn Any::tap(Self, (Self) -> Unit raise?) -> Self raise?

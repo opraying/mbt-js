@@ -1,24 +1,38 @@
 ///|
 /// - **Overlay**: stdlib-traits
+let default_readers : @JsRuntime.Any = @JsRuntime.weak_map_new()
+
+///|
 /// The next chunk of this stream, or `None` once it is done (S6: async
 /// iteration). The first call takes the stream's default reader (locking the
-/// stream, like `for await`) and later calls reuse it.
+/// stream, like `for await`) and later calls reuse it, releasing the lock on
+/// EOF, error, or async cancellation.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamDefaultReader/read
 pub async fn ReadableStream::next(
   self : ReadableStream,
 ) -> @JsRuntime.Any? raise @JsRuntime.JsError {
   let raw = self.as_any()
-  let key = "__mbt_js_reader"
   let reader : ReadableStreamDefaultReader = match
-    @JsRuntime.identity_option(raw[key]) {
+    @JsRuntime.identity_option(@JsRuntime.weak_map_get(default_readers, raw)) {
     Some(r) => @JsRuntime.from_any(r)
     None => {
       let r = self.get_reader()
-      raw[key] = r.as_any()
+      @JsRuntime.weak_map_set(default_readers, raw, r.as_any())
       r
     }
   }
-  reader.next()
+  let cleanup = fn() {
+    ignore(@JsRuntime.weak_map_delete(default_readers, raw))
+    reader.release_lock() catch {
+      _ => ()
+    }
+  }
+  errdefer cleanup()
+  let res = reader.next()
+  if res is None {
+    cleanup()
+  }
+  res
 }
 
 ///|
@@ -198,17 +212,16 @@ impl @io.BinaryReaderImpl for StreamReader with fn raw_read_impl(
         return 0
       }
       Some(chunk_any) => {
-        let chunk = @JsRuntime.bytes_from_uint8_array(chunk_any) catch {
-          _ => @JsRuntime.bytes_from_array_buffer(chunk_any)
-        }
-        if chunk.length() == 0 {
+        let total = @JsRuntime.blit_chunk_into_fixed_array(
+          chunk_any, buf, offset, max_len,
+        )
+        if total == 0 {
           continue
         }
-        let n = if chunk.length() <= max_len { chunk.length() } else { max_len }
-        buf.blit_from_bytes(offset, chunk, 0, n)
-        if n < chunk.length() {
-          self.pending = chunk
-          self.pending_offset = n
+        let n = if total <= max_len { total } else { max_len }
+        if n < total {
+          self.pending = @JsRuntime.slice_chunk_tail(chunk_any, n)
+          self.pending_offset = 0
         }
         return n
       }

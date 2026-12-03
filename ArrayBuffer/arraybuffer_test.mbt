@@ -160,3 +160,66 @@ test "typed array zero-copy clamped_view slicing and bounds clamping" {
   )
   assert_eq(bu64[1:].to_array(), [2UL, 0xFFFF_FFFF_FFFF_FFFFUL])
 }
+
+///|
+test "Float32Array bulk helpers: from_floats, copy_from_floats, copy_to_floats, from_array, to_array" {
+  let floats : Array[Float] = [
+    (0.25 : Float),
+    (-1.5 : Float),
+    (3.75 : Float),
+    (8.125 : Float),
+  ]
+  let f32 = @ArrayBuffer.Float32Array::from_floats(floats[:])
+  assert_eq(f32.length(), 4)
+  assert_eq(f32.to_array(), [0.25, -1.5, 3.75, 8.125])
+
+  // Sub-slice and empty from_floats / from_array
+  let sub = @ArrayBuffer.Float32Array::from_floats(floats[1:3])
+  assert_eq(sub.to_array(), [-1.5, 3.75])
+  let empty_f = @ArrayBuffer.Float32Array::from_floats(([] : Array[Float])[:])
+  assert_eq(empty_f.length(), 0)
+  assert_eq(empty_f.to_array(), [])
+  let empty_d = @ArrayBuffer.Float32Array::from_array(([] : Array[Double])[:])
+  assert_eq(empty_d.length(), 0)
+  assert_eq(empty_d.to_array(), [])
+
+  // copy_from_floats with default offset, non-zero offset, sub-slice, and tail clamping
+  let buf = @ArrayBuffer.Float32Array::new(5)
+  buf.copy_from_floats([(1.0 : Float), (2.0 : Float)][:])
+  buf.copy_from_floats(floats[1:4], dst_offset=2)
+  assert_eq(buf.to_array(), [1.0, 2.0, -1.5, 3.75, 8.125])
+  // Truncates cleanly when src extends past end
+  buf.copy_from_floats(
+    [(9.0 : Float), (10.0 : Float), (11.0 : Float)][:],
+    dst_offset=3,
+  )
+  assert_eq(buf.to_array(), [1.0, 2.0, -1.5, 9.0, 10.0])
+  // Out-of-bounds offset is a safe no-op
+  buf.copy_from_floats([(99.0 : Float)][:], dst_offset=-1)
+  buf.copy_from_floats([(99.0 : Float)][:], dst_offset=5)
+  assert_eq(buf.to_array(), [1.0, 2.0, -1.5, 9.0, 10.0])
+
+  // copy_to_floats with default offset, non-zero offset, larger/smaller dst, and OOB
+  let dst_all = FixedArray::make(5, (0.0 : Float))
+  assert_eq(buf.copy_to_floats(dst_all), 5)
+  assert_eq(dst_all, [
+    (1.0 : Float),
+    (2.0 : Float),
+    (-1.5 : Float),
+    (9.0 : Float),
+    (10.0 : Float),
+  ])
+
+  let dst_tail = FixedArray::make(4, (-1.0 : Float))
+  assert_eq(buf.copy_to_floats(dst_tail, src_offset=3), 2)
+  assert_eq(dst_tail[0], (9.0 : Float))
+  assert_eq(dst_tail[1], (10.0 : Float))
+  assert_eq(dst_tail[2], (-1.0 : Float))
+
+  let dst_small = FixedArray::make(2, (0.0 : Float))
+  assert_eq(buf.copy_to_floats(dst_small, src_offset=1), 2)
+  assert_eq(dst_small, [(2.0 : Float), (-1.5 : Float)])
+
+  assert_eq(buf.copy_to_floats(dst_small, src_offset=-1), 0)
+  assert_eq(buf.copy_to_floats(dst_small, src_offset=5), 0)
+}

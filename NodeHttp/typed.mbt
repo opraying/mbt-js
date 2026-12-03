@@ -79,11 +79,11 @@ pub async fn Server::listen_port(
   port : Int32,
   host? : String,
 ) -> Int32 raise @JsRuntime.JsError {
-  @JsRuntime.nodehttp_server_listen_port(
+  @JsRuntime.nodehttp_server_listen_port_async(
     self.as_any(),
     port,
     @JsRuntime.from_option_undef(host),
-  ).wait()
+  )
 }
 
 ///|

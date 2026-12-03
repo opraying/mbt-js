@@ -84,8 +84,11 @@ pub fn Float32Array::byte_length(Self) -> Int32
 pub fn[S : @JsRuntime.JsValue] Float32Array::cast(S) -> Self?
 #alias("_[_:_]")
 pub fn Float32Array::clamped_view(Self, start? : Int32, end? : Int32) -> Self
+pub fn Float32Array::copy_from_floats(Self, ArrayView[Float], dst_offset? : Int32) -> Unit
+pub fn Float32Array::copy_to_floats(Self, FixedArray[Float], src_offset? : Int32) -> Int32
 pub fn Float32Array::from_array(ArrayView[Double]) -> Self raise @JsRuntime.JsError
 pub fn[B : ToBufferSource] Float32Array::from_buffer(B) -> Self raise @JsRuntime.JsError
+pub fn Float32Array::from_floats(ArrayView[Float]) -> Self raise @JsRuntime.JsError
 #alias("_[_]")
 pub fn Float32Array::get(Self, Int32) -> Double
 pub fn Float32Array::length(Self) -> Int32

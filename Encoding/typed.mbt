@@ -14,6 +14,12 @@ pub fn TextEncoder::encode_into_stats(
   source : String,
   destination : FixedArray[Byte],
 ) -> EncodeIntoResult raise @JsRuntime.JsError {
-  let raw = self.encode_into(source, destination)
-  { read: raw.read().to_int(), written: raw.written().to_int(), }
+  let packed = @JsRuntime.text_encoder_encode_into_packed(
+    self.as_any(),
+    source,
+    destination,
+  )
+  let read = (packed.reinterpret_as_uint64() >> 32).to_int()
+  let written = (packed & 0xffff_ffffL).to_int()
+  { read, written, }
 }

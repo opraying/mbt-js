@@ -134,12 +134,27 @@ pub fn serve_fetch_async(
 }
 
 ///|
+let utf8_decoder : Ref[@Encoding.TextDecoder?] = { val: None, }
+
+///|
+fn default_utf8_decoder() -> @Encoding.TextDecoder raise @JsRuntime.JsError {
+  match utf8_decoder.val {
+    Some(dec) => dec
+    None => {
+      let dec = @Encoding.TextDecoder::new()
+      utf8_decoder.val = Some(dec)
+      dec
+    }
+  }
+}
+
+///|
 /// Decode `SyncSubprocess.stdout` as UTF-8 text.
 /// Docs: https://bun.sh/docs/api/spawn
 pub fn SyncSubprocess::stdout_text(
   self : SyncSubprocess,
 ) -> String raise @JsRuntime.JsError {
-  @Encoding.TextDecoder::new().decode(input=self.stdout())
+  default_utf8_decoder().decode(input=self.stdout())
 }
 
 ///|
@@ -148,7 +163,7 @@ pub fn SyncSubprocess::stdout_text(
 pub fn SyncSubprocess::stderr_text(
   self : SyncSubprocess,
 ) -> String raise @JsRuntime.JsError {
-  @Encoding.TextDecoder::new().decode(input=self.stderr())
+  default_utf8_decoder().decode(input=self.stderr())
 }
 
 ///|

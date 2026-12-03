@@ -152,10 +152,11 @@ async test "ReadableStream::next drains chunks then None" {
   }
   let got : Array[Int32] = []
   while stream.next() is Some(v) {
+    assert_true(stream.locked())
     got.push(v.cast())
   }
   assert_eq(got, [1, 2, 3])
-  assert_true(stream.locked())
+  assert_false(stream.locked())
 }
 
 ///|
@@ -262,4 +263,72 @@ async test "StreamReader and StreamWriter interoperate with Utf8Reader and Utf8W
     })
   })
   assert_eq(text, "line1\nline2")
+}
+
+///|
+extern "js" fn test_freeze_object(obj : @JsRuntime.Any) -> Unit =
+  #| (obj) => { Object.freeze(obj); }
+
+///|
+async test "ReadableStream::next works on frozen stream and releases lock on EOF and error" {
+  let frozen = @Streams.ReadableStream::from_bytes(b"frozen-ok")
+  test_freeze_object(frozen.as_any())
+  assert_eq(frozen.next_bytes(), Some(b"frozen-ok"))
+  assert_true(frozen.locked())
+  assert_eq(frozen.next_bytes(), None)
+  assert_false(frozen.locked())
+
+  // Erroring stream must also release its lock and clean up the WeakMap entry
+  let failing = @Streams.ReadableStream::new(
+    underlying_source=@JsRuntime.from_entries([
+      (
+        "pull",
+        @JsRuntime.from_fn1(fn(
+          ctrl : @Streams.ReadableStreamDefaultController,
+        ) {
+          ctrl.error(e=@JsRuntime.any("boom")) catch {
+            _ => ()
+          }
+        }),
+      ),
+    ]),
+  )
+  let failed = try {
+    ignore(failing.next())
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(failed)
+  assert_false(failing.locked())
+}
+
+///|
+async test "StreamReader single-copy handles exact, large overflow, and ArrayBuffer chunks" {
+  let stream = @Streams.ReadableStream::new(
+    underlying_source=@JsRuntime.from_entries([
+      (
+        "start",
+        @JsRuntime.from_fn1(fn(
+          ctrl : @Streams.ReadableStreamDefaultController,
+        ) {
+          try {
+            ctrl.enqueue(chunk=@JsRuntime.bytes_to_uint8_array(b"0123456789"))
+            ctrl.enqueue(chunk=@JsRuntime.bytes_to_array_buffer(b"ABCD"))
+            ctrl.close()
+          } catch {
+            _ => ()
+          }
+        }),
+      ),
+    ]),
+  )
+  let reader = stream.to_binary_reader()
+  let buf = FixedArray::make(4, b'\x00')
+  let n1 = reader.read_into(buf.mut_view())
+  assert_eq(n1, 4)
+  assert_eq(@JsRuntime.bytes_from_fixed_array(buf), b"0123")
+  assert_eq(reader.read_exactly(6), b"456789")
+  assert_eq(reader.read_all(), b"ABCD")
+  assert_eq(reader.read(), None)
 }

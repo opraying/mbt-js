@@ -50,72 +50,34 @@ fn new_float32_array(
 fn float32_array_from_doubles(
   src : FixedArray[Double],
 ) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
-  @JsRuntime.from_any(
-    @JsRuntime.try_sync(fn() {
-      let cls = @JsRuntime.global_this()["Float32Array"]
-      @JsRuntime.js_new(cls, [@JsRuntime.any(src)])
-    }),
-  )
+  @JsRuntime.from_any(@JsRuntime.float32_array_from_doubles(src))
 }
 
 ///|
 fn float32_array_from_floats(
   src : FixedArray[Float],
 ) -> @ArrayBuffer.Float32Array raise @JsRuntime.JsError {
-  let len = src.length()
-  let arr = new_float32_array(len)
-  let raw = arr.as_any()
-  for i in 0..<len {
-    raw.set(i.to_string(), @JsRuntime.any(src[i].to_double()))
-  }
-  arr
-}
-
-///|
-fn js_array_length(raw : @JsRuntime.Any) -> Int32 {
-  let len_any = raw.get_prop("length")
-  if @JsRuntime.js_typeof(len_any) == "number" {
-    let n : Int32 = len_any.cast()
-    if n > 0 {
-      n
-    } else {
-      0
-    }
-  } else {
-    0
-  }
+  @JsRuntime.from_any(@JsRuntime.float32_array_from_floats(src))
 }
 
 ///|
 fn copy_f32_to_doubles(raw : @JsRuntime.Any, dst : FixedArray[Double]) -> Unit {
-  let src_len = js_array_length(raw)
-  let n = if src_len < dst.length() { src_len } else { dst.length() }
-  for i in 0..<n {
-    let v : Double = raw.get_index(i).cast()
-    dst[i] = v
-  }
+  @JsRuntime.typed_array_copy_f32_to_doubles(raw, dst)
 }
 
 ///|
 fn copy_f32_to_floats(raw : @JsRuntime.Any, dst : FixedArray[Float]) -> Unit {
-  let src_len = js_array_length(raw)
-  let n = if src_len < dst.length() { src_len } else { dst.length() }
-  for i in 0..<n {
-    let v : Double = raw.get_index(i).cast()
-    dst[i] = Float::from_double(v)
-  }
+  @JsRuntime.typed_array_copy_f32_to_floats(raw, dst)
 }
 
 ///|
 fn read_f32_as_doubles(raw : @JsRuntime.Any) -> FixedArray[Double] {
-  let n = js_array_length(raw)
-  FixedArray::makei(n, fn(i) { raw.get_index(i).cast() })
+  @JsRuntime.typed_array_read_f32_as_doubles(raw)
 }
 
 ///|
 fn read_f32_as_floats(raw : @JsRuntime.Any) -> FixedArray[Float] {
-  let n = js_array_length(raw)
-  FixedArray::makei(n, fn(i) { Float::from_double(raw.get_index(i).cast()) })
+  @JsRuntime.typed_array_read_f32_as_floats(raw)
 }
 
 ///|

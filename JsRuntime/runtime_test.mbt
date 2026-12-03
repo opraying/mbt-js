@@ -836,3 +836,158 @@ async test "ESM import_module, builtin_module, and runtime detection" {
     assert_eq(name, "bun")
   }
 }
+
+///|
+extern "js" fn test_timer_overflow_harness(
+  run_set_timeout : (Int32) -> Int32,
+  run_clear_timeout : (Int32) -> Unit,
+  run_set_interval : (Int32) -> Int32,
+  run_clear_interval : (Int32) -> Unit,
+) -> Bool =
+  #| (runSetTimeout, runClearTimeout, runSetInterval, runClearInterval) => {
+  #|   const origST = globalThis.setTimeout;
+  #|   const origCT = globalThis.clearTimeout;
+  #|   const origSI = globalThis.setInterval;
+  #|   const origCI = globalThis.clearInterval;
+  #|   const savedMap = globalThis.__mbt_timers;
+  #|   const savedNext = globalThis.__mbt_next_timer;
+  #|   try {
+  #|     delete globalThis.__mbt_timers;
+  #|     delete globalThis.__mbt_next_timer;
+  #|     // 1. Fast path (valid positive int32): should NOT allocate __mbt_timers
+  #|     let fastCb = null;
+  #|     let cleared = [];
+  #|     globalThis.setTimeout = (fn) => { fastCb = fn; return 42; };
+  #|     globalThis.clearTimeout = (id) => { cleared.push(id); };
+  #|     const fastId = runSetTimeout(10);
+  #|     if (fastId !== 42) return false;
+  #|     if (globalThis.__mbt_timers !== undefined) return false;
+  #|     runClearTimeout(fastId);
+  #|     if (cleared.length !== 1 || cleared[0] !== 42) return false;
+  #|
+  #|     // 2. Overflow path (> 0x7fffffff) for setTimeout + clearTimeout
+  #|     cleared = [];
+  #|     let nextBig = 0x80000001;
+  #|     let scheduled = new Map();
+  #|     globalThis.setTimeout = (fn) => {
+  #|       const h = nextBig++;
+  #|       scheduled.set(h, fn);
+  #|       return h;
+  #|     };
+  #|     globalThis.clearTimeout = (h) => {
+  #|       cleared.push(h);
+  #|       scheduled.delete(h);
+  #|     };
+  #|     const bigId = runSetTimeout(10);
+  #|     if (!(bigId < 0)) return false;
+  #|     if (!globalThis.__mbt_timers || !globalThis.__mbt_timers.has(bigId)) return false;
+  #|     const activeHandle = globalThis.__mbt_timers.get(bigId);
+  #|     if (!(activeHandle > 0x7fffffff)) return false;
+  #|     runClearTimeout(bigId);
+  #|     if (globalThis.__mbt_timers.has(bigId)) return false;
+  #|     if (cleared[cleared.length - 1] !== activeHandle) return false;
+  #|
+  #|     // 3. Overflow path firing naturally cleans up __mbt_timers
+  #|     const bigId2 = runSetTimeout(10);
+  #|     const activeHandle2 = globalThis.__mbt_timers.get(bigId2);
+  #|     const cb2 = scheduled.get(activeHandle2);
+  #|     cb2();
+  #|     if (globalThis.__mbt_timers.has(bigId2)) return false;
+  #|
+  #|     // 4. Overflow path (> 0x7fffffff) for setInterval + clearInterval
+  #|     let clearedInterval = null;
+  #|     globalThis.setInterval = () => 0x80000055;
+  #|     globalThis.clearInterval = (h) => { clearedInterval = h; };
+  #|     const bigIntId = runSetInterval(10);
+  #|     if (!(bigIntId < 0)) return false;
+  #|     runClearInterval(bigIntId);
+  #|     if (clearedInterval !== 0x80000055) return false;
+  #|     if (globalThis.__mbt_timers.has(bigIntId)) return false;
+  #|     return true;
+  #|   } finally {
+  #|     globalThis.setTimeout = origST;
+  #|     globalThis.clearTimeout = origCT;
+  #|     globalThis.setInterval = origSI;
+  #|     globalThis.clearInterval = origCI;
+  #|     if (savedMap === undefined) delete globalThis.__mbt_timers;
+  #|     else globalThis.__mbt_timers = savedMap;
+  #|     if (savedNext === undefined) delete globalThis.__mbt_next_timer;
+  #|     else globalThis.__mbt_next_timer = savedNext;
+  #|   }
+  #| }
+
+///|
+test "timer IDs > 0x7fffffff map to negative handles and clear cleanly without leaking" {
+  let fired : Ref[Int32] = { val: 0, }
+  let ok = test_timer_overflow_harness(
+    fn(ms) { @JsRuntime.set_timeout(fn() { fired.val += 1 }, ms) },
+    @JsRuntime.clear_timeout,
+    fn(ms) { @JsRuntime.set_interval(fn() { () }, ms) },
+    @JsRuntime.clear_interval,
+  )
+  assert_true(ok)
+  assert_eq(fired.val, 1)
+}
+
+///|
+extern "js" fn test_node_listener_cleanup_mock() -> @JsRuntime.Any =
+  #| () => {
+  #|   const listeners = { error: [], listening: [] };
+  #|   return {
+  #|     _listeners: listeners,
+  #|     once(ev, fn) { (listeners[ev] || (listeners[ev] = [])).push(fn); },
+  #|     removeListener(ev, fn) {
+  #|       const arr = listeners[ev];
+  #|       if (arr) listeners[ev] = arr.filter((x) => x !== fn);
+  #|     },
+  #|     listen(_port, cb) {
+  #|       listeners.listening.push(cb);
+  #|       queueMicrotask(() => {
+  #|         const errs = listeners.error.splice(0);
+  #|         for (const f of errs) f(new Error("EADDRINUSE"));
+  #|       });
+  #|     },
+  #|     bind(_port, cb) {
+  #|       listeners.listening.push(cb);
+  #|       queueMicrotask(() => {
+  #|         const errs = listeners.error.splice(0);
+  #|         for (const f of errs) f(new Error("EADDRINUSE"));
+  #|       });
+  #|     },
+  #|     listeningCount() { return listeners.listening.length; },
+  #|     errorCount() { return listeners.error.length; },
+  #|   };
+  #| }
+
+///|
+async test "nodehttp_server_listen_port and nodedgram_bind_port remove listening listener on error" {
+  let mock_http = test_node_listener_cleanup_mock()
+  let http_failed = try {
+    ignore(
+      @JsRuntime.nodehttp_server_listen_port_async(
+        mock_http,
+        0,
+        @JsRuntime.undefined(),
+      ),
+    )
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(http_failed)
+  assert_eq(@JsRuntime.to_int32(mock_http.call("listeningCount", [])), 0)
+  assert_eq(@JsRuntime.to_int32(mock_http.call("errorCount", [])), 0)
+
+  let mock_udp = test_node_listener_cleanup_mock()
+  let udp_failed = try {
+    ignore(
+      @JsRuntime.nodedgram_bind_port_async(mock_udp, 0, @JsRuntime.undefined()),
+    )
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(udp_failed)
+  assert_eq(@JsRuntime.to_int32(mock_udp.call("listeningCount", [])), 0)
+  assert_eq(@JsRuntime.to_int32(mock_udp.call("errorCount", [])), 0)
+}

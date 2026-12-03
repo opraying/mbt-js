@@ -1,9 +1,18 @@
 ///|
+extern "js" fn test_is_plain_tight_uint8array(bytes : Bytes) -> Bool =
+  #| (bytes) =>
+  #|   bytes instanceof Uint8Array &&
+  #|   bytes.constructor === Uint8Array &&
+  #|   bytes.buffer.byteLength === bytes.byteLength &&
+  #|   bytes.byteOffset === 0
+
+///|
 test "random_uuid and random_bytes" {
   let id = @NodeCrypto.random_uuid()
   assert_eq(id.length(), 36)
   let bytes = @NodeCrypto.random_bytes(8)
   assert_eq(bytes.length(), 8)
+  assert_true(test_is_plain_tight_uint8array(bytes))
 }
 
 ///|

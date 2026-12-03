@@ -1099,8 +1099,13 @@ fn try_sync_wrap(expr : String) -> String {
 }
 
 ///|
+fn js_as_bytes_body() -> String {
+  "(x) => (x == null ? x : x instanceof Uint8Array ? (x.constructor === Uint8Array ? x : new Uint8Array(x)) : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x))"
+}
+
+///|
 fn js_as_bytes(expr : String) -> String {
-  "((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))(\{expr})"
+  "(\{js_as_bytes_body()})(\{expr})"
 }
 
 ///|
@@ -1115,7 +1120,7 @@ fn js_coerce(expr : String, ret : String) -> String {
   match inner {
     Some(_) =>
       if core == "Bytes" || core == "FixedArray[Byte]" {
-        "\{expr}.then((x) => (x == null ? x : x instanceof Uint8Array ? x : ArrayBuffer.isView(x) ? new Uint8Array(x.buffer, x.byteOffset, x.byteLength) : new Uint8Array(x)))"
+        "\{expr}.then(\{js_as_bytes_body()})"
       } else if is_int32_ty(core) {
         if q {
           "\{expr}.then((x) => (x == null ? undefined : (x | 0)))"

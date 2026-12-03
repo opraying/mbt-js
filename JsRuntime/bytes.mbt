@@ -55,9 +55,9 @@ pub fn bytes_view_as_readonly_uint8_array(view : BytesView) -> Any {
 ///|
 extern "js" fn ffi_bytes_from_uint8_array(view : Any) -> Bytes =
   #| (view) => {
-  #|   if (view instanceof Uint8Array) return view.slice();
+  #|   if (view instanceof Uint8Array) return new Uint8Array(view);
   #|   if (ArrayBuffer.isView(view)) {
-  #|     return new Uint8Array(view.buffer.slice(view.byteOffset, view.byteOffset + view.byteLength));
+  #|     return new Uint8Array(new Uint8Array(view.buffer, view.byteOffset, view.byteLength));
   #|   }
   #|   throw new TypeError("expected Uint8Array or ArrayBufferView");
   #| }
@@ -97,31 +97,46 @@ pub fn bytes_from_array_buffer(buf : Any) -> Bytes raise JsError {
 }
 
 ///|
+extern "js" fn ffi_bytes_from_fixed_array(arr : FixedArray[Byte]) -> Bytes =
+  #| (arr) => new Uint8Array(arr)
+
+///|
 /// Copy a mutable `FixedArray[Byte]` into an immutable MoonBit `Bytes`.
 pub fn bytes_from_fixed_array(arr : FixedArray[Byte]) -> Bytes {
-  Bytes::from_array(arr[:])
+  ffi_bytes_from_fixed_array(arr)
 }
+
+///|
+extern "js" fn ffi_bytes_to_fixed_array(bytes : Bytes) -> FixedArray[Byte] =
+  #| (bytes) => new Uint8Array(bytes)
 
 ///|
 /// Copy an immutable MoonBit `Bytes` into a mutable `FixedArray[Byte]`.
 pub fn bytes_to_fixed_array(bytes : Bytes) -> FixedArray[Byte] {
-  bytes.to_fixedarray()
+  ffi_bytes_to_fixed_array(bytes)
 }
 
 ///|
-extern "js" fn ffi_bytes_from_chunk(chunk : Any) -> Bytes =
-  #| (chunk) => {
+extern "js" fn ffi_new_text_encoder_opt() -> Any =
+  #| () => (typeof TextEncoder === "function" ? new TextEncoder() : undefined)
+
+///|
+let shared_text_encoder : Any = ffi_new_text_encoder_opt()
+
+///|
+extern "js" fn ffi_bytes_from_chunk(chunk : Any, enc : Any) -> Bytes =
+  #| (chunk, enc) => {
   #|   if (chunk instanceof Uint8Array) {
-  #|     return new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength).slice();
+  #|     return new Uint8Array(chunk);
   #|   }
   #|   if (ArrayBuffer.isView(chunk)) {
-  #|     return new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength).slice();
+  #|     return new Uint8Array(new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength));
   #|   }
   #|   if (chunk instanceof ArrayBuffer || (typeof SharedArrayBuffer === "function" && chunk instanceof SharedArrayBuffer)) {
-  #|     return new Uint8Array(chunk).slice();
+  #|     return new Uint8Array(new Uint8Array(chunk));
   #|   }
   #|   if (typeof chunk === "string") {
-  #|     return new TextEncoder().encode(chunk);
+  #|     return (enc ? enc : new TextEncoder()).encode(chunk);
   #|   }
   #|   return new Uint8Array(0);
   #| }
@@ -130,8 +145,123 @@ extern "js" fn ffi_bytes_from_chunk(chunk : Any) -> Bytes =
 /// Safely convert a JS `Uint8Array`, `ArrayBufferView`, `ArrayBuffer`, or UTF-8
 /// `String` chunk (e.g. from stream/socket callbacks) into an immutable `Bytes`.
 pub fn bytes_from_chunk(chunk : Any) -> Bytes {
-  ffi_bytes_from_chunk(chunk)
+  ffi_bytes_from_chunk(chunk, shared_text_encoder)
 }
+
+///|
+extern "js" fn ffi_blit_chunk_into_fixed_array(
+  chunk : Any,
+  dst : FixedArray[Byte],
+  dst_offset : Int32,
+  max_len : Int32,
+) -> Any =
+  #| (chunk, dst, dst_offset, max_len) => {
+  #|   let view;
+  #|   if (chunk instanceof Uint8Array) {
+  #|     view = chunk;
+  #|   } else if (ArrayBuffer.isView(chunk)) {
+  #|     view = new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength);
+  #|   } else if (
+  #|     chunk instanceof ArrayBuffer ||
+  #|     (typeof SharedArrayBuffer === "function" && chunk instanceof SharedArrayBuffer)
+  #|   ) {
+  #|     view = new Uint8Array(chunk);
+  #|   } else {
+  #|     throw new TypeError("expected Uint8Array, ArrayBufferView, or ArrayBuffer");
+  #|   }
+  #|   const len = view.byteLength;
+  #|   if (len === 0) return 0;
+  #|   const avail = dst.length - dst_offset;
+  #|   const limit = max_len < avail ? max_len : avail;
+  #|   if (limit > 0) {
+  #|     dst.set(len <= limit ? view : view.subarray(0, limit), dst_offset);
+  #|   }
+  #|   return len | 0;
+  #| }
+
+///|
+/// Copy up to `max_len` bytes directly from a JS `Uint8Array`, `ArrayBufferView`,
+/// or `ArrayBuffer` chunk into `dst` at `dst_offset` without an intermediate `Bytes`
+/// allocation. Returns the total byte length of `chunk`.
+pub fn blit_chunk_into_fixed_array(
+  chunk : Any,
+  dst : FixedArray[Byte],
+  dst_offset : Int32,
+  max_len : Int32,
+) -> Int32 raise JsError {
+  to_int32(
+    try_sync(fn() {
+      ffi_blit_chunk_into_fixed_array(chunk, dst, dst_offset, max_len)
+    }),
+  )
+}
+
+///|
+extern "js" fn ffi_slice_chunk_tail(chunk : Any, start : Int32) -> Bytes =
+  #| (chunk, start) => {
+  #|   if (ArrayBuffer.isView(chunk)) {
+  #|     const rem = chunk.byteLength - start;
+  #|     return rem > 0 ? new Uint8Array(new Uint8Array(chunk.buffer, chunk.byteOffset + start, rem)) : new Uint8Array(0);
+  #|   }
+  #|   if (chunk instanceof ArrayBuffer || (typeof SharedArrayBuffer === "function" && chunk instanceof SharedArrayBuffer)) {
+  #|     const rem = chunk.byteLength - start;
+  #|     return rem > 0 ? new Uint8Array(new Uint8Array(chunk, start, rem)) : new Uint8Array(0);
+  #|   }
+  #|   return new Uint8Array(0);
+  #| }
+
+///|
+/// Copy the tail `[start..]` of a JS binary chunk into an isolated immutable `Bytes`.
+pub fn slice_chunk_tail(chunk : Any, start : Int32) -> Bytes {
+  ffi_slice_chunk_tail(chunk, start)
+}
+
+///|
+extern "js" fn ffi_text_encoder_encode_into_packed(
+  enc : Any,
+  source : String,
+  destination : FixedArray[Byte],
+) -> Any =
+  #| (enc, source, destination) => {
+  #|   const r = enc.encodeInto(source, destination);
+  #|   return (BigInt(r.read >>> 0) << 32n) | BigInt(r.written >>> 0);
+  #| }
+
+///|
+/// Call `TextEncoder.prototype.encodeInto(source, destination)` in a single FFI
+/// crossing, returning `(read << 32) | written` packed into an `Int64`.
+pub fn text_encoder_encode_into_packed(
+  enc : Any,
+  source : String,
+  destination : FixedArray[Byte],
+) -> Int64 raise JsError {
+  num_to_i64_trunc(
+    try_sync(fn() {
+      ffi_text_encoder_encode_into_packed(enc, source, destination)
+    }),
+  )
+}
+
+///|
+/// Create a new JS `WeakMap` (`Any`) for private per-object metadata without
+/// mutating frozen or non-extensible host objects.
+pub extern "js" fn weak_map_new() -> Any =
+  #| () => new WeakMap()
+
+///|
+/// Read `map.get(key)` from a JS `WeakMap` (`undefined` if absent).
+pub extern "js" fn weak_map_get(map : Any, key : Any) -> Any =
+  #| (map, key) => map.get(key)
+
+///|
+/// Store `map.set(key, value)` in a JS `WeakMap`.
+pub extern "js" fn weak_map_set(map : Any, key : Any, value : Any) -> Unit =
+  #| (map, key, value) => { map.set(key, value); }
+
+///|
+/// Delete `map.delete(key)` from a JS `WeakMap`, returning whether an entry existed.
+pub extern "js" fn weak_map_delete(map : Any, key : Any) -> Bool =
+  #| (map, key) => map.delete(key)
 
 ///|
 extern "js" fn ffi_concat_bytes(

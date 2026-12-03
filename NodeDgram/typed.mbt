@@ -31,11 +31,11 @@ pub async fn DgramSocket::bind_port(
   port~ : Int32 = 0,
   address? : String,
 ) -> Int32 raise @JsRuntime.JsError {
-  @JsRuntime.nodedgram_bind_port(
+  @JsRuntime.nodedgram_bind_port_async(
     self.as_any(),
     port,
     @JsRuntime.from_option_undef(address),
-  ).wait()
+  )
 }
 
 ///|

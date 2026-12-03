@@ -400,9 +400,7 @@ pub fn GPUDevice::create_buffer_init(
   if len > 0 {
     let mapped = buf.get_mapped_range(offset=0.0, size=aligned.to_double())
     let limit = if mapped.length() < len { mapped.length() } else { len }
-    for i in 0..<limit {
-      mapped[i] = data[i]
-    }
+    mapped.blit_from_bytes(0, data, 0, limit)
   }
   buf.unmap()
   buf
@@ -1408,8 +1406,8 @@ pub fn GPUBuffer::write_mapped_range(
       "Mapped range write size (\{n}) exceeds mapped length (\{mapped.length()})",
     )
   }
-  for i in 0..<n {
-    mapped[i] = data[i]
+  if n > 0 {
+    mapped.blit_from_bytes(0, data, 0, n)
   }
 }
 

@@ -39,19 +39,24 @@ pub fn structured_clone(value : Any) -> Any raise JsError {
 ///|
 extern "js" fn ffi_set_timeout(cb : Any, ms : Int32) -> Int32 =
   #| (cb, ms) => {
+  #|   const t = setTimeout(cb, ms);
+  #|   if (typeof t === "number") {
+  #|     if (Number.isInteger(t) && t > 0 && t <= 0x7fffffff) return t | 0;
+  #|   } else {
+  #|     const n = Number(t);
+  #|     if (Number.isInteger(n) && n > 0 && n <= 0x7fffffff) return n | 0;
+  #|   }
+  #|   clearTimeout(t);
   #|   const g = globalThis;
   #|   const map = g.__mbt_timers || (g.__mbt_timers = new Map());
-  #|   let id;
+  #|   let id = ((g.__mbt_next_timer || 0) - 1) | 0;
+  #|   if (id >= 0) id = -1;
+  #|   g.__mbt_next_timer = id;
   #|   const wrapped = () => {
-  #|     if (id !== undefined && id < 0) map.delete(id);
+  #|     map.delete(id);
   #|     cb();
   #|   };
-  #|   const t = setTimeout(wrapped, ms);
-  #|   if (typeof t === "number") return t | 0;
-  #|   const n = Number(t);
-  #|   if (Number.isInteger(n) && n > 0 && n <= 0x7fffffff) return n | 0;
-  #|   id = (g.__mbt_next_timer = (g.__mbt_next_timer || 0) - 1) | 0;
-  #|   map.set(id, t);
+  #|   map.set(id, setTimeout(wrapped, ms));
   #|   return id;
   #| }
 
@@ -79,12 +84,17 @@ pub extern "js" fn clear_timeout(id : Int32) -> Unit =
 extern "js" fn ffi_set_interval(cb : Any, ms : Int32) -> Int32 =
   #| (cb, ms) => {
   #|   const t = setInterval(cb, ms);
-  #|   if (typeof t === "number") return t | 0;
-  #|   const n = Number(t);
-  #|   if (Number.isInteger(n) && n > 0 && n <= 0x7fffffff) return n | 0;
+  #|   if (typeof t === "number") {
+  #|     if (Number.isInteger(t) && t > 0 && t <= 0x7fffffff) return t | 0;
+  #|   } else {
+  #|     const n = Number(t);
+  #|     if (Number.isInteger(n) && n > 0 && n <= 0x7fffffff) return n | 0;
+  #|   }
   #|   const g = globalThis;
   #|   const map = g.__mbt_timers || (g.__mbt_timers = new Map());
-  #|   const id = (g.__mbt_next_timer = (g.__mbt_next_timer || 0) - 1) | 0;
+  #|   let id = ((g.__mbt_next_timer || 0) - 1) | 0;
+  #|   if (id >= 0) id = -1;
+  #|   g.__mbt_next_timer = id;
   #|   map.set(id, t);
   #|   return id;
   #| }

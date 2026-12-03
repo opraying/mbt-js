@@ -24,3 +24,36 @@ test "from_bytes, to_bytes, from_string, to_string" {
   assert_eq(@NodeBuffer.to_bytes(b2), b"hi")
   assert_eq(@NodeBuffer.to_string(b2, encoding="hex"), "6869")
 }
+
+///|
+extern "js" fn test_mutate_buffer_byte(
+  buf : @JsRuntime.Any,
+  idx : Int32,
+  val : Int32,
+) -> Unit =
+  #| (buf, idx, val) => { buf[idx] = val; }
+
+///|
+extern "js" fn test_bytes_is_plain_tight_uint8array(bytes : Bytes) -> Bool =
+  #| (bytes) =>
+  #|   bytes instanceof Uint8Array &&
+  #|   bytes.constructor === Uint8Array &&
+  #|   bytes.buffer.byteLength === bytes.byteLength &&
+  #|   bytes.byteOffset === 0
+
+///|
+test "mutating Node Buffer after to_bytes or bytes_from_uint8_array does not mutate Bytes or pin slab" {
+  let src = @NodeBuffer.from("abcdef")
+  let copied1 = @NodeBuffer.to_bytes(src)
+  let copied2 = @JsRuntime.bytes_from_uint8_array(src.as_any())
+  assert_eq(copied1, b"abcdef")
+  assert_eq(copied2, b"abcdef")
+  assert_true(test_bytes_is_plain_tight_uint8array(copied1))
+  assert_true(test_bytes_is_plain_tight_uint8array(copied2))
+
+  // Mutate the source Node Buffer in place; immutable MoonBit Bytes must remain unchanged.
+  test_mutate_buffer_byte(src.as_any(), 0, 0x58)
+  test_mutate_buffer_byte(src.as_any(), 5, 0x59)
+  assert_eq(copied1, b"abcdef")
+  assert_eq(copied2, b"abcdef")
+}

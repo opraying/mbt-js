@@ -43,6 +43,13 @@ test "encode_into writes into a FixedArray buffer" {
   assert_eq(stats.written, 2)
   assert_eq(dest[0], b'h')
   assert_eq(dest[1], b'i')
+
+  // Multi-byte UTF-8 partial write verifies packed (read, written) unpacking
+  let small = FixedArray::make(4, b'\x00')
+  let partial = encoder.encode_into_stats("a€b", small)
+  assert_eq(partial.read, 2)
+  assert_eq(partial.written, 4)
+  assert_eq(small[0], b'a')
 }
 
 ///|

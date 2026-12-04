@@ -14,7 +14,7 @@ readme = "README.md"
 
 license = "Apache-2.0"
 
-keywords = [ "javascript", "js", "ffi", "wintercg", "moonbit" ]
+keywords = [ "javascript", "js", "ffi", "wintertc", "moonbit" ]
 
 preferred_target = "js"
 

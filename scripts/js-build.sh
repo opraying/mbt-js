@@ -277,6 +277,10 @@ case "${CMD}" in
       exit 1
     fi
     moon run JsTools --target "${TARGET}" -- generate ${gen_args[@]+"${gen_args[@]}"}
+    # moon is layout-sensitive: the formatter's output is the canonical form.
+    # Normalise everything the generator wrote (moon.pkg files and
+    # generated/**/*.generated.mbt) with moonfmt.
+    ./scripts/check-fmt.sh write >/dev/null
     ;;
   check)
     PKGS=()

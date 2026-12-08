@@ -22,12 +22,24 @@ for pkg in sys.argv[1:]:
         errors.append(f"{pkg}: missing is_available()")
     lines = src.split("\n")
     for i, line in enumerate(lines):
-        if not re.match(r"pub (async )?fn ", line) or "self : " in line:
+        if not re.match(r"pub (async )?fn ", line):
             continue
-        if "::cast(" in line or "::from_string(" in line or line.startswith("pub fn is_available("):
+        # moonfmt may split a signature over several lines: join it up to the
+        # line that opens the body, so the lint does not depend on layout.
+        j = i
+        while (
+            not lines[j].rstrip().endswith("{")
+            and j + 1 < len(lines)
+            and lines[j + 1].startswith((" ", ")"))
+        ):
+            j += 1
+        sig = " ".join(s.strip() for s in lines[i : j + 1])
+        if "self : " in sig:
             continue
-        if i + 1 >= len(lines) or lines[i + 1].strip() != "require_available()":
-            errors.append(f"{pkg}: unguarded {line.strip()[:90]}")
+        if "::cast(" in sig or "::from_string(" in sig or line.startswith("pub fn is_available("):
+            continue
+        if j + 1 >= len(lines) or lines[j + 1].strip() != "require_available()":
+            errors.append(f"{pkg}: unguarded {sig[:90]}")
         else:
             guarded += 1
     typed_path = f"{pkg}/typed.mbt"

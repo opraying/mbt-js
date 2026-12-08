@@ -42,6 +42,7 @@ MoonBit bindings for the JavaScript host (`opraying/js`, `js` target). Binds `gl
 ## Guardrails
 
 - **Write-if-changed**: `JsTools` only writes `generated/<Pkg>/*`, `moon.pkg`, or `<Pkg>/README.md` when content differs, and checks `readlink` before touching `<Pkg>/*.generated.*` symlinks so warm `moon check` (~0.11s) stays incremental.
+- **moonfmt is canonical**: `js-build.sh generate` ends with `scripts/check-fmt.sh write`, so `generated/**/*.generated.mbt` and every `moon.pkg` it rewrites are moonfmt output; `check-fmt.sh` (CI step 1d) checks them too.
 - **Emit stamps**: `scripts/js-build.sh generate` runs `JsTools` in one `moon run --target js` process with `_cache/emit-stamps/`; pass `--force` (`R14`) instead of deleting `_cache/`.
 - **Regression check**: After editing `scripts/{js-build,ci,pack-sdk}.sh` or `JsTools/`, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only js --compare ../../mbt-platforms/.bench/after-opt.json`.
 

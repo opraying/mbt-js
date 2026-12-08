@@ -38,6 +38,26 @@ extern "js" fn ffi_now_us() -> Double =
   #| () => Date.now() * 1000.0
 
 ///|
+/// Runs `moonfmt -file-type <kind> -` on `source` (stdin to stdout). Returns ""
+/// when moonfmt is missing or fails, so the caller can fall back to the raw text.
+extern "js" fn ffi_moonfmt(source : String, kind : String) -> String =
+  #| (source, kind) => { try { const get = (id) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule(id) : require(id)); const cp = get("node:child_process"); const p = get("node:path"); const f = get("node:fs"); const home = process.env.HOME || ""; const local = p.join(home, ".moon", "bin", "moonfmt"); const bin = home !== "" && f.existsSync(local) ? local : "moonfmt"; const r = cp.spawnSync(bin, ["-file-type", kind, "-"], { input: source, encoding: "utf8", maxBuffer: 1 << 30 }); return r.status === 0 && typeof r.stdout === "string" ? r.stdout : ""; } catch (e) { return ""; } }
+
+///|
+/// `source` as moonfmt would write it (`kind`: "mbt" or "pkg"), so emitted files
+/// are byte-identical to what `scripts/check-fmt.sh` accepts and `generate` is
+/// idempotent with moonfmt. Falls back to `source` when moonfmt is unavailable;
+/// `js-build.sh generate` still finishes with `check-fmt.sh write`.
+fn moonfmt_source(source : String, kind : String) -> String {
+  let out = ffi_moonfmt(source, kind)
+  if out == "" {
+    source
+  } else {
+    out
+  }
+}
+
+///|
 pub fn file_exists(path : String) -> Bool {
   ffi_file_exists(path)
 }

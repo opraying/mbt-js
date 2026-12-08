@@ -202,7 +202,7 @@ fn generate_one(
     }
   }
   let mbt_src = emit_package_sources(res)
-  ignore(write_if_changed(mbt_path, mbt_src))
+  ignore(write_if_changed(mbt_path, moonfmt_source(mbt_src, "mbt")))
   match symlink(mbt_link, "../\{mbt_path}") {
     Ok(_) => ()
     Err(e) => die(e)
@@ -237,7 +237,7 @@ fn generate_one(
       allow_async=extra_tests.contains("\"moonbitlang/core/async"),
     ) +
     extra_tests
-  ignore(write_if_changed(pkg_file, moon_pkg_txt))
+  ignore(write_if_changed(pkg_file, moonfmt_source(moon_pkg_txt, "pkg")))
   write_package_readme(cfg, type_names(res))
   write_stamp(res.name, stamp)
   println("generated \{res.name}: interfaces=\{res.ifaces.length()}")

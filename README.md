@@ -1,18 +1,20 @@
 # opraying/js
 
-The JavaScript host for MoonBit. MoonBit compiles to JavaScript, and these packages call the APIs already on `globalThis`: a browser, Node, Deno, or Bun. This is not a native embedding of an engine. npm libraries are out of scope.
+JavaScript host bindings for MoonBit (`js` target). MoonBit compiles to JavaScript, and these packages call the APIs already present on `globalThis` across browsers, Node.js, Deno, and Bun (ECMAScript, WinterTC / ECMA-429, Web IDL, Node, and Bun). This module does not embed a JS engine natively and does not bind npm libraries.
 
-## Scripts
+## Packages
 
-`./scripts/js-build.sh` is the entry point: `generate`, `check`, and `test`. `./scripts/ci.sh` is the full gate. `./scripts/new-app.sh` scaffolds an example. Commands and invariants are in `AGENTS.md`.
+| Group | Packages |
+| --- | --- |
+| Runtime | `JsRuntime` (`Any`, `Nullable`, `Nullish`, `Promise`, `JsError`, `Subscription`, `AsyncScope`, `AsyncQueue`, `JsValue`, `from_entries`, `json_stringify`, `try_sync`) |
+| ECMAScript Built-ins | `Array`, `ArrayBuffer`, `Atomics`, `BigInt`, `Collection`, `Date`, `Disposable`, `Error`, `Function`, `Intl`, `Iterator`, `Json`, `Math`, `Object`, `Proxy`, `Reflect`, `RegExp`, `Symbol`, `Temporal`, `Weak` |
+| WinterTC & Web Baseline | `Abort`, `Blob`, `BroadcastChannel`, `CacheStorage`, `Console`, `Crypto`, `DomException`, `Encoding`, `Event`, `EventSource`, `Fetch`, `LockManager`, `Message`, `Performance`, `PerformanceObserver`, `Streams`, `Url`, `WebAssembly`, `WebSocket`, `WebTransport` |
+| Browser DOM, Canvas & Media | `Animation`, `BrowserSystem`, `Canvas`, `CookieStore`, `Css`, `Dom`, `Gamepad`, `Geometry`, `Html`, `IndexedDB`, `Media`, `Navigator`, `Observer`, `Permissions`, `ServiceWorker`, `SharedWorker`, `Storage`, `StorageManager`, `Svg`, `UiEvent`, `WebAudio`, `WebGL`, `WebGPU`, `Window`, `Worker` |
+| Node.js & Bun | `NodeAssert`, `NodeAsyncHooks`, `NodeBuffer`, `NodeChildProcess`, `NodeCluster`, `NodeCrypto`, `NodeDgram`, `NodeDiagnosticsChannel`, `NodeDns`, `NodeEvents`, `NodeFs`, `NodeFsPromises`, `NodeHttp`, `NodeHttp2`, `NodeHttps`, `NodeModule`, `NodeNet`, `NodeOs`, `NodePath`, `NodePerfHooks`, `NodeProcess`, `NodeReadline`, `NodeSqlite`, `NodeStream`, `NodeStreamPromises`, `NodeStringDecoder`, `NodeTimers`, `NodeTls`, `NodeTty`, `NodeUrl`, `NodeUtil`, `NodeV8`, `NodeVm`, `NodeWorkerThreads`, `NodeZlib`, `Bun`, `BunFfi`, `BunJsc`, `BunSqlite` |
 
-## Design
+## Usage
 
-Bindings are generated from ECMA-262, the WinterTC minimum common web API, and web IDL snapshots. A hand-written runtime sits underneath: `Any`, `Nullable`, promises, and errors. A typed overlay sits next to a generated package when the raw signature is not the API an application should call.
-
-## Example
-
-`examples/hello` builds an object, reads it back, and waits on a promise. It runs with `moon run examples/hello --target js`:
+Add `"opraying/js"` to your `moon.mod`, set `supported_targets = "js"` in `moon.pkg`, and import `opraying/js/JsRuntime` plus any host packages you need:
 
 ```moonbit
 async fn main {
@@ -20,27 +22,23 @@ async fn main {
     ("platform", @JsRuntime.any("js")),
     ("runtime", @JsRuntime.any("host")),
   ])
-  let j = @JsRuntime.json_stringify(obj) catch { e => abort("json: \{e}") }
-  println("json=\{j}")
+  let json = @JsRuntime.json_stringify(obj) catch { e => abort("json: \{e}") }
+  println("json=\{json}")
+
   let v : Int32 = @JsRuntime.Promise::resolve(7).wait() catch { _ => panic() }
-  println("promise=\{v}")
+  let body = @Fetch.fetch("data:text/plain,hello").text() catch {
+    _ => abort("fetch")
+  }
+  println("promise=\{v} fetch=\{body}")
 }
 ```
 
-`examples/node_bun` is the host-specific surface. `examples/showcase` and `examples/counter` are the DOM.
+## Runtime Notes
 
-## What is included
+- **Target `js` only**: Compile and run with `--target js`. Host packages resolve APIs dynamically on `globalThis` (check host availability helpers such as `@Dom.is_available()` when writing portable browser/server code).
+- **JS nullability**: MoonBit `T?` does not map directly to JS `null` or `undefined` in raw JS values; bindings distinguish `Nullable[T]` (`null`) and `Nullish[T]` (`null | undefined`) with `.to_option()`.
+- **Async & errors**: `Promise::wait()` and `fetch(...)` run inside MoonBit `async fn` and raise `@JsRuntime.JsError` on thrown or rejected JS errors.
 
-ECMAScript built-ins, the WinterTC baseline, Node and Bun packages, and the browser DOM, canvas, and media packages. `Js` values that are `null` use `Nullable` and `Nullish`. They are not MoonBit `T?`.
+## Changelog & License
 
-## Hand-written sources
-
-Most top-level ECMAScript/Web/Node/Bun directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `js`). Focus edits on the hand-written core and generator:
-
-- [JsRuntime/](JsRuntime/) — JS host runtime: `Any`, `Nullable`/`Nullish`, promises, callbacks, bytes, and errors.
-- [JsTools/](JsTools/) — ECMA/WebIDL/Node metadata parser and MoonBit binding generator.
-- [scripts/](scripts/) — build/CI entry points ([`js-build.sh`](scripts/js-build.sh), [`abi.mjs`](scripts/abi.mjs), [`fetch-metadata.sh`](scripts/fetch-metadata.sh)).
-
-## License
-
-Apache-2.0. Copyright the opraying contributors.
+See [`CHANGELOG.md`](CHANGELOG.md) for release notes. Licensed under Apache-2.0 (see [`LICENSE`](LICENSE)).

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/SharedWorker/sharedworker.generated.mbt
+../generated/SharedWorker/sharedworker.generated.mbt

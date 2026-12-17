@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/BigInt/bigint.generated.mbt
+../generated/BigInt/bigint.generated.mbt

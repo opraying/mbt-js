@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeSqlite/nodesqlite.generated.mbt
+../generated/NodeSqlite/nodesqlite.generated.mbt

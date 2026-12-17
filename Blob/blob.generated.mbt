@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Blob/blob.generated.mbt
+../generated/Blob/blob.generated.mbt

@@ -19,7 +19,7 @@ extern "js" fn ffi_mkdir_p(path : String) -> Unit =
 
 ///|
 extern "js" fn ffi_symlink(link_path : String, target_rel : String) -> Bool =
-  #| (linkPath, targetRel) => { try { const get = (id) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule(id) : require(id)); const f = get("node:fs"); const p = get("node:path"); const abs = p.resolve(p.dirname(linkPath), targetRel); try { if (f.readlinkSync(linkPath) === abs) return true; } catch(_) {} try { f.unlinkSync(linkPath); } catch(_) {} f.symlinkSync(abs, linkPath); return true; } catch(e) { return false; } }
+  #| (linkPath, targetRel) => { try { const get = (id) => (typeof process === "object" && process !== null && typeof process.getBuiltinModule === "function" ? process.getBuiltinModule(id) : require(id)); const f = get("node:fs"); try { if (f.readlinkSync(linkPath) === targetRel) return true; } catch(_) {} try { f.unlinkSync(linkPath); } catch(_) {} f.symlinkSync(targetRel, linkPath); return true; } catch(e) { return false; } }
 
 ///|
 extern "js" fn ffi_unlink(path : String) -> Unit =

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeOs/nodeos.generated.mbt
+../generated/NodeOs/nodeos.generated.mbt

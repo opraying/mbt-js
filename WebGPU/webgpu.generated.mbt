@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/WebGPU/webgpu.generated.mbt
+../generated/WebGPU/webgpu.generated.mbt

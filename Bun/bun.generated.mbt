@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Bun/bun.generated.mbt
+../generated/Bun/bun.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Error/error.generated.mbt
+../generated/Error/error.generated.mbt

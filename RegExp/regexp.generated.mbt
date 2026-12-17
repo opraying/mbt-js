@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/RegExp/regexp.generated.mbt
+../generated/RegExp/regexp.generated.mbt

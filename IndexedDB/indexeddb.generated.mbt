@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/IndexedDB/indexeddb.generated.mbt
+../generated/IndexedDB/indexeddb.generated.mbt

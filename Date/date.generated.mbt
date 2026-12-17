@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Date/date.generated.mbt
+../generated/Date/date.generated.mbt

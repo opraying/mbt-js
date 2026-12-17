@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Animation/animation.generated.mbt
+../generated/Animation/animation.generated.mbt

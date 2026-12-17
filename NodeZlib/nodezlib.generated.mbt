@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeZlib/nodezlib.generated.mbt
+../generated/NodeZlib/nodezlib.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Html/html.generated.mbt
+../generated/Html/html.generated.mbt

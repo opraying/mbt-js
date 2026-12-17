@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeDgram/nodedgram.generated.mbt
+../generated/NodeDgram/nodedgram.generated.mbt

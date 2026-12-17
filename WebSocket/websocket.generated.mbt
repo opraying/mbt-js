@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/WebSocket/websocket.generated.mbt
+../generated/WebSocket/websocket.generated.mbt

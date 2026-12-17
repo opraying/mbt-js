@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/BunSqlite/bunsqlite.generated.mbt
+../generated/BunSqlite/bunsqlite.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/WebTransport/webtransport.generated.mbt
+../generated/WebTransport/webtransport.generated.mbt

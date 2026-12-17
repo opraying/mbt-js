@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/CacheStorage/cachestorage.generated.mbt
+../generated/CacheStorage/cachestorage.generated.mbt

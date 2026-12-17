@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Disposable/disposable.generated.mbt
+../generated/Disposable/disposable.generated.mbt

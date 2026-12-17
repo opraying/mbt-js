@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeFsPromises/nodefspromises.generated.mbt
+../generated/NodeFsPromises/nodefspromises.generated.mbt

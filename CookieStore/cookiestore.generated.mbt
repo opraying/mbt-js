@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/CookieStore/cookiestore.generated.mbt
+../generated/CookieStore/cookiestore.generated.mbt

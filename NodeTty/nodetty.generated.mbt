@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeTty/nodetty.generated.mbt
+../generated/NodeTty/nodetty.generated.mbt

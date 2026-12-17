@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Svg/svg.generated.mbt
+../generated/Svg/svg.generated.mbt

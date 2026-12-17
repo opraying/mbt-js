@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeStream/nodestream.generated.mbt
+../generated/NodeStream/nodestream.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Dom/dom.generated.mbt
+../generated/Dom/dom.generated.mbt

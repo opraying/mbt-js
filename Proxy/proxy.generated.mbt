@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Proxy/proxy.generated.mbt
+../generated/Proxy/proxy.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/BroadcastChannel/broadcastchannel.generated.mbt
+../generated/BroadcastChannel/broadcastchannel.generated.mbt

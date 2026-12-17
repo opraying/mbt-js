@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Intl/intl.generated.mbt
+../generated/Intl/intl.generated.mbt

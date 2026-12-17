@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Canvas/canvas.generated.mbt
+../generated/Canvas/canvas.generated.mbt

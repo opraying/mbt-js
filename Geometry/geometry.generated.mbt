@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Geometry/geometry.generated.mbt
+../generated/Geometry/geometry.generated.mbt

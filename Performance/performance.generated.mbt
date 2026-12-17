@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Performance/performance.generated.mbt
+../generated/Performance/performance.generated.mbt

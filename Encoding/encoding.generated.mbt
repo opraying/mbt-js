@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Encoding/encoding.generated.mbt
+../generated/Encoding/encoding.generated.mbt

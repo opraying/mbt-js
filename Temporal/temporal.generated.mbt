@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Temporal/temporal.generated.mbt
+../generated/Temporal/temporal.generated.mbt

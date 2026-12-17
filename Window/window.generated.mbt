@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Window/window.generated.mbt
+../generated/Window/window.generated.mbt

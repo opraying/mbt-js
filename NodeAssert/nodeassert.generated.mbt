@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeAssert/nodeassert.generated.mbt
+../generated/NodeAssert/nodeassert.generated.mbt

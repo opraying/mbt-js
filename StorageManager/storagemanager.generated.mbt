@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/StorageManager/storagemanager.generated.mbt
+../generated/StorageManager/storagemanager.generated.mbt

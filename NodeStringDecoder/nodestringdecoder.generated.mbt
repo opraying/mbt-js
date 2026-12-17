@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeStringDecoder/nodestringdecoder.generated.mbt
+../generated/NodeStringDecoder/nodestringdecoder.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeDns/nodedns.generated.mbt
+../generated/NodeDns/nodedns.generated.mbt

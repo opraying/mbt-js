@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Symbol/symbol.generated.mbt
+../generated/Symbol/symbol.generated.mbt

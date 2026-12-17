@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodePerfHooks/nodeperfhooks.generated.mbt
+../generated/NodePerfHooks/nodeperfhooks.generated.mbt

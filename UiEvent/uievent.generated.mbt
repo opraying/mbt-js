@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/UiEvent/uievent.generated.mbt
+../generated/UiEvent/uievent.generated.mbt

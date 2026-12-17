@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Message/message.generated.mbt
+../generated/Message/message.generated.mbt

@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeBuffer/nodebuffer.generated.mbt
+../generated/NodeBuffer/nodebuffer.generated.mbt

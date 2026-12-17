@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeNet/nodenet.generated.mbt
+../generated/NodeNet/nodenet.generated.mbt

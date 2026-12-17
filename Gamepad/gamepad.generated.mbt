@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Gamepad/gamepad.generated.mbt
+../generated/Gamepad/gamepad.generated.mbt

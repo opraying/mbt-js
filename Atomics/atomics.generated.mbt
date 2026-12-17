@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Atomics/atomics.generated.mbt
+../generated/Atomics/atomics.generated.mbt

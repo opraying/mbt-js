@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Crypto/crypto.generated.mbt
+../generated/Crypto/crypto.generated.mbt

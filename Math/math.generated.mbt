@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Math/math.generated.mbt
+../generated/Math/math.generated.mbt

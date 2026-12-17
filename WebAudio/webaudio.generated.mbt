@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/WebAudio/webaudio.generated.mbt
+../generated/WebAudio/webaudio.generated.mbt

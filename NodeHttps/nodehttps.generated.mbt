@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/NodeHttps/nodehttps.generated.mbt
+../generated/NodeHttps/nodehttps.generated.mbt

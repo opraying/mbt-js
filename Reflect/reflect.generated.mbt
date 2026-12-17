@@ -1,1 +1,1 @@
-/Users/kee/Workspace/github/mbt-js/generated/Reflect/reflect.generated.mbt
+../generated/Reflect/reflect.generated.mbt

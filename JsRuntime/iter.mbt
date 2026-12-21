@@ -26,15 +26,17 @@ pub fn[T] iter_of(iterable : Any) -> Iter[T] {
 /// `Headers`, `URLSearchParams`, …). Used by generated `iter2()`.
 pub fn[K, V] iter2_of(iterable : Any) -> Iter2[K, V] {
   let it = ffi_iterator(iterable)
-  Iter2::new(fn() {
-    let r = ffi_iter_step(it)
-    if is_undefined(r) {
-      None
-    } else {
-      let pair = r.get("value")
-      Some((pair.get_index(0).cast(), pair.get_index(1).cast()))
-    }
-  })
+  Iter2(
+    Iter(fn() {
+      let r = ffi_iter_step(it)
+      if is_undefined(r) {
+        None
+      } else {
+        let pair = r.get("value")
+        Some((pair.get_index(0).cast(), pair.get_index(1).cast()))
+      }
+    }),
+  )
 }
 
 ///|
